@@ -270,7 +270,7 @@
             color: #4f4d47;
         }
 
-        /* Área da Questão (Alinhada perfeitamente com a caixa) */
+        /* Área da Questão */
         .question-meta {
             display: flex;
             flex-wrap: wrap;
@@ -772,8 +772,8 @@
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">Dados, Nuvem & Inteligência
                     Artificial</h2>
                 <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">
-                    Para que sua contagem nunca resete ao atualizar a página e fique sincronizada entre o seu Mac,
-                    iPhone ou qualquer navegador, conecte um Token Pessoal do GitHub (Gist privado) abaixo.
+                    Seu progresso sincroniza via GitHub Gist sem enviar chaves secretas para a nuvem. A chave da API
+                    Gemini fica guardada apenas localmente em cada dispositivo.
                 </p>
 
                 <!-- Sincronização na Nuvem via GitHub Gist -->
@@ -791,7 +791,8 @@
                 <!-- Chave API Gemini -->
                 <div class="form-group"
                     style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);">
-                    <label for="apiKeyInput">Chave da API Google Gemini (modelo gemini-3.5-flash-lite)</label>
+                    <label for="apiKeyInput">Chave da API Google Gemini (modelo gemini-3.5-flash-lite — salva só neste
+                        aparelho)</label>
                     <div class="inline-start-row">
                         <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
                         <button class="btn btn-outline" onclick="saveApiKey()">Salvar chave IA</button>
@@ -888,7 +889,6 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
         }
 
-        // Salva em múltiplas camadas (localStorage + cookie fallback para Safari file:// + GitHub Gist)
         function persistLocalOnly() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -896,7 +896,6 @@
                 console.warn("localStorage indisponível:", e);
             }
             try {
-                // Guarda resumo essencial e credenciais em window.name (persiste entre reloads na mesma aba mesmo em file://)
                 window.name = JSON.stringify({
                     __temfc_state: state
                 });
@@ -939,6 +938,14 @@
             if (el) el.textContent = text;
         }
 
+        // NUNCA envia credenciais (ghToken ou apiKey) para o Gist
+        function getSyncablePayload() {
+            const copy = { ...state };
+            delete copy.ghToken;
+            delete copy.apiKey;
+            return copy;
+        }
+
         async function findOrCreateGist(token) {
             const listResp = await fetch("https://api.github.com/gists", {
                 headers: { Authorization: `Bearer ${token}` }
@@ -948,7 +955,6 @@
             const existing = gists.find(g => g.files && g.files[GIST_FILENAME]);
             if (existing) return existing.id;
 
-            // Cria um Gist secreto novo para sincronizar seus estudos
             const createResp = await fetch("https://api.github.com/gists", {
                 method: "POST",
                 headers: {
@@ -970,12 +976,6 @@
             return created.id;
         }
 
-        function getSyncablePayload() {
-            const copy = { ...state };
-            delete copy.ghToken; // Nunca sobe o próprio token para a nuvem
-            return copy;
-        }
-
         async function pullFromGitHubGist() {
             if (!state.ghToken) return;
             setSyncBadge("Sincronizando...");
@@ -995,7 +995,14 @@
                     if ((remoteState.updatedAt || 0) > (state.updatedAt || 0)) {
                         const savedToken = state.ghToken;
                         const savedGistId = state.gistId;
-                        state = { ...state, ...remoteState, ghToken: savedToken, gistId: savedGistId };
+                        const savedApiKey = state.apiKey;
+                        state = {
+                            ...state,
+                            ...remoteState,
+                            ghToken: savedToken,
+                            gistId: savedGistId,
+                            apiKey: savedApiKey
+                        };
                         persistLocalOnly();
                     } else if ((state.updatedAt || 0) > (remoteState.updatedAt || 0)) {
                         await pushToGitHubGist();
@@ -1740,7 +1747,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             const apiStatus = document.getElementById("apiKeyStatusText");
             if (state.apiKey) {
                 apiInput.value = state.apiKey;
-                apiStatus.textContent = "✓ Chave da API configurada (modelo gemini-3.5-flash-lite).";
+                apiStatus.textContent = "✓ Chave da API configurada neste aparelho (modelo gemini-3.5-flash-lite).";
             } else {
                 apiStatus.textContent = "Nenhuma chave salva ainda.";
             }
@@ -1769,7 +1776,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
 
         async function saveApiKey() {
             state.apiKey = document.getElementById("apiKeyInput").value.trim();
-            await saveState(true);
+            persistLocalOnly();
             renderDadosTab();
         }
 
