@@ -8,7 +8,7 @@ window.BANCO_QUESTOES = [
       "A": "Solicitar um novo exame para confirmação diagnóstica, conforme comentado pela médica, sendo indispensável um ecocardiograma.",
       "B": "Pedir uma cintilografia miocárdica, exame mais adequado no caso, devido à coexistência de doença pulmonar obstrutiva crônica.",
       "C": "Solicitar a dosagem de peptídeo natriurético B, cujos valores entre 100 e 400 pg/mL permitem confirmar o diagnóstico de insuficiência cardíaca.",
-      "D": "Presumir que Paulo tem insuficiência cardíaca, o que já é possível com base na clínica e nos exames disponíveis. 2"
+      "D": "Presumir que Paulo tem insuficiência cardíaca, o que já é possível com base na clínica e nos exames disponíveis."
     },
     "correta": "D"
   },
@@ -34,7 +34,7 @@ window.BANCO_QUESTOES = [
       "A": "contemplativo e abordagem da ambivalência.",
       "B": "preparado para ação e terapia não farmacológica mais adesivo de nicotina.",
       "C": "contemplativo e terapia não farmacológica mais bupropiona.",
-      "D": "preparado para ação e terapia não farmacológica em grupo. QUESTÃO ANULADA 4 Sobre habilidades de comunicação e o uso dos quatro componentes atuais do método clínico centrado na pessoa (MCCP), é correto afirmar que a médica: A - abordou os sentimentos, as ideias, as expectativas e a capacidade funcional de Paulo diante dos seus sintomas. B - utilizou adequadamente o terceiro componente do MCCP ao abordar prevenção e promoção da saúde e estabelecer o plano terapêutico. C - preveniu a demanda aditiva e abordou parte do segundo componente do MCCP, quando Paulo trouxe questões do seu trabalho como policial. D - comunicou adequadamente o resultado da radiografia de tórax, pois explicou o significado da alteração vista no exame. 3"
+      "D": "preparado para ação e terapia não farmacológica em grupo. QUESTÃO ANULADA 4 Sobre habilidades de comunicação e o uso dos quatro componentes atuais do método clínico centrado na pessoa (MCCP), é correto afirmar que a médica: A - abordou os sentimentos, as ideias, as expectativas e a capacidade funcional de Paulo diante dos seus sintomas. B - utilizou adequadamente o terceiro componente do MCCP ao abordar prevenção e promoção da saúde e estabelecer o plano terapêutico. C - preveniu a demanda aditiva e abordou parte do segundo componente do MCCP, quando Paulo trouxe questões do seu trabalho como policial. D - comunicou adequadamente o resultado da radiografia de tórax, pois explicou o significado da alteração vista no exame."
     },
     "correta": "B"
   },
@@ -73,7 +73,7 @@ window.BANCO_QUESTOES = [
       "A": "Primeiro contato – conjunto de serviços oferecidos desde a orientação sobre a utilização de uma medicação até o tratamento e encaminhamento correto.",
       "B": "Integralidade – definido como a porta de entrada ao sistema de saúde. Está relacionado tanto com a acessibilidade quanto com a utilização.",
       "C": "Competência cultural – habilidade de estabelecer uma comunicação interpessoal efetiva e uma relação que permita superar as diferenças culturais existentes.",
-      "D": "Longitudinalidade - disponibilidade de informações a respeito dos problemas e das ações realizadas nos diferentes pontos de atenção. 3"
+      "D": "Longitudinalidade - disponibilidade de informações a respeito dos problemas e das ações realizadas nos diferentes pontos de atenção."
     },
     "correta": "C"
   },
@@ -99,7 +99,7 @@ window.BANCO_QUESTOES = [
       "A": "sem especificar quais partes do corpo serão examinadas.",
       "B": "e especificar quais partes do corpo serão examinadas, usando o termo científico para cada órgão.",
       "C": "e especificar quais partes do corpo serão examinadas, usando linguagem coloquial para cada órgão.",
-      "D": "e especificar quais partes do corpo serão examinadas, usando o termo escolhido pelo paciente para cada órgão. 4"
+      "D": "e especificar quais partes do corpo serão examinadas, usando o termo escolhido pelo paciente para cada órgão."
     },
     "correta": "D"
   },
@@ -112,7 +112,7 @@ window.BANCO_QUESTOES = [
       "A": "não realizaram procedimento cirúrgico genital, ter resposta sexual de excitação pode ser desejável, porém para algumas pode ser constrangedor e, sendo assim, o efeito adverso de medicamentos antiandrógenos, como diminuição da libido e dificuldade para ter ereção, pode ser benéfico.",
       "B": "realizaram procedimento cirúrgico genital, ter resposta sexual de excitação pode ser desejável, porém para algumas pode ser constrangedor e, sendo assim, o efeito adverso de medicamentos antiandrógenos, como diminuição da libido e dificuldade para ter ereção, pode ser benéfico.",
       "C": "não realizaram procedimento cirúrgico genital, ter resposta sexual de excitação pode ser desejável, porém para algumas pode ser constrangedor e, sendo assim, o efeito adverso de medicamentos antiandrógenos, como aumento da libido e dificuldade para ter ereção, pode ser benéfico.",
-      "D": "não realizaram procedimento cirúrgico genital, ter resposta sexual de excitação pode ser desejável, porém para algumas pode ser constrangedor e, sendo assim, o efeito adverso de medicamentos antiandrógenos, como diminuição da libido e dificuldade para ter ereção, pode ser deletério. 2"
+      "D": "não realizaram procedimento cirúrgico genital, ter resposta sexual de excitação pode ser desejável, porém para algumas pode ser constrangedor e, sendo assim, o efeito adverso de medicamentos antiandrógenos, como diminuição da libido e dificuldade para ter ereção, pode ser deletério."
     },
     "correta": "A"
   },
@@ -138,7 +138,7 @@ window.BANCO_QUESTOES = [
       "A": "Solicitar uma ressonância magnética de abdome, iniciar alfa-bloqueador associado a um inibidor de 5-alfa- redutase.",
       "B": "Orientar o paciente que o caso é uma suspeita de câncer e encaminhar ao urologista.",
       "C": "Solicitar uma biópsia da próstata e iniciar tratamento clínico ambulatorial com um alfa-bloqueador.",
-      "D": "Iniciar um alfa-bloqueador e acompanhar o caso a fim de avaliar resposta medicamentosa e necessidade de exames complementares de imagem. 5"
+      "D": "Iniciar um alfa-bloqueador e acompanhar o caso a fim de avaliar resposta medicamentosa e necessidade de exames complementares de imagem."
     },
     "correta": "D"
   },
@@ -164,7 +164,7 @@ window.BANCO_QUESTOES = [
       "A": "Sobre a queixa de dor de cabeça, pode-se afirmar que a grande maioria das cefaleias são primárias, com diagnóstico clínico. Deve-se evitar realizar exames complementares desnecessários, a menos que existam sinais de alerta.",
       "B": "Sobre a queixa de cansaço, é importante incentivar o usuário à prática de atividade física regular no intuito de reduzir a sensação dos sintomas e prevenção de doenças crônicas relacionadas ao sedentarismo.",
       "C": "Sobre a queixa de anemia, o rastreamento seria indicado diante de queixas clínicas que justifiquem, o que o usuário em questão não se enquadra, uma vez que a única correlação apontada é o relato de casos de anemia na família.",
-      "D": "Sobre o diagnóstico de hipertensão, faz-se importante a prescrição medicamentosa de anti-hipertensivos levando em consideração os níveis pressóricos apresentados no diagnóstico, sexo, idade e comorbidades. 6"
+      "D": "Sobre o diagnóstico de hipertensão, faz-se importante a prescrição medicamentosa de anti-hipertensivos levando em consideração os níveis pressóricos apresentados no diagnóstico, sexo, idade e comorbidades."
     },
     "correta": "A"
   },
@@ -177,7 +177,7 @@ window.BANCO_QUESTOES = [
       "A": "informativo-prescritivo da entrevista, pode-se considerar que Jéssica foi assertiva na escolha do tema principal, o que determinou a boa gestão do tempo, sendo realista com o usuário.",
       "B": "de escuta e acomodação da entrevista, pode-se considerar que foram atendidas as dúvidas do usuário, com espaço para a expressão do seu ponto de vista sobre a não realização do toque retal.",
       "C": "semiótica da entrevista, deve-se considerar que as ideias, preocupações e expectativas do usuário foram pouco exploradas ou averiguadas por Jéssica.",
-      "D": "psicoeducativa da entrevista, deve-se considerar que Jéssica detectou uma expectativa do usuário, que não estava no seu plano de entrevista e negociou qual abordagem seria dada para a satisfação dele. 7"
+      "D": "psicoeducativa da entrevista, deve-se considerar que Jéssica detectou uma expectativa do usuário, que não estava no seu plano de entrevista e negociou qual abordagem seria dada para a satisfação dele."
     },
     "correta": "C"
   },
@@ -190,7 +190,7 @@ window.BANCO_QUESTOES = [
       "A": "Genograma.",
       "B": "Tipologia familiar.",
       "C": "Crise do ciclo de vida",
-      "D": "Conferência familiar. 9"
+      "D": "Conferência familiar."
     },
     "correta": "D"
   },
@@ -229,7 +229,7 @@ window.BANCO_QUESTOES = [
       "A": "Fluoxetina 20 mg.",
       "B": "Amitriptilina 75 mg.",
       "C": "Desvenlafaxina 50 mg.",
-      "D": "Mirtazapina 30 mg. 12"
+      "D": "Mirtazapina 30 mg."
     },
     "correta": "A"
   },
@@ -242,7 +242,7 @@ window.BANCO_QUESTOES = [
       "A": "Iniciar furosemida 40 mg via oral pela manhã.",
       "B": "Iniciar carvedilol 12,5 mg de 12 em 12 horas por 5 dias.",
       "C": "Associar corticoide oral ao beta 2 agonista de curta duração.",
-      "D": "Prescrever Beta 2 Agonista de longa duração de 12 em 12 horas, por 5 dias. 13"
+      "D": "Prescrever Beta 2 Agonista de longa duração de 12 em 12 horas, por 5 dias."
     },
     "correta": "C"
   },
@@ -294,7 +294,7 @@ window.BANCO_QUESTOES = [
       "A": "“Eu sei que é difícil, mas você precisa se libertar desta violência”.",
       "B": "“Eu vou precisar te encaminhar para delegacia da mulher”.",
       "C": "“Você tem algum plano para lidar com esta situação?”.",
-      "D": "“Quem sabe você vai passar uns dias na casa dos seus pais?”. 17"
+      "D": "“Quem sabe você vai passar uns dias na casa dos seus pais?”."
     },
     "correta": "C"
   },
@@ -333,7 +333,7 @@ window.BANCO_QUESTOES = [
       "A": "As queixas são sugestivas de dor lombar inespecífica e os exames encontram-se dentro dos parâmetros de normalidade, não sendo necessária qualquer ação adicional.",
       "B": "O EAS apresenta alterações discretas que podem ou não representar infecção do trato urinário, devendo-se aguardar o resultado da cultura de urina para decisão final.",
       "C": "Patrícia tem bacteriúria assintomática, devendo-se iniciar prontamente o tratamento empírico, que pode ser ajustado posteriormente mediante resultado da cultura de urina.",
-      "D": "Considerando a dor lombar e a presença de leucócitos e bactérias no EAS, não é possível afastar pielonefrite aguda, sendo necessário referenciar ao hospital. 22"
+      "D": "Considerando a dor lombar e a presença de leucócitos e bactérias no EAS, não é possível afastar pielonefrite aguda, sendo necessário referenciar ao hospital."
     },
     "correta": "B"
   },
@@ -341,7 +341,7 @@ window.BANCO_QUESTOES = [
     "id": "30_q30",
     "prova": "TEMFC 30",
     "numero": 30,
-    "enunciado": "Considere um cenário em que Patrícia venha a necessitar de tratamento medicamentoso em regime ambulatorial para o seu distúrbio hipertensivo. Assinale a alternativa que apresenta a melhor conduta para este caso.",
+    "enunciado": "Considere um cenário em que Patrícia venha a necessitar de tratamento medicamentoso em regime ambulatorial para o seu distúrbio hipertensivo.\n\nAssinale a alternativa que apresenta a melhor conduta para este caso.",
     "opcoes": {
       "A": "A metildopa é a medicação mais estudada e com melhor perfil de segurança e eficácia para o feto, devendo ser a primeira escolha.",
       "B": "O enalapril não deve ser introduzido nesta situação, mas poderia ser mantido caso Patrícia já o utilizasse previamente à gestação.",
@@ -359,7 +359,7 @@ window.BANCO_QUESTOES = [
       "A": "Encaminhar ao serviço de psiquiatria.",
       "B": "Iniciar tratamento com antidepressivo.",
       "C": "Solicitar exames laboratoriais.",
-      "D": "Orientar sobre a possível transitoriedade desses sentimentos. 23"
+      "D": "Orientar sobre a possível transitoriedade desses sentimentos."
     },
     "correta": "D"
   },
@@ -385,7 +385,7 @@ window.BANCO_QUESTOES = [
       "A": "Caso a radiografia simples seja normal, a mãe deverá ser tranquilizada.",
       "B": "O tratamento deve ser prescrito de imediato com amoxicilina/clavulanato.",
       "C": "Streptococcus pyogenes é o agente etiológico mais provável neste caso.",
-      "D": "O paciente precisa ser avaliado pelo cirurgião ortopédico com urgência. 24"
+      "D": "O paciente precisa ser avaliado pelo cirurgião ortopédico com urgência."
     },
     "correta": "D"
   },
@@ -398,7 +398,7 @@ window.BANCO_QUESTOES = [
       "A": "Cleide encontra-se no estágio da raiva frente à iminência da finitude do marido Armínio.",
       "B": "Desidratação pode ajudar a alcançar maior controle da dor junto a pacientes terminais.",
       "C": "Suporte de nutrientes gerais é melhor garantido quando ofertado por via intravenosa.",
-      "D": "Benefício de prestação continuada de pacientes oncológicos requer prévia contribuição. 25"
+      "D": "Benefício de prestação continuada de pacientes oncológicos requer prévia contribuição."
     },
     "correta": "B"
   },
@@ -424,7 +424,7 @@ window.BANCO_QUESTOES = [
       "A": "Se Jocasta conseguir comprovar sua renda e seguir dormindo por mais um mês no albergue não poderá ser mais considerada em situação de rua.",
       "B": "O tratamento inicial da tosse é sintomático e caso haja alguma melhora se poderá prescindir da oferta de rastreio para a presença de tuberculose.",
       "C": "Jocasta, ao relatar o uso de crack, confirma as estatísticas de que a grande maioria das pessoas em situação de rua faz uso de substâncias psicoativas.",
-      "D": "As pessoas que estão há mais tempo em situação de rua tem estratégias adaptativas mais efetivas para seguir as eventuais regras de albergues. 27"
+      "D": "As pessoas que estão há mais tempo em situação de rua tem estratégias adaptativas mais efetivas para seguir as eventuais regras de albergues."
     },
     "correta": "C"
   },
@@ -450,7 +450,7 @@ window.BANCO_QUESTOES = [
       "A": "Aparecida, auxiliar de serviços gerais, apresenta dor ocular e presença de exsudação em câmara anterior.",
       "B": "Joana, estudante, refere sensação de corpo estranho, hiperemia de conjuntiva e secreção ocular purulenta abundante com pseudomembrana.",
       "C": "Marta, costureira, relata olho vermelho sem dor associada. Apresentou pico hipertensivo no dia anterior com atendimento em unidade de urgência.",
-      "D": "Vitor, 67 anos, aposentado, queixa de dor ocular leve, em pontada, dificuldade de abrir as pálpebras pela manhã, xeroftalmia e embaçamento visual. 28"
+      "D": "Vitor, 67 anos, aposentado, queixa de dor ocular leve, em pontada, dificuldade de abrir as pálpebras pela manhã, xeroftalmia e embaçamento visual."
     },
     "correta": "A"
   },
@@ -463,7 +463,7 @@ window.BANCO_QUESTOES = [
       "A": "Resultado Conduta adequada Amostra contendo apenas células escamosas. Repetir o exame em 5 a 7 dias.",
       "B": "Resultado Conduta adequada Lesão Intraepitelial de baixo grau (LSIL). Encaminhar para colposcopia.",
       "C": "Resultado Conduta adequada Células glandulares atípicas de significado indeterminado. Repetir o exame em 6 meses",
-      "D": "Resultado Conduta adequada Células escamosas atípicas de significado indeterminado. Repetir o exame em 6 meses. 29"
+      "D": "Resultado Conduta adequada Células escamosas atípicas de significado indeterminado. Repetir o exame em 6 meses."
     },
     "correta": "D"
   },
@@ -476,7 +476,7 @@ window.BANCO_QUESTOES = [
       "A": "A possível associação entre síndrome metabólica e o tratamento com antipsicóticos.",
       "B": "A ausência de qualquer evidência sobre uso de medicamentos antipsicóticos e aumento de peso.",
       "C": "A necessidade de logo encaminhar o paciente para um hospital psiquiátrico, considerando possíveis manifestações da esquizofrenia não investigadas anteriormente.",
-      "D": "A necessidade de iniciar de imediato tratamento com hipoglicemiantes orais e estatinas considerando a síndrome metabólica. 30"
+      "D": "A necessidade de iniciar de imediato tratamento com hipoglicemiantes orais e estatinas considerando a síndrome metabólica."
     },
     "correta": "A"
   },
@@ -489,7 +489,7 @@ window.BANCO_QUESTOES = [
       "A": "Diagnóstico Conduta médica otite externa prescrever paracetamol e orientação de aguardar resolução espontânea do quadro.",
       "B": "Diagnóstico Conduta médica otite média aguda prescrever paracetamol e orientação de aguardar resolução espontânea do quadro.",
       "C": "Diagnóstico Conduta médica otite média aguda prescrever paracetamol e amoxicilina.",
-      "D": "Diagnóstico Conduta médica otite média aguda encaminhamento imediato para especialista focal. 31"
+      "D": "Diagnóstico Conduta médica otite média aguda encaminhamento imediato para especialista focal."
     },
     "correta": "C"
   },
@@ -515,7 +515,7 @@ window.BANCO_QUESTOES = [
       "A": "O usuário deve ser referenciado, ficando exclusivamente sob a atenção de um especialista em saúde mental a fim de não perder a oportunidade à oferta de cuidado mais adequado para a real necessidade do paciente.",
       "B": "Atender com regularidade, de preferência mensalmente, evitando que novas queixas surjam como forma de conseguir atendimento.",
       "C": "É aconselhável sempre pedir exames para “provar” ao paciente que ele não está doente, mesmo que o médico julgue ser clinicamente desnecessário.",
-      "D": "Recomenda-se sempre o uso de interpretações psicodinâmicas, apontando ao usuário que o seu sintoma é fruto de estar tentando fugir de algum conflito psíquico. 32"
+      "D": "Recomenda-se sempre o uso de interpretações psicodinâmicas, apontando ao usuário que o seu sintoma é fruto de estar tentando fugir de algum conflito psíquico."
     },
     "correta": "B"
   },
@@ -541,7 +541,7 @@ window.BANCO_QUESTOES = [
       "A": "No RGE fisiológico é comum a criança apresentar quadros respiratórios de repetição.",
       "B": "É comum quadros de otite média aguda e de repetição em ambas as condições.",
       "C": "Exames complementares são necessários para o diagnóstico diferencial entre RGE e DRGE.",
-      "D": "Na maioria das crianças com RGE fisiológica, mudanças dietéticas são suficientes para melhora. 33"
+      "D": "Na maioria das crianças com RGE fisiológica, mudanças dietéticas são suficientes para melhora."
     },
     "correta": "D"
   },
@@ -567,7 +567,7 @@ window.BANCO_QUESTOES = [
       "A": "Como a hemorroida é a causa mais frequente de sangramento indolor anorretal, o MFC poderá prescrever o tratamento clínico e orientações com tranquilidade em virtude de a paciente não apresentar sinais de alerta.",
       "B": "Como a fissura anal é a principal causa de sangramento anorretal, o MFC poderá prescrever o tratamento clínico e orientações com tranquilidade em virtude de a paciente não apresentar sinais de alerta.",
       "C": "Mesmo considerando que a maioria dos problemas anorretais são benignos e a ausência de sinais de alerta para doenças graves, neste caso seria indicado a solicitação de colonoscopia para rastreamento de câncer colorretal.",
-      "D": "Em virtude da maioria dos problemas anorretais serem benignos, podem ser facilmente manejadas na APS. Entretanto, no caso em questão, em virtude dos sinais de alerta, faz-se necessária a solicitação de colonoscopia. 34"
+      "D": "Em virtude da maioria dos problemas anorretais serem benignos, podem ser facilmente manejadas na APS. Entretanto, no caso em questão, em virtude dos sinais de alerta, faz-se necessária a solicitação de colonoscopia."
     },
     "correta": "D"
   },
@@ -593,7 +593,7 @@ window.BANCO_QUESTOES = [
       "A": "Palpar os pontos dolorosos (tender points), estabelecer o diagnóstico de fibromialgia e encaminhar para especialista.",
       "B": "Estabelecer o diagnóstico de fibromialgia clinicamente, sem necessidade de prosseguir a revisão da dose atual da levotiroxina e o efeito adverso da estatina.",
       "C": "Iniciar terapia cognitivo-comportamental, além das medidas farmacológicas, caso seja estabelecido o diagnóstico de fibromialgia.",
-      "D": "Prosseguir a investigação de outras doenças reumatológicas, visto que está descartada a hipótese de fibromialgia pelas características do caso clínico. 35"
+      "D": "Prosseguir a investigação de outras doenças reumatológicas, visto que está descartada a hipótese de fibromialgia pelas características do caso clínico."
     },
     "correta": "C"
   },
@@ -606,7 +606,7 @@ window.BANCO_QUESTOES = [
       "A": "As asserções I e II são proposições verdadeiras e a segunda é uma justificativa da primeira.",
       "B": "As asserções I e II são proposições verdadeiras, mas a segunda não é uma justificativa da primeira.",
       "C": "A asserção I é uma proposição falsa, no entanto, a asserção II é uma proposição verdadeira.",
-      "D": "A asserção I é uma proposição verdadeira e a asserção II é uma proposição falsa. 36"
+      "D": "A asserção I é uma proposição verdadeira e a asserção II é uma proposição falsa."
     },
     "correta": "A"
   },
@@ -632,7 +632,7 @@ window.BANCO_QUESTOES = [
       "A": "Explicar que o sangramento é normal, pois decorre da ovulação no meio do ciclo.",
       "B": "Prescrever ácido tranexâmico 500 mg a cada 8 horas, nos dias em que tiver o sangramento de escape.",
       "C": "Oferecer a troca do anticoncepcional por outro que contenha uma maior dosagem de etinilestradiol.",
-      "D": "Orientar que métodos com estrogênio estão contraindicados no seu caso e discutir outras possibilidades. 37"
+      "D": "Orientar que métodos com estrogênio estão contraindicados no seu caso e discutir outras possibilidades."
     },
     "correta": "C"
   },
@@ -658,7 +658,7 @@ window.BANCO_QUESTOES = [
       "A": "Realizar exames de imagens para melhor avaliação do seu quadro devido ao risco de infecção urinária complicada.",
       "B": "Seguir com tratamento por antibióticos orais por até um máximo de três dias devido à maior probabilidade de cistite.",
       "C": "Evitar exames de urina devido às contaminações serem mais frequentes em homens que em mulheres.",
-      "D": "Iniciar profilaxia antimicrobiana devido ao risco aumentado de recorrência de crises de infecção urinária. 38"
+      "D": "Iniciar profilaxia antimicrobiana devido ao risco aumentado de recorrência de crises de infecção urinária."
     },
     "correta": "A"
   },
@@ -684,7 +684,7 @@ window.BANCO_QUESTOES = [
       "A": "Tranquilizar a paciente.",
       "B": "Investigar hipertiroidismo.",
       "C": "Encaminhar à cardiologia.",
-      "D": "Encaminhar à psicologia. 39"
+      "D": "Encaminhar à psicologia."
     },
     "correta": "A"
   },
@@ -710,7 +710,7 @@ window.BANCO_QUESTOES = [
       "A": "Manter acompanhamento dos níveis hormonais, sem prescrever levotiroxina, pois se trata de hipotireoidismo subclínico.",
       "B": "Realizar tratamento com levotiroxina, pois Roberto tem aumento de risco para eventos e mortalidade cardiovascular.",
       "C": "Iniciar levotiroxina, pois se trata de um caso de hipotireoidismo clínico, dada a persistência na elevação do TSH.",
-      "D": "Compartilhar a decisão sobre o uso de levotiroxina, pois os estudos apontam um efeito importante na prevenção de déficits cognitivos. 40"
+      "D": "Compartilhar a decisão sobre o uso de levotiroxina, pois os estudos apontam um efeito importante na prevenção de déficits cognitivos."
     },
     "correta": "D"
   },
@@ -718,7 +718,7 @@ window.BANCO_QUESTOES = [
     "id": "30_q60",
     "prova": "TEMFC 30",
     "numero": 60,
-    "enunciado": "Lucas, rapaz de 26 anos, acordou um dia com desconforto na planta do pé direito. Com dificuldade, conseguiu identificar um “bicho de pé”. Como morava sozinho, procurou a unidade básica de saúde de seu bairro. Chegando, foi acolhido pela enfermeira de sua equipe de saúde da família, que o agendou para o período da tarde após escutar o motivo de sua ida. Por volta das duas horas, retornou e notou que o médico acabara de atender uma criança e que depois de conversarem ia sair para uma visita domiciliar. Durante a consulta, o “diagnóstico” foi confirmado e Lucas perguntou se teria de ser encaminhado para outro local. O médico disse que resolveria o problema ali mesmo e após rápido procedimento já estava sentado e aguardando por novas orientações. O médico observou no prontuário que ele havia vindo à unidade há alguns meses solicitando exames para detectar doenças sexualmente transmissíveis e, antes disso, chegou a fazer uso de um antidepressivo quando acometido por um transtorno de humor. O médico perguntou como Lucas estava, repassou o resultado dos exames e propôs que se encontrassem para conversar novamente sobre o quadro depressivo prévio. Assinale a alternativa que contempla os princípios da Atenção Primária à Saúde, na ordem em que aparecem no texto.",
+    "enunciado": "Lucas, rapaz de 26 anos, acordou um dia com desconforto na planta do pé direito. Com dificuldade, conseguiu identificar um “bicho de pé”. Como morava sozinho, procurou a unidade básica de saúde de seu bairro. Chegando, foi acolhido pela enfermeira de sua equipe de saúde da família, que o agendou para o período da tarde após escutar o motivo de sua ida. Por volta das duas horas, retornou e notou que o médico acabara de atender uma criança e que depois de conversarem ia sair para uma visita domiciliar. Durante a consulta, o “diagnóstico” foi confirmado e Lucas perguntou se teria de ser encaminhado para outro local. O médico disse que resolveria o problema ali mesmo e após rápido procedimento já estava sentado e aguardando por novas orientações. O médico observou no prontuário que ele havia vindo à unidade há alguns meses solicitando exames para detectar doenças sexualmente transmissíveis e, antes disso, chegou a fazer uso de um antidepressivo quando acometido por um transtorno de humor. O médico perguntou como Lucas estava, repassou o resultado dos exames e propôs que se encontrassem para conversar novamente sobre o quadro depressivo prévio.\n\nAssinale a alternativa que contempla os princípios da Atenção Primária à Saúde, na ordem em que aparecem no texto.",
     "opcoes": {
       "A": "Universalidade – equidade – coordenação de cuidados – integralidade.",
       "B": "Acesso – centralidade na pessoa – orientação comunitária – integralidade.",
@@ -736,7 +736,7 @@ window.BANCO_QUESTOES = [
       "A": "O médico de família é influenciado pela comunidade, o que determina que deva ser capaz de responder às necessidades das pessoas, corresponder às mudanças nessas necessidades, adaptando-se rapidamente às alterações na situação de saúde, e encaminhá-las para os recursos apropriados às suas condições de saúde.",
       "B": "O médico de família é um clínico qualificado e deve ser competente no método clínico centrado na pessoa ao receber aqueles que buscam ajuda, devendo investigar suas queixas de maneira integrada, sensível e apropriada, demonstrando empatia e harmonizando a relação clínica.",
       "C": "O médico de família é um recurso de uma população definida, existindo consenso sobre qual o número ideal, que deve ficar entre 1.800 e 2.200 pessoas, o que lhe permitiria manter sua resolubilidade e disponibilidade, idealmente com as pessoas decidindo qual médico e equipe desejam ter como referência.",
-      "D": "A relação médico-pessoa é fundamental para o desempenho do médico de família, porém o profissional não necessita abordar todos os problemas trazidos com profundidade, precisa saber utilizar o humor e ser capaz de transmitir aos doentes aspectos fundamentais para a sua recuperação. 41"
+      "D": "A relação médico-pessoa é fundamental para o desempenho do médico de família, porém o profissional não necessita abordar todos os problemas trazidos com profundidade, precisa saber utilizar o humor e ser capaz de transmitir aos doentes aspectos fundamentais para a sua recuperação."
     },
     "correta": "B"
   },
@@ -762,7 +762,7 @@ window.BANCO_QUESTOES = [
       "A": "Realizar rastreamento oportunístico com citologia vaginal, mamografia, exames de sangue do protocolo de hipertensão e eletrocardiograma simples.",
       "B": "Realizar atestado entendendo que os exames anteriores, realizados há menos de 18 meses, estavam todos normais.",
       "C": "Contraindicar a atividade proposta, uma vez que agora a paciente é considerada de alto risco e não deve fazer atividade física vigorosa.",
-      "D": "Realizar rastreamento oportunístico com exames de sangue do protocolo de hipertensão e teste ergométrico. 42"
+      "D": "Realizar rastreamento oportunístico com exames de sangue do protocolo de hipertensão e teste ergométrico."
     },
     "correta": "D"
   },
@@ -788,7 +788,7 @@ window.BANCO_QUESTOES = [
       "A": "Considerar COVID-19, orientar a evitar o uso de paracetamol, prescrever ibuprofeno 600 mg, hidratação abundante, sinais de alerta, notificar caso, afastar por 14 dias e liberar para casa, reavaliação imediata se necessário.",
       "B": "Considerar dengue clássica, encaminhá-la para sala de hidratação devido à diarreia e hipotensão, solicitar IgM para dengue, após exame notificar caso e orientar sinais de alerta, reavaliação imediata se necessário.",
       "C": "Considerar dengue clássica, contraindicar o uso de salicilatos, indicar antitérmicos para febre, hidratação abundante em casa, notificar caso, sinais de alerta, afastar por 7 dias e liberar para casa, reavaliação imediata se necessário.",
-      "D": "Considerar COVID-19, orientar a evitar anti-inflamatórios, prescrever ivermectina 6 mg, encaminhá-la para hidratação devido à diarreia e hipotensão, solicitar PCR COVID, alta após hidratação, reavaliação imediata se necessário. 43"
+      "D": "Considerar COVID-19, orientar a evitar anti-inflamatórios, prescrever ivermectina 6 mg, encaminhá-la para hidratação devido à diarreia e hipotensão, solicitar PCR COVID, alta após hidratação, reavaliação imediata se necessário."
     },
     "correta": "C"
   },
@@ -801,7 +801,7 @@ window.BANCO_QUESTOES = [
       "A": "Norma apresenta quadro de insônia inicial, o que torna o uso de clonazepam uma boa opção terapêutica, se utilizado por curto espaço de tempo.",
       "B": "A história de ronco no passado indica a necessidade de solicitação de polissonografia para descartar apneia obstrutiva do sono como causa da insônia.",
       "C": "Orientações como evitar bebidas com cafeína, fazer atividade física durante o dia e ligar a TV em volume baixo ao deitar são técnicas comportamentais úteis para o quadro de Norma.",
-      "D": "A insônia de Norma está associada a um transtorno de ajustamento e medidas de higiene do sono e terapia de controle de estímulos são opções indicadas para uma primeira abordagem. 44"
+      "D": "A insônia de Norma está associada a um transtorno de ajustamento e medidas de higiene do sono e terapia de controle de estímulos são opções indicadas para uma primeira abordagem."
     },
     "correta": "D"
   },
@@ -809,12 +809,12 @@ window.BANCO_QUESTOES = [
     "id": "30_q67",
     "prova": "TEMFC 30",
     "numero": 67,
-    "enunciado": "Ruan, 9 anos, é trazido por Maria, sua mãe, a pedido da escola. Maria refere ter sido chamada na escola pois Ruan está desde que voltaram às aulas presenciais, há cerca de 3 meses, muito disperso, desatento, sempre fazendo muitas brincadeiras com os colegas e perturbando o ambiente de sala de aula – relato verbal da professora para Maria. Ruan está no 3º ano do ensino fundamental. Até o 1º ano, quando ainda tinha aulas presenciais, nunca teve problemas de comportamento na escola. Em casa, Maria diz que Ruan é uma criança por vezes agitada e que custa a responder quando chamado (“escuta bem, mas parece que só quando interessa”), mas carinhoso e cheio de amigos. Nunca foi agressivo. Refere que parece estar querendo chamar mais a atenção desde que seu irmão mais novo (e único) nasceu, há 5 meses. Ruan vive com a mãe, o irmão e o padrasto (com este há 5 anos, quando se casou com Maria). Tem boa relação com todos em casa. O pai de Ruan morreu de acidente de carro quando tinha 2 anos. Maria é confeiteira e o padrasto motorista de ônibus. A sós, Ruan refere não ter queixas, que gosta de brincar e que às vezes a “aula é chata”, o que faz com que não “preste atenção” e queira brincar com colegas. Refere ser amigo de todo mundo. Questionado, diz que gosta do irmão, mãe e padrasto. Durante a conversa, parece uma criança feliz, embora em dois momentos se levante da cadeira, uma vez para ver um pássaro que pousou na janela do consultório e outra para ver o que o médico escrevia no prontuário. Assinale a alternativa que apresenta a conduta mais adequada em relação ao quadro de Ruan.",
+    "enunciado": "Ruan, 9 anos, é trazido por Maria, sua mãe, a pedido da escola. Maria refere ter sido chamada na escola pois Ruan está desde que voltaram às aulas presenciais, há cerca de 3 meses, muito disperso, desatento, sempre fazendo muitas brincadeiras com os colegas e perturbando o ambiente de sala de aula – relato verbal da professora para Maria. Ruan está no 3º ano do ensino fundamental. Até o 1º ano, quando ainda tinha aulas presenciais, nunca teve problemas de comportamento na escola. Em casa, Maria diz que Ruan é uma criança por vezes agitada e que custa a responder quando chamado (“escuta bem, mas parece que só quando interessa”), mas carinhoso e cheio de amigos. Nunca foi agressivo. Refere que parece estar querendo chamar mais a atenção desde que seu irmão mais novo (e único) nasceu, há 5 meses. Ruan vive com a mãe, o irmão e o padrasto (com este há 5 anos, quando se casou com Maria). Tem boa relação com todos em casa. O pai de Ruan morreu de acidente de carro quando tinha 2 anos. Maria é confeiteira e o padrasto motorista de ônibus. A sós, Ruan refere não ter queixas, que gosta de brincar e que às vezes a “aula é chata”, o que faz com que não “preste atenção” e queira brincar com colegas. Refere ser amigo de todo mundo. Questionado, diz que gosta do irmão, mãe e padrasto. Durante a conversa, parece uma criança feliz, embora em dois momentos se levante da cadeira, uma vez para ver um pássaro que pousou na janela do consultório e outra para ver o que o médico escrevia no prontuário.\n\nAssinale a alternativa que apresenta a conduta mais adequada em relação ao quadro de Ruan.",
     "opcoes": {
       "A": "Iniciar metilfenidato na dose de 5 mg duas vezes ao dia durante os dias da semana e entrar em contato com a professora para discutir um plano terapêutico na escola.",
       "B": "Fornecer informações claras e precisas à família a respeito do transtorno de déficit de atenção e hiperatividade e iniciar metilfenidato 5 mg uma vez ao dia durante os dias da semana.",
       "C": "Solicitar relatório escolar a respeito do comportamento de Ruan no colégio e reagendar uma nova consulta para conversar mais uma vez a sós com a mãe e então com Ruan.",
-      "D": "Solicitar hormônio tireoestimulante, tiroxina livre, audiometria e encaminhar para oftalmologista para melhor avaliação diagnóstica e instituição de terapêutica voltada para causa de base. 45"
+      "D": "Solicitar hormônio tireoestimulante, tiroxina livre, audiometria e encaminhar para oftalmologista para melhor avaliação diagnóstica e instituição de terapêutica voltada para causa de base."
     },
     "correta": "C"
   },
@@ -840,7 +840,7 @@ window.BANCO_QUESTOES = [
       "A": "Líquen plano.",
       "B": "Dermatite seborreica.",
       "C": "Dermatite atópica.",
-      "D": "Psoríase vulgar. 46"
+      "D": "Psoríase vulgar."
     },
     "correta": "D"
   },
@@ -853,7 +853,7 @@ window.BANCO_QUESTOES = [
       "A": "Iniciar tratamento com 180 mg de ferro elementar por dia ao longo de 2 meses e reavaliar novo hemograma após.",
       "B": "Solicitar saturação de transferrina, capacidade total de ligação do ferro e eletroforese de proteínas para complementar avaliação diagnóstica.",
       "C": "Iniciar tratamento com 180 mg de ferro elementar por dia e solicitar colonoscopia para investigação da causa da anemia.",
-      "D": "Iniciar tratamento com sulfato ferroso e solicitar reticulócitos entre o 7º e 10º dia após início do tratamento para confirmar diagnóstico de anemia ferropriva. 47"
+      "D": "Iniciar tratamento com sulfato ferroso e solicitar reticulócitos entre o 7º e 10º dia após início do tratamento para confirmar diagnóstico de anemia ferropriva."
     },
     "correta": "C"
   },
@@ -866,7 +866,7 @@ window.BANCO_QUESTOES = [
       "A": "Apesar de promissora, ainda faltam estudos que demonstrem o impacto clínico da telemedicina para condições de saúde mais comuns ou para desfechos que importam clinicamente. Os estudos atuais têm seu foco no uso da ferramenta, custos ou grau de satisfação dos envolvidos.",
       "B": "A telessaúde costuma ser uma boa ferramenta para aprendizado continuado na forma de ensino a distância. No entanto, profissionais da saúde devem buscar outras formas de responder às dúvidas pontuais presentes no dia-a-dia, uma vez que essa ferramenta é inadequada para essa finalidade.",
       "C": "A revolução digital ocorre não apenas no campo tecnológico, mas promove uma mudança antropológica, com novas relações entre seres humanos, incluindo a relação médico paciente. O profissional precisa compreender e se adaptar a esses novos cenários de cuidado.",
-      "D": "Desde o início da pandemia, os diversos avanços em marcos legais vêm demonstrando que a legislação brasileira está avançando de modo que essas mudanças ocorram antes mesmo das aplicações práticas da telemedicina. 48"
+      "D": "Desde o início da pandemia, os diversos avanços em marcos legais vêm demonstrando que a legislação brasileira está avançando de modo que essas mudanças ocorram antes mesmo das aplicações práticas da telemedicina."
     },
     "correta": "C"
   },
@@ -892,7 +892,7 @@ window.BANCO_QUESTOES = [
       "A": "Caso a paciente apresente sinais de peritonismo, devemos tratá-la ambulatorialmente com combinação de três antibióticos.",
       "B": "Trata-se provavelmente de uma importante causa de infertilidade em mulheres e dor pélvica crônica se não tratada corretamente.",
       "C": "Devemos realizar cultura de secreção ou sorologia e aguardar para indicar o tratamento com antibiótico mais adequado.",
-      "D": "A possibilidade de gravidez não altera a conduta, devendo-se evitar atraso no tratamento ambulatorial para de evitar desfechos desfavoráveis. 51"
+      "D": "A possibilidade de gravidez não altera a conduta, devendo-se evitar atraso no tratamento ambulatorial para de evitar desfechos desfavoráveis."
     },
     "correta": "B"
   },
@@ -905,7 +905,7 @@ window.BANCO_QUESTOES = [
       "A": "Caso o paciente apresente turgência jugular, isso indica um aumento em 6 vezes a chance de ter a doença.",
       "B": "A ausência de hepatomegalia praticamente afasta a possibilidade de insuficiência cardíaca, pois possui um número baixo de falsos negativos.",
       "C": "Considerando que todos os testes têm uma baixa sensibilidade, na ausência de qualquer um dos sinais clínicos pode-se descartar insuficiência cardíaca.",
-      "D": "Considerando uma alta probabilidade pré-teste para o caso, a presença de desvio de ictus cardíaco praticamente define o diagnóstico de insuficiência cardíaca. 52"
+      "D": "Considerando uma alta probabilidade pré-teste para o caso, a presença de desvio de ictus cardíaco praticamente define o diagnóstico de insuficiência cardíaca."
     },
     "correta": "D"
   },
@@ -926,12 +926,12 @@ window.BANCO_QUESTOES = [
     "id": "30_q77",
     "prova": "TEMFC 30",
     "numero": 77,
-    "enunciado": "Sexta-feira, dia chuvoso, 10 horas. Chegam atrasados para a consulta o casal Layla, 36 anos e Lucas, 37 anos. Apesar do horário e conhecendo o histórico depressivo de Layla, o Dr. Marcelo acolhe o casal no consultório. Layla hoje está bem, sorridente e parecendo calma. Lucas fica um pouco tenso e fala logo o motivo da consulta: querem ter filhos. Casados há 3 anos e sem usar métodos anticoncepcionais há 2 anos, e com relações sexuais regulares. Layla tem um filho de 6 anos, de um relacionamento anterior. Solicitam encaminhamento para fazer inseminação, pois já estão cansados de tentar. O Dr. Marcelo faz algumas orientações sobre infertilidade ao casal e sobre os próximos passos da investigação. Iniciando a investigação de infertilidade, solicita o espermocitograma de Lucas. Assinale a alternativa que apresenta valores de achados anormais no espermocitograma.",
+    "enunciado": "Sexta-feira, dia chuvoso, 10 horas. Chegam atrasados para a consulta o casal Layla, 36 anos e Lucas, 37 anos. Apesar do horário e conhecendo o histórico depressivo de Layla, o Dr. Marcelo acolhe o casal no consultório. Layla hoje está bem, sorridente e parecendo calma. Lucas fica um pouco tenso e fala logo o motivo da consulta: querem ter filhos. Casados há 3 anos e sem usar métodos anticoncepcionais há 2 anos, e com relações sexuais regulares. Layla tem um filho de 6 anos, de um relacionamento anterior. Solicitam encaminhamento para fazer inseminação, pois já estão cansados de tentar. O Dr. Marcelo faz algumas orientações sobre infertilidade ao casal e sobre os próximos passos da investigação. Iniciando a investigação de infertilidade, solicita o espermocitograma de Lucas.\n\nAssinale a alternativa que apresenta valores de achados anormais no espermocitograma.",
     "opcoes": {
       "A": "pH 7,3.",
       "B": "Concentração 20 milhões de espermatozoides por ml.",
       "C": "Motilidade 40%.",
-      "D": "Vitalidade 50%. 53"
+      "D": "Vitalidade 50%."
     },
     "correta": "D"
   },
@@ -957,7 +957,7 @@ window.BANCO_QUESTOES = [
       "A": "Solicitar teste para Neisseria gonorrhoeae para confirmar suspeita diagnóstica.",
       "B": "Manter a amoxicilina por 10 dias e indicar uso de anti-inflamatórios para alívio da dor.",
       "C": "Orientar que os sintomas podem cessar espontaneamente e prescrever sintomáticos.",
-      "D": "Prescrever penicilina G benzatina 1.200.000 UI em dose única para prevenção de febre reumática. 54"
+      "D": "Prescrever penicilina G benzatina 1.200.000 UI em dose única para prevenção de febre reumática."
     },
     "correta": "C"
   },
@@ -965,12 +965,12 @@ window.BANCO_QUESTOES = [
     "id": "30_q80",
     "prova": "TEMFC 30",
     "numero": 80,
-    "enunciado": "Na unidade de saúde de Palmeiras, por ser distante do centro da cidade onde localizam-se as UPAS, é comum ter filas diárias para consultas do tipo “demanda espontânea”. Hoje, o Dr. Tiago atendeu Valentina, uma criança de 1 ano e 8 meses de idade, trazida pela mãe, que queixa de “chiado no peito” frequente, em crises e tosse. Mãe relata que tem levado a filha às UPAs com frequência, e que a menina volta a ter crise toda semana e que outros médicos até suspeitaram de refluxo. Já não sabe mais o que fazer e se sente preocupada com a doença da filha, pois tem crise desde 20 dias de vida. Relata que há 2 semanas Valentina teve coriza, com melhora espontânea. Assinale a alternativa que apresenta indicativo de alerta vermelho para que o Dr. Tiago desconfie de uma doença mais grave na criança.",
+    "enunciado": "Na unidade de saúde de Palmeiras, por ser distante do centro da cidade onde localizam-se as UPAS, é comum ter filas diárias para consultas do tipo “demanda espontânea”. Hoje, o Dr. Tiago atendeu Valentina, uma criança de 1 ano e 8 meses de idade, trazida pela mãe, que queixa de “chiado no peito” frequente, em crises e tosse. Mãe relata que tem levado a filha às UPAs com frequência, e que a menina volta a ter crise toda semana e que outros médicos até suspeitaram de refluxo. Já não sabe mais o que fazer e se sente preocupada com a doença da filha, pois tem crise desde 20 dias de vida. Relata que há 2 semanas Valentina teve coriza, com melhora espontânea.\n\nAssinale a alternativa que apresenta indicativo de alerta vermelho para que o Dr. Tiago desconfie de uma doença mais grave na criança.",
     "opcoes": {
       "A": "Crises frequentes.",
       "B": "Sintomas de início no período neonatal.",
       "C": "Doença do refluxo gastroesofágico.",
-      "D": "Infecções de vias aéreas. 2"
+      "D": "Infecções de vias aéreas."
     },
     "correta": "B"
   },
@@ -996,7 +996,7 @@ window.BANCO_QUESTOES = [
       "A": "Na investigação da amenorreia secundária, com teste de gravidez negativo, prolactina normal, teste de progestágenos positivo, FSH e LH diminuídos.",
       "B": "Na investigação da amenorreia secundária, com teste de gravidez negativo, prolactina normal, teste de progestágenos negativo, FSH e LH aumentados.",
       "C": "Na investigação da amenorreia primária: caracteres sexuais secundários ausentes ou pouco desenvolvidos, FSH e LH aumentados, prolactina normal e teste de progestágenos negativo.",
-      "D": "Na investigação da amenorreia primária: caracteres sexuais secundários bem desenvolvidos, FSH e LH aumentados e prolactina normal e teste de progestágenos positivo. 2022 2"
+      "D": "Na investigação da amenorreia primária: caracteres sexuais secundários bem desenvolvidos, FSH e LH aumentados e prolactina normal e teste de progestágenos positivo."
     },
     "correta": "A"
   },
@@ -1022,7 +1022,7 @@ window.BANCO_QUESTOES = [
       "A": "Adotar conduta expectante, com reavaliação clínica após o uso da medicação prescrita.",
       "B": "Realizar radiografia simples do pescoço, em duas incidências, para afastar fraturas ósseas grosseiras.",
       "C": "Realizar tomografia computadorizada do pescoço para avaliação de deformidades da coluna vertebral.",
-      "D": "Realizar ressonância magnética nuclear do pescoço para avaliação do disco sintomático (sem prolapso). 2022 3"
+      "D": "Realizar ressonância magnética nuclear do pescoço para avaliação do disco sintomático (sem prolapso)."
     },
     "correta": "B"
   },
@@ -1048,7 +1048,7 @@ window.BANCO_QUESTOES = [
       "A": "Presença de secreção multiductal unilateral.",
       "B": "Presença de secreção uniductal espontânea.",
       "C": "Relato de dor mamária associada.",
-      "D": "Identificação de nódulo fibroelástico associado. 2022 4"
+      "D": "Identificação de nódulo fibroelástico associado."
     },
     "correta": "B"
   },
@@ -1061,7 +1061,7 @@ window.BANCO_QUESTOES = [
       "A": "Resfriamento da lesão com água corrente e gelo local, analgesia e estabelecimento de acesso venoso para hidratação.",
       "B": "Verificação da necessidade de profilaxia antitetânica, lavagem da lesão com soro fisiológico em abundância e analgesia.",
       "C": "Estabelecimento de acesso venoso para hidratação, analgesia e verificação da necessidade de profilaxia antitetânica.",
-      "D": "Lavagem da lesão com soro fisiológico, debridamento de flictenas, analgesia e estabelecimento de acesso venoso para hidratação. 2022 5"
+      "D": "Lavagem da lesão com soro fisiológico, debridamento de flictenas, analgesia e estabelecimento de acesso venoso para hidratação."
     },
     "correta": "C"
   },
@@ -1069,7 +1069,7 @@ window.BANCO_QUESTOES = [
     "id": "31_q8",
     "prova": "TEMFC 31",
     "numero": 8,
-    "enunciado": "Um médico de família e comunidade assumiu recentemente uma equipe de saúde da família em uma região semi-rural da cidade. Nas primeiras semanas de trabalho percebeu que muitos pacientes faziam uso de plantas medicinais que cultivavam em seus pequenos terrenos. Buscando adquirir competência na área, ele passa a questionar ativamente a maior parte dos pacientes acerca do uso de plantas e descobre que as mais comumente utilizadas são garra-do-diabo, guaco, unha- de-gato e espinheira-santa. Assinale a alternativa que relaciona corretamente a planta medicinal às suas principais indicações terapêuticas complementares, na atenção primária à saúde, preconizadas pelas políticas do sistema de saúde brasileiro.",
+    "enunciado": "Um médico de família e comunidade assumiu recentemente uma equipe de saúde da família em uma região semi-rural da cidade. Nas primeiras semanas de trabalho percebeu que muitos pacientes faziam uso de plantas medicinais que cultivavam em seus pequenos terrenos. Buscando adquirir competência na área, ele passa a questionar ativamente a maior parte dos pacientes acerca do uso de plantas e descobre que as mais comumente utilizadas são garra-do-diabo, guaco, unha- de-gato e espinheira-santa.\n\nAssinale a alternativa que relaciona corretamente a planta medicinal às suas principais indicações terapêuticas complementares, na atenção primária à saúde, preconizadas pelas políticas do sistema de saúde brasileiro.",
     "opcoes": {
       "A": "Garra-do-diabo - anti-inflamatório e analgésico; guaco - gripes, resfriados, tosses; unha-de-gato - dores articulares e artrites; espinheira-santa - dispepsia e úlceras pépticas.",
       "B": "Garra-do-diabo - dispepsia e úlceras pépticas; guaco - gripes, resfriados, tosses; unha-de-gato - dores articulares e artrites; espinheira-santa - anti-inflamatório e analgésico.",
@@ -1082,12 +1082,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q9",
     "prova": "TEMFC 31",
     "numero": 9,
-    "enunciado": "João Claudio, 46 anos, procura a unidade de saúde da família para consulta de rotina. É portador de hipertensão arterial, em tratamento e controlada. Quando questionado sobre queixas, relata dor em diversos dedos de ambas as mãos, associado a edema na prega ungueal há muitos anos, com remissão e piora periodicamente. Não sabe precisar o momento de início dos sintomas, mas o associa ao trabalho com manutenção de piscinas, sua ocupação desde a adolescência. Assinale a alternativa que relaciona corretamente o diagnóstico e a conduta.",
+    "enunciado": "João Claudio, 46 anos, procura a unidade de saúde da família para consulta de rotina. É portador de hipertensão arterial, em tratamento e controlada. Quando questionado sobre queixas, relata dor em diversos dedos de ambas as mãos, associado a edema na prega ungueal há muitos anos, com remissão e piora periodicamente. Não sabe precisar o momento de início dos sintomas, mas o associa ao trabalho com manutenção de piscinas, sua ocupação desde a adolescência.\n\nAssinale a alternativa que relaciona corretamente o diagnóstico e a conduta.",
     "opcoes": {
       "A": "Paroníquia aguda - compressa morna, antibioticoterapia e drenagem espontânea (se possível).",
       "B": "Paroníquia crônica - evitar contato com água e substâncias irritantes, uso de corticoides e antifúngicos tópicos.",
       "C": "Onicocriptose - compressa morna, uso de anti-inflamatório não esteroide oral e evitar contato com água.",
-      "D": "Onicólise - remoção da unha, antibioticoterapia e uso de antifúngicos tópicos. 2022 6"
+      "D": "Onicólise - remoção da unha, antibioticoterapia e uso de antifúngicos tópicos."
     },
     "correta": "B"
   },
@@ -1100,7 +1100,7 @@ window.BANCO_QUESTOES = [
       "A": "A abordagem não pressupõe a cisheteronormatividade e trouxe o tema da orientação sexual, mas não da identidade de gênero para a consulta.",
       "B": "A abordagem toca no tema da sexualidade de forma inoportuna, pois não era o foco da consulta e pode influenciar a prática sexual do adolescente.",
       "C": "Não é recomendado abordar o tema da sexualidade sem ter segurança de como conduzir casos de orientação sexual e identidade de gênero diversas.",
-      "D": "A entrevista possibilitou o acolhimento do paciente que apresenta orientação sexual e identidade de gênero não cisheteronormativa. 2022 7"
+      "D": "A entrevista possibilitou o acolhimento do paciente que apresenta orientação sexual e identidade de gênero não cisheteronormativa."
     },
     "correta": "D"
   },
@@ -1113,7 +1113,7 @@ window.BANCO_QUESTOES = [
       "A": "Para que sejam obtidas informações úteis, válidas e confiáveis sobre a população residente em um território é recomendável estudá-la na sua totalidade.",
       "B": "Diagnóstico de demanda e inquérito domiciliar são abordagens distintas e complementares para se compreender o perfil de morbidade de uma população.",
       "C": "Entrevistas com informantes-chave, utilizando questionários objetivos, constituem um método apropriado para quantificar problemas do território.",
-      "D": "O uso de dados secundários provenientes de bancos de dados deve ser evitado, pois estes não refletem as peculiaridades de populações específicas. 2022 8"
+      "D": "O uso de dados secundários provenientes de bancos de dados deve ser evitado, pois estes não refletem as peculiaridades de populações específicas."
     },
     "correta": "B"
   },
@@ -1121,12 +1121,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q12",
     "prova": "TEMFC 31",
     "numero": 12,
-    "enunciado": "A “efetividade” é uma das principais dimensões da avaliação da qualidade da atenção à saúde, que pode se constituir a partir de dois componentes: a efetividade clínica e a efetividade das relações interpessoais. Considerando a importância da compreensão desses conceitos, oriundos do campo da auditoria clínica, e sua aplicabilidade à prática da medicina de família e comunidade, analise as afirmações a seguir. I. A efetividade clínica depende do melhor conhecimento e uso das tecnologias atuais disponíveis, ao passo que a efetividade do relacionamento interpessoal deve ser baseada na sensibilidade, empatia e preocupação com o bem-estar do(a) paciente. II. Por meio das trocas interpessoais, os(as) pacientes comunicam a informação necessária ao diagnóstico e o(a) profissional de saúde informa a natureza dos problemas e as formas de lidar com eles, motivando uma participação ativa no processo de cuidado. III. A efetividade clínica pressupõe a aplicação de um conhecimento científico atualizado, clareza de critérios e procedimentos, utilização de abordagens preventivas e promotoras de saúde e de prevenção quaternária por parte dos(as) gestores(as) e gerentes dos serviços de saúde. IV. Privacidade, confiança, preocupação, empatia, tato, sensibilidade, honestidade e fornecimento de informações para escolhas conscientes são algumas das virtudes das relações interpessoais, elemento vital da qualidade das equipes de atenção à saúde. Assinale a alternativa correta.",
+    "enunciado": "A “efetividade” é uma das principais dimensões da avaliação da qualidade da atenção à saúde, que pode se constituir a partir de dois componentes: a efetividade clínica e a efetividade das relações interpessoais. Considerando a importância da compreensão desses conceitos, oriundos do campo da auditoria clínica, e sua aplicabilidade à prática da medicina de família e comunidade, analise as afirmações a seguir.\n\nI. A efetividade clínica depende do melhor conhecimento e uso das tecnologias atuais disponíveis, ao passo que a efetividade do relacionamento interpessoal deve ser baseada na sensibilidade, empatia e preocupação com o bem-estar do(a) paciente.\n\nII. Por meio das trocas interpessoais, os(as) pacientes comunicam a informação necessária ao diagnóstico e o(a) profissional de saúde informa a natureza dos problemas e as formas de lidar com eles, motivando uma participação ativa no processo de cuidado.\n\nIII. A efetividade clínica pressupõe a aplicação de um conhecimento científico atualizado, clareza de critérios e procedimentos, utilização de abordagens preventivas e promotoras de saúde e de prevenção quaternária por parte dos(as) gestores(as) e gerentes dos serviços de saúde.\n\nIV. Privacidade, confiança, preocupação, empatia, tato, sensibilidade, honestidade e fornecimento de informações para escolhas conscientes são algumas das virtudes das relações interpessoais, elemento vital da qualidade das equipes de atenção à saúde.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I, II e IV estão corretas.",
       "B": "Apenas as afirmações I, III e IV estão corretas.",
       "C": "Apenas as afirmações I, II e III estão corretas.",
-      "D": "Apenas as afirmações II, III e IV estão corretas. 2022 9"
+      "D": "Apenas as afirmações II, III e IV estão corretas."
     },
     "correta": "A"
   },
@@ -1134,12 +1134,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q13",
     "prova": "TEMFC 31",
     "numero": 13,
-    "enunciado": "A competência cultural é um atributo derivado da atenção primária à saúde, que deve ser desenvolvido pelo(a) médico(a) de família e comunidade. Considerando sua importância na prática profissional em diferentes contextos, analise as afirmações a seguir. I. Competência cultural pode ser definida como a habilidade dos indivíduos e instituições de saúde de se estabelecer uma comunicação interpessoal efetiva e uma relação de trabalho que permita superar possíveis diferenças culturais existentes. II. A competência cultural deve envolver, além do conhecimento técnico específico, atitudes e habilidades que possam significar numa relação de verdadeira comunicação entre médico(a) e equipe multiprofissional para enfrentar as condições de adoecimento populacional. III. Essa abordagem prioriza conhecimentos gerais, atitudes e habilidades que auxiliam o(a) profissional de saúde a lidar com diferentes situações. Inclui o uso de modelos explicativos da doença, estratégias de negociação e compartilhamento das decisões e compreensão do contexto social do paciente. IV. Diferentes abordagens têm sido utilizadas para o desenvolvimento da competência cultural, sendo denominada transcultural a abordagem que tem mostrado melhores resultados no tratamento da diversidade cultural encontrada nas diferentes sociedades. Assinale a alternativa correta.",
+    "enunciado": "A competência cultural é um atributo derivado da atenção primária à saúde, que deve ser desenvolvido pelo(a) médico(a) de família e comunidade. Considerando sua importância na prática profissional em diferentes contextos, analise as afirmações a seguir.\n\nI. Competência cultural pode ser definida como a habilidade dos indivíduos e instituições de saúde de se estabelecer uma comunicação interpessoal efetiva e uma relação de trabalho que permita superar possíveis diferenças culturais existentes.\n\nII. A competência cultural deve envolver, além do conhecimento técnico específico, atitudes e habilidades que possam significar numa relação de verdadeira comunicação entre médico(a) e equipe multiprofissional para enfrentar as condições de adoecimento populacional.\n\nIII. Essa abordagem prioriza conhecimentos gerais, atitudes e habilidades que auxiliam o(a) profissional de saúde a lidar com diferentes situações. Inclui o uso de modelos explicativos da doença, estratégias de negociação e compartilhamento das decisões e compreensão do contexto social do paciente.\n\nIV. Diferentes abordagens têm sido utilizadas para o desenvolvimento da competência cultural, sendo denominada transcultural a abordagem que tem mostrado melhores resultados no tratamento da diversidade cultural encontrada nas diferentes sociedades.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I, II e III estão corretas.",
       "B": "Apenas as afirmações I, II e IV estão corretas.",
       "C": "Apenas as afirmações I, III e IV estão corretas.",
-      "D": "Apenas as afirmações II, III e IV estão corretas. 2022 10"
+      "D": "Apenas as afirmações II, III e IV estão corretas."
     },
     "correta": "C"
   },
@@ -1152,7 +1152,7 @@ window.BANCO_QUESTOES = [
       "A": "Iniciar teste terapêutico com fluoxetina 20 mg/dia e observar a resposta da paciente após quatro semanas, tendo em vista a preponderância de causas psíquicas em casos semelhantes.",
       "B": "Solicitar dosagem de FSH para avaliar a possibilidade de climatério, considerando que esta é uma causa frequente para o surgimento de queixas similares em pacientes desta faixa etária.",
       "C": "Solicitar hemograma, velocidade de hemossedimentação, ferritina, glicemia, eletrólitos, creatinina, transaminases, hormônio estimulante da tireoide e anti-HIV para pesquisa de causas tratáveis.",
-      "D": "Encaminhar a paciente para acompanhamento psicoterápico e avaliação psiquiátrica, para investigação de formas de sofrimento psíquico relacionadas a fatores psicossociais 2022 11"
+      "D": "Encaminhar a paciente para acompanhamento psicoterápico e avaliação psiquiátrica, para investigação de formas de sofrimento psíquico relacionadas a fatores psicossociais"
     },
     "correta": "C"
   },
@@ -1165,7 +1165,7 @@ window.BANCO_QUESTOES = [
       "A": "Neomicina (tópica), 2 a 3 vezes ao dia, por 7 dias.",
       "B": "Mupirocina 2% (tópica), 2 a 3 vezes ao dia, por 7 dias.",
       "C": "Amoxicilina (oral) 50 mg/kg/dia, de 8 em 8 horas, por 7 dias.",
-      "D": "Doxiciclina (oral) 100 mg, de 12 em 12 horas, por 7 dias. 2022 12"
+      "D": "Doxiciclina (oral) 100 mg, de 12 em 12 horas, por 7 dias."
     },
     "correta": "B"
   },
@@ -1178,7 +1178,7 @@ window.BANCO_QUESTOES = [
       "A": "Considerando que traumatismos crânio-encefálicos são um problema de elevada incidência, mas baixa mortalidade, e que o paciente não apresenta sinais de alarme, ele pode ser liberado para casa sem a necessidade de cuidados adicionais.",
       "B": "A história e o exame físico são tranquilizadores, e José pode permanecer em observação domiciliar por 48 horas, uma vez que possui suporte adequado e facilidade de transporte em caso de surgimento de qualquer nova alteração.",
       "C": "O quadro confusional demanda a realização de neuroimagem, portanto, José deve ser submetido à avaliação hospitalar. Considerando a estabilidade do quadro, pode ser levado por seus familiares em transporte próprio.",
-      "D": "O exame físico e neurológico indica a possibilidade de lesão cervical adicional, estando indicada a utilização de colar cervical até que seja afastada lesão instável, motivo pelo qual José deve ser transportado ao hospital de ambulância. 2022 13"
+      "D": "O exame físico e neurológico indica a possibilidade de lesão cervical adicional, estando indicada a utilização de colar cervical até que seja afastada lesão instável, motivo pelo qual José deve ser transportado ao hospital de ambulância."
     },
     "correta": "D"
   },
@@ -1204,7 +1204,7 @@ window.BANCO_QUESTOES = [
       "A": "Geraldo, 76 anos, com linfonodomegalia cervical e histórico de tabagismo e etilismo crônicos.",
       "B": "Lúcia, 25 anos, com linfonodomegalia inguinal e histórico de relações sexuais desprotegidas.",
       "C": "Odete, 42 anos, com linfonodomegalia generalizada e histórico de uso crônico de fenitoína.",
-      "D": "Adauto, 35 anos, com linfonodomegalia epitroclear e histórico de contato próximo com gatos. 2022 15"
+      "D": "Adauto, 35 anos, com linfonodomegalia epitroclear e histórico de contato próximo com gatos."
     },
     "correta": "A"
   },
@@ -1217,7 +1217,7 @@ window.BANCO_QUESTOES = [
       "A": "Lucas deve ser classificado como dengue no grupo B pelo estadiamento clínico proposto pelo Ministério da Saúde.",
       "B": "Lucas deve ser classificado como dengue no grupo A pelo estadiamento clínico proposto pelo Ministério da Saúde.",
       "C": "A remissão da febre até o 7º dia de doença é um importante sinal clínico de evolução sem complicações da dengue.",
-      "D": "Deve-se aproveitar o período de janela da consulta para coletar a sorologia Elisa IgM e notificar o caso na ficha SINAN. 2022 16"
+      "D": "Deve-se aproveitar o período de janela da consulta para coletar a sorologia Elisa IgM e notificar o caso na ficha SINAN."
     },
     "correta": "A"
   },
@@ -1230,7 +1230,7 @@ window.BANCO_QUESTOES = [
       "A": "Reservar ao menos um turno semanal para atendimento de grupos prioritários e mais vulneráveis, de modo a atender o que foi verificado no estudo de demanda realizado.",
       "B": "Sincronizar a agenda de atendimentos médicos com a agenda de atendimentos da enfermagem como forma de equilibrar a agenda com os demais componentes da equipe de saúde.",
       "C": "Realizar turnos exclusivos de atendimento da demanda espontânea e de sintomáticos, adotando protocolos para a organização do fluxo assistencial, referenciando as condições agudas.",
-      "D": "Individualizar o tempo de consulta, reservando uma parte do tempo para consultas mais rápidas e/ou demandas administrativas e deixando alguns espaços para consultas mais demoradas. 2022 17"
+      "D": "Individualizar o tempo de consulta, reservando uma parte do tempo para consultas mais rápidas e/ou demandas administrativas e deixando alguns espaços para consultas mais demoradas."
     },
     "correta": "D"
   },
@@ -1243,7 +1243,7 @@ window.BANCO_QUESTOES = [
       "A": "Como o sr. Carlos continua com boa resposta clínica, ela deve repetir a baciloscopia e dar início à fase de manutenção do tratamento.",
       "B": "Júlia deve solicitar teste rápido molecular para avaliar resistência à rifampicina e prosseguir o tratamento com o esquema de manutenção.",
       "C": "Como trata-se de um possível caso de resistência ao tratamento, ela deve solicitar a cultura do escarro e encaminhá-lo ao especialista focal para acompanhamento conjunto.",
-      "D": "Júlia deve solicitar cultura para micobactéria com teste de sensibilidade e a fase de ataque com RHZE deve ser estendida por mais um mês. 2022 18"
+      "D": "Júlia deve solicitar cultura para micobactéria com teste de sensibilidade e a fase de ataque com RHZE deve ser estendida por mais um mês."
     },
     "correta": "D"
   },
@@ -1256,7 +1256,7 @@ window.BANCO_QUESTOES = [
       "A": "O teste de Phalen tem sensibilidade e especificidade elevadas, porém contribui pouco para aumentar a probabilidade pós-teste.",
       "B": "O achado de hipoalgesia no exame físico tem baixa sensibilidade e é o que menos contribui para a probabilidade pós-teste.",
       "C": "A ausência de Tinel e Phalen tem uma razão de verossimilhança negativa muito baixa, excluindo portanto o diagnóstico.",
-      "D": "A identificação do padrão de sintomas clássico, segundo o diagrama de Katz, é o achado que mais aumenta a probabilidade de túnel do carpo. 2022 19"
+      "D": "A identificação do padrão de sintomas clássico, segundo o diagrama de Katz, é o achado que mais aumenta a probabilidade de túnel do carpo."
     },
     "correta": "A"
   },
@@ -1282,7 +1282,7 @@ window.BANCO_QUESTOES = [
       "A": "Colinérgica.",
       "B": "Anticolinérgica.",
       "C": "Simpaticomimética.",
-      "D": "Opioide. 2022 20"
+      "D": "Opioide."
     },
     "correta": "C"
   },
@@ -1290,12 +1290,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q26",
     "prova": "TEMFC 31",
     "numero": 26,
-    "enunciado": "Júlia, 26 anos, é pedagoga e está finalizando seu mestrado. Veio hoje buscar atendimento junto com seu companheiro Marcos, com quem tem um relacionamento estável há 3 anos. O casal deseja engravidar no próximo ano, mas tiveram uma relação desprotegida após uma festa há 3 dias e querem orientação sobre como proceder agora para evitar uma gravidez num momento tão importante para Júlia, bem como desejam se planejar para uma gravidez segura futura após a defesa de sua tese daqui a 6 meses. Júlia nega qualquer doença prévia. Assinale a alternativa que apresenta, respectivamente, uma estratégia de contracepção de emergência e uma intervenção pré-concepcional corretamente indicadas para o casal.",
+    "enunciado": "Júlia, 26 anos, é pedagoga e está finalizando seu mestrado. Veio hoje buscar atendimento junto com seu companheiro Marcos, com quem tem um relacionamento estável há 3 anos. O casal deseja engravidar no próximo ano, mas tiveram uma relação desprotegida após uma festa há 3 dias e querem orientação sobre como proceder agora para evitar uma gravidez num momento tão importante para Júlia, bem como desejam se planejar para uma gravidez segura futura após a defesa de sua tese daqui a 6 meses. Júlia nega qualquer doença prévia.\n\nAssinale a alternativa que apresenta, respectivamente, uma estratégia de contracepção de emergência e uma intervenção pré-concepcional corretamente indicadas para o casal.",
     "opcoes": {
       "A": "Aplicar uma dose de medroxiprogesterona 150 mg; solicitar sorologia para rubéola, na indisponibilidade de cartão vacinal, para vacinar previamente em caso de suscetibilidade.",
       "B": "Realizar indicação e inserção de DIU de cobre; questionar ativamente sobre situações de violência a fim de oferecer proteção e orientações quanto a rede de apoio e denúncias.",
       "C": "Prescrever levonorgestrel 0,75 mg, 2 comprimidos em dose única ou dividido de 12 em 12 horas; orientar iniciar suplementação com ácido fólico 8 a 10 mg/dia cerca de 4 a 6 meses antes da concepção.",
-      "D": "Aplicar uma dose de noretisterona 50 mg + estradiol 5 mg injetável; oferecer para o casal rastreio de infecções sexualmente transmissíveis. 2022 21"
+      "D": "Aplicar uma dose de noretisterona 50 mg + estradiol 5 mg injetável; oferecer para o casal rastreio de infecções sexualmente transmissíveis."
     },
     "correta": "B"
   },
@@ -1303,12 +1303,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q27",
     "prova": "TEMFC 31",
     "numero": 27,
-    "enunciado": "Lidar com pessoas que consultam frequentemente é um grande desafio para o Médico de Família e Comunidade (MFC). Tal termo faz alusão, em geral, ao número ou taxa de consultas quando comparadas a um padrão para um respectivo grupo com mesmo sexo e faixa de idade em um dado período. Com relação às dicas para lidar com as pessoas que consultam frequentemente, analise as afirmações a seguir. I. Com relação à comunicação: cultivar atitudes e práticas de comunicação e de relação empática e compassiva, adaptada às características de cada pessoa. II. Com relação à pessoa/doente e contextos: considerar o doente em seu contexto, podendo a visita domiciliar e a abordagem familiar serem recursos de intervenção. III. Com relação aos motivos de consulta e problemas de saúde: levar em conta o conjunto de sintomas e problemas apresentados, mantendo o foco em sua resolução imediata. IV. Com relação à pessoa/doente e contextos: buscar explorar a experiência de adoecer, considerando prioritariamente aspectos biológicos, associados a sinais e sintomas clínicos. Assinale a alternativa correta.",
+    "enunciado": "Lidar com pessoas que consultam frequentemente é um grande desafio para o Médico de Família e Comunidade (MFC). Tal termo faz alusão, em geral, ao número ou taxa de consultas quando comparadas a um padrão para um respectivo grupo com mesmo sexo e faixa de idade em um dado período. Com relação às dicas para lidar com as pessoas que consultam frequentemente, analise as afirmações a seguir.\n\nI. Com relação à comunicação: cultivar atitudes e práticas de comunicação e de relação empática e compassiva, adaptada às características de cada pessoa.\n\nII. Com relação à pessoa/doente e contextos: considerar o doente em seu contexto, podendo a visita domiciliar e a abordagem familiar serem recursos de intervenção.\n\nIII. Com relação aos motivos de consulta e problemas de saúde: levar em conta o conjunto de sintomas e problemas apresentados, mantendo o foco em sua resolução imediata.\n\nIV. Com relação à pessoa/doente e contextos: buscar explorar a experiência de adoecer, considerando prioritariamente aspectos biológicos, associados a sinais e sintomas clínicos.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I e II estão corretas.",
       "B": "Apenas as afirmações I e IV estão corretas.",
       "C": "Apenas as afirmações II e III estão corretas.",
-      "D": "Apenas as afirmações III e IV estão corretas. 2022 22"
+      "D": "Apenas as afirmações III e IV estão corretas."
     },
     "correta": "A"
   },
@@ -1316,12 +1316,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q28",
     "prova": "TEMFC 31",
     "numero": 28,
-    "enunciado": "As intolerâncias e alergias alimentares são reações orgânicas estruturais e funcionais relacionadas ao contato com determinado alimento ou particularidades da alimentação, podendo ser classificadas em quatro tipos de intolerância alimentar: diarreia secundária à dieta, intolerância à lactose, alergia à proteína do leite de vaca e intolerância ao glúten. Com relação ao tema, analise as afirmações a seguir. I. A intolerância a carboidratos é a intolerância alimentar mais prevalente, sendo mais comum a que envolve a lactose. II. O quadro clínico típico de doença celíaca ocorre em menos da metade das pessoas, com crianças apresentando anorexia, dor abdominal, irritabilidade, baixo ganho ponderoestatural, dentre outros sintomas. Sendo que a dor abdominal é o sintoma mais comum, associado ao déficit ponderoestatural. III. A história clínica de intolerância a carboidratos caracteriza-se por distensão abdominal, flatulência, cólicas, borborigmos e evacuações numerosas de fezes explosivas, aquosas e ácidas, com melhora significativa com tratamento tópico, e a diminuição ou suspensão da ingestão de lactose. IV. O padrão-ouro para diagnóstico de alergia à proteína do leite de vaca é a prova alimentar com duplo- cego controlada com placebo. Assinale a alternativa correta.",
+    "enunciado": "As intolerâncias e alergias alimentares são reações orgânicas estruturais e funcionais relacionadas ao contato com determinado alimento ou particularidades da alimentação, podendo ser classificadas em quatro tipos de intolerância alimentar: diarreia secundária à dieta, intolerância à lactose, alergia à proteína do leite de vaca e intolerância ao glúten. Com relação ao tema, analise as afirmações a seguir.\n\nI. A intolerância a carboidratos é a intolerância alimentar mais prevalente, sendo mais comum a que envolve a lactose.\n\nII. O quadro clínico típico de doença celíaca ocorre em menos da metade das pessoas, com crianças apresentando anorexia, dor abdominal, irritabilidade, baixo ganho ponderoestatural, dentre outros sintomas. Sendo que a dor abdominal é o sintoma mais comum, associado ao déficit ponderoestatural.\n\nIII. A história clínica de intolerância a carboidratos caracteriza-se por distensão abdominal, flatulência, cólicas, borborigmos e evacuações numerosas de fezes explosivas, aquosas e ácidas, com melhora significativa com tratamento tópico, e a diminuição ou suspensão da ingestão de lactose.\n\nIV. O padrão-ouro para diagnóstico de alergia à proteína do leite de vaca é a prova alimentar com duplo- cego controlada com placebo.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I e IV estão corretas.",
       "B": "Apenas as afirmações I e II estão corretas.",
       "C": "Apenas as afirmações II e III estão corretas.",
-      "D": "Apenas as afirmações III e IV estão corretas. 2022 23"
+      "D": "Apenas as afirmações III e IV estão corretas."
     },
     "correta": "A"
   },
@@ -1329,12 +1329,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q29",
     "prova": "TEMFC 31",
     "numero": 29,
-    "enunciado": "A urticária apresenta, em sua história, o súbito aparecimento das lesões (urticas), sempre pruriginosas, decorrentes da liberação de histamina pelos mastócitos. Trata-se de uma situação comumente encontrada na prática clínica do Médico de Família e Comunidade. Diante disso, analise as afirmações a seguir. I. Dentre algumas causas mediadas por IgE, elencamos: aeroalérgenos, alérgenos de contato, veneno de insetos e medicamentos (reação alérgica). II. O diagnóstico é essencialmente laboratorial. A farmacoterapia de primeira linha para urticária aguda e crônica são os anti-histamínicos H1 não sedativos. IV. No angioedema, quando há comprometimento de via aérea ou risco de anafilaxia, indica-se o uso de corticosteroide por via parenteral. Assinale a alternativa correta.",
+    "enunciado": "A urticária apresenta, em sua história, o súbito aparecimento das lesões (urticas), sempre pruriginosas, decorrentes da liberação de histamina pelos mastócitos. Trata-se de uma situação comumente encontrada na prática clínica do Médico de Família e Comunidade. Diante disso, analise as afirmações a seguir.\n\nI. Dentre algumas causas mediadas por IgE, elencamos: aeroalérgenos, alérgenos de contato, veneno de insetos e medicamentos (reação alérgica).\n\nII. O diagnóstico é essencialmente laboratorial. A farmacoterapia de primeira linha para urticária aguda e crônica são os anti-histamínicos H1 não sedativos.\n\nIV. No angioedema, quando há comprometimento de via aérea ou risco de anafilaxia, indica-se o uso de corticosteroide por via parenteral.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I e II estão corretas.",
       "B": "Apenas as afirmações I e III estão corretas.",
       "C": "Apenas as afirmações II e IV estão corretas.",
-      "D": "Apenas as afirmações III e IV estão corretas. 2022 24"
+      "D": "Apenas as afirmações III e IV estão corretas."
     },
     "correta": "B"
   },
@@ -1342,12 +1342,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q30",
     "prova": "TEMFC 31",
     "numero": 30,
-    "enunciado": "O câncer da boca (também conhecido como câncer de lábio e cavidade oral) é um tumor maligno que afeta lábios, estruturas da boca, como gengivas, bochechas, céu da boca, língua (principalmente as bordas) e a região embaixo da língua. É mais comum em homens acima dos 40 anos, sendo o quarto tumor mais frequente no sexo masculino na região sudeste. A maioria dos casos é diagnosticado em estágios avançados. Assim, é de elevada importância para o Médico de Família e Comunidade saber suspeitar e promover os melhores direcionamentos. Diante disso, analise as afirmações a seguir. I. Os principais fatores de risco para as neoplasias bucais são: tabagismo, uso abusivo de álcool, HPV e irritantes locais. II. Nas lesões pré-malignas, leucoplasia e eritroplasia, a persistência de lesão após descontinuação de irritantes crônicos por um período de 14 dias, indica a necessidade de avaliação por um cirurgião- dentista para realização de biópsia. III. A presença de sintomatologia dolorosa é considerada um indicador confiável para determinar se uma lesão é maligna. IV. Cerca de 70% dos carcinomas espinocelulares orais ocorrem na língua e o tratamento cirúrgico e/ou a quimioterapia permanecem como padrão-ouro para o tratamento do câncer oral. Assinale a alternativa correta.",
+    "enunciado": "O câncer da boca (também conhecido como câncer de lábio e cavidade oral) é um tumor maligno que afeta lábios, estruturas da boca, como gengivas, bochechas, céu da boca, língua (principalmente as bordas) e a região embaixo da língua. É mais comum em homens acima dos 40 anos, sendo o quarto tumor mais frequente no sexo masculino na região sudeste. A maioria dos casos é diagnosticado em estágios avançados. Assim, é de elevada importância para o Médico de Família e Comunidade saber suspeitar e promover os melhores direcionamentos. Diante disso, analise as afirmações a seguir.\n\nI. Os principais fatores de risco para as neoplasias bucais são: tabagismo, uso abusivo de álcool, HPV e irritantes locais.\n\nII. Nas lesões pré-malignas, leucoplasia e eritroplasia, a persistência de lesão após descontinuação de irritantes crônicos por um período de 14 dias, indica a necessidade de avaliação por um cirurgião- dentista para realização de biópsia.\n\nIII. A presença de sintomatologia dolorosa é considerada um indicador confiável para determinar se uma lesão é maligna.\n\nIV. Cerca de 70% dos carcinomas espinocelulares orais ocorrem na língua e o tratamento cirúrgico e/ou a quimioterapia permanecem como padrão-ouro para o tratamento do câncer oral.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I e II estão corretas.",
       "B": "Apenas as afirmações III e IV estão corretas.",
       "C": "Apenas as afirmações I e III estão corretas.",
-      "D": "Apenas as afirmações II e IV estão corretas. 2022 25"
+      "D": "Apenas as afirmações II e IV estão corretas."
     },
     "correta": "C"
   },
@@ -1355,12 +1355,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q31",
     "prova": "TEMFC 31",
     "numero": 31,
-    "enunciado": "O Transtorno de Déficit de Atenção e Hiperatividade (TDHA) é um transtorno neurobiológico de causas genéticas, caracterizado por sintomas como falta de atenção, inquietação e impulsividade. Aparece na infância e pode acompanhar o indivíduo por toda a vida. Dada sua alta prevalência, o TDHA é considerado um dos principais e mais negligenciados transtornos mentais. Analise as afirmações a seguir a respeito do TDHA. I. O TDHA possui elevada herdabilidade, sendo que a presença de história familiar se mostra como importante fator de risco. A manifestação dos sintomas se inicia na infância, com maior prevalência no gênero masculino. II. Em crianças e adolescentes, a presença frequente, por 6 meses, de pelo menos seis sintomas de desatenção ou de hiperatividade-impulsividade, com evidência de impacto negativo em atividades sociais e acadêmico/profissionais, com início antes dos doze anos de idade, ocorrendo em casa e na escola, caracterizam o TDHA. III. Dentre exemplos de sintomas de hiperatividade/impulsividade podemos citar: Erros por descuidos em tarefas, aparente dificuldade de ouvir quando alguém lhe dirige a palavra diretamente, incapacidade de seguir instruções até o fim e dificuldade para organizar tarefas e atividades. IV. Dentre exemplos de sintomas de desatenção podemos citar: movimentação excessiva, incapacidade de permanecer sentado em situações em que isso é esperado, fala excessiva e interrupção e intromissão nas ações de outras pessoas. Assinale a alternativa correta.",
+    "enunciado": "O Transtorno de Déficit de Atenção e Hiperatividade (TDHA) é um transtorno neurobiológico de causas genéticas, caracterizado por sintomas como falta de atenção, inquietação e impulsividade. Aparece na infância e pode acompanhar o indivíduo por toda a vida. Dada sua alta prevalência, o TDHA é considerado um dos principais e mais negligenciados transtornos mentais. Analise as afirmações a seguir a respeito do TDHA.\n\nI. O TDHA possui elevada herdabilidade, sendo que a presença de história familiar se mostra como importante fator de risco. A manifestação dos sintomas se inicia na infância, com maior prevalência no gênero masculino.\n\nII. Em crianças e adolescentes, a presença frequente, por 6 meses, de pelo menos seis sintomas de desatenção ou de hiperatividade-impulsividade, com evidência de impacto negativo em atividades sociais e acadêmico/profissionais, com início antes dos doze anos de idade, ocorrendo em casa e na escola, caracterizam o TDHA.\n\nIII. Dentre exemplos de sintomas de hiperatividade/impulsividade podemos citar: Erros por descuidos em tarefas, aparente dificuldade de ouvir quando alguém lhe dirige a palavra diretamente, incapacidade de seguir instruções até o fim e dificuldade para organizar tarefas e atividades.\n\nIV. Dentre exemplos de sintomas de desatenção podemos citar: movimentação excessiva, incapacidade de permanecer sentado em situações em que isso é esperado, fala excessiva e interrupção e intromissão nas ações de outras pessoas.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I e II estão corretas.",
       "B": "Apenas as afirmações II e III estão corretas.",
       "C": "Apenas as afirmações I e IV estão corretas.",
-      "D": "Apenas as afirmações III e IV estão corretas. 2022 26"
+      "D": "Apenas as afirmações III e IV estão corretas."
     },
     "correta": "A"
   },
@@ -1368,12 +1368,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q32",
     "prova": "TEMFC 31",
     "numero": 32,
-    "enunciado": "Dona Luiza, 63 anos, comparece à unidade de saúde da família acompanhada das filhas Sandra e Elza. Elas relatam que a mãe apresentou, há cerca de 5 horas, uma súbita dor de cabeça e fez uso de dipirona com melhora parcial da queixa. Logo após o almoço, apresentou uma fraqueza e dificuldade na fala, relatando também sensação de formigamento no lado direito do corpo e visão turva. Ao exame clínico, dona Luiza apresenta estado geral regular, consciente e orientada, eupneica, normocorada. Pressão arterial de 170x100 mmHg; pulso: 96 bpm; ritmo cardíaco regular com bulhas normofonéticas em dois tempos e sem sopros. Ausculta pulmonar sem alterações. Apresenta discreta diminuição de força e sensibilidade no hemicorpo direito, desvio de rima labial para esquerda e disartria. Dona Luiza é hipertensa há 18 anos e diabética tipo 2 há 7 anos, fazendo uso regular de losartana e metformina. Nega histórico para tabagismo e outras comorbidades diagnosticadas. Após examinar a paciente, o médico de família e comunidade compartilha com a família a sua principal hipótese diagnóstica e juntos decidem referenciar dona Luiza ao serviço de pronto atendimento municipal para realização imediata de exames complementares e avaliação com especialista focal. A respeito da suspeita clínica de dona Luiza, analise as afirmações a seguir. I. Caso se confirme o diagnóstico de AVC isquêmico para dona Luiza, as suas filhas Sandra e Elza passam a apresentar, a partir dos dados fornecidos, pelo menos um fator de risco não modificável para desenvolvimento de um evento isquêmico no futuro. II. O instrumento FAST (Face, Arm and Speech Test) pode ser utilizado na identificação rápida do AVC, permitindo uma avaliação da simetria da face, da força dos membros superiores e da fala. Entretanto, devido a sua baixa sensibilidade, não é útil na detecção de lesões vasculares da circulação cerebral posterior. III. A tomografia computadorizada de crânio apresenta menor sensibilidade na detecção do AVC isquêmico em relação à ressonância magnética, sendo esta última o exame de imagem de escolha para o caso de dona Luiza, que deve ser encaminhada imediatamente para realizá-la. IV. Caso haja recuperação total do quadro apresentado por dona Luiza em até 72 horas, sem alterações na neuroimagem, o diagnóstico a ser considerado é de ataque isquêmico transitório, sendo um sinal de alerta para ocorrência de futuro AVC. Assinale a alternativa correta.",
+    "enunciado": "Dona Luiza, 63 anos, comparece à unidade de saúde da família acompanhada das filhas Sandra e Elza. Elas relatam que a mãe apresentou, há cerca de 5 horas, uma súbita dor de cabeça e fez uso de dipirona com melhora parcial da queixa. Logo após o almoço, apresentou uma fraqueza e dificuldade na fala, relatando também sensação de formigamento no lado direito do corpo e visão turva. Ao exame clínico, dona Luiza apresenta estado geral regular, consciente e orientada, eupneica, normocorada. Pressão arterial de 170x100 mmHg; pulso: 96 bpm; ritmo cardíaco regular com bulhas normofonéticas em dois tempos e sem sopros. Ausculta pulmonar sem alterações. Apresenta discreta diminuição de força e sensibilidade no hemicorpo direito, desvio de rima labial para esquerda e disartria. Dona Luiza é hipertensa há 18 anos e diabética tipo 2 há 7 anos, fazendo uso regular de losartana e metformina. Nega histórico para tabagismo e outras comorbidades diagnosticadas. Após examinar a paciente, o médico de família e comunidade compartilha com a família a sua principal hipótese diagnóstica e juntos decidem referenciar dona Luiza ao serviço de pronto atendimento municipal para realização imediata de exames complementares e avaliação com especialista focal. A respeito da suspeita clínica de dona Luiza, analise as afirmações a seguir.\n\nI. Caso se confirme o diagnóstico de AVC isquêmico para dona Luiza, as suas filhas Sandra e Elza passam a apresentar, a partir dos dados fornecidos, pelo menos um fator de risco não modificável para desenvolvimento de um evento isquêmico no futuro.\n\nII. O instrumento FAST (Face, Arm and Speech Test) pode ser utilizado na identificação rápida do AVC, permitindo uma avaliação da simetria da face, da força dos membros superiores e da fala. Entretanto, devido a sua baixa sensibilidade, não é útil na detecção de lesões vasculares da circulação cerebral posterior.\n\nIII. A tomografia computadorizada de crânio apresenta menor sensibilidade na detecção do AVC isquêmico em relação à ressonância magnética, sendo esta última o exame de imagem de escolha para o caso de dona Luiza, que deve ser encaminhada imediatamente para realizá-la.\n\nIV. Caso haja recuperação total do quadro apresentado por dona Luiza em até 72 horas, sem alterações na neuroimagem, o diagnóstico a ser considerado é de ataque isquêmico transitório, sendo um sinal de alerta para ocorrência de futuro AVC.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I e II estão corretas.",
       "B": "Apenas as afirmações II e III estão corretas.",
       "C": "Apenas as afirmações I e IV estão corretas",
-      "D": "Apenas as afirmações III e IV estão corretas. 2022 27"
+      "D": "Apenas as afirmações III e IV estão corretas."
     },
     "correta": "A"
   },
@@ -1386,7 +1386,7 @@ window.BANCO_QUESTOES = [
       "A": "Para prescrever antiparasitário é necessário solicitar um exame parasitológico de fezes, de 1 a 3 amostras, para confirmar a presença de um parasita.",
       "B": "Deve-se orientar Jessyca que não há necessidade de prescrever nenhum antiparasitário para Gustavo no momento, visto que ele não apresenta sintomas.",
       "C": "O tratamento periódico de comunidades vulneráveis com antiparasitários, associado a bons hábitos de higiene diminui a prevalência das parasitoses intestinais.",
-      "D": "Gustavo tem anemia e deve prescrever sulfato ferroso, 3 a 5 gotas/kg/dia por 3 meses, não sendo necessário a indicação de um antiparasitário. 2022 28"
+      "D": "Gustavo tem anemia e deve prescrever sulfato ferroso, 3 a 5 gotas/kg/dia por 3 meses, não sendo necessário a indicação de um antiparasitário."
     },
     "correta": "C"
   },
@@ -1394,7 +1394,7 @@ window.BANCO_QUESTOES = [
     "id": "31_q34",
     "prova": "TEMFC 31",
     "numero": 34,
-    "enunciado": "Sobre o abortamento, analise as afirmações a seguir. I. Abortamento inseguro é definido como o procedimento para interromper uma gravidez indesejada, é realizado por pessoas que não têm habilidades necessárias ou em um ambiente que não tem os padrões médicos mínimos, ou ambos. II. Abortamento retido é uma gestação inviável em que não houve a expulsão de nenhum produto da concepção, com ausência de abertura do colo uterino. III. No abortamento retido, com idade gestacional menor que 20 semanas, deve-se encaminhar a mulher ao hospital para avaliação cirúrgica. IV. O abortamento seguro é o abortamento médico ou cirúrgico, realizado por profissional capacitado com meios necessários e em ambiente adequado, sendo de baixo risco para a mulher. Assinale a alternativa correta.",
+    "enunciado": "Sobre o abortamento, analise as afirmações a seguir.\n\nI. Abortamento inseguro é definido como o procedimento para interromper uma gravidez indesejada, é realizado por pessoas que não têm habilidades necessárias ou em um ambiente que não tem os padrões médicos mínimos, ou ambos.\n\nII. Abortamento retido é uma gestação inviável em que não houve a expulsão de nenhum produto da concepção, com ausência de abertura do colo uterino.\n\nIII. No abortamento retido, com idade gestacional menor que 20 semanas, deve-se encaminhar a mulher ao hospital para avaliação cirúrgica.\n\nIV. O abortamento seguro é o abortamento médico ou cirúrgico, realizado por profissional capacitado com meios necessários e em ambiente adequado, sendo de baixo risco para a mulher.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I, III e IV estão corretas.",
       "B": "Apenas as afirmações I, II e III estão corretas.",
@@ -1407,12 +1407,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q35",
     "prova": "TEMFC 31",
     "numero": 35,
-    "enunciado": "Durante uma reunião de equipe, a agente de saúde Ana Maria perguntou ao dr. Luiz Cláudio quais são as causas da osteoporose. Ela disse estar preocupada, pois sua mãe tem o diagnóstico de osteoporose secundária e vem apresentando quedas frequentemente. O médico informa que realmente a osteoporose pode ter causas primárias ou secundárias, passando a relatar algumas delas. Assinale a alternativa que apresenta as possíveis causas de osteoporose secundária.",
+    "enunciado": "Durante uma reunião de equipe, a agente de saúde Ana Maria perguntou ao dr. Luiz Cláudio quais são as causas da osteoporose. Ela disse estar preocupada, pois sua mãe tem o diagnóstico de osteoporose secundária e vem apresentando quedas frequentemente. O médico informa que realmente a osteoporose pode ter causas primárias ou secundárias, passando a relatar algumas delas.\n\nAssinale a alternativa que apresenta as possíveis causas de osteoporose secundária.",
     "opcoes": {
       "A": "Lúpus eritematoso sistêmico, tabagismo e hipoparatireoidismo.",
       "B": "Uso de medicamentos como lítio, losartana e hidroclorotiazida.",
       "C": "Síndrome de Cushing, dieta rica em cálcio e hiperprolactinemia.",
-      "D": "Espondilite anquilosante, diabetes mellitus e hipertireoidismo. 2022 29"
+      "D": "Espondilite anquilosante, diabetes mellitus e hipertireoidismo."
     },
     "correta": "D"
   },
@@ -1425,7 +1425,7 @@ window.BANCO_QUESTOES = [
       "A": "Entre os antidepressivos duais, a duloxetina é efetiva em condições dolorosas crônicas sendo frequentemente usada. Já a gabapentina e a pregabalina não são efetivas na fibromialgia, devendo ser evitadas pelo risco de dependência química.",
       "B": "A atividade física deve ser iniciada por, pelo menos, 150 minutos por semana, com moderada a forte intensidade, evitando-se os chamados co-deflagradores (fatores que pioram a dor como o frio, por exemplo).",
       "C": "O tratamento não farmacológico parece ter melhor efeito quando comparado com o tratamento farmacológico, podendo-se atribuir boa parte da resposta farmacológica ao efeito placebo.",
-      "D": "Há evidências de que o exercício de alongamento tem efeitos benéficos para alívio da dor quando praticados 2 a 3 vezes por semana, 8 a 12 repetições por exercícios. 2022 30"
+      "D": "Há evidências de que o exercício de alongamento tem efeitos benéficos para alívio da dor quando praticados 2 a 3 vezes por semana, 8 a 12 repetições por exercícios."
     },
     "correta": "D"
   },
@@ -1438,7 +1438,7 @@ window.BANCO_QUESTOES = [
       "A": "O conceito de sexo biológico parte da compreensão de que masculino e feminino são construções culturais. A partir desse conceito, são visibilizados discursos que afetam as diversas populações e tensionam a estrutura social como um todo.",
       "B": "A anamnese sobre saúde sexual deve acontecer com naturalidade e profissionalismo, mas deve evitar perguntas sobre satisfação e prazer, pois podem soar muito invasivas, restringindo-se a questionar sobre métodos contraceptivos ou fatores de risco para ISTs.",
       "C": "A orientação afetiva-sexual não é simplesmente uma escolha. Trata-se de uma resposta ao reconhecimento de seus próprios desejos, da compreensão de si e de seu entorno, não sendo uma decisão consciente.",
-      "D": "Fetiches e fantasias sexuais devem ser interpretados como desvios e tratados com acompanhamento psiquiátrico de modo a evitar cronificação e outros danos para o indivíduo. 2022 31"
+      "D": "Fetiches e fantasias sexuais devem ser interpretados como desvios e tratados com acompanhamento psiquiátrico de modo a evitar cronificação e outros danos para o indivíduo."
     },
     "correta": "C"
   },
@@ -1451,7 +1451,7 @@ window.BANCO_QUESTOES = [
       "A": "Deve-se sempre questionar sobre relação sexual recente de modo a evitar a inserção de DIU de cobre em caso de relação sexual nos últimos cinco dias.",
       "B": "O DIU deve ser inserido preferencialmente quando Marisa estiver menstruada, pois o canal cervical costuma ficar mais pérvio e há mínimas chances de gravidez.",
       "C": "Caso Marisa tenha alergia aos componentes do DIU (de cobre, prata ou levonorgestrel) devemos evitar o procedimento, sendo a alergia ao látex a contraindicação mais comum.",
-      "D": "Existe um pequeno risco de Doença Inflamatória Pélvica (DIP) que aumenta com o passar dos anos. Por isso, é necessário a retirada do dispositivo na data sugerida pelo fabricante evitando-se adiar tal procedimento. 2022 32"
+      "D": "Existe um pequeno risco de Doença Inflamatória Pélvica (DIP) que aumenta com o passar dos anos. Por isso, é necessário a retirada do dispositivo na data sugerida pelo fabricante evitando-se adiar tal procedimento."
     },
     "correta": "B"
   },
@@ -1459,12 +1459,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q39",
     "prova": "TEMFC 31",
     "numero": 39,
-    "enunciado": "O médico de família e comunidade Carlos Alberto foi contratado recentemente para trabalhar em uma equipe de saúde da família de uma zona periférica de uma grande cidade, atendendo à população moradora de uma favela. Logo ele percebe uma dificuldade muito grande da equipe em conhecer os dados de território e dados populacionais do local, uma vez que a comunidade é de difícil interação e bastante refratária às ações da equipe de saúde. Ele decide estudar novamente o tema ‘territorialização e diagnóstico de saúde da comunidade’ com foco nas favelas e trazê-lo para debate numa reunião de equipe para alinhamento e definição do processo a ser desencadeado. Considerando as argumentações mais importantes a serem trabalhadas pela equipe de saúde nessa reunião, analise as afirmações a seguir. I. A favela como território vivo forja dinâmicas próprias de saúde, pautadas pela determinação social da saúde e do adoecimento, contribuem para uma realidade bastante complexa, requerendo da equipe de saúde capacidade para realização de um diagnóstico comunitário contextualizado. II. A falta de saneamento básico, degradação do meio ambiente com acúmulo de lixo e contaminação da água, condições de moradia precárias, transporte público deficiente, precarização do trabalho e estigmatização da pobreza são fenômenos que particularizam o processo de territorialização nas favelas. III. Na favela, o diagnóstico comunitário precisa contemplar contemplar as histórias e as memórias da comunidade, sobre como as pessoas que ali vivem se percebem em meio à cidade, como elas refletem sobre a questão da violência armada ou sobre os serviços públicos. IV. É necessário que se desenvolva um olhar de neutralidade e distanciamento no diagnóstico comunitário das favelas, que deve permitir construir alinhamento entre os sujeitos envolvidos, aproximando a favela do perfil de saúde do resto da cidade. Assinale a alternativa correta.",
+    "enunciado": "O médico de família e comunidade Carlos Alberto foi contratado recentemente para trabalhar em uma equipe de saúde da família de uma zona periférica de uma grande cidade, atendendo à população moradora de uma favela. Logo ele percebe uma dificuldade muito grande da equipe em conhecer os dados de território e dados populacionais do local, uma vez que a comunidade é de difícil interação e bastante refratária às ações da equipe de saúde. Ele decide estudar novamente o tema ‘territorialização e diagnóstico de saúde da comunidade’ com foco nas favelas e trazê-lo para debate numa reunião de equipe para alinhamento e definição do processo a ser desencadeado. Considerando as argumentações mais importantes a serem trabalhadas pela equipe de saúde nessa reunião, analise as afirmações a seguir.\n\nI. A favela como território vivo forja dinâmicas próprias de saúde, pautadas pela determinação social da saúde e do adoecimento, contribuem para uma realidade bastante complexa, requerendo da equipe de saúde capacidade para realização de um diagnóstico comunitário contextualizado.\n\nII. A falta de saneamento básico, degradação do meio ambiente com acúmulo de lixo e contaminação da água, condições de moradia precárias, transporte público deficiente, precarização do trabalho e estigmatização da pobreza são fenômenos que particularizam o processo de territorialização nas favelas.\n\nIII. Na favela, o diagnóstico comunitário precisa contemplar contemplar as histórias e as memórias da comunidade, sobre como as pessoas que ali vivem se percebem em meio à cidade, como elas refletem sobre a questão da violência armada ou sobre os serviços públicos.\n\nIV. É necessário que se desenvolva um olhar de neutralidade e distanciamento no diagnóstico comunitário das favelas, que deve permitir construir alinhamento entre os sujeitos envolvidos, aproximando a favela do perfil de saúde do resto da cidade.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I, III e IV estão corretas.",
       "B": "Apenas as afirmações I, II e III estão corretas.",
       "C": "Apenas as afirmações II, III e IV estão corretas.",
-      "D": "Apenas as afirmações I, II e IV estão corretas. 2022 33"
+      "D": "Apenas as afirmações I, II e IV estão corretas."
     },
     "correta": "B"
   },
@@ -1477,7 +1477,7 @@ window.BANCO_QUESTOES = [
       "A": "Devemos considerar a possibilidade de estenose laringo traqueal pós-intubação (PILS) como hipótese diagnóstica para a dispneia crônica apresentada pelo paciente e podemos dividir a decisão de aprofundamento da investigação com broncoscopia ou tomografia computadorizada, em discussão com o especialista focal.",
       "B": "Um componente importante no tratamento da fadiga crônica pós-COVID é a suplementação com polivitamínicos, que se demonstraram comprovadamente eficazes na redução dos sintomas relatados em cerca de dois terços dos pacientes, quando usados por mais de um mês continuamente.",
       "C": "A presença, a intensidade e a duração dos sintomas pós-COVID-19 dependem da existência de comorbidades prévias ao quadro e da gravidade da doença COVID-19 apresentada, não ocorrendo síndrome pós-COVID-19 entre pacientes com doença assintomática.",
-      "D": "Uma vez instalada a chamada síndrome neurológica pós-COVID, como no caso exposto, seus sintomas são graves e aparentemente permanentes, não havendo ainda dados sobre melhora nas funções cognitivas, independente do tempo após a doença. 2022 34"
+      "D": "Uma vez instalada a chamada síndrome neurológica pós-COVID, como no caso exposto, seus sintomas são graves e aparentemente permanentes, não havendo ainda dados sobre melhora nas funções cognitivas, independente do tempo após a doença."
     },
     "correta": "A"
   },
@@ -1485,12 +1485,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q41",
     "prova": "TEMFC 31",
     "numero": 41,
-    "enunciado": "Josafá, médico de família e comunidade, atendeu há 01 semana o Sr. Júlio, 56 anos com quadro de dor lombar esquerda intensa tipo cólica associada a náuseas e urgência miccional. Ao exame físico, paciente afebril, com pressão arterial de 120x70 mmHg e dor a punho percussão lombar esquerda. Ele nunca teve quadro de dor semelhante e não tem nenhuma comorbidade. O médico levantou hipótese de litíase renal, prescreveu anti-inflamatório não esteroide (AINE), com boa resposta e solicitou exames laboratoriais e ultrassonografia de vias urinárias. O paciente retorna após 72 horas com exames mantendo dor em menor intensidade e agora com hematúria. Mantém-se afebril e sem outras alterações ao exame físico. Laboratório: creatinina 0,8 mg/dL, cálcio ionizado 1,2 mmol/l, ácido úrico 3,6mg/dL, sódio 145 mEq/L, potássio 4 mmol/l, exame comum de urina: pH: 5,8; Densidade: de 1,010, Características: ausência de glicose, proteínas, cetonas, bilirrubina, urobilinogênio e nitrito, alguns (poucos) leucócitos e raras células epiteliais. Sangue ++/6. Urocultura negativa. Ultrassonografia de vias urinárias: imagem hiperecogênica com sombra acústica situada em cálices do terço superior rim esquerdo medindo 0,7 cm. Conclusão: nefrolitíase esquerda. Assinale a alternativa correta sobre o manejo do problema do Sr. Júlio a partir deste momento:",
+    "enunciado": "Josafá, médico de família e comunidade, atendeu há 01 semana o Sr. Júlio, 56 anos com quadro de dor lombar esquerda intensa tipo cólica associada a náuseas e urgência miccional. Ao exame físico, paciente afebril, com pressão arterial de 120x70 mmHg e dor a punho percussão lombar esquerda. Ele nunca teve quadro de dor semelhante e não tem nenhuma comorbidade. O médico levantou hipótese de litíase renal, prescreveu anti-inflamatório não esteroide (AINE), com boa resposta e solicitou exames laboratoriais e ultrassonografia de vias urinárias. O paciente retorna após 72 horas com exames mantendo dor em menor intensidade e agora com hematúria. Mantém-se afebril e sem outras alterações ao exame físico. Laboratório: creatinina 0,8 mg/dL, cálcio ionizado 1,2 mmol/l, ácido úrico 3,6mg/dL, sódio 145 mEq/L, potássio 4 mmol/l, exame comum de urina: pH: 5,8; Densidade: de 1,010, Características: ausência de glicose, proteínas, cetonas, bilirrubina, urobilinogênio e nitrito, alguns (poucos) leucócitos e raras células epiteliais. Sangue ++/6. Urocultura negativa. Ultrassonografia de vias urinárias: imagem hiperecogênica com sombra acústica situada em cálices do terço superior rim esquerdo medindo 0,7 cm. Conclusão: nefrolitíase esquerda.\n\nAssinale a alternativa correta sobre o manejo do problema do Sr. Júlio a partir deste momento:",
     "opcoes": {
       "A": "Iniciar doxazosina e reavaliar em 01 semana.",
       "B": "Encaminhar para avaliação ambulatorial urológica.",
       "C": "Solicitar investigação metabólica e orientar tratamento preventivo.",
-      "D": "Manter AINE e reavaliar em 01 semana. 2022 35"
+      "D": "Manter AINE e reavaliar em 01 semana."
     },
     "correta": "B"
   },
@@ -1503,7 +1503,7 @@ window.BANCO_QUESTOES = [
       "A": "Pinguécula.",
       "B": "Glaucoma.",
       "C": "Conjuntivite.",
-      "D": "Pterígeo. 2022 36"
+      "D": "Pterígeo."
     },
     "correta": "D"
   },
@@ -1516,7 +1516,7 @@ window.BANCO_QUESTOES = [
       "A": "Cefaleia primária por provável quadro de enxaqueca.",
       "B": "Cefaleia primária, provavelmente do tipo tensional.",
       "C": "Cefaleia secundária por provável processo expansivo intracraniano.",
-      "D": "Cefaleia secundária por provável erro de refração. 2022 37"
+      "D": "Cefaleia secundária por provável erro de refração."
     },
     "correta": "C"
   },
@@ -1529,7 +1529,7 @@ window.BANCO_QUESTOES = [
       "A": "à “função apostólica”, caracterizada pela devoção e encaminhamento aos especialistas focais.",
       "B": "à “prevenção primária”, caracterizada pela adoção de investigação laboratorial complementar.",
       "C": "ao “conluio do anonimato”, caracterizado pelo referenciamento do paciente a especialistas sem a devida avaliação clínica.",
-      "D": "ao ao “plano comum de manejo”, caracterizado pelo respeito aos pedidos do paciente. 2022 38"
+      "D": "ao ao “plano comum de manejo”, caracterizado pelo respeito aos pedidos do paciente."
     },
     "correta": "C"
   },
@@ -1542,7 +1542,7 @@ window.BANCO_QUESTOES = [
       "A": "o uso sistemático de medicações anti-ácidas para síndrome dispéptica é a medida terapêutica a ser adotada para se evitar uma indicação indiscriminada de EDA.",
       "B": "a prescrição de medicações antagonistas H2 associada à prescrição de fármacos de uso crônico, potencialmente causadores de dispepsia, pode evitar a indicação da EDA.",
       "C": "valorizar os sintomas dispépticos, principalmente em pessoas com comorbidades, correlacionando-os, é uma medida importante para se evitar a indicação indiscriminada de EDA.",
-      "D": "a indicação da EDA está sempre condicionada à existência de indícios de gravidade nos sintomas dispépticos, devendo ser sempre solicitada por gastroenterologistas. 2022 39"
+      "D": "a indicação da EDA está sempre condicionada à existência de indícios de gravidade nos sintomas dispépticos, devendo ser sempre solicitada por gastroenterologistas."
     },
     "correta": "C"
   },
@@ -1568,7 +1568,7 @@ window.BANCO_QUESTOES = [
       "A": "orientação para uso de calor úmido local, liberação da paciente e reavaliação em 48 horas, sendo o tratamento de escolha e que tem evidências de maior efetividade.",
       "B": "encaminhamento do caso a outros níveis do sistema para garantir um tratamento mais efetivo e seguro, considerando o risco de disseminação do processo infeccioso.",
       "C": "realização de drenagem do abscesso na unidade básica de saúde, com antissepsia local rigorosa, a fim de evitar contaminação por outros germes e complicações do procedimento.",
-      "D": "uso de antibioticoterapia adjuvante antiestafilocócica poderá reduzir esta lesão e evitar que ocorra a drenagem de material purulento ou disseminação do processo infeccioso. 2022 40"
+      "D": "uso de antibioticoterapia adjuvante antiestafilocócica poderá reduzir esta lesão e evitar que ocorra a drenagem de material purulento ou disseminação do processo infeccioso."
     },
     "correta": "C"
   },
@@ -1589,12 +1589,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q49",
     "prova": "TEMFC 31",
     "numero": 49,
-    "enunciado": "A “abordagem familiar” é uma importante ferramenta na prática clínica multifacetada do médico de família e comunidade. Por meio dela é possível se acessar com mais facilidade elementos familiares associados ao processo saúde-doença das pessoas no seu contexto. Sobre o assunto, analise as afirmações a seguir. I. A família moderna pouco influencia na conservação da saúde, no desenvolvimento de doenças e na recuperação do indivíduo, pois as relações atuais estão fragilizadas. II. A compreensão sobre a influência da família na saúde oportuniza antecipar e reduzir os efeitos adversos do estresse familiar e usar a família como recurso para o cuidado. III. Fazer uso das habilidades relacionadas à abordagem familiar é uma tarefa complexa, pois inclui analisar as queixas emocionais e entender as heranças e padrões de funcionamento familiar. IV. Os problemas clínicos e emocionais devem ser tratados primordialmente com uma abordagem familiar, sendo que a família deve estar presente em todas as consultas. Assinale a alternativa correta.",
+    "enunciado": "A “abordagem familiar” é uma importante ferramenta na prática clínica multifacetada do médico de família e comunidade. Por meio dela é possível se acessar com mais facilidade elementos familiares associados ao processo saúde-doença das pessoas no seu contexto. Sobre o assunto, analise as afirmações a seguir.\n\nI. A família moderna pouco influencia na conservação da saúde, no desenvolvimento de doenças e na recuperação do indivíduo, pois as relações atuais estão fragilizadas.\n\nII. A compreensão sobre a influência da família na saúde oportuniza antecipar e reduzir os efeitos adversos do estresse familiar e usar a família como recurso para o cuidado.\n\nIII. Fazer uso das habilidades relacionadas à abordagem familiar é uma tarefa complexa, pois inclui analisar as queixas emocionais e entender as heranças e padrões de funcionamento familiar.\n\nIV. Os problemas clínicos e emocionais devem ser tratados primordialmente com uma abordagem familiar, sendo que a família deve estar presente em todas as consultas.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I e II estão corretas.",
       "B": "Apenas as afirmações II e III estão corretas.",
       "C": "Apenas as afirmações I e IV estão corretas.",
-      "D": "Apenas as afirmações III e IV estão corretas. 2022 41"
+      "D": "Apenas as afirmações III e IV estão corretas."
     },
     "correta": "B"
   },
@@ -1620,7 +1620,7 @@ window.BANCO_QUESTOES = [
       "A": "A enterorragia consiste em fezes enegrecidas, amolecidas e com odor fétido, com aspecto de piche.",
       "B": "A hematêmese se caracteriza pela exteriorização de sangue vivo pelas fezes.",
       "C": "A melena é a exteriorização de sangue vivo pelo ânus, não obrigatoriamente relacionada às fezes.",
-      "D": "A hematoquezia representa, na maioria das vezes, a exteriorização de sangue vivo misturado às fezes. 2022 42"
+      "D": "A hematoquezia representa, na maioria das vezes, a exteriorização de sangue vivo misturado às fezes."
     },
     "correta": "D"
   },
@@ -1633,7 +1633,7 @@ window.BANCO_QUESTOES = [
       "A": "Alfredo, 67 anos, clínico geral, após 35 anos de trabalho em um hospital secundário, assumiu vínculo como médico generalista em uma UBS rural, na qual deverá se pautar no atributo da regulação assistencial para garantir relacionamento direto com vários especialistas focais.",
       "B": "Yara, 25 anos, médica indígena recém-formada, assumiu uma UBS com grande população indígena. Ao analisar os dados da população, percebeu a importância da aplicação do atributo da integralidade, por meio do qual a APS reconhece a necessidade de abordagem integral do indivíduo e das famílias.",
       "C": "A USF Jequitibá passou por redistribuição com incorporação de uma unidade prisional ao seu território, para tanto a equipe deverá utilizar-se do atributo da equidade, que remete ao conhecimento da família e seus problemas de saúde para relacionar determinantes de adoecimento dessa população.",
-      "D": "Edmundo, 47 anos, médico de família e comunidade, assumiu UBS em comunidade ribeirinha. Neste contexto, o nível primário de atenção à saúde é a única porta de entrada ao sistema de saúde, sendo importante dar foco no atributo da longitudinalidade para resolver os problemas e evitar encaminhamentos. 2022 43"
+      "D": "Edmundo, 47 anos, médico de família e comunidade, assumiu UBS em comunidade ribeirinha. Neste contexto, o nível primário de atenção à saúde é a única porta de entrada ao sistema de saúde, sendo importante dar foco no atributo da longitudinalidade para resolver os problemas e evitar encaminhamentos."
     },
     "correta": "B"
   },
@@ -1641,12 +1641,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q53",
     "prova": "TEMFC 31",
     "numero": 53,
-    "enunciado": "Como parte do cuidado integral em saúde, constituem-se como objetivos de uma “anamnese espiritual”: I. Compreender as crenças espirituais e religiosas do paciente, bem como o modo como essas crenças afetam o prognóstico e tratamento. II. Avaliar a angústia ou força espiritual dos pacientes, fornecendo-lhes os melhores recursos terapêuticos tradicionais. III. Ajudar o paciente a encontrar recursos internos de negação de situações difíceis e a busca de mecanismos para a cura. IV. Identificar aqueles que precisam de encaminhamento para um provedor de cuidados espirituais especializados. Assinale a alternativa correta.",
+    "enunciado": "Como parte do cuidado integral em saúde, constituem-se como objetivos de uma “anamnese espiritual”:\n\nI. Compreender as crenças espirituais e religiosas do paciente, bem como o modo como essas crenças afetam o prognóstico e tratamento.\n\nII. Avaliar a angústia ou força espiritual dos pacientes, fornecendo-lhes os melhores recursos terapêuticos tradicionais.\n\nIII. Ajudar o paciente a encontrar recursos internos de negação de situações difíceis e a busca de mecanismos para a cura.\n\nIV. Identificar aqueles que precisam de encaminhamento para um provedor de cuidados espirituais especializados.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I e III estão corretas.",
       "B": "Apenas as afirmações I e IV estão corretas.",
       "C": "Apenas as afirmações II e III estão corretas.",
-      "D": "Apenas as afirmações II e IV estão corretas. 2022 44"
+      "D": "Apenas as afirmações II e IV estão corretas."
     },
     "correta": "B"
   },
@@ -1672,7 +1672,7 @@ window.BANCO_QUESTOES = [
       "A": "Astigmatismo.",
       "B": "Miopia.",
       "C": "Presbiopia.",
-      "D": "Hipermetropia. 2022 45"
+      "D": "Hipermetropia."
     },
     "correta": "C"
   },
@@ -1685,7 +1685,7 @@ window.BANCO_QUESTOES = [
       "A": "Sustentar a importância da amamentação exclusiva, orientando a suspensão de alguns alimentos na dieta materna (leite de vaca, amendoim, ovo, trigo, soja, nozes/avelãs/castanhas e peixe) até o terceiro a sexto mês de vida do lactente.",
       "B": "Indicar o uso de fórmula infantil com proteína hidrolisada ou à base de soja, suspendendo a amamentação exclusiva, associando ao uso de probióticos e medicamentos à base de simeticona ou bromoprida.",
       "C": "Indicar medicamentos à base de simeticona ou à base de dicicloverina e inibidores da bomba de prótons e lactase para o tratamento da cólica do lactente, assim como bromoprida e chás de ervas.",
-      "D": "Indicar o uso de probiótico (Lactobacillus reuteri), que é uma alternativa de tratamento da cólica do lactente, indicando a utilização de fórmulas infantis, caso o lactente mantenha o quadro e sua mãe não possa realizar ajuste na alimentação. 2022 46"
+      "D": "Indicar o uso de probiótico (Lactobacillus reuteri), que é uma alternativa de tratamento da cólica do lactente, indicando a utilização de fórmulas infantis, caso o lactente mantenha o quadro e sua mãe não possa realizar ajuste na alimentação."
     },
     "correta": "A"
   },
@@ -1698,7 +1698,7 @@ window.BANCO_QUESTOES = [
       "A": "Estágio 3a, sendo indicada solicitação de exames de 3 a 6 meses e otimização do tratamento das doenças de base e controle dos fatores de risco.",
       "B": "Estágio 3b, sendo indicada solicitação de exames de 3 a 6 meses e otimização do tratamento das doenças de base e controle dos fatores de risco.",
       "C": "Estágio 3a, sendo indicada solicitação de exames anualmente, controle dos fatores de risco e encaminhamento para especialista para seguimento compartilhado.",
-      "D": "Estágio 3b, sendo indicada solicitação de exames anualmente, controle dos fatores de risco e encaminhamento para especialista para seguimento compartilhado. 2022 47"
+      "D": "Estágio 3b, sendo indicada solicitação de exames anualmente, controle dos fatores de risco e encaminhamento para especialista para seguimento compartilhado."
     },
     "correta": "B"
   },
@@ -1711,7 +1711,7 @@ window.BANCO_QUESTOES = [
       "A": "“O senhor não quer conversar sobre este assunto porque eu sou mulher, né? Fique tranquilo que como médica posso falar sobre isso”",
       "B": "“Para encaminhar o Sr. para o urologista eu preciso saber o motivo. Não vou poder encaminhar se não me contar o que está acontecendo.”",
       "C": "“Percebo que é difícil falar sobre a intimidade, mas este é um assunto que costumo conversar com todos meus pacientes.”",
-      "D": "“O senhor está com problema de ereção? Não está conseguindo ter satisfação sexual?” 2022 48"
+      "D": "“O senhor está com problema de ereção? Não está conseguindo ter satisfação sexual?”"
     },
     "correta": "C"
   },
@@ -1724,7 +1724,7 @@ window.BANCO_QUESTOES = [
       "A": "Telediagnóstico formativo é o nome dado à interação ocorrida entre a dra. Janine e o médico do serviço de telessaúde.",
       "B": "Teleconsultoria é o nome dado à interação ocorrida entre a dra. Janine e a sra. Renilda durante a ligação telefônica.",
       "C": "Teleducação em saúde é o nome dado à interação ocorrida entre a dra. Janine e o médico do serviço de telessaúde.",
-      "D": "Segunda opinião formativa é o nome dado à interação ocorrida entre a dra. Janine e a sra. Renilda durante a ligação telefônica. 2022 49"
+      "D": "Segunda opinião formativa é o nome dado à interação ocorrida entre a dra. Janine e a sra. Renilda durante a ligação telefônica."
     },
     "correta": "B"
   },
@@ -1737,7 +1737,7 @@ window.BANCO_QUESTOES = [
       "A": "Investigar e tratar o quadro de DPOC e solicitar nova radiografia de tórax em 3 meses.",
       "B": "Investigar e tratar o quadro de DPOC e solicitar tomografia de tórax, preferencialmente contrastada.",
       "C": "Investigar e tratar o quadro de DPOC e solicitar angiotomografia de tórax.",
-      "D": "Investigar e tratar o quadro de DPOC e solicitar broncoscopia com biópsia. 2022 50"
+      "D": "Investigar e tratar o quadro de DPOC e solicitar broncoscopia com biópsia."
     },
     "correta": "B"
   },
@@ -1750,7 +1750,7 @@ window.BANCO_QUESTOES = [
       "A": "Ajustar a terapêutica anti-hipertensiva, orientar redução do sal na alimentação e iniciar uso de cilostazol 100 mg duas vezes ao dia, visando redução da dor e reavaliar em doze meses.",
       "B": "Ajustar a terapêutica anti-hipertensiva e iniciar uso de carvedilol 6,25 mg duas vezes ao dia, visando controle da hipertensão arterial sistêmica",
       "C": "Ajustar a terapêutica anti-hipertensiva e iniciar uso de sinvastatina 40 mg/dia e ácido acetilsalicílico 100 mg/dia, visando prevenção secundária de eventos cardiovasculares.",
-      "D": "Orientar redução do sal na alimentação, ajustar a terapêutica anti-hipertensiva e indicar redução das caminhadas, visando controlar a HAS e evitar complicações vasculares. 2022 51"
+      "D": "Orientar redução do sal na alimentação, ajustar a terapêutica anti-hipertensiva e indicar redução das caminhadas, visando controlar a HAS e evitar complicações vasculares."
     },
     "correta": "C"
   },
@@ -1763,7 +1763,7 @@ window.BANCO_QUESTOES = [
       "A": "preencher a ficha de notificação do vírus da imunodeficiência humana (HIV) no Sistema de Informação de Agravos de Notificação (SINAN).",
       "B": "cadastrar o CPF de Ronaldo no Sistema de Controle de Exames Laboratoriais da Rede Nacional de Contagem de Linfócitos (SISCEL) para que ele possa coletar CD4/ Carga Viral.",
       "C": "preencher a ficha de notificação do Sistema de Controle de Exames Laboratoriais da Rede Nacional de Contagem de Linfócitos (SISCEL).",
-      "D": "vincular o Cartão Nacional de Saúde (CNS) de Ronaldo ao Sistema de Informação em Saúde para a Atenção Básica (SISAB) e ativar o Código Internacional de Doenças (CID)-10 para infecção pelo vírus da imunodeficiência humana [HIV]. 2022 53"
+      "D": "vincular o Cartão Nacional de Saúde (CNS) de Ronaldo ao Sistema de Informação em Saúde para a Atenção Básica (SISAB) e ativar o Código Internacional de Doenças (CID)-10 para infecção pelo vírus da imunodeficiência humana [HIV]."
     },
     "correta": "A"
   },
@@ -1776,7 +1776,7 @@ window.BANCO_QUESTOES = [
       "A": "A medicina de família e comunidade é recurso para uma população definida e por isso sua função corresponde ao rastreio das doenças mais prevalentes, sendo o responsável pela testagem e diagnóstico dos casos de HIV, devendo encaminhar para o infectologista todas as pessoas vivendo com HIV para o seguimento do cuidado.",
       "B": "A relação médica-pessoa é essencial para que se possa ganhar a confiança mútua e assim se potencialize a adesão ao tratamento, que deve ser iniciado pelo infectologista, especialista responsável pelo seguimento de todas as pessoas vivendo com HIV.",
       "C": "O princípio da coordenação do cuidado posiciona a médica de família e comunidade como responsável desde a testagem ao seguimento de todos os casos, devendo identificar as pessoas vivendo com HIV assintomáticas e iniciar o tratamento para aqueles com indicação de primeira linha da terapia anti- retroviral (TARV).",
-      "D": "A médica de família e comunidade é uma profissional qualificada e, portanto, se a pessoa diagnosticada com HIV estiver assintomática e tiver indicação de primeira escolha para TARV, poderá ter a terapêutica iniciada e ser acompanhada na atenção primária à saúde. 2022 55"
+      "D": "A médica de família e comunidade é uma profissional qualificada e, portanto, se a pessoa diagnosticada com HIV estiver assintomática e tiver indicação de primeira escolha para TARV, poderá ter a terapêutica iniciada e ser acompanhada na atenção primária à saúde."
     },
     "correta": "D"
   },
@@ -1789,7 +1789,7 @@ window.BANCO_QUESTOES = [
       "A": "O SOAP é uma forma simplista de registro e acaba por não permitir a geração de hipóteses diagnósticas, uma vez que trabalha com lista de problemas.",
       "B": "O SOAP é uma forma de registro longitudinal e por isso adequado ao uso na Atenção Primária à Saúde.",
       "C": "O SOAP trabalha com lista de problemas , por isso evita geração de hipóteses diagnósticas, o que se apresenta como vantagem, pois permite o acompanhamento da longitudinalidade de sinais e sintomas.",
-      "D": "O SOAP é o método de registro mais adequado para a APS, pois permite aprofundar no S-subjetivo os componentes da medicina centrada na pessoa, se tornando o tópico principal para a revisão de prontuários. 2022 57"
+      "D": "O SOAP é o método de registro mais adequado para a APS, pois permite aprofundar no S-subjetivo os componentes da medicina centrada na pessoa, se tornando o tópico principal para a revisão de prontuários."
     },
     "correta": "B"
   },
@@ -1802,7 +1802,7 @@ window.BANCO_QUESTOES = [
       "A": "o médico não pode permitir o manuseio e o conhecimento dos prontuários sob sua guarda por pessoas não obrigadas ao sigilo ético-profissional.",
       "B": "o médico poderá prescindir de registrar no prontuário caso o paciente assim solicite, uma vez que a aguarda do mesmo é apenas formal.",
       "C": "o prontuário é um documento valioso e deve ser arquivado por no mínimo 5 anos se for de papel e ainda não tiver sido digitalizado.",
-      "D": "é vedado ao médico entregar ao paciente ou a seu representante legal cópia do prontuário quando lhe for solicitado. 2022 59"
+      "D": "é vedado ao médico entregar ao paciente ou a seu representante legal cópia do prontuário quando lhe for solicitado."
     },
     "correta": "A"
   },
@@ -1815,7 +1815,7 @@ window.BANCO_QUESTOES = [
       "A": "Após um primeiro resultado positivo para HIV em um teste rápido, é necessário teste de fluido oral, pois este é baseado na detecção de anticorpos e por isso deve ser usado como teste confirmatório.",
       "B": "Após um primeiro resultado positivo para HIV em um teste rápido, é necessário teste confirmatório para determinar a janela imunológica.",
       "C": "Após um primeiro resultado positivo para HIV em um teste rápido, é necessário repetir um teste rápido de fabricante diferente do primeiro para se fazer o diagnóstico.",
-      "D": "Após um primeiro resultado positivo para HIV em um teste rápido, é necessário solicitar um western blot (WB) para se fazer o diagnóstico. 2022 61"
+      "D": "Após um primeiro resultado positivo para HIV em um teste rápido, é necessário solicitar um western blot (WB) para se fazer o diagnóstico."
     },
     "correta": "C"
   },
@@ -1828,7 +1828,7 @@ window.BANCO_QUESTOES = [
       "A": "A médica soube explorar as queixas do paciente e abordou o paciente de forma integral.",
       "B": "A médica abordou o paciente articulando sua conduta com o modo de vida do paciente, sua função laboral e nas necessidades e demandas em saúde trazidas por ele .",
       "C": "A médica estabeleceu a conduta sem discutir com o paciente as possibilidades viáveis.",
-      "D": "A médica se mostrou solícita e manteve uma abordagem agradável e ética durante todo o atendimento, fortalecendo a relação médico-paciente. 2022 63"
+      "D": "A médica se mostrou solícita e manteve uma abordagem agradável e ética durante todo o atendimento, fortalecendo a relação médico-paciente."
     },
     "correta": "C"
   },
@@ -1841,7 +1841,7 @@ window.BANCO_QUESTOES = [
       "A": "Explorar melhor a queixa clínica apresentada pelo paciente, focando em suas queixas e percepções sobre os exames solicitados, pois o médico de família é um clínico qualificado e que centra sua abordagem na pessoa.",
       "B": "Buscar o vínculo com o paciente criticando o atendimento oferecido pelo outro médico, pois a referência e coordenação do cuidado é do médico de família.",
       "C": "Apenas transcrever todos os exames, pois evitaria uma ruptura na relação médico-pessoa que é fundamental para prática do médico de família.",
-      "D": "Encaminhar para o especialista focal a queixa sobre a micose, pois foge ao escopo do médico de família. 2022 65"
+      "D": "Encaminhar para o especialista focal a queixa sobre a micose, pois foge ao escopo do médico de família."
     },
     "correta": "A"
   },
@@ -1854,7 +1854,7 @@ window.BANCO_QUESTOES = [
       "A": "Ao negar os exames, a médica buscou evitar o excesso de procedimentos e a oneração do SUS, exercendo a prevenção quaternária, estando correta em não levar em conta valores do paciente nem os demais níveis de prevenção em sua abordagem.",
       "B": "Utilizando a medicina baseada em evidências, a médica não considerou necessário os exames solicitados, agindo assim com a melhor conduta recomendada, não sendo necessário uma relação mais aprofundada com o paciente para esta tomada de decisão.",
       "C": "A prevenção quaternária envolve uma escuta qualificada e um posicionamento baseado em ética e argumentação com evidências, devendo a médica ter discutido as evidências e relacioná-las com os valores do paciente.",
-      "D": "A história clínica atual, a história patológica pregressa e a história familiar são elementos secundários à prevenção quaternária, uma vez que os elementos da medicina baseada em evidências possuem um peso maior para a decisão. 2022 67"
+      "D": "A história clínica atual, a história patológica pregressa e a história familiar são elementos secundários à prevenção quaternária, uma vez que os elementos da medicina baseada em evidências possuem um peso maior para a decisão."
     },
     "correta": "C"
   },
@@ -1867,7 +1867,7 @@ window.BANCO_QUESTOES = [
       "A": "A MBE tem por objetivo a tomada de decisões médicas pela identificação criteriosa da avaliação e da aplicação das informações mais relevantes de uma forma sistemática, devendo a médica, portanto, prescrever o que há de melhor independentemente das demandas do paciente, como feito na consulta.",
       "B": "A solicitação de exames neste caso, e abordagem ao paciente, dependem das evidências disponíveis, mas não tem qualquer relação com a experiência clínica da médica ou valores do paciente.",
       "C": "Os estudos de acurácia de teste diagnóstico possibilitam informar sobre a probabilidade pré-teste, que também é chamada de prevalência. Um teste em geral não é útil caso a probabilidade pré-teste seja muito baixa ou muito alta.",
-      "D": "A solicitação de um exame complementar pode ser a de redefinir a probabilidade de uma doença, mas não necessariamente a decisão de realizar um teste deve ser guiada baseada em que os resultados podem modificar de forma relevante a probabilidade de a doença estar presente ou ausente. 2022 69"
+      "D": "A solicitação de um exame complementar pode ser a de redefinir a probabilidade de uma doença, mas não necessariamente a decisão de realizar um teste deve ser guiada baseada em que os resultados podem modificar de forma relevante a probabilidade de a doença estar presente ou ausente."
     },
     "correta": "C"
   },
@@ -1893,7 +1893,7 @@ window.BANCO_QUESTOES = [
       "A": "A hérnia inguinal na criança é a saída de uma víscera, ou parte dela, da cavidade abdominal para a região inguinal por meio de um defeito congênito ou por defeito da parede anterior do canal inguinal.",
       "B": "Existem fatores que podem favorecer o aparecimento de hérnias, como a tonicidade aumentada da musculatura da região inguinal, que ocorre em prematuros, desnutridos, doenças musculares e do tecido conectivo.",
       "C": "Há necessidade de realização de exames complementares para confirmar o diagnóstico de hérnia inguinal, sendo a ultrassonografia o exame de escolha.",
-      "D": "Normalmente não há necessidade de intervenção cirúrgica para as crianças com aderências bálano prepuciais, pois a taxa de resolução espontânea até o 5º ano de vida é elevada. 2022 71"
+      "D": "Normalmente não há necessidade de intervenção cirúrgica para as crianças com aderências bálano prepuciais, pois a taxa de resolução espontânea até o 5º ano de vida é elevada."
     },
     "correta": "D"
   },
@@ -1906,7 +1906,7 @@ window.BANCO_QUESTOES = [
       "A": "As atividades ocupacionais do paciente podem ter relação com o zumbido e, dessa forma, é imprescindível encaminhar o paciente para o médico do trabalho identificar história de exposição ao ruído, graduar a interferência do zumbido na atividade intelectual, profissional e de lazer.",
       "B": "Durante a anamnese, é indicado detalhar o zumbido, a intensidade e o desconforto que produz, bem como identificar se é uni ou bilateral, mono ou multitonal, constante ou intermitente, pulsátil ou não pulsátil, além de indagar fatores de melhora ou piora.",
       "C": "Doenças sistêmicas associadas podem influenciar no curso clínico do zumbido, mas o zumbido não pode ser sinal de uma doença sistêmica subjacente. Assim, não estão indicados exames laboratoriais, nem exames de imagem.",
-      "D": "A importância dos exames de imagem vem sendo bastante estudada e é bem estabelecida a depender da suspeição clínica. No caso de zumbido bilateral, por exemplo, há indicação de ressonância magnética para investigação. 2022 72"
+      "D": "A importância dos exames de imagem vem sendo bastante estudada e é bem estabelecida a depender da suspeição clínica. No caso de zumbido bilateral, por exemplo, há indicação de ressonância magnética para investigação."
     },
     "correta": "B"
   },
@@ -1914,12 +1914,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q74",
     "prova": "TEMFC 31",
     "numero": 74,
-    "enunciado": "Os profissionais da atenção primária à saúde (APS) têm um papel importante na saúde planetária, sendo capazes, com sua ação, de tornar tangíveis o impacto das mudanças climáticas e o olhar da saúde planetária tanto para a população quanto para outros profissionais. Considerando que, no lócus de intervenção da APS, medidas podem ser adotadas para mitigar as causas da poluição e para adaptar a civilização aos efeitos ambientais diretos, indiretos e socialmente mediados, com seus respectivos efeitos esperados na saúde, analise as afirmações a seguir. I. Como medidas importantes para promoção da saúde planetária se faz necessário reforçar a indicação de meios de transporte ativo, adesão a alimentos inorgânicos com baixo impacto ambiental e um consumo maior de proteínas animais de pastos livres, frutas, sementes e plantas em geral. II. Considerando que os principais fatores de riscos associados às doenças crônicas são dieta, sedentarismo e poluição ambiental, podem ser feitas recomendações clínicas que visem o gerenciamento dos fatores de riscos evitáveis, com potenciais benefícios individuais e ambientais. III. Na ocorrência de eventos climáticos (inundações, tempestades e outros eventos extremos), as equipes de APS ajudam a reduzir efeitos físicos e de saúde mental de indivíduos e populações afetadas, além de atuarem na identificação de doenças, exercendo importante papel na vigilância epidemiológica. IV. Os serviços de planejamento familiar e direitos reprodutivos na APS contribuem para prevenir morbimortalidade materno-infantil, garantindo que as famílias planejem quantos filhos podem sustentar, diminuindo, de maneira potencial, a pressão populacional aos limites planetários. Assinale a alternativa correta.",
+    "enunciado": "Os profissionais da atenção primária à saúde (APS) têm um papel importante na saúde planetária, sendo capazes, com sua ação, de tornar tangíveis o impacto das mudanças climáticas e o olhar da saúde planetária tanto para a população quanto para outros profissionais. Considerando que, no lócus de intervenção da APS, medidas podem ser adotadas para mitigar as causas da poluição e para adaptar a civilização aos efeitos ambientais diretos, indiretos e socialmente mediados, com seus respectivos efeitos esperados na saúde, analise as afirmações a seguir.\n\nI. Como medidas importantes para promoção da saúde planetária se faz necessário reforçar a indicação de meios de transporte ativo, adesão a alimentos inorgânicos com baixo impacto ambiental e um consumo maior de proteínas animais de pastos livres, frutas, sementes e plantas em geral.\n\nII. Considerando que os principais fatores de riscos associados às doenças crônicas são dieta, sedentarismo e poluição ambiental, podem ser feitas recomendações clínicas que visem o gerenciamento dos fatores de riscos evitáveis, com potenciais benefícios individuais e ambientais.\n\nIII. Na ocorrência de eventos climáticos (inundações, tempestades e outros eventos extremos), as equipes de APS ajudam a reduzir efeitos físicos e de saúde mental de indivíduos e populações afetadas, além de atuarem na identificação de doenças, exercendo importante papel na vigilância epidemiológica.\n\nIV. Os serviços de planejamento familiar e direitos reprodutivos na APS contribuem para prevenir morbimortalidade materno-infantil, garantindo que as famílias planejem quantos filhos podem sustentar, diminuindo, de maneira potencial, a pressão populacional aos limites planetários.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I e III são verdadeiras.",
       "B": "Apenas a afirmação II é verdadeira.",
       "C": "Apenas as afirmações I e II são verdadeiras.",
-      "D": "As afirmações II, III e IV são verdadeiras. 2022 73"
+      "D": "As afirmações II, III e IV são verdadeiras."
     },
     "correta": "D"
   },
@@ -1945,7 +1945,7 @@ window.BANCO_QUESTOES = [
       "A": "Ausência de evento vital desencadeante.",
       "B": "Presença de correlação com transtorno de ansiedade ou depressão.",
       "C": "Padrão de atribuição etiológica negativo (somática ou psicológica).",
-      "D": "Ausência de duração do quadro e grau de incapacidade. 2022 74"
+      "D": "Ausência de duração do quadro e grau de incapacidade."
     },
     "correta": "B"
   },
@@ -1953,12 +1953,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q77",
     "prova": "TEMFC 31",
     "numero": 77,
-    "enunciado": "A pessoa do(a) cuidador(a) é de fundamental importância na concretização de um programa de cuidados domiciliares, pois representa o elo entre o idoso, sua família e a equipe de saúde. A tarefa de cuidar de uma pessoa idosa pode trazer inúmeros benefícios; há ganhos como aumento da autoestima, do sentimento de orgulho pelas tarefas realizadas e do senso de realização, desenvolvimento de novas habilidades, melhora no relacionamento com o idoso e a família, retribuições afetivas e financeiras, entre outras. Entretanto, em boa parte das situações, prevalece a sobrecarga e o ônus de ser cuidador(a). Analise os seguintes pontos, que são importantes a serem vistos pelo(a) médico(a) de família e comunidade em relação à sobrecarga do “cuidador domiciliar”. I. A dificuldade de adaptação do(a) cuidador(a) ao seu papel é o fator mais determinante para o desenvolvimento do estresse e da sobrecarga, com impacto na sua qualidade de vida quando existe um comprometimento cognitivo do doente comparativamente ao comprometimento físico. II. Os pacientes com câncer e seus cuidadores reagem diante da doença como um sistema emocional inter-relacionado, e com frequência os pacientes apresentam níveis mais elevados de estresse, ansiedade e depressão quando comparados com os cuidadores. III. Os cuidadores de pacientes com câncer, especialmente em fase de doença avançada, apresentam um risco maior de adoecer, porque têm pouco tempo para descansar, envolvem-se pouco em atividades de esporte e lazer e raras vezes procuram recursos quando adoecem. IV. Os cuidadores de pacientes demenciados sofrem um grau de estresse maior nos estágios iniciais da doença comparativamente aos estágios mais avançados devido ao impacto da doença tanto para o doente como para a família e o cuidador. Assinale a alternativa correta.",
+    "enunciado": "A pessoa do(a) cuidador(a) é de fundamental importância na concretização de um programa de cuidados domiciliares, pois representa o elo entre o idoso, sua família e a equipe de saúde. A tarefa de cuidar de uma pessoa idosa pode trazer inúmeros benefícios; há ganhos como aumento da autoestima, do sentimento de orgulho pelas tarefas realizadas e do senso de realização, desenvolvimento de novas habilidades, melhora no relacionamento com o idoso e a família, retribuições afetivas e financeiras, entre outras. Entretanto, em boa parte das situações, prevalece a sobrecarga e o ônus de ser cuidador(a). Analise os seguintes pontos, que são importantes a serem vistos pelo(a) médico(a) de família e comunidade em relação à sobrecarga do “cuidador domiciliar”.\n\nI. A dificuldade de adaptação do(a) cuidador(a) ao seu papel é o fator mais determinante para o desenvolvimento do estresse e da sobrecarga, com impacto na sua qualidade de vida quando existe um comprometimento cognitivo do doente comparativamente ao comprometimento físico.\n\nII. Os pacientes com câncer e seus cuidadores reagem diante da doença como um sistema emocional inter-relacionado, e com frequência os pacientes apresentam níveis mais elevados de estresse, ansiedade e depressão quando comparados com os cuidadores.\n\nIII. Os cuidadores de pacientes com câncer, especialmente em fase de doença avançada, apresentam um risco maior de adoecer, porque têm pouco tempo para descansar, envolvem-se pouco em atividades de esporte e lazer e raras vezes procuram recursos quando adoecem.\n\nIV. Os cuidadores de pacientes demenciados sofrem um grau de estresse maior nos estágios iniciais da doença comparativamente aos estágios mais avançados devido ao impacto da doença tanto para o doente como para a família e o cuidador.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as alternativas I, II e IV estão corretas.",
       "B": "Apenas as alternativas I, III e IV estão corretas.",
       "C": "Apenas as alternativas I, II e III estão corretas.",
-      "D": "Apenas as alternativas II, III e IV estão corretas. 2022 75"
+      "D": "Apenas as alternativas II, III e IV estão corretas."
     },
     "correta": "B"
   },
@@ -1966,12 +1966,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q78",
     "prova": "TEMFC 31",
     "numero": 78,
-    "enunciado": "A Avaliação Multidimensional do Idoso (AMI) complementa a abordagem médica tradicional baseada na doença por centrar-se no indivíduo, contemplando avaliações que aferem o impacto dos agravos de saúde sobre a capacidade funcional, sobre a independência e sobre a autonomia de um idoso. Além disso, permite inferir reduções das reservas funcionais orgânicas, além de identificar riscos e auxiliar sobremaneira no prognóstico dos pacientes. Assinale a alternativa em que está apresentado o conjunto das incapacidades que podem ser diagnosticadas a partir da aplicação da Avaliação Multidimensional do idoso pelo(a) médico(a) de família e comunidade, na atenção primária à saúde.",
+    "enunciado": "A Avaliação Multidimensional do Idoso (AMI) complementa a abordagem médica tradicional baseada na doença por centrar-se no indivíduo, contemplando avaliações que aferem o impacto dos agravos de saúde sobre a capacidade funcional, sobre a independência e sobre a autonomia de um idoso. Além disso, permite inferir reduções das reservas funcionais orgânicas, além de identificar riscos e auxiliar sobremaneira no prognóstico dos pacientes.\n\nAssinale a alternativa em que está apresentado o conjunto das incapacidades que podem ser diagnosticadas a partir da aplicação da Avaliação Multidimensional do idoso pelo(a) médico(a) de família e comunidade, na atenção primária à saúde.",
     "opcoes": {
       "A": "Iatrogenias, incapacidade esfincteriana e incapacidade comunicativa.",
       "B": "Incapacidade cognitiva, incapacidade postural e incapacidade econômica.",
       "C": "Imobilidade, insuficiência familiar e demência senil.",
-      "D": "Senescência, incapacidade postural e depressão. 2022 76"
+      "D": "Senescência, incapacidade postural e depressão."
     },
     "correta": "A"
   },
@@ -1979,12 +1979,12 @@ window.BANCO_QUESTOES = [
     "id": "31_q79",
     "prova": "TEMFC 31",
     "numero": 79,
-    "enunciado": "Um(a) médico(a) de família e comunidade ao realizar o acompanhamento longitudinal de pessoas com diabetes deve se atentar para as complicações advindas do curso prolongado desta condição clínica. A neuropatia diabética é uma das complicações mais importantes, cuja história natural, possibilidades terapêuticas e impacto sobre a qualidade de vida dos doentes requer medidas permanentes de controle. Considerando a importância do devido seguimento dos aspectos de evolução, prognóstico e tratamento dessa complicação, analise as afirmações a seguir. I. Na suspeita de neuropatia diabética periférica, deve-se fazer diagnóstico de exclusão e investigação complementar de sinais clínicos, marcadores e substâncias, incluindo pesquisa de toxinas, medicamentos neurotóxicos, deficiência de vitamina B12, hipotireoidismo, doença renal, processos infecciosos e inflamatórios sistêmicos, câncer e algumas doenças hereditárias. II. A polineuropatia distal simétrica é uma forma menos comum de neuropatia periférica, que evolui de forma rápida com perda de sensibilidade, com dormência, parestesias e/ou dor nos membros acometidos, podendo apresentar sintomas autonômicos. Em estágios avançados, ocorre limitação funcional com alto risco para ulceração nos membros inferiores. III. Em geral, os inibidores da recaptação da serotonina e da norepinefrina apresentam os melhores resultados no tratamento da neuropatia periférica, sendo mais indicados. Embora os antidepressivos tricíclicos também apresentem benefícios, devem ser usados com cautela na presença de neuropatia autonômica ou distúrbios de condução cardíaca. IV. Os pacientes com neuropatia periférica devem ser estimulados a realizar corridas de curta e média distâncias, caminhadas com calçado apropriado de intensidade moderada, atividades e exercícios de moderada intensidade que exigem sustentação do peso do corpo, na água ou utilizando a bicicleta. Assinale a alternativa correta.",
+    "enunciado": "Um(a) médico(a) de família e comunidade ao realizar o acompanhamento longitudinal de pessoas com diabetes deve se atentar para as complicações advindas do curso prolongado desta condição clínica. A neuropatia diabética é uma das complicações mais importantes, cuja história natural, possibilidades terapêuticas e impacto sobre a qualidade de vida dos doentes requer medidas permanentes de controle. Considerando a importância do devido seguimento dos aspectos de evolução, prognóstico e tratamento dessa complicação, analise as afirmações a seguir.\n\nI. Na suspeita de neuropatia diabética periférica, deve-se fazer diagnóstico de exclusão e investigação complementar de sinais clínicos, marcadores e substâncias, incluindo pesquisa de toxinas, medicamentos neurotóxicos, deficiência de vitamina B12, hipotireoidismo, doença renal, processos infecciosos e inflamatórios sistêmicos, câncer e algumas doenças hereditárias.\n\nII. A polineuropatia distal simétrica é uma forma menos comum de neuropatia periférica, que evolui de forma rápida com perda de sensibilidade, com dormência, parestesias e/ou dor nos membros acometidos, podendo apresentar sintomas autonômicos. Em estágios avançados, ocorre limitação funcional com alto risco para ulceração nos membros inferiores.\n\nIII. Em geral, os inibidores da recaptação da serotonina e da norepinefrina apresentam os melhores resultados no tratamento da neuropatia periférica, sendo mais indicados. Embora os antidepressivos tricíclicos também apresentem benefícios, devem ser usados com cautela na presença de neuropatia autonômica ou distúrbios de condução cardíaca.\n\nIV. Os pacientes com neuropatia periférica devem ser estimulados a realizar corridas de curta e média distâncias, caminhadas com calçado apropriado de intensidade moderada, atividades e exercícios de moderada intensidade que exigem sustentação do peso do corpo, na água ou utilizando a bicicleta.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as afirmações I e III são verdadeiras.",
       "B": "Apenas a afirmação II é verdadeira.",
       "C": "Apenas as afirmações I, II e III são verdadeiras.",
-      "D": "Apenas as afirmações II e IV são verdadeiras. 2022 77"
+      "D": "Apenas as afirmações II e IV são verdadeiras."
     },
     "correta": "A"
   },
@@ -1997,7 +1997,7 @@ window.BANCO_QUESTOES = [
       "A": "o desenvolvimento de vínculo e confiança na relação com o paciente, que deve protagonizar seu processo de cuidado, definindo com o médico prescritor ou farmacêutico, inclusive, o tipo de medicamento que deseja utilizar.",
       "B": "a busca da compreensão da doença pelo paciente, com o uso de um esquema de tratamento que contemple o máximo de itens possíveis a serem dispensados na mesma receita médica.",
       "C": "a realização de instruções breves, claras e explícitas, que incluam propósito e duração do tratamento, com repetição subsequente pelo paciente para testar a efetividade da comunicação.",
-      "D": "a utilização de abreviaturas e termos técnicos nas receitas prescritas, uma vez que se trata de comunicação entre médicos e profissionais dispensadores nos serviços farmacêuticos. 2022 78"
+      "D": "a utilização de abreviaturas e termos técnicos nas receitas prescritas, uma vez que se trata de comunicação entre médicos e profissionais dispensadores nos serviços farmacêuticos."
     },
     "correta": "C"
   },
@@ -2049,7 +2049,7 @@ window.BANCO_QUESTOES = [
       "A": "o médico se equivocou em relação ao exame físico do abdome.",
       "B": "a pessoa examinada pode estar infectada pelo HIV.",
       "C": "o laboratorista confundiu plasmódio com Leishmania.",
-      "D": "o tratamento antimonial erradicará o parasita do organismo da pessoa. 2023 3"
+      "D": "o tratamento antimonial erradicará o parasita do organismo da pessoa."
     },
     "correta": "B"
   },
@@ -2075,7 +2075,7 @@ window.BANCO_QUESTOES = [
       "A": "Amamentar até os 12 meses de idade e oferecer bebidas açucaradas e alimentos ultraprocessados já a partir do primeiro ano de idade.",
       "B": "Amamentar até os dois anos de idade ou mais, oferecendo somente o leite materno até os 6 meses de vida e iniciar oferta de alimentos in natura amassados a partir do sexto mês.",
       "C": "Amamentar até os seis meses ou até que a mãe retorne ao trabalho, cozinhar a comida da criança separada da comida da família e oferecer num outro lugar, longe dos outros familiares.",
-      "D": "Amamentar até os dois anos de idade ou mais, oferecendo a partir dos seis meses alimentação salgada ao gosto da mãe ou da cuidadora e incluir apenas doces feitos em casa. 2023 4"
+      "D": "Amamentar até os dois anos de idade ou mais, oferecendo a partir dos seis meses alimentação salgada ao gosto da mãe ou da cuidadora e incluir apenas doces feitos em casa."
     },
     "correta": "B"
   },
@@ -2101,7 +2101,7 @@ window.BANCO_QUESTOES = [
       "A": "Afastar-se da linguagem binária dos profissionais da saúde (senhores e senhoras) é mais inclusivo para pessoas de todos os gêneros.",
       "B": "“Pessoas trans e pessoas normais” são termos que podem ser utilizados na linguagem dos profissionais da saúde sem implicar forma de tratamento estigmatizante.",
       "C": "“Ambos os sexos” ou “sexos opostos” são termos que não implicam antagonismo entre os sexos.",
-      "D": "“Mulher de verdade” e “homem com H maiúsculo” são termos que não afetam a linguagem inclusiva por serem jargões da linguagem popular. 2023 5"
+      "D": "“Mulher de verdade” e “homem com H maiúsculo” são termos que não afetam a linguagem inclusiva por serem jargões da linguagem popular."
     },
     "correta": "A"
   },
@@ -2127,7 +2127,7 @@ window.BANCO_QUESTOES = [
       "A": "Teste de Whiff positivo, pH acima de 4,5, presença de protozoário flagelado à microscopia.",
       "B": "Teste de Whiff positivo, pH acima de 4,5, presença de células-alvo à microscopia.",
       "C": "Teste de Whiff negativo, pH abaixo de 4,0, presença de células-alvo à microscopia.",
-      "D": "Teste de Whiff negativo, pH abaixo de 4,0, presença de protozoário flagelado à microscopia. 2023 6"
+      "D": "Teste de Whiff negativo, pH abaixo de 4,0, presença de protozoário flagelado à microscopia."
     },
     "correta": "A"
   },
@@ -2140,7 +2140,7 @@ window.BANCO_QUESTOES = [
       "A": "Ela deverá repetir o exame citológico em 12 meses e, se negativo, iniciar rastreamento citológico trienal.",
       "B": "Ela deverá repetir dois exames citológicos com intervalo de 12 meses e, se ambos forem negativos, iniciar rastreamento citológico trienal.",
       "C": "Ela deverá repetir dois exames citológicos com intervalo de 6 meses e, se ambos forem negativos, iniciar rastreamento citológico trienal.",
-      "D": "Ela deverá ser referenciada para a colposcopia que, se não apresentar alteração, indicar o rastreamento com citologia anual por 2 anos. 2023 7"
+      "D": "Ela deverá ser referenciada para a colposcopia que, se não apresentar alteração, indicar o rastreamento com citologia anual por 2 anos."
     },
     "correta": "B"
   },
@@ -2153,7 +2153,7 @@ window.BANCO_QUESTOES = [
       "A": "Prestar os cuidados obstétricos básicos à mulher e realizar o preenchimento da declaração de óbito do feto, independente do desejo da família.",
       "B": "Prestar os cuidados obstétricos básicos à mulher e encaminhar mulher e feto morto ao IML para realizar o preenchimento da declaração de óbito do feto.",
       "C": "Prestar os cuidados obstétricos básicos à mulher e realizar o preenchimento da declaração de óbito, caso a família requeira para fins de sepultamento.",
-      "D": "Encaminhar mulher e feto morto ao IML para cuidados obstétricos básicos e realização do preenchimento da declaração de óbito do feto. 2023 8"
+      "D": "Encaminhar mulher e feto morto ao IML para cuidados obstétricos básicos e realização do preenchimento da declaração de óbito do feto."
     },
     "correta": "C"
   },
@@ -2166,7 +2166,7 @@ window.BANCO_QUESTOES = [
       "A": "Avaliar o acometimento do nervo fibular comum; solicitar baciloscopia e, se negativa, descartar hanseníase, investigar outras causas de neuropatia e prescrever vitaminas do complexo B.",
       "B": "Avaliar o acometimento do nervo tibial posterior; solicitar baciloscopia e, se negativa, iniciar rifampicina e dapsona; convocar contatos para exame dermatoneurológico e avaliação da situação vacinal para BCG.",
       "C": "Avaliar o acometimento do nervo tibial posterior; solicitar baciloscopia e, se positiva, iniciar rifampicina, dapsona e isoniazida; convocar contatos para avaliação da situação vacinal para BCG.",
-      "D": "Avaliar o acometimento do nervo fibular comum; solicitar baciloscopia e, se positiva, iniciar terapia farmacológica com rifampicina, dapsona e clofazimina; convocar contatos para exame dermatoneurológico e avaliação da situação vacinal para BCG. 2023 9"
+      "D": "Avaliar o acometimento do nervo fibular comum; solicitar baciloscopia e, se positiva, iniciar terapia farmacológica com rifampicina, dapsona e clofazimina; convocar contatos para exame dermatoneurológico e avaliação da situação vacinal para BCG."
     },
     "correta": "D"
   },
@@ -2192,7 +2192,7 @@ window.BANCO_QUESTOES = [
       "A": "Solicitar exames complementares ao casal, incluindo o rastreio de endometriose, mesmo sem queixa de dor pélvica.",
       "B": "Ampliar a abordagem, investigando sobre o uso de álcool, tabagismo, obesidade e infecções sexualmente transmissíveis.",
       "C": "Encaminhar o casal para avaliação psicológica a fim de abordar a ansiedade com a parentalidade.",
-      "D": "Programar consulta de retorno caso não haja gravidez após 1 ano de tentativa, independente dos hábitos do casal. 2023 10"
+      "D": "Programar consulta de retorno caso não haja gravidez após 1 ano de tentativa, independente dos hábitos do casal."
     },
     "correta": "B"
   },
@@ -2218,7 +2218,7 @@ window.BANCO_QUESTOES = [
       "A": "FSH elevado em qualquer fase do ciclo menstrual confirma o climatério e, neste caso, Regina não tem risco de gravidez, podendo renunciar a métodos anticoncepcionais.",
       "B": "FSH elevado 15 dias após a data da última menstruação confirma o climatério e, neste caso, Regina deve utilizar como método anticoncepcional de eleição a injeção trimestral.",
       "C": "A dosagem de FSH é desnecessária ao diagnóstico do climatério e Regina deve ser tranquilizada quanto a irregularidade menstrual e a manutenção do coito interrompido como método.",
-      "D": "A dosagem de FSH é desnecessária ao diagnóstico do climatério e Regina deve ser orientada a utilizar como método anticoncepcional de eleição o preservativo masculino ou feminino. 2023 11"
+      "D": "A dosagem de FSH é desnecessária ao diagnóstico do climatério e Regina deve ser orientada a utilizar como método anticoncepcional de eleição o preservativo masculino ou feminino."
     },
     "correta": "D"
   },
@@ -2244,7 +2244,7 @@ window.BANCO_QUESTOES = [
       "A": "A mamografia bilateral deve ser realizada anualmente até os 69 anos de idade, assim como o exame clínico das mamas anualmente e autoexame mensalmente.",
       "B": "O exame citopatológico do colo uterino deve ser colhido e repetido no intervalo de 1 a 3 anos, com encerramento do rastreamento se ambos os resultados forem negativos.",
       "C": "A US transvaginal deve ser solicitada para rastrear câncer de ovário e endométrio e a dosagem de CA-125 deve ser associada para aumentar a sensibilidade diagnóstica.",
-      "D": "A US simples de tireoide deve ser solicitada, reservando-se a realização do doppler somente para os casos em que ocorra a detecção de nódulos suspeitos. 2023 12"
+      "D": "A US simples de tireoide deve ser solicitada, reservando-se a realização do doppler somente para os casos em que ocorra a detecção de nódulos suspeitos."
     },
     "correta": "B"
   },
@@ -2270,7 +2270,7 @@ window.BANCO_QUESTOES = [
       "A": "Realizar pinçamento do colo uterino com tentacânula e tracionar gentilmente para retificar o eixo.",
       "B": "Empregar força moderada para possibilitar a passagem do histerômetro pelo orifício interno do colo uterino.",
       "C": "Adotar técnica estéril de inserção dos braços do DIU no insertador, com abertura parcial da embalagem.",
-      "D": "Evitar que o DIU seja posicionado em contato com o fundo uterino, para minimizar o risco de perfuração. 2023 13"
+      "D": "Evitar que o DIU seja posicionado em contato com o fundo uterino, para minimizar o risco de perfuração."
     },
     "correta": "C"
   },
@@ -2296,7 +2296,7 @@ window.BANCO_QUESTOES = [
       "A": "O alopurinol é a única droga a ser usada para o tratamento devido a sua efetividade, comodidade posológica, disponibilidade e ausência de efeitos colaterais graves.",
       "B": "O alvo terapêutico do ácido úrico deve ser mantido em acima de 6 mg/dL, com controles laboratoriais semanais e com titulação progressiva da medicação.",
       "C": "Deve-se associar uma profilaxia anti-inflamatória por um período de 3 a 6 meses, para prevenir recorrências de artrite gotosa induzidas pela queda de uricemia.",
-      "D": "Caso ocorra uma nova crise de artrite gotosa, a terapia hipouricemiante deve ser suspensa imediatamente, com sua reintrodução após 2 a 3 semanas. 2023 14"
+      "D": "Caso ocorra uma nova crise de artrite gotosa, a terapia hipouricemiante deve ser suspensa imediatamente, com sua reintrodução após 2 a 3 semanas."
     },
     "correta": "C"
   },
@@ -2335,7 +2335,7 @@ window.BANCO_QUESTOES = [
       "A": "Os pacientes classificados no grupo A podem ter seu manejo conduzido em domicílio, mas devem realizar um hemograma como forma de antecipar possíveis episódios hemorrágicos.",
       "B": "Pacientes classificados no grupo B devem ficar em observação por até 48 horas, sendo liberados após verificação de plaquetas em hemograma.",
       "C": "Pacientes classificados no grupo C devem receber hidratação oral, caso não estejam apresentando náuseas ou vômitos. Caso contrário, deve ser iniciada a hidratação venosa de imediato.",
-      "D": "Pacientes classificados como grupo D devem ser conduzidos com rápida expansão parenteral, com solução salina isotônica, e devem estar monitorados em leitos de UTI até pronta estabilização. 2023 15"
+      "D": "Pacientes classificados como grupo D devem ser conduzidos com rápida expansão parenteral, com solução salina isotônica, e devem estar monitorados em leitos de UTI até pronta estabilização."
     },
     "correta": "D"
   },
@@ -2348,7 +2348,7 @@ window.BANCO_QUESTOES = [
       "A": "As manifestações sistêmicas em acidentes com escorpião podem ser de ordem neurológica, cardiovascular ou respiratória, porém não digestivas.",
       "B": "Mialgia intensa e oligúria são alguns dos sintomas incomuns em acidentes crotálicos moderados.",
       "C": "Torniquetes ou garrotes são mecanismos que devem ser utilizados quando não for possível identificar a origem do acidente.",
-      "D": "A utilização de diuréticos de alça deve ser pensada quando a oligúria é presente e permanece após acidente. 2023 16"
+      "D": "A utilização de diuréticos de alça deve ser pensada quando a oligúria é presente e permanece após acidente."
     },
     "correta": "D"
   },
@@ -2361,7 +2361,7 @@ window.BANCO_QUESTOES = [
       "A": "A atenção à saúde dos povos indígenas caracteriza-se pela disposição para o trabalho em contextos interculturais, não requerendo a priori diferenciação do conhecimento sobre as culturas desses povos.",
       "B": "O diálogo intercultural na área da saúde requer entendimento e respeito aos aspectos específicos da compreensão de saúde, doença e cura de cada povo e a integração com seus sistemas de cuidado.",
       "C": "O trabalho na saúde indígena em aldeias e territórios tradicionais se dá exclusivamente no ambiente domiciliar, sendo restrito apenas às casas, tendas ou ocas, uma vez que o trabalho na aldeia como um todo é proibido.",
-      "D": "O trabalho na saúde indígena possibilita replicar a atuação comunitária, muito presente no contexto da estratégia de saúde da família nos centros urbanos e entre as populações de grande vulnerabilidade. 2023 17"
+      "D": "O trabalho na saúde indígena possibilita replicar a atuação comunitária, muito presente no contexto da estratégia de saúde da família nos centros urbanos e entre as populações de grande vulnerabilidade."
     },
     "correta": "B"
   },
@@ -2374,7 +2374,7 @@ window.BANCO_QUESTOES = [
       "A": "Iniciar atenolol para controle de frequência cardíaca e solicitar ECG de controle.",
       "B": "Iniciar espironolactona para reduzir mortalidade e solicitar sódio e potássio para controle.",
       "C": "Iniciar propranolol para controle de frequência cardíaca e solicitar ECG de controle.",
-      "D": "Aumentar a dose de furosemida para controle pressórico e solicitar sódio e potássio para controle. 2023 18"
+      "D": "Aumentar a dose de furosemida para controle pressórico e solicitar sódio e potássio para controle."
     },
     "correta": "B"
   },
@@ -2387,7 +2387,7 @@ window.BANCO_QUESTOES = [
       "A": "Por se tratar de uma pessoa hígida, deve-se encaminhá-la a um pronto atendimento para realizar investigação mais detalhada.",
       "B": "Por se tratar de uma pessoa hígida, deve-se tranquilizá-la e encaminhar ao serviço secundário para uma investigação ambulatorial detalhada.",
       "C": "Por se tratar de uma pessoa hígida, devem-se solicitar exames de urgência (laboratoriais e de Raio- X) e mantê-la em observação na USF.",
-      "D": "Por se tratar de uma pessoa hígida, deve-se tranquilizá-la, orientando sobre o ocorrido e sobre a observação de sintomas prodrômicos futuros. 2023 19"
+      "D": "Por se tratar de uma pessoa hígida, deve-se tranquilizá-la, orientando sobre o ocorrido e sobre a observação de sintomas prodrômicos futuros."
     },
     "correta": "D"
   },
@@ -2413,7 +2413,7 @@ window.BANCO_QUESTOES = [
       "A": "Inadequada, pois não veio de uma prescrição médica e sim da enfermagem, sendo a prescrição um ato médico.",
       "B": "Correta, pois a fitoterapia é uma terapêutica homeopática e é mundialmente aceita para tratamentos de insônia.",
       "C": "Correta, pois o uso de práticas integrativas é uma alternativa de uso na APS e pode ser com orientação por todos os profissionais.",
-      "D": "Inadequada, pois a terapêutica com fitoterapia/plantas medicinais não está inserida no Sistema Único de Saúde como terapêutica. 2023 20"
+      "D": "Inadequada, pois a terapêutica com fitoterapia/plantas medicinais não está inserida no Sistema Único de Saúde como terapêutica."
     },
     "correta": "C"
   },
@@ -2439,7 +2439,7 @@ window.BANCO_QUESTOES = [
       "A": "com as pessoas sob cuidado ser o mais claro e objetivo possível, evitando o envolvimento excessivo, mantendo expressão facial que expresse neutralidade, abertura ao diálogo, mas sem excesso de contato visual, mantendo o foco no raciocínio clínico e no que deva ser dito.",
       "B": "procurar organizar as informações coletadas de forma simples, trazendo a pessoa junto ao percorrer o raciocínio clínico, com respeito e empatia; manter uma “comunicação não verbal” serena, mantendo uma escuta ativa todo o tempo, sempre aberto a acolher, ajudando o paciente a elaborar estes sentimentos, com o máximo de delicadeza.",
       "C": "estar atentos sempre a quais informações devam ser passadas, não se atendo tanto a identificar quais informações o paciente deseja que sejam respondidas para não se equivocar em razão das emoções que possam se manifestar no momento e tendo sempre que transmitir toda a informação disponível.",
-      "D": "em momentos de comunicações difíceis, ater-se ao essencial a ser comunicado, pois o apoio psicológico e a acolhida do sofrimento do outro devem ser referenciados a outros membros da equipe, já que não é possível articular ao mesmo tempo as questões pertinentes à saúde física, competência técnica e articulação de sentimentalismo. 2023 21"
+      "D": "em momentos de comunicações difíceis, ater-se ao essencial a ser comunicado, pois o apoio psicológico e a acolhida do sofrimento do outro devem ser referenciados a outros membros da equipe, já que não é possível articular ao mesmo tempo as questões pertinentes à saúde física, competência técnica e articulação de sentimentalismo."
     },
     "correta": "B"
   },
@@ -2452,7 +2452,7 @@ window.BANCO_QUESTOES = [
       "A": "Na demonstração de preocupação com possível falta de condições de trabalho em serviços, que não permitam privacidade às pessoas em seus momentos de escuta; garantir a segurança dos registros (em papel ou em sistemas de informação) e o fluxo seguro de informações dos exames subsidiários realizados; buscando formas de ampliar acesso, especialmente dos mais vulnerabilizados.",
       "B": "No entendimento de que existem limites enquanto profissionais e que o compromisso com o trabalho e com as pessoas cuidadas vai até certo ponto, permitindo que a partir daí se possa negar a assistência e a resposta às demandas que se apresentarem, porque não é função do médico trabalhar a gestão do cuidado.",
       "C": "Em razão das estruturas dos serviços, não é um problema referente aos médicos salvaguardar a privacidade nos atendimentos tanto na Unidade Básica de Saúde, quanto domiciliares, nem com relação à guarda dos prontuários, tanto em papel, quanto em sistema, inclusive porque a presença de muitos membros na equipe pode complicar essa salvaguarda de informações, especialmente a presença dos agentes comunitários, membros da própria comunidade.",
-      "D": "Deve-se ter cuidados éticos, mas muitas vezes preocupar-se demais com a prestação de um cuidado qualificado junto às pessoas ou ocupar-me demais com o trabalho em equipe pode ser uma resposta exagerada desse cuidado e prejudicar o trabalho e a vida profissional. 2023 22"
+      "D": "Deve-se ter cuidados éticos, mas muitas vezes preocupar-se demais com a prestação de um cuidado qualificado junto às pessoas ou ocupar-me demais com o trabalho em equipe pode ser uma resposta exagerada desse cuidado e prejudicar o trabalho e a vida profissional."
     },
     "correta": "A"
   },
@@ -2465,7 +2465,7 @@ window.BANCO_QUESTOES = [
       "A": "o médico de família deve abordar a espiritualidade baseada em sua própria religião, dividindo crenças com o paciente, porque entende o quanto a fé pode influenciar as escolhas das pessoas, inclusive podendo afetar a adesão a cuidados, tendo assim o fortalecimento da relação com o paciente através do uso de sua fé.",
       "B": "são barreiras à incorporação da espiritualidade no trabalho em saúde a falta treinamento profissional; o pouco tempo disponível para a abordagem dos pacientes nos atendimentos; desconforto em abordar o tema por considerá-lo “não científico”; receio de impor valores e crenças às pessoas sob seus cuidados; desconhecimento de pesquisas relacionadas à temática.",
       "C": "não devem interessar que recursos internos se utilizam os pacientes para enfrentar questões difíceis de adoecimento e de perdas e nem se deve ater aos recursos internos que utilizam os profissionais de saúde ao lidar com questões existenciais tão profundas.",
-      "D": "não há de fato qualquer relação entre o Método Clínico Centrado na Pessoa e o olhar sobre a dimensão da espiritualidade na atenção às pessoas, afinal deve-se explorar a saúde, doença e o adoecimento com bastante objetividade sem relação com as dimensões culturais, individuais que atrapalham o raciocínio clínico. 2023 23"
+      "D": "não há de fato qualquer relação entre o Método Clínico Centrado na Pessoa e o olhar sobre a dimensão da espiritualidade na atenção às pessoas, afinal deve-se explorar a saúde, doença e o adoecimento com bastante objetividade sem relação com as dimensões culturais, individuais que atrapalham o raciocínio clínico."
     },
     "correta": "B"
   },
@@ -2478,7 +2478,7 @@ window.BANCO_QUESTOES = [
       "A": "Prescrever haloperidol e prometazina intramuscular.",
       "B": "Realizar a contenção mecânica do paciente e encaminhar para internação.",
       "C": "Prescrever clorpromazina intramuscular e benzodiazepínico via oral.",
-      "D": "Prescrever diazepam intramuscular e observar. 2023 24"
+      "D": "Prescrever diazepam intramuscular e observar."
     },
     "correta": "A"
   },
@@ -2491,7 +2491,7 @@ window.BANCO_QUESTOES = [
       "A": "A equipe deve avaliar a possibilidade de vínculo terapêutico, adesão e suporte familiar, optando-se no plano terapêutico pelo acompanhamento ambulatorial especializado ou hospitalar.",
       "B": "Decidindo-se pelo acompanhamento na APS, o paciente deve ter acesso a uma avaliação psiquiátrica, com definição conjunta de um projeto terapêutico singular e responsabilidades de cada serviço na linha de cuidados.",
       "C": "A decisão pelo seguimento clínico na APS, requer primeiramente que o paciente seja encaminhado e submetido à avaliação psiquiátrica de urgência para definição do projeto terapêutico a ser implementado.",
-      "D": "É imperativa a avaliação e acompanhamento psiquiátrico em serviço de referência para confirmação diagnóstica, ajuste de medicação e acompanhamento intensivo do risco de novos episódios psicóticos. 2023 25"
+      "D": "É imperativa a avaliação e acompanhamento psiquiátrico em serviço de referência para confirmação diagnóstica, ajuste de medicação e acompanhamento intensivo do risco de novos episódios psicóticos."
     },
     "correta": "B"
   },
@@ -2517,7 +2517,7 @@ window.BANCO_QUESTOES = [
       "A": "Anamnese.",
       "B": "Exame físico.",
       "C": "Exames complementares de rotina.",
-      "D": "Exames complementares especiais para cada caso. 2023 26"
+      "D": "Exames complementares especiais para cada caso."
     },
     "correta": "A"
   },
@@ -2538,7 +2538,7 @@ window.BANCO_QUESTOES = [
     "id": "32_q44",
     "prova": "TEMFC 32",
     "numero": 44,
-    "enunciado": "Em linhas gerais, 3% dos pacientes respondem por 15% da utilização da atenção primária à saúde. Uma série de fatores contribuem para esse comportamento, e a contribuição relativa de cada fator varia de uma pessoa para outra. Assinale a alternativa correta com relação aos motivos para a aparente utilização excessiva da atenção primária à saúde por essas pessoas.",
+    "enunciado": "Em linhas gerais, 3% dos pacientes respondem por 15% da utilização da atenção primária à saúde. Uma série de fatores contribuem para esse comportamento, e a contribuição relativa de cada fator varia de uma pessoa para outra.\n\nAssinale a alternativa correta com relação aos motivos para a aparente utilização excessiva da atenção primária à saúde por essas pessoas.",
     "opcoes": {
       "A": "Em geral, essas pessoas acreditam que utilizam o serviço tanto quanto o restante dos pacientes.",
       "B": "Em geral, essas pessoas preferem procurar ir ao médico quando realmente precisam.",
@@ -2556,7 +2556,7 @@ window.BANCO_QUESTOES = [
       "A": "fadiga.",
       "B": "tosse.",
       "C": "artralgia.",
-      "D": "anosmia. 2023 27"
+      "D": "anosmia."
     },
     "correta": "A"
   },
@@ -2582,7 +2582,7 @@ window.BANCO_QUESTOES = [
       "A": "Perda cognitiva do envelhecimento normal; não necessita investigação diagnóstica.",
       "B": "Demência por corpúsculos de Lewy; solicitação de eletroencefalograma.",
       "C": "Comprometimento cognitivo leve; solicitação de dosagem de vitamina B12.",
-      "D": "Depressão no idoso; solicitação de tomografia computadorizada de encéfalo. 2023 28"
+      "D": "Depressão no idoso; solicitação de tomografia computadorizada de encéfalo."
     },
     "correta": "C"
   },
@@ -2608,7 +2608,7 @@ window.BANCO_QUESTOES = [
       "A": "A bacteriúria encontrada nessa amostra é suficiente para indicar a necessidade de investigação de infecção do trato urinário em Joana.",
       "B": "Ganho ponderal inadequado apesar de bom aporte calórico é indicativo de necessidade de investigação de infecção do trato urinário em Joana.",
       "C": "Uma urocultura com 20.000 unidades formadoras de colônia (UFC) de Escherichia coli nessa amostra de urina é indicativo de infecção do trato urinário em Joana.",
-      "D": "O relato de escurecimento e de odor ruim na urina é indicativo de necessidade de investigação de infecção do trato urinário de Joana. 2023 29"
+      "D": "O relato de escurecimento e de odor ruim na urina é indicativo de necessidade de investigação de infecção do trato urinário de Joana."
     },
     "correta": "B"
   },
@@ -2634,7 +2634,7 @@ window.BANCO_QUESTOES = [
       "A": "A Modalidade AD1 é aquela de menor complexidade, que necessita de menor frequência assistencial (no mínimo mensal), que pode ser realizada por equipes de atenção primária à saúde (APS), com menor necessidade de recursos e densidade tecnológica em saúde.",
       "B": "A Modalidade AD2 está indicada para pessoas que requerem maior frequência de cuidado, acompanhamento contínuo, porém com a necessidade de mais recursos de saúde, envolvendo o uso de equipamentos ou agregação de procedimentos de maior complexidade, realizados por Equipe Multiprofissional de Atenção Domiciliar (EMAD), apoiadas por Equipe Multiprofissional de Apoio (EMAP).",
       "C": "A Modalidade AD3 está indicada a pessoas com necessidade de maior frequência de cuidados (semanal), porém sem a necessidade de recursos e densidade tecnológica em saúde, realizados por Equipe Multiprofissional de Atenção Domiciliar (EMAD), apoiadas por Equipe Multiprofissional de Apoio (EMAP).",
-      "D": "A Modalidade AD3 é responsável pela internação domiciliar, realizados por Equipe Multiprofissional de Atenção Domiciliar (EMAD), apoiadas por equipes de atenção primária à saúde (APS), tendo como base operacional uma unidade de pronto atendimento ou uma base avançada do Serviço de Atendimento Móvel de Urgência (SAMU-192). 2023 30"
+      "D": "A Modalidade AD3 é responsável pela internação domiciliar, realizados por Equipe Multiprofissional de Atenção Domiciliar (EMAD), apoiadas por equipes de atenção primária à saúde (APS), tendo como base operacional uma unidade de pronto atendimento ou uma base avançada do Serviço de Atendimento Móvel de Urgência (SAMU-192)."
     },
     "correta": "A"
   },
@@ -2642,12 +2642,12 @@ window.BANCO_QUESTOES = [
     "id": "32_q52",
     "prova": "TEMFC 32",
     "numero": 52,
-    "enunciado": "Analise os casos a seguir. I. Homem, 58 anos, com dificuldade de locomoção e doença pulmonar obstrutiva crônica (DPOC) exacerbada, com tosse e aumento da secreção, sem necessidade de uso de oxigênio suplementar. II. Homem, 48 anos, paraplégico há 03 anos por ferimento por arma de fogo, mora em escadaria, em acompanhamento por hipertensão arterial sistêmica. III. Mulher, 64 anos, com doença pulmonar obstrutiva crônica (DPOC) grave, em uso de oxigênio suplementar, recebeu alta hospitalar há 5 dias. IV. Mulher, 72 anos, alta hospitalar há 03 dias por acidente vascular encefálico isquêmico, com sequela motora em membro inferior direito. Assinale a alternativa que contenha a correlação correta das modalidades mais apropriadas de equipes para prestar os cuidados na Atenção Domiciliar.",
+    "enunciado": "Analise os casos a seguir.\n\nI. Homem, 58 anos, com dificuldade de locomoção e doença pulmonar obstrutiva crônica (DPOC) exacerbada, com tosse e aumento da secreção, sem necessidade de uso de oxigênio suplementar.\n\nII. Homem, 48 anos, paraplégico há 03 anos por ferimento por arma de fogo, mora em escadaria, em acompanhamento por hipertensão arterial sistêmica.\n\nIII. Mulher, 64 anos, com doença pulmonar obstrutiva crônica (DPOC) grave, em uso de oxigênio suplementar, recebeu alta hospitalar há 5 dias.\n\nIV. Mulher, 72 anos, alta hospitalar há 03 dias por acidente vascular encefálico isquêmico, com sequela motora em membro inferior direito.\n\nAssinale a alternativa que contenha a correlação correta das modalidades mais apropriadas de equipes para prestar os cuidados na Atenção Domiciliar.",
     "opcoes": {
       "A": "I – modalidade AD2; II – modalidade AD3; III – modalidade AD1; IV – modalidade AD2.",
       "B": "I – modalidade AD1; II – modalidade AD3; III – modalidade AD3; IV – modalidade AD1.",
       "C": "I – modalidade AD3; II – modalidade AD1; III – modalidade AD2; IV – modalidade AD2.",
-      "D": "I – modalidade AD2; II – modalidade AD1; III – modalidade AD3; IV – modalidade AD2. 2023 31"
+      "D": "I – modalidade AD2; II – modalidade AD1; III – modalidade AD3; IV – modalidade AD2."
     },
     "correta": "D"
   },
@@ -2660,7 +2660,7 @@ window.BANCO_QUESTOES = [
       "A": "Organizar a equipe para disponibilizar inserção de dispositivo intrauterino, ampliando a oferta dos métodos contraceptivos já disponíveis.",
       "B": "Realizar uma palestra nas escolas para informar sobre planejamento familiar e infecções sexualmente transmissíveis.",
       "C": "Estimular a formação de grupo de caminhada com a participação da equipe ativamente.",
-      "D": "Fazer ação de distribuição de preservativo próximo a datas festivas para aumentar a taxa de uso desse método. 2023 32"
+      "D": "Fazer ação de distribuição de preservativo próximo a datas festivas para aumentar a taxa de uso desse método."
     },
     "correta": "A"
   },
@@ -2673,7 +2673,7 @@ window.BANCO_QUESTOES = [
       "A": "Prescrever furosemida para reduzir o inchaço nas pernas e pés e melhorar a respiração e reavaliar em nova visita.",
       "B": "Prescrever digoxina para melhorar a função cardíaca e a capacidade de Maria para se movimentar.",
       "C": "Encaminhar Maria para o pronto-atendimento, vislumbrando uma avaliação em ambiente hospitalar.",
-      "D": "Fazer interconsulta com cardiologista a fim de definir o melhor manejo ambulatorial da paciente. 2023 33"
+      "D": "Fazer interconsulta com cardiologista a fim de definir o melhor manejo ambulatorial da paciente."
     },
     "correta": "C"
   },
@@ -2686,7 +2686,7 @@ window.BANCO_QUESTOES = [
       "A": "Marcelo é irmão de Ramon, mas não mora mais na mesma casa.",
       "B": "Existe um padrão de triangulação entre Márcia, Marta e Raul que causa sofrimento em Raul.",
       "C": "Sônia, Márcia e Ramon estão envolvidos em uma relação triangular, onde não estão bem estabelecidos regras e limites.",
-      "D": "A perda do emprego de Ramon é considerada uma crise previsível do ciclo de vida familiar. 2023 34"
+      "D": "A perda do emprego de Ramon é considerada uma crise previsível do ciclo de vida familiar."
     },
     "correta": "C"
   },
@@ -2707,7 +2707,7 @@ window.BANCO_QUESTOES = [
     "id": "32_q57",
     "prova": "TEMFC 32",
     "numero": 57,
-    "enunciado": "As urgências e emergências psiquiátricas são situações em que uma pessoa põe em risco a sua própria integridade ou a de outros. Muitos destes casos podem ser manejados pelos médicos da Atenção Primária à Saúde (APS). Neste contexto, julgue as proposições a seguir: I. A patologia mais comumente associada ao suicídio é a depressão. II. Frequentemente os pacientes não buscam um serviço de APS antes de cometer suicídio. III. Dentre as emergências mais comuns em APS estão o comportamento suicida e a agitação psicomotora. IV. A presença de um transtorno mental não é um dos fatores de risco mais importantes no comportamento suicida. Assinale a alternativa correta.",
+    "enunciado": "As urgências e emergências psiquiátricas são situações em que uma pessoa põe em risco a sua própria integridade ou a de outros. Muitos destes casos podem ser manejados pelos médicos da Atenção Primária à Saúde (APS). Neste contexto, julgue as proposições a seguir:\n\nI. A patologia mais comumente associada ao suicídio é a depressão.\n\nII. Frequentemente os pacientes não buscam um serviço de APS antes de cometer suicídio.\n\nIII. Dentre as emergências mais comuns em APS estão o comportamento suicida e a agitação psicomotora.\n\nIV. A presença de um transtorno mental não é um dos fatores de risco mais importantes no comportamento suicida.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as proposições I e II são verdadeiras.",
       "B": "Apenas as proposições I e III são verdadeiras.",
@@ -2725,7 +2725,7 @@ window.BANCO_QUESTOES = [
       "A": "A Eletroneuromiografia (ENMG) é uma avaliação complementar valiosa na caracterização das neuropatias periféricas, porém não diferencia miopatias e neuropatias.",
       "B": "No mundo todo, a neuropatia diabética é a principal causa tratável de neuropatia periférica, seguida da hanseníase que está em segundo lugar nesse ranking.",
       "C": "As causas mais frequentes de polineuropatia são o diabetes melito e o etilismo, classificadas como polineuropatias sensitivo-motoras simétricas distais.",
-      "D": "As neuropatias por compressão ou encarceramento, que acometem os nervos mediano, ulnar, radial e fibular requerem a solicitação da Eletroneuromiografia (ENMG) e encaminhamento para tratamento cirúrgico. 2023 36"
+      "D": "As neuropatias por compressão ou encarceramento, que acometem os nervos mediano, ulnar, radial e fibular requerem a solicitação da Eletroneuromiografia (ENMG) e encaminhamento para tratamento cirúrgico."
     },
     "correta": "C"
   },
@@ -2733,7 +2733,7 @@ window.BANCO_QUESTOES = [
     "id": "32_q59",
     "prova": "TEMFC 32",
     "numero": 59,
-    "enunciado": "Enfermeiro, 34 anos, apresenta quadro de ataques paroxísticos de febre e calafrios, mialgia, cefaleia, náuseas. Viajou há 20 dias para a terra Yanomami em Roraima como voluntário em equipe de saúde. Recebeu a vacina contra febre amarela há 2 anos. Assinale a alternativa que contenha o exame complementar mais bem indicado no caso.",
+    "enunciado": "Enfermeiro, 34 anos, apresenta quadro de ataques paroxísticos de febre e calafrios, mialgia, cefaleia, náuseas. Viajou há 20 dias para a terra Yanomami em Roraima como voluntário em equipe de saúde. Recebeu a vacina contra febre amarela há 2 anos.\n\nAssinale a alternativa que contenha o exame complementar mais bem indicado no caso.",
     "opcoes": {
       "A": "Hemocultura.",
       "B": "Hemograma completo.",
@@ -2764,7 +2764,7 @@ window.BANCO_QUESTOES = [
       "A": "Dosagem de reticulócitos e níveis de bilirrubina indireta.",
       "B": "Dosagem de folato sérico e vitamina B12.",
       "C": "Dosagem de ferritina sérica e transferrina.",
-      "D": "Dosagem de ácido fólico e ferro sérico. 2023 37"
+      "D": "Dosagem de ácido fólico e ferro sérico."
     },
     "correta": "C"
   },
@@ -2777,7 +2777,7 @@ window.BANCO_QUESTOES = [
       "A": "Acne grau I, retinoide tópico.",
       "B": "Acne grau II, retinoide tópico + antibiótico tópico.",
       "C": "Acne grau III, retinoide tópico + antibiótico oral.",
-      "D": "Acne grau IV, i sotretinoína oral. 2023 38"
+      "D": "Acne grau IV, i sotretinoína oral."
     },
     "correta": "C"
   },
@@ -2790,7 +2790,7 @@ window.BANCO_QUESTOES = [
       "A": "Imobilização axilar-braquial com órtese descartável.",
       "B": "Imobilização com tala gessada antebraquiopalmar.",
       "C": "Imobilização com tração cutânea.",
-      "D": "Imobilização com tipoia. 2023 39"
+      "D": "Imobilização com tipoia."
     },
     "correta": "A"
   },
@@ -2816,7 +2816,7 @@ window.BANCO_QUESTOES = [
       "A": "Iniciar antibioticoterapia tópica oftálmica e observar.",
       "B": "Iniciar imediatamente com antibiótico intramuscular, para prevenir dano ocular.",
       "C": "Encaminhar para o ambulatório de oftalmologia, dada a gravidade.",
-      "D": "Indicar compressas locais com NaCl a 0,9% e observar. 2023 40"
+      "D": "Indicar compressas locais com NaCl a 0,9% e observar."
     },
     "correta": "B"
   },
@@ -2824,7 +2824,7 @@ window.BANCO_QUESTOES = [
     "id": "32_q66",
     "prova": "TEMFC 32",
     "numero": 66,
-    "enunciado": "Recém-nascido de 15 dias de vida é levado pela mãe à consulta na Unidade Básica de Saúde por febre iniciada há pouco mais de 24 horas. Ao exame, está em bom estado geral, dormindo no colo da mãe e com temperatura axilar de 38.20C no momento. A criança mama exclusivamente ao seio e já recuperou o peso do nascimento. Assinale a alternativa que apresenta a conduta correta a ser adotada neste caso.",
+    "enunciado": "Recém-nascido de 15 dias de vida é levado pela mãe à consulta na Unidade Básica de Saúde por febre iniciada há pouco mais de 24 horas. Ao exame, está em bom estado geral, dormindo no colo da mãe e com temperatura axilar de 38.20C no momento. A criança mama exclusivamente ao seio e já recuperou o peso do nascimento.\n\nAssinale a alternativa que apresenta a conduta correta a ser adotada neste caso.",
     "opcoes": {
       "A": "Devido ao bom estado geral do recém-nascido, orienta-se uso de antitérmicos se necessário e, em caso de persistência de febre por mais 24 horas, procurar atendimento médico para reavaliação do quadro.",
       "B": "Solicitar hemograma e exame de urina com cultura com urgência e retorno para reavaliação na Unidade de Saúde após resultados de exames evitando-se assim, o uso desnecessário de antibióticos empiricamente.",
@@ -2842,7 +2842,7 @@ window.BANCO_QUESTOES = [
       "A": "Aos 3 meses de vida, a criança apresenta melhora do tônus cervical sendo capaz de sustentar a cabeça adequadamente quando colocada em posição sentada.",
       "B": "Aos 6 meses de vida, a grande conquista observada é a pinça fina ou digital, que vai possibilitar, por exemplo, agarrar pequenos pedaços de comida e levá-los à boca.",
       "C": "Aos 9 meses de vida, o principal destaque a ser observado é o aparecimento do sorriso social e o início da vocalização.",
-      "D": "Aos 15 meses de vida, a criança já brinca e é capaz de construir torre de seis cubos. 2023 41"
+      "D": "Aos 15 meses de vida, a criança já brinca e é capaz de construir torre de seis cubos."
     },
     "correta": "A"
   },
@@ -2868,7 +2868,7 @@ window.BANCO_QUESTOES = [
       "A": "Recomenda-se conduta expectante e tranquilização dos pais informando-os da não necessidade de investigação ou tratamento farmacológico no momento.",
       "B": "Devido a frequência aumentada dos episódios de vômitos, pode ser tentado tratamento empírico com supressores da acidez gástrica, porém sem necessidade de exames.",
       "C": "O refluxo gastroesofágico fisiológico é a única situação em que se deve recomendar que a criança durma na posição prona para diminuir o risco de morte súbita do lactente, sem necessidade de tratamento ou investigação.",
-      "D": "Recomenda-se a realização de endoscopia e biópsia esofágica para avaliar se já existe algum grau de esofagite devido a frequência aumentada dos vômitos. 2023 42"
+      "D": "Recomenda-se a realização de endoscopia e biópsia esofágica para avaliar se já existe algum grau de esofagite devido a frequência aumentada dos vômitos."
     },
     "correta": "A"
   },
@@ -2907,7 +2907,7 @@ window.BANCO_QUESTOES = [
       "A": "A perda auditiva é considerada neurossensorial se a onda sonora for impedida, em algum grau, de atingir as estruturas da orelha interna.",
       "B": "A surdez é considerada condutiva quando a patologia envolver estruturas da orelha interna e do nervo auditivo do paciente.",
       "C": "Na perda auditiva neurossensorial sem causa identificada, recomenda-se a realização de avaliação laboratorial para identificar anormalidades metabólicas que possam estar associadas à perda auditiva.",
-      "D": "Em casos de surdez condutiva progressiva unilateral ou assimétrica, a ressonância magnética de encéfalo e nervos auditivos deve ser utilizada para exclusão de tumores, como o neuroma do acústico. 2023 43"
+      "D": "Em casos de surdez condutiva progressiva unilateral ou assimétrica, a ressonância magnética de encéfalo e nervos auditivos deve ser utilizada para exclusão de tumores, como o neuroma do acústico."
     },
     "correta": "C"
   },
@@ -2915,7 +2915,7 @@ window.BANCO_QUESTOES = [
     "id": "32_q73",
     "prova": "TEMFC 32",
     "numero": 73,
-    "enunciado": "Paciente de 50 anos, sexo masculino, professor procura atendimento com seu médico de família e comunidade com queixa de perda auditiva unilateral (esquerda), zumbido unilateral, desequilíbrio e hiperestesia facial. Nega comorbidades e história familiar de surdez. Nega presença de otorreia e dor auricular. Otoscopia sem alterações bilateralmente. Teste de Weber: lateralização para o lado direito. Assinale a alternativa que contenha hipótese diagnóstica a ser investigada no caso acima.",
+    "enunciado": "Paciente de 50 anos, sexo masculino, professor procura atendimento com seu médico de família e comunidade com queixa de perda auditiva unilateral (esquerda), zumbido unilateral, desequilíbrio e hiperestesia facial. Nega comorbidades e história familiar de surdez. Nega presença de otorreia e dor auricular. Otoscopia sem alterações bilateralmente. Teste de Weber: lateralização para o lado direito.\n\nAssinale a alternativa que contenha hipótese diagnóstica a ser investigada no caso acima.",
     "opcoes": {
       "A": "Presbiacusia.",
       "B": "Neurinoma do acústico.",
@@ -2933,7 +2933,7 @@ window.BANCO_QUESTOES = [
       "A": "90%.",
       "B": "70%.",
       "C": "50%.",
-      "D": "30%. 2023 44"
+      "D": "30%."
     },
     "correta": "B"
   },
@@ -2959,7 +2959,7 @@ window.BANCO_QUESTOES = [
       "A": "deve-se pensar em tricotilomania e iniciar, imediatamente, o uso de ansiolíticos e acompanhamento com psicologia.",
       "B": "trata-se de um caso de alopécia androgenética, devendo-se iniciar o tratamento com minoxidil 5%, nas regiões afetadas, por um período prolongado.",
       "C": "observa-se um caso de alopécia areata, com indicação do uso de corticoide tópico ou intradérmico nas áreas afetadas.",
-      "D": "faz-se necessária uma ampla investigação laboratorial, com dosagens de hormônios, vitaminas e minerais e, a partir dos resultados, propor o tratamento mais adequado. 2023 45"
+      "D": "faz-se necessária uma ampla investigação laboratorial, com dosagens de hormônios, vitaminas e minerais e, a partir dos resultados, propor o tratamento mais adequado."
     },
     "correta": "C"
   },
@@ -2972,7 +2972,7 @@ window.BANCO_QUESTOES = [
       "A": "faringoamigdalite viral é o principal diagnóstico, baseado no Escore de Centor. O tratamento sintomático deve ser individualizado de acordo ao caso clínico.",
       "B": "faringite alérgica é o principal diagnóstico, baseado no Escore de Centor. O tratamento com dexclorfeniramina e dipirona deve ser administrado à criança.",
       "C": "faringite viral por vírus Epstein Barr é o principal diagnóstico, baseado no Escore de Centor. O tratamento com antivirais e anti-inflamatórios devem ser instituídos de imediato à criança.",
-      "D": "faringoamigdalite Estreptocócica é o principal diagnóstico, baseado no Escore de Centor. O tratamento inicial deve ser realizado com penicilina benzatina 600.000 UI, em dose única. 2023 46"
+      "D": "faringoamigdalite Estreptocócica é o principal diagnóstico, baseado no Escore de Centor. O tratamento inicial deve ser realizado com penicilina benzatina 600.000 UI, em dose única."
     },
     "correta": "D"
   },
@@ -2985,7 +2985,7 @@ window.BANCO_QUESTOES = [
       "A": "realizar diagnóstico de Leishmaniose cutânea, propondo uma nova terapia com fármacos de segunda escolha, como a Anfotericina B, quando o tratamento inicial for realizado e repetido por mais 30 dias, sem que haja a cicatrização completa da ferida.",
       "B": "realizar o diagnóstico clínico de Leishmaniose cutânea sem grandes dificuldades, iniciando o uso de antimonial pentavalente por 20 dias. Aguardar e observar até 20 semanas para haver uma cicatrização completa da ferida, após o término do tratamento.",
       "C": "solicitar o exame parasitológico de Leishmânia como padrão-ouro para o diagnóstico de Leishmaniose cutânea, iniciando o uso de antimonial pentavalente por 20 dias e, de forma concomitante, administrar um antifúngico para uma provável infecção bacteriana secundária.",
-      "D": "excluir o diagnóstico de Leishmaniose cutânea, pois o paciente é proveniente da Bahia que não é considerada uma região endêmica para a doença no Brasil e, imediatamente, iniciar um tratamento com antibiótico de forma empírica para tratamento da lesão. 2023 47"
+      "D": "excluir o diagnóstico de Leishmaniose cutânea, pois o paciente é proveniente da Bahia que não é considerada uma região endêmica para a doença no Brasil e, imediatamente, iniciar um tratamento com antibiótico de forma empírica para tratamento da lesão."
     },
     "correta": "A"
   },
@@ -2998,7 +2998,7 @@ window.BANCO_QUESTOES = [
       "A": "lombalgia aguda, devendo realizar a administração de analgésicos imediatamente e solicitar uma nova radiografia.",
       "B": "lombalgia subaguda, devendo solicitar uma consulta com ortopedista e prescrever um anti- inflamatório por 5 dias.",
       "C": "lombalgia intermediária, devendo prescrever um anti-inflamatório por 5 dias e solicitar uma ressonância magnética de coluna lombar.",
-      "D": "lombalgia crônica, devendo solicitar fisioterapia e outras formas de reabilitação e analgésicos para controle da dor. 2023 48"
+      "D": "lombalgia crônica, devendo solicitar fisioterapia e outras formas de reabilitação e analgésicos para controle da dor."
     },
     "correta": "D"
   },
@@ -3013,7 +3013,7 @@ window.BANCO_QUESTOES = [
       "C": "Investigação laboratorial com dosagens séricas de TSH, cálcio e sódio.",
       "D": "Suspender bloqueador de canal de cálcio."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q2",
@@ -3026,7 +3026,7 @@ window.BANCO_QUESTOES = [
       "C": "Insuficiência pancreática.",
       "D": "Diarreia paradoxal."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q3",
@@ -3039,7 +3039,7 @@ window.BANCO_QUESTOES = [
       "C": "Propiciar oportunidade de expressão e validação de emoções a partir de uma postura empática e livre de julgamentos é essencial nesta abordagem.",
       "D": "Caso a paciente não deseje informações detalhadas sobre a doença, deve-se realizar o tratamento e assegurar que este assunto não seja abordado futuramente."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q4",
@@ -3052,7 +3052,7 @@ window.BANCO_QUESTOES = [
       "C": "Orientar que a paciente evite consumo de proteínas em excesso, para prevenir sintomas de dumping.",
       "D": "Solicitar densitometria óssea anual para avaliação do risco de fraturas e perda óssea."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q5",
@@ -3065,7 +3065,7 @@ window.BANCO_QUESTOES = [
       "C": "Solicitar ultrassonografia do abdômen total.",
       "D": "Uso de cinta para prevenir risco de encarceramento."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q6",
@@ -3078,7 +3078,7 @@ window.BANCO_QUESTOES = [
       "C": "A reunião proposta pelo MedFC poderia ser agendada sem a presença de todos os componentes do NASF, devendo ser breve e focada nas necessidades identificadas pela equipe de saúde ou pelo próprio NASF.",
       "D": "A composição desta equipe que acaba de chegar na unidade básica de saúde do MedFC Carlos não pode caracterizar uma equipe NASF."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q7",
@@ -3091,7 +3091,7 @@ window.BANCO_QUESTOES = [
       "C": "Estimular discussões e enfrentar as resistências: é importante que a Médica de Família e Comunidade estimule a discussão sobre o mau comportamento de Dionísio na farmácia da unidade ao ficar nervoso, com o objetivo de conscientizá-lo sobre como este comportamento será prejudicial à cessação do tabagismo.",
       "D": "Estimular a autoeficácia: parabenizar Dionísio por ter vindo procurar ajuda, e informá-lo que ele está em fase ativa de mudança de estilo de vida, e que conseguirá parar de fumar sozinho."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q8",
@@ -3104,7 +3104,7 @@ window.BANCO_QUESTOES = [
       "C": "A intensidade da dor, classificada como a pior dor na escala numérica da dor, é sinal de alarme para gravidade da lombalgia.",
       "D": "O uso crônico de corticoides é sinal de alarme para gravidade em lombalgias."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q9",
@@ -3117,7 +3117,7 @@ window.BANCO_QUESTOES = [
       "C": "A drenagem do abscesso pode ser realizada na unidade básica de saúde, não sendo necessário preocupar-se com a antissepsia da região que está infectada, e instituido-se a antibioticoterapia antiestafilocócica imediatamente.",
       "D": "A drenagem cirúrgica é o tratamento definitivo de abscessos não complicados em pacientes imunocompetentes."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q10",
@@ -3130,20 +3130,20 @@ window.BANCO_QUESTOES = [
       "C": "A presença de larvas no conduto auditivo externo e no ouvido médio contraindicam o procedimento na atenção primária, devendo ser encaminhado o caso de forma urgente ao especialista otorrinolaringologista.",
       "D": "A presença de corpo estranho no ouvido externo é contraindicação absoluta para lavagem otológica, visto que a pressão de água pode ocasionar ruptura da membrana timpânica."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q11",
     "prova": "TEMFC 33",
     "numero": 11,
-    "enunciado": "Cássia, 28 anos, está grávida pela segunda vez. Na consulta de pré-natal, ela comenta que usa cocaína de duas a três vezes por semana. Já na primeira gestação utilizava cocaína com frequência semanal, sem fazer uso concomitante de álcool ou cigarro. Sua primeira filha está com 6 anos e “é saudável” aos olhos da família. Assinale a alternativa que descreve a abordagem adequada e os riscos envolvidos no consumo de cocaína na gravidez.",
+    "enunciado": "Cássia, 28 anos, está grávida pela segunda vez. Na consulta de pré-natal, ela comenta que usa cocaína de duas a três vezes por semana. Já na primeira gestação utilizava cocaína com frequência semanal, sem fazer uso concomitante de álcool ou cigarro. Sua primeira filha está com 6 anos e “é saudável” aos olhos da família.\n\nAssinale a alternativa que descreve a abordagem adequada e os riscos envolvidos no consumo de cocaína na gravidez.",
     "opcoes": {
       "A": "“Você precisa interromper o uso imediatamente, caso contrário deveremos acionar o conselho tutelar. Seu bebê pode nascer com diversas malformações, inclusive cerebrais”.",
       "B": "“É muito bom que você não faça uso de cigarro e álcool, mas a cocaína também traz grandes riscos para sua gestação como parto prematuro. Você já tentou interromper o uso?”.",
       "C": "“Não é porque sua filha mais velha aparentemente não sofreu com o seu uso da cocaína que este novo bebê está isento de riscos, pois há forte evidência nos estudos que ele pode ter síndrome de abstinência ao nascer.”",
       "D": "“Usar cocaína faz muito mal a você e ao seu bebê. Vou te encaminhar ao pré-natal de alto risco e ao CAPS AD. Você não é paciente para acompanhamento na atenção primária.”"
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q12",
@@ -3156,7 +3156,7 @@ window.BANCO_QUESTOES = [
       "C": "Os corrimentos contraindicam a inserção do dispositivo e devem ser tratados conforme etiologia. Pode-se adotar a prática de antibioticoterapia profilática a fim de prevenir doença inflamatória pélvica.",
       "D": "A anestesia com bloqueio paracervical com lidocaína é facultativa e o uso de analgésicos antes do procedimento não se mostrou útil na prevenção ou redução da dor associada ao procedimento."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q13",
@@ -3169,33 +3169,33 @@ window.BANCO_QUESTOES = [
       "C": "Prescrever androgênico oral para tratamento da dor e solicitar ressonância magnética de pelve.",
       "D": "Não prescrever AOC, buscar manejo com anti- inflamatórios não-esteroidais e solicitar exames hormonais (FSH, LH, Prolactina e TSH)."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q14",
     "prova": "TEMFC 33",
     "numero": 14,
-    "enunciado": "Ana Maria voltou a residir no território da unidade básica de saúde após passar os primeiros dois meses após o parto a termo de Enzo na casa da Dona Júlia (avó da criança). Neste período teve dificuldades com a amamentação e hoje a criança de dois meses e meio é totalmente alimentada por mamadeira. Assinale a alternativa que descreve a alimentação adequada para a criança.",
+    "enunciado": "Ana Maria voltou a residir no território da unidade básica de saúde após passar os primeiros dois meses após o parto a termo de Enzo na casa da Dona Júlia (avó da criança). Neste período teve dificuldades com a amamentação e hoje a criança de dois meses e meio é totalmente alimentada por mamadeira.\n\nAssinale a alternativa que descreve a alimentação adequada para a criança.",
     "opcoes": {
       "A": "Diante de dificuldades financeiras graves, pode ser oferecido leite de vaca fluido diluído em água (3:1) acrescido de óleo vegetal e farinha.",
       "B": "A fórmula láctea é uma opção acessível e contém leite de vaca, componentes não-lácteos e aditivos que tornam esse um alimento adequado.",
       "C": "A água não precisa ser ofertada, pois se o número e volume de mamadas estiver adequado a hidratação estará garantida.",
       "D": "A fórmula infantil é a melhor alternativa, pois se trata de leite de vaca modificado e deve ser diluído seguindo estritamente as recomendações do fabricante."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q15",
     "prova": "TEMFC 33",
     "numero": 15,
-    "enunciado": "Joice tem 55 anos e é uma mulher trans homossexual que iniciou terapia de hormonização (estrógenos e bloqueadores de testosterona) há 15 anos por conta própria. Hoje em dia está satisfeita com as mudanças corporais alcançadas e procurou consulta na unidade básica de saúde para realizar avaliação de rotina. Assinale a alternativa que apresenta os exames de rastreio e conduta correta.",
+    "enunciado": "Joice tem 55 anos e é uma mulher trans homossexual que iniciou terapia de hormonização (estrógenos e bloqueadores de testosterona) há 15 anos por conta própria. Hoje em dia está satisfeita com as mudanças corporais alcançadas e procurou consulta na unidade básica de saúde para realizar avaliação de rotina.\n\nAssinale a alternativa que apresenta os exames de rastreio e conduta correta.",
     "opcoes": {
       "A": "O rastreio de transtornos mentais como depressão, ansiedade, autismo e transtornos de personalidade deve ser realizado oportunamente.",
       "B": "O rastreio de diabetes com solicitação de hemoglobina glicada, se positivo, contraindica a continuidade da hormonização.",
       "C": "O rastreio de câncer de mama está indicado devido a paciente ter idade maior que 50 anos e fazer uso de estrogênios por pelo menos cinco anos.",
       "D": "O rastreio de infecções sexualmente transmissíveis deve ser realizado conforme protocolo para homens que fazem sexo com homens."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q16",
@@ -3208,7 +3208,7 @@ window.BANCO_QUESTOES = [
       "C": "Informações confiáveis e atualizadas sobre os determinantes e as condições de saúde da comunidade, com conhecimento do perfil de agravos à saúde prevalentes na comunidade, sendo um indicador imprescindível para a previsão de serviços e recursos a serem realizados no município, porém com pouco impacto nas atividades de caráter preventivo, diagnóstico, terapêutico e de reabilitação pela ESF.",
       "D": "Informações confiáveis, mas nem sempre atualizadas sobre os determinantes e as condições de saúde da comunidade, com conhecimento do perfil de agravos à saúde prevalentes na comunidade, sendo um indicador imprescindível para a previsão de serviços e recursos a serem realizados com impacto no futuro de suas atividades de caráter mais especificamente terapêutico e de reabilitação pela ESF."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q17",
@@ -3221,7 +3221,7 @@ window.BANCO_QUESTOES = [
       "C": "Dialogar com Antônio sobre a necessidade de priorizar o tratamento medicamentoso de forma ininterrupta.",
       "D": "Potencializar essas novas estratégias de cuidado com Antônio, já que está com efeitos positivos sobre seu tratamento, reforçando a necessidade do uso dos medicamentos."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q18",
@@ -3234,7 +3234,7 @@ window.BANCO_QUESTOES = [
       "C": "Organizar, com ajuda dos demais profissionais de saúde da USF, reuniões com moradores para a formação de um Conselho Local de Saúde.",
       "D": "Inscrever moradores da Comunidade do Reino Encantado e Profissionais de Saúde da UBS na Conferência Municipal de Saúde com objetivo de discutir os problemas de saúde pública do território."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q19",
@@ -3247,7 +3247,7 @@ window.BANCO_QUESTOES = [
       "C": "Respeitar as atribuições e competências exclusivas de cada categoria profissional dos componentes da equipe, mas mantendo a hierarquia profissional no ambiente de trabalho; programar discussões de casos, reuniões periódicas, de supervisão e planejamento; realizar as discussões de questões pessoais no grupo para evitar intrigas externas; saber ouvir; reavaliar constantemente o que foi decidido; cuidar da manutenção da ética profissional.",
       "D": "Respeitar as atribuições e competências exclusivas de cada categoria profissional dos componentes da equipe, mas mantendo a hierarquia profissional no ambiente de trabalho; programar discussões de casos, reuniões periódicas, de supervisão e planejamento; não realizar as discussões de questões pessoais no grupo; saber ouvir; reavaliar constantemente o que foi decidido; cuidar da manutenção da ética profissional; cuidar para que aconteça o que foi planejado."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q20",
@@ -3260,7 +3260,7 @@ window.BANCO_QUESTOES = [
       "C": "Realizar somente descontaminação ocular, deve ocorrer com o uso de água ou soro fisiológico e da pele por 15 a 20 minutos, seguido de neutralização do agente químico com os objetivos de diminuir os efeitos corrosivos sobre a córnea.",
       "D": "Não realizar nenhum procedimento na UBS e encaminhar o paciente imediatamente a um hospital ou pronto atendimento para que ele seja melhor assistido. A notificação deve ser realizada somente no serviço de referência."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q21",
@@ -3273,7 +3273,7 @@ window.BANCO_QUESTOES = [
       "C": "não se mede a qualidade da evidência por estudos individuais.",
       "D": "evidências de nível muito alto são chamadas de definitivas."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q22",
@@ -3286,7 +3286,7 @@ window.BANCO_QUESTOES = [
       "C": "desconsiderar variações da demanda.",
       "D": "separar períodos para programas como hiperdia e preventivo."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q23",
@@ -3299,7 +3299,7 @@ window.BANCO_QUESTOES = [
       "C": "Coorte.",
       "D": "Ecológico."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q24",
@@ -3312,7 +3312,7 @@ window.BANCO_QUESTOES = [
       "C": "Confirmar suspeita de tuberculose pulmonar em adolescentes.",
       "D": "Controle bacteriológico mensal durante o tratamento."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q25",
@@ -3325,7 +3325,7 @@ window.BANCO_QUESTOES = [
       "C": "chegar a um diagnóstico antes de explorar o conteúdo do sofrimento.",
       "D": "pesquisar proativamente ideação suicida em casos moderados e graves."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q26",
@@ -3338,7 +3338,7 @@ window.BANCO_QUESTOES = [
       "C": "Creatinina, ureia e hemograma completo.",
       "D": "Creatinina, ureia e urina rotina."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q27",
@@ -3351,7 +3351,7 @@ window.BANCO_QUESTOES = [
       "C": "Losartana.",
       "D": "Dapaglifozina."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q28",
@@ -3364,7 +3364,7 @@ window.BANCO_QUESTOES = [
       "C": "Orientar o uso de Ginkgo biloba pela noite para reduzir o zumbido na hora de dormir.",
       "D": "Orientar higiene do sono para a paciente, buscando organizar seu sono e facilitar seu início."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q29",
@@ -3377,7 +3377,7 @@ window.BANCO_QUESTOES = [
       "C": "Encaminhar para especialistas focais rapidamente utilizando a rede de atenção à saúde.",
       "D": "Acompanhamento longitudinal com espera permitida avaliando a evolução do quadro."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q30",
@@ -3390,7 +3390,7 @@ window.BANCO_QUESTOES = [
       "C": "A Lei Mais Médicos, em 2011, não gerou mudanças no crescimento da especialidade no Brasil, mas sim seu conhecimento pelo público.",
       "D": "A Residência em “Medicina de Família e Comunidade” teve início na década de 80, após a 8ª Conferência Nacional de Saúde."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q31",
@@ -3403,7 +3403,7 @@ window.BANCO_QUESTOES = [
       "C": "A modificação do padrão de atividade sexual, com histórico recente de aumento de parcerias, representa comportamento de risco para HIV, podendo este ser o único exame indicado em um primeiro momento.",
       "D": "A idade do paciente confere um risco elevado para doenças neoplásicas, estando indicada a solicitação de marcadores tumorais de próstata, cólon, fígado, pâncreas e testículo."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q32",
@@ -3416,7 +3416,7 @@ window.BANCO_QUESTOES = [
       "C": "o próximo passo da investigação deve ser a solicitação da dosagem de ferritina e ferro sérico, bem como a contagem de reticulócitos.",
       "D": "o valor da hemoglobina indica a ocorrência de anemia grave, sendo necessário encaminhar ao hematologista para prosseguir a investigação."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q33",
@@ -3429,7 +3429,7 @@ window.BANCO_QUESTOES = [
       "C": "o diagnóstico de diabetes gestacional pode ser estabelecido, considerando que há um valor alterado nos resultados apresentados.",
       "D": "a ocorrência de glicemia maior ou igual a 200 mg/dL na primeira hora define o diagnóstico de diabetes mellitus tipo 2."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q34",
@@ -3442,20 +3442,20 @@ window.BANCO_QUESTOES = [
       "C": "homens com queixa de corrimento uretral confirmado ao exame físico, em situações de indisponibilidade de microscópio, devem ser tratados inicialmente com Ceftriaxona, Azitromicina e Metronidazol.",
       "D": "em casos de corrimento vaginal persistente em mulheres que já foram tratadas com medicamentos de amplo espectro, deve-se colher colpocitologia oncótica para avaliação da flora vaginal."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q35",
     "prova": "TEMFC 33",
     "numero": 35,
-    "enunciado": "Após um turno de atendimento de consultas de pré-natal, um enfermeiro busca a médica de sua equipe de saúde da família para discutir alguns casos, pois apresenta dúvidas relacionadas à investigação para toxoplasmose. • Gestante 1: veio para primeira consulta pré-natal, com 8 semanas. Foi acompanhada na unidade em sua gestação anterior e possui resultado registrado no prontuário de IgG positivo e IgM negativo, realizados há 3 anos. • Gestante 2: atualmente com 12 semanas, tem resultado de IgG e IgM positivos, realizados há 3 semanas, e teste de avidez de IgG com alta avidez, realizado há 1 semana. • Gestante 3: atualmente com 20 semanas, tem resultado de IgG negativo e IgM positivo, realizados há 2 semanas, sem resultado de teste de avidez de IgG. • Gestante 4: atualmente com 24 semanas, tem resultado de IgG e IgM positivos, realizados há 2 semanas, sem resultado de teste de avidez de IgG. Diante dos casos descritos a seguir, assinale a alternativa que descreva uma conduta adequada.",
+    "enunciado": "Após um turno de atendimento de consultas de pré-natal, um enfermeiro busca a médica de sua equipe de saúde da família para discutir alguns casos, pois apresenta dúvidas relacionadas à investigação para toxoplasmose. Gestante 1: veio para primeira consulta pré-natal, com 8 semanas. Foi acompanhada na unidade em sua gestação anterior e possui resultado registrado no prontuário de IgG positivo e IgM negativo, realizados há 3 anos. Gestante 2: atualmente com 12 semanas, tem resultado de IgG e IgM positivos, realizados há 3 semanas, e teste de avidez de IgG com alta avidez, realizado há 1 semana. Gestante 3: atualmente com 20 semanas, tem resultado de IgG negativo e IgM positivo, realizados há 2 semanas, sem resultado de teste de avidez de IgG. Gestante 4: atualmente com 24 semanas, tem resultado de IgG e IgM positivos, realizados há 2 semanas, sem resultado de teste de avidez de IgG. Diante dos casos descritos a seguir, assinale a alternativa que descreva uma conduta adequada.",
     "opcoes": {
       "A": "Solicitar IgG e IgM para a gestante 1 no pré-natal atual.",
       "B": "Descartar necessidade de tratamento para a gestante 2.",
       "C": "Repetir IgG em três semanas para definir conduta da gestante 3.",
       "D": "Solicitar teste de avidez de IgG para a gestante 4."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q36",
@@ -3468,7 +3468,7 @@ window.BANCO_QUESTOES = [
       "C": "Solicitar outros testes para infecções sexualmente transmissíveis já que se trata de uma reinfecção.",
       "D": "Considerar realizar novo tratamento se o paciente apresentar nova lesão típica denominada cancro duro."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q37",
@@ -3481,7 +3481,7 @@ window.BANCO_QUESTOES = [
       "C": "Prescrever medicação para enxaqueca e orientar sobre caráter transitório.",
       "D": "Realizar tratamento oftalmológico ambulatorial."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q38",
@@ -3494,7 +3494,7 @@ window.BANCO_QUESTOES = [
       "C": "A presença de instabilidade hemodinâmica deve ser resolvida inicialmente com a realização da endoscopia.",
       "D": "A presença de doença hepática justifica administração de terlipressina em bolus e transferência para hospital."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q39",
@@ -3507,7 +3507,7 @@ window.BANCO_QUESTOES = [
       "C": "Iniciar terapia de reposição de nicotina já que está na fase de pré-contemplação.",
       "D": "Investir na entrevista motivacional aproveitando a ambivalência do paciente."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q40",
@@ -3520,7 +3520,7 @@ window.BANCO_QUESTOES = [
       "C": "O teste do pezinho deve ser realizado preferencialmente nas primeiras 24 horas de vida da criança.",
       "D": "A triagem metabólica deve incluir investigação de fenilcetonúria, hipertireoidismo e hemoglobinopatias."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q41",
@@ -3533,7 +3533,7 @@ window.BANCO_QUESTOES = [
       "C": "I e III, apenas.",
       "D": "II e IV, apenas."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q42",
@@ -3546,7 +3546,7 @@ window.BANCO_QUESTOES = [
       "C": "I e III, apenas.",
       "D": "II e IV, apenas."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q43",
@@ -3559,7 +3559,7 @@ window.BANCO_QUESTOES = [
       "C": "manter o tratamento poliquimioterápico e prescrever talidomida em dose de 100 a 400 mg/dia por tratar-se de reação hansênica do tipo II.",
       "D": "suspender o tratamento imediatamente e monitorar o paciente por tratar-se de grave reação adversa a dapsona que pode evoluir para dermatite generalizada (Síndrome de Stevens-Johnson)."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q44",
@@ -3572,7 +3572,7 @@ window.BANCO_QUESTOES = [
       "C": "Escrever em receita separada a posologia e uso de medicamentos de receitas controladas de retenção para que o paciente ou seu cuidador tenham acesso à forma correta de uso da medicação.",
       "D": "Prescrever o nome-fantasia da medicação de referência comercial de forma a respeitar as regras de patentes e para garantir que o produto dispensado pela farmácia seja exato, aumentando a eficácia do tratamento prescrito."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q45",
@@ -3585,7 +3585,7 @@ window.BANCO_QUESTOES = [
       "C": "I, III e IV, apenas.",
       "D": "II, IV e V, apenas."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q46",
@@ -3598,7 +3598,7 @@ window.BANCO_QUESTOES = [
       "C": "a criptorquidia isolada é a anomalia congênita mais comum ao nascimento no sexo masculino e é mais prevalente nos prematuros. Por isso, o exame físico da região escrotal é fundamental durante a puericultura.",
       "D": "mesmo que o testículo seja palpado no canal inguinal, a tomografia é um exame complementar indispensável para o diagnóstico e proposta terapêutica para a criptorquidia."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q47",
@@ -3611,7 +3611,7 @@ window.BANCO_QUESTOES = [
       "C": "Dor que responde a analgésicos simples.",
       "D": "Manifestações sistêmicas associadas ao quadro de dor."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q48",
@@ -3624,20 +3624,20 @@ window.BANCO_QUESTOES = [
       "C": "Enxaqueca – triptano nas crises e tricíclico como profilaxia.",
       "D": "Glaucoma agudo – Acetazolamida, 500 mg a cada 6 horas + Pilocarpina colírio + Betabloqueador colírio."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q49",
     "prova": "TEMFC 33",
     "numero": 49,
-    "enunciado": "Eliza, Médica de Família e Comunidade, atendeu Henrique, de 38 anos, com uma queimadura na face anterior e posterior da coxa direita e joelho direito. As lesões tinham coloração avermelhada com flictenas. Na admissão, Henrique tinha uma dor de moderada intensidade. Eliza realizou lavagem com água corrente da coxa e joelho acometidos. Realizou analgesia de imediato. Entrou em contato com o serviço de Urgência e Emergência para referenciá-lo a um serviço especializado após calcular a superfície corporal acometida com queimadura de segundo grau. Enquanto aguardava o transporte, a enfermeira Marisa checou o status vacinal de Henrique quanto à profilaxia antitetânica. Assinale a afirmativa correta sobre este atendimento.",
+    "enunciado": "Eliza, Médica de Família e Comunidade, atendeu Henrique, de 38 anos, com uma queimadura na face anterior e posterior da coxa direita e joelho direito. As lesões tinham coloração avermelhada com flictenas. Na admissão, Henrique tinha uma dor de moderada intensidade. Eliza realizou lavagem com água corrente da coxa e joelho acometidos. Realizou analgesia de imediato. Entrou em contato com o serviço de Urgência e Emergência para referenciá-lo a um serviço especializado após calcular a superfície corporal acometida com queimadura de segundo grau. Enquanto aguardava o transporte, a enfermeira Marisa checou o status vacinal de Henrique quanto à profilaxia antitetânica.\n\nAssinale a afirmativa correta sobre este atendimento.",
     "opcoes": {
       "A": "Vacina antitetânica não tem indicação de ser avaliada diante de queimaduras de primeiro e segundo grau.",
       "B": "Eliza deveria ter realizado resgate volêmico na admissão de Henrique, no volume de 10 ml/kg/superfície de área queimada com solução salina a 0,9%, durante a primeira hora de atendimento.",
       "C": "Henrique não teve queimaduras de terceiro grau neste acidente, portanto, Eliza poderia ter conduzido o caso exclusivamente na Atenção Primária à Saúde.",
       "D": "De acordo com a “Regra dos 9”, Henrique teve mais de 15% de sua superfície corporal queimada – incluindo uma grande articulação – tendo, portanto, critérios para encaminhamento a um serviço especializado. Eliza agiu corretamente frente ao caso."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q50",
@@ -3650,7 +3650,7 @@ window.BANCO_QUESTOES = [
       "C": "incentivar estratégias de enfrentamento positivo, mas não é recomendado que se utilize do seu autoconhecimento nesse processo.",
       "D": "o sentimento de vergonha demonstrado pela paciente é um indicativo para o MedFC de que Lourdes deverá manter-se afastada deste meio social, conduta a ser reforçada durante as consultas."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q51",
@@ -3663,7 +3663,7 @@ window.BANCO_QUESTOES = [
       "C": "Solicitar punção aspirativa por agulha fina (PAAF) da lesão.",
       "D": "Solicitar exames de imagem para avaliação diagnóstica, seguido de avaliação histopatológica e encaminhar para serviço especializado."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q52",
@@ -3676,7 +3676,7 @@ window.BANCO_QUESTOES = [
       "C": "Trata-se de uma emergência e Juarez deverá encaminhar a trabalhadora para um centro de referência em saúde do trabalhador (CEREST) mais próximo, para aplicação de protocolo de profilaxia pós-exposição de Risco à Infecção pelo vírus da imunodeficiência humana (HIV).",
       "D": "Juarez deve conhecer a norma reguladora (NR) 32 que estabelece diretrizes básicas para implementação de medidas de proteção à segurança e à saúde dos trabalhadores dos serviços de saúde que atuam diretamente na assistência à saúde, excluindo atividades de limpeza, lavanderia, reforma e manutenção."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q53",
@@ -3689,7 +3689,7 @@ window.BANCO_QUESTOES = [
       "C": "Crianças até os quatro anos não costumam ter consciência da morte, não havendo indicação de uma avaliação médica.",
       "D": "A paciente está vivendo uma situação de luto complicado, a terapia cognitivo comportamental (TCC) associada a um inibidor seletivo de recaptação da serotonina pode ser útil."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q54",
@@ -3702,7 +3702,7 @@ window.BANCO_QUESTOES = [
       "C": "O VDRL 1:4 indica cicatriz sorológica, a gestante deverá repetir exame no terceiro trimestre.",
       "D": "Após o tratamento, o médico deverá repetir as sorologias no momento do parto e a cada seis meses."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q55",
@@ -3715,7 +3715,7 @@ window.BANCO_QUESTOES = [
       "C": "Nos transtornos de ansiedade, comorbidade com transtornos do humor (depressão e transtorno bipolar) e uso problemático de álcool devem ser investigados sistematicamente.",
       "D": "No transtorno de ansiedade social (TAS) a terapia cognitiva comportamental (TCC) ou uso contínuo de betabloqueadores mostram resultados parecidos."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q56",
@@ -3728,7 +3728,7 @@ window.BANCO_QUESTOES = [
       "C": "Solicitar endoscopia digestiva alta para confirmação diagnóstica e prescrever baclofeno 10 mg três vezes ao dia em uso contínuo por seis meses após o exame.",
       "D": "Prescrever ranitidina 150 mg duas vezes ao dia em uso contínuo por duas semanas e encaminhar ao cirurgião do aparelho digestivo para realização de cirurgia antirrefluxo."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q57",
@@ -3741,7 +3741,7 @@ window.BANCO_QUESTOES = [
       "C": "Pericardite com tamponamento cardíaco.",
       "D": "Taquicardia supraventricular paroxística."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q58",
@@ -3754,7 +3754,7 @@ window.BANCO_QUESTOES = [
       "C": "Melanoma - deve ser encaminhado com urgência para dermatologista.",
       "D": "Mancha “café-com-leite” - não há necessidade de tratamento pelo caráter benigno."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q59",
@@ -3767,7 +3767,7 @@ window.BANCO_QUESTOES = [
       "C": "Joaquina demanda tratamento de manutenção com corticoides inalatórios contínuos, por serem medicamentos modificadores da história natural da doença.",
       "D": "Para correto diagnóstico de Joaquina é obrigatória a realização da dosagem sérica de imunoglobulina E total e do teste tuberculínico (derivado proteico purificado - PPD)."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q60",
@@ -3780,7 +3780,7 @@ window.BANCO_QUESTOES = [
       "C": "o PSE preconiza a realização de palestras pontuais nas escolas, fortalecendo o papel do médico de família e comunidade enquanto detentor do conhecimento.",
       "D": "a eleição de temas prioritários dentro das ações do PSE é de atribuição única da equipe de saúde, assim como a organização das atividades a serem realizadas."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q62",
@@ -3793,7 +3793,7 @@ window.BANCO_QUESTOES = [
       "C": "100 ml/kg de soro glicosado 5% via endovenosa, em duas horas.",
       "D": "30 a 60 ml/kg de soro fisiológico 0,9% por via oral, em 40 minutos."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q63",
@@ -3806,7 +3806,7 @@ window.BANCO_QUESTOES = [
       "C": "transtorno de aprendizagem.",
       "D": "autismo."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q64",
@@ -3819,7 +3819,7 @@ window.BANCO_QUESTOES = [
       "C": "dispositivo intrauterino de cobre.",
       "D": "anel vaginal."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q65",
@@ -3832,7 +3832,7 @@ window.BANCO_QUESTOES = [
       "C": "recomenda-se a pesquisa de lesões de órgãos-alvo apenas para as gestantes com mais de 10 anos de doença.",
       "D": "os medicamentos inibidores da enzima conversora da angiotensina devem ser evitados apenas no período de organogênese."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q66",
@@ -3845,7 +3845,7 @@ window.BANCO_QUESTOES = [
       "C": "a maneira mais correta para o preenchimento do quesito cor da pele é a identificação feita pelo profissional médico, que é a pessoa mais habilitada para decidir sobre esta informação, com base nas informações do prontuário.",
       "D": "reconhecidamente, as pessoas pretas e pardas compõem a maioria das pessoas que acessam o SUS e, desta forma, os serviços de saúde não têm muitas dificuldades para conhecer e se adequar às necessidades de saúde das pessoas negras."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q67",
@@ -3858,7 +3858,7 @@ window.BANCO_QUESTOES = [
       "C": "representa um importante locus para o enfrentamento ao racismo, sendo necessário garantir a aplicação do princípio da igualdade a fim de assegurar que as pessoas pretas e pardas tenham acesso à saúde e às práticas populares de saúde de modo diferenciado das pessoas brancas e indígenas, incluindo aqueles preservados pelas religiões de matrizes africanas.",
       "D": "é um lugar privilegiado para o enfrentamento ao racismo e as iniquidades raciais, pois permite que se desconstrua a ideia da existência do racismo, tratando todas as pessoas de forma igual, com equidade, através reconhecimento de práticas de saúde, incluindo aqueles preservados pelas religiões de matrizes africanas."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q68",
@@ -3871,7 +3871,7 @@ window.BANCO_QUESTOES = [
       "C": "Realizar atividades preventivas e de educação, acolhimento, aplicação do questionário CAGE, exames físico e laboratoriais; programar acompanhamento integral e longitudinal na APS.",
       "D": "Realizar atividades preventivas e de educação, acolhimento, dar o diagnóstico de alcoolismo, aplicação do encaminhar ao CAPS-AD (álcool e drogas), programar acompanhamento integral e longitudinal na APS."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q69",
@@ -3884,7 +3884,7 @@ window.BANCO_QUESTOES = [
       "C": "a capacidade de interação entre profissionais de saúde dos sistemas em que atuam naquela unidade de saúde e de manter comunicação com pessoas da equipe de saúde, as quais vem de uma realidade diferente das suas, além de se adaptar aos com aspectos assistenciais, linguísticos, sociais e culturais, com respeito à diversidade.",
       "D": "a habilidade que os profissionais de saúde que atuam nos sistemas de saúde tem de provisionar os cuidados às pessoas de acordo com a diversidade de valores, crenças e comportamentos, além de se adaptar para o atendimento a aspectos culturais, linguísticos e sociais das populações que buscam os cuidados com à saúde."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q70",
@@ -3897,7 +3897,7 @@ window.BANCO_QUESTOES = [
       "C": "evitar organizar campanhas e atividades coletivas em datas comemorativas, uma vez que são datas oportunas para dar maior visibilidade ao debate sobre as necessidades específicas que tocam a diversidade sexual e de gênero.",
       "D": "sempre que possível, organizar ações intersetoriais, envolvendo associações de bairro, escolas, instituições religiosas e movimentos sociais, abrangendo a comunidade de uma maneira geral com a temática."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q71",
@@ -3910,7 +3910,7 @@ window.BANCO_QUESTOES = [
       "C": "Atenção especial, integrada e apropriada ao longo do tempo, com ênfase na cura e na recuperação da saúde, tendo as famílias e comunidades como base para o planejamento e a efetivação de suas ações.",
       "D": "Atenção especializada, integrada e apropriada ao longo do tempo, com ênfase na prevenção e na promoção da saúde e assegurando o contato com o sistema de saúde através do conceito de “vaga zero”."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q72",
@@ -3923,33 +3923,33 @@ window.BANCO_QUESTOES = [
       "C": "Entre os problemas mais frequentes, encontram-se alguns de grande complexidade, exigindo intervenções sobre indivíduos, famílias e grupos sociais, bem como englobando elementos cognitivo-tecnológicos de diferentes disciplinas.",
       "D": "As condições crônicas, responsáveis por aproximadamente 25% do perfil de adoecimento da população, exigem abordagem especializada, baseada em evidências e dependente de sistemas de informação para otimizar o uso dos recursos locais disponíveis."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q73",
     "prova": "TEMFC 33",
     "numero": 73,
-    "enunciado": "Analise as proposições que tratam das metas de controle do diabetes mellitus (DM): I. Devem ser consideradas metas de glicemia capilar, em jejum, medidas entre 69-99 mg/dL, e, glicemia dois horas após início das refeições < 140 mg/dL. II. É recomendada a meta de HbA1c < 6,5% para indivíduos com qualquer tipo de diabetes, para prevenção de complicações micro e macrovasculares, desde que não incorra em hipoglicemias graves e frequentes. III. Em idosos com DM, com objetivo de evitar eventos de hiperglicemia, uma meta de HbA1c < 7,5% deve ser considerada quando não houver estado funcional comprometido. IV. Em idosos com DM, com objetivo de evitar hipoglicemia, uma meta de HbA1c < 8,0% deve ser considerada quando houver funcionalidade comprometida, fragilidade, presença de comorbidades que limitem a expectativa de vida e/ou cognição. Assinale a alternativa correta.",
+    "enunciado": "Analise as proposições que tratam das metas de controle do diabetes mellitus (DM):\n\nI. Devem ser consideradas metas de glicemia capilar, em jejum, medidas entre 69-99 mg/dL, e, glicemia dois horas após início das refeições < 140 mg/dL.\n\nII. É recomendada a meta de HbA1c < 6,5% para indivíduos com qualquer tipo de diabetes, para prevenção de complicações micro e macrovasculares, desde que não incorra em hipoglicemias graves e frequentes.\n\nIII. Em idosos com DM, com objetivo de evitar eventos de hiperglicemia, uma meta de HbA1c < 7,5% deve ser considerada quando não houver estado funcional comprometido.\n\nIV. Em idosos com DM, com objetivo de evitar hipoglicemia, uma meta de HbA1c < 8,0% deve ser considerada quando houver funcionalidade comprometida, fragilidade, presença de comorbidades que limitem a expectativa de vida e/ou cognição.\n\nAssinale a alternativa correta.",
     "opcoes": {
       "A": "Apenas as proposições II e IV estão corretas.",
       "B": "Apenas as proposições I e II estão corretas.",
       "C": "Apenas as proposições I e III estão corretas.",
       "D": "Apenas as proposições III e IV estão corretas."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "33_q74",
     "prova": "TEMFC 33",
     "numero": 74,
-    "enunciado": "Considerando a importância das medidas de controle da Hipertensão Arterial Sistêmica (HAS) na atenção primária à saúde, analise as proposições a seguir: I. A abordagem adequada dos fatores de risco para o desenvolvimento da HAS deve ser o grande foco da atenção básica no SUS, sendo primordial o olhar sobre as condições comportamentais e socioambientais das pessoas, famílias e comunidades. II. Medidas eficazes no controle individual da HAS são: controle do peso, dieta saudável, redução do consumo de sódio, atividade física, limitado consumo de álcool, controle do estresse emocional, controle do tabagismo e uso da espiritualidade. III. No contexto da atenção primária, é importante que o médico de família e comunidade realize diagnóstico, estratificação de risco, conduta terapêutica não farmacológica e farmacológica da HAS, com seguimento de pelo menos duas vezes por ano dos casos confirmados. IV. No seguimento de um paciente com HAS, a pesquisa de comorbidades (diabetes mellitus, dislipidemias e doenças renais e da tireoide, entre outras) é uma condição necessária para uma melhor estratificação do risco cardiovascular e definição do tratamento. Assinale a alternativa que possui a combinação correta.",
+    "enunciado": "Considerando a importância das medidas de controle da Hipertensão Arterial Sistêmica (HAS) na atenção primária à saúde, analise as proposições a seguir:\n\nI. A abordagem adequada dos fatores de risco para o desenvolvimento da HAS deve ser o grande foco da atenção básica no SUS, sendo primordial o olhar sobre as condições comportamentais e socioambientais das pessoas, famílias e comunidades.\n\nII. Medidas eficazes no controle individual da HAS são: controle do peso, dieta saudável, redução do consumo de sódio, atividade física, limitado consumo de álcool, controle do estresse emocional, controle do tabagismo e uso da espiritualidade.\n\nIII. No contexto da atenção primária, é importante que o médico de família e comunidade realize diagnóstico, estratificação de risco, conduta terapêutica não farmacológica e farmacológica da HAS, com seguimento de pelo menos duas vezes por ano dos casos confirmados.\n\nIV. No seguimento de um paciente com HAS, a pesquisa de comorbidades (diabetes mellitus, dislipidemias e doenças renais e da tireoide, entre outras) é uma condição necessária para uma melhor estratificação do risco cardiovascular e definição do tratamento.\n\nAssinale a alternativa que possui a combinação correta.",
     "opcoes": {
       "A": "I – Verdadeira; II – Verdadeira; III – Verdadeira; IV – Verdadeira.",
       "B": "I – Verdadeira; II – Falsa; III – Verdadeira; IV – Falsa.",
       "C": "I – Falsa; II – Verdadeira; III – Falsa; IV – Verdadeira.",
       "D": "I – Falsa; II – Verdadeira; III – Falsa; IV – Falsa."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q75",
@@ -3962,7 +3962,7 @@ window.BANCO_QUESTOES = [
       "C": "sentimentos, ideias, funcionalidade e expectativas do paciente em relação à experiência da doença.",
       "D": "surpresa, ilusão, felicidade e esperança; reações possíveis e esperadas no processo de adoecimento."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q76",
@@ -3975,7 +3975,7 @@ window.BANCO_QUESTOES = [
       "C": "O médico de família e comunidade cumprimenta o paciente cordialmente, pactua os objetivos do encontro clínico e permite que o paciente desenvolva sua história de vida, considerando o contexto e as percepções do paciente como subsídio para o seu raciocínio diagnóstico.",
       "D": "O médico de família e comunidade cumprimenta o paciente cordialmente, pactua os objetivos do encontro clínico e passa a conduzir a consulta com objetividade pautada nas melhores evidências científicas, considerando o contexto e as percepções do paciente como subsídio para o seu raciocínio diagnóstico."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q77",
@@ -3988,20 +3988,20 @@ window.BANCO_QUESTOES = [
       "C": "paciente com frequência de sintomas respiratórios (broncoespasmo e/ou sibilância) quase diários ou com despertar noturno maior, ou igual a uma vez na semana sem alteração da função pulmonar: tratar preferencialmente com dose baixa de corticoide inalatório + formoterol por demanda.",
       "D": "paciente com frequência de sintomas respiratórios (broncoespasmo e/ou sibilância) quase diários ou com despertar noturno maior, ou igual a uma vez na semana ou com baixa função pulmonar: tratar preferencialmente com dose baixa de corticoide inalatório + beta-2 agonista de longa duração + beta-2 agonista de curta duração por demanda."
     },
-    "correta": null
+    "correta": "B"
   },
   {
     "id": "33_q78",
     "prova": "TEMFC 33",
     "numero": 78,
-    "enunciado": "A atenção primária à saúde como porta de entrada do sistema e coordenadora dos cuidados deve proporcionar o cuidado paliativo das pessoas em seu domicílio de modo longitudinal, integral, corresponsável e respeitando a autonomia e a singularidade do indivíduo e sua família, incluindo o processo de luto caso haja a morte do paciente. Analise as proposições que tratam dos propósitos dos cuidados paliativos na atenção domiciliar. I - O cuidado paliativo na atenção primária à saúde deve envolver todos os integrantes da equipe e ser planejado respeitando a singularidade e as necessidades de cada indivíduo, para uma melhor sistematização de plano de cuidados e elaboração do plano terapêutico singular. II - A equipe de atenção domiciliar deve promover, sempre que possível, a autonomia e o conforto das pessoas durante a sua vida e no momento da morte. III - O conhecimento em cuidados paliativos e nos princípios da atenção primária à saúde capacita o profissional de saúde para o acolhimento, compreensão e intervenção das necessidades do paciente, respeitando seus desejos, e para a elaboração das diretivas antecipadas de vontade. IV - Iniciar os cuidados paliativos precocemente contribui para que a abordagem a cada pessoa seja pensada a partir de suas reais necessidades em saúde e de acordo com as suas peculiaridades culturais e sociais. Assinale a alternativa que possui a combinação correta.",
+    "enunciado": "A atenção primária à saúde como porta de entrada do sistema e coordenadora dos cuidados deve proporcionar o cuidado paliativo das pessoas em seu domicílio de modo longitudinal, integral, corresponsável e respeitando a autonomia e a singularidade do indivíduo e sua família, incluindo o processo de luto caso haja a morte do paciente. Analise as proposições que tratam dos propósitos dos cuidados paliativos na atenção domiciliar. I - O cuidado paliativo na atenção primária à saúde deve envolver todos os integrantes da equipe e ser planejado respeitando a singularidade e as necessidades de cada indivíduo, para uma melhor sistematização de plano de cuidados e elaboração do plano terapêutico singular. II - A equipe de atenção domiciliar deve promover, sempre que possível, a autonomia e o conforto das pessoas durante a sua vida e no momento da morte. III - O conhecimento em cuidados paliativos e nos princípios da atenção primária à saúde capacita o profissional de saúde para o acolhimento, compreensão e intervenção das necessidades do paciente, respeitando seus desejos, e para a elaboração das diretivas antecipadas de vontade. IV - Iniciar os cuidados paliativos precocemente contribui para que a abordagem a cada pessoa seja pensada a partir de suas reais necessidades em saúde e de acordo com as suas peculiaridades culturais e sociais.\n\nAssinale a alternativa que possui a combinação correta.",
     "opcoes": {
       "A": "I – Verdadeira; II – Falsa; III – Verdadeira; IV – Falsa.",
       "B": "I – Falsa; II – Verdadeira; III – Falsa; IV – Verdadeira.",
       "C": "I – Verdadeira; II – Verdadeira; III – Verdadeira; IV – Verdadeira.",
       "D": "I – Falsa; II – Verdadeira; III – Falsa; IV – Falsa."
     },
-    "correta": null
+    "correta": "C"
   },
   {
     "id": "33_q79",
@@ -4014,7 +4014,7 @@ window.BANCO_QUESTOES = [
       "C": "terceira escolha: venlafaxina (dose de 150 mg por dia) ou mirtazapina (dose 30 mg por dia).",
       "D": "quarta escolha: maprotilina (dose de 75 mg por dia) ou clomipramina (dose 75 - 150 mg por dia)."
     },
-    "correta": null
+    "correta": "A"
   },
   {
     "id": "33_q80",
@@ -4027,7 +4027,7 @@ window.BANCO_QUESTOES = [
       "C": "Articulações de membros superiores são afetadas com mais frequência do que as de membros inferiores.",
       "D": "História recente de doença geralmente está associada a situações, tais como ingestão excessiva de alimentos ricos em purinas (por exemplo: carne vermelha, cerveja) e desidratação."
     },
-    "correta": null
+    "correta": "D"
   },
   {
     "id": "35_q1",
@@ -4038,7 +4038,7 @@ window.BANCO_QUESTOES = [
       "A": "Verificar a qualidade e a consistência de arquivos dos sistemas de informação em saúde compilados por cada secretaria municipal, de acordo com prazos e fluxos estabelecidos para cada sistema..",
       "B": "Divulgar periodicamente os relatórios de indicadores da Atenção Básica, com intuito de assegurar o direito fundamental de acesso à informação..",
       "C": "Estabelecer diretrizes nacionais e disponibilizar instrumentos técnicos e pedagógicos que facilitem o processo de gestão, formação e educação permanente dos gestores e profissionais da Atenção Básica..",
-      "D": "Programar as ações da Atenção Básica a partir de sua base territorial de acordo com as necessidades de saúde identificadas em sua população, utilizando instrumento de programação nacional vigente.. 2"
+      "D": "Programar as ações da Atenção Básica a partir de sua base territorial de acordo com as necessidades de saúde identificadas em sua população, utilizando instrumento de programação nacional vigente.."
     },
     "correta": "D"
   },
@@ -4064,7 +4064,7 @@ window.BANCO_QUESTOES = [
       "A": "Capacidade analítica (para fundamentar suas argumentações) e discernimento (para distinguir situações críticas)..",
       "B": "Conhecimento (para detalhar os problemas da população local) e escuta (para percepção de entrevistas e conversas informais)..",
       "C": "Atenção (para busca de pistas sobre problemas potenciais) e bom senso (para reexaminar a interpretação dos dados caso se mostrem muito diferentes do seu conhecimento profissional ou experiência técnica)..",
-      "D": "Disposição (para negociar prioridades junto à população) e articulação política (para encontrar-se com as necessidades da população local).. 3"
+      "D": "Disposição (para negociar prioridades junto à população) e articulação política (para encontrar-se com as necessidades da população local).."
     },
     "correta": "C"
   },
@@ -4090,7 +4090,7 @@ window.BANCO_QUESTOES = [
       "A": "A gástroclise consiste em um método de administrar a dieta e/ou medicamento a pessoas com impossibilidade de deglutir, sendo realizada de forma gravitacional..",
       "B": "A gavagem é uma técnica de alimentação enteral contínua através de bomba de infusão..",
       "C": "A alergia alimentar é o evento clínico mais comum e pode levar a interrupção da terapia nutricional..",
-      "D": "Em domicílio, a nutrição pode ser administrada via nasogástrica, orogástrica ou nasoentérica, por gavagem ou gastróclise.. 4"
+      "D": "Em domicílio, a nutrição pode ser administrada via nasogástrica, orogástrica ou nasoentérica, por gavagem ou gastróclise.."
     },
     "correta": "D"
   },
@@ -4103,7 +4103,7 @@ window.BANCO_QUESTOES = [
       "A": "Escutar os sentimentos, ideias e funções de seu Pedrão, realizar exame físico, explicar para ele e a família sobre a patologia, iniciar com medicações inalatórias; solicitar espirometria e outros exames laboratoriais e programar visitas com equipe multiprofissional..",
       "B": "Encaminhar o paciente Pedrão para um grupo de cessação do tabagismo, para o pneumologista, solicitar espirometria para confirmação do diagnóstico e classificação, solicitar ecocardiograma e prescrever medicações inalatórias e antibioticoterapia oral..",
       "C": "Iniciar o processo de reabilitação pulmonar de forma gradual e personalizada, além de prescrever o uso de bupropiona para auxiliar na interrupção do tabagismo, incluindo a administração de oxigênio suplementar em situações onde a saturação de O2 esteja abaixo de 90%..",
-      "D": "Encaminhar o paciente Pedrão para uma Unidade de Pronto Atendimento, a fim de realizar uma radiografia de tórax e o exame de espirometria, com o objetivo de confirmar o diagnóstico clínico e promover ações de prevenção terciária adequadas.. 5"
+      "D": "Encaminhar o paciente Pedrão para uma Unidade de Pronto Atendimento, a fim de realizar uma radiografia de tórax e o exame de espirometria, com o objetivo de confirmar o diagnóstico clínico e promover ações de prevenção terciária adequadas.."
     },
     "correta": "A"
   },
@@ -4116,7 +4116,7 @@ window.BANCO_QUESTOES = [
       "A": "A coordenação do cuidado pela equipe de APS, a abordagem multiprofissional e a construção de um projeto terapêutico singular foram fundamentais para a atenção integral e efetiva..",
       "B": "O diagnóstico foi realizado de forma precipitada, comprometendo a construção de um projeto terapêutico singular, cuidadosamente planejado e centrado nas necessidades específicas do paciente e de sua família..",
       "C": "A abordagem comunitária deveria ter recebido maior prioridade, sendo realizada por meio de uma escuta qualificada e atenta, envolvendo os vizinhos e promovendo a integração de suas percepções e vivências..",
-      "D": "A abordagem a pacientes com transtornos de saúde mental incapacitantes que vivem com idosos frágeis requer internação hospitalar para reduzir o risco de agressões e lesões aos idosos.. 6"
+      "D": "A abordagem a pacientes com transtornos de saúde mental incapacitantes que vivem com idosos frágeis requer internação hospitalar para reduzir o risco de agressões e lesões aos idosos.."
     },
     "correta": "A"
   },
@@ -4142,7 +4142,7 @@ window.BANCO_QUESTOES = [
       "A": "Funcionalidade por meio da PPS (Escala de performance paliativa), dispneia em repouso, ingestão oral, delirium e edema..",
       "B": "Funcionalidade por meio das atividades básicas de vida, dispneia em repouso, ingesta calórica, demência e edema.",
       "C": "Dispneia em repouso, delirium, ingestão oral, nível de consciência e frequência respiratória..",
-      "D": "Pressão arterial diastólica, frequência cardíaca, frequência respiratória, delirium e edema.. 7"
+      "D": "Pressão arterial diastólica, frequência cardíaca, frequência respiratória, delirium e edema.."
     },
     "correta": "A"
   },
@@ -4168,7 +4168,7 @@ window.BANCO_QUESTOES = [
       "A": "A voz da mãe acalma o choro, pois a audição já está em desenvolvimento..",
       "B": "Júlia procurar olhar para locais menos iluminados e lateralizados..",
       "C": "A posição fetal de extensão dos membros superiores e flexão dos membros inferiores deve ser observada..",
-      "D": "A presença do reflexo de Moro requer observação cuidadosa e reavaliação em até sete dias.. 8"
+      "D": "A presença do reflexo de Moro requer observação cuidadosa e reavaliação em até sete dias.."
     },
     "correta": "A"
   },
@@ -4181,7 +4181,7 @@ window.BANCO_QUESTOES = [
       "A": "Anemia devido à deficiência de ferro - Doença inflamatória intestinal..",
       "B": "Anemia devido à deficiência de folato - Diabetes melitus..",
       "C": "Anemia devido à deficiência de vitamina B12 - Uso crônico de metformina.",
-      "D": "Anemia devido à deficiência de ferro - Dieta vegana.. 9"
+      "D": "Anemia devido à deficiência de ferro - Dieta vegana.."
     },
     "correta": "C"
   },
@@ -4207,7 +4207,7 @@ window.BANCO_QUESTOES = [
       "A": "Realizar a prevenção do uso e abuso de outras substâncias, como prevenção primária..",
       "B": "Realizar intervenção breve e aconselhamento..",
       "C": "Realizar entrevista motivacional..",
-      "D": "Prescrever cloridrato de metilfenidato.. 10"
+      "D": "Prescrever cloridrato de metilfenidato.."
     },
     "correta": "C"
   },
@@ -4233,7 +4233,7 @@ window.BANCO_QUESTOES = [
       "A": "Oferecer um espaço dedicado exclusivamente para discutir diagnósticos médicos complexos e desafiadores..",
       "B": "Promover a reflexão sobre os aspectos emocionais envolvidos nas interações com os pacientes..",
       "C": "Ajudar os médicos a evitar erros médicos graves, promovendo práticas mais seguras e melhorando a qualidade do atendimento..",
-      "D": "Ensinar técnicas de comunicação para persuadir os pacientes a seguirem rigorosamente as orientações médicas.. 11"
+      "D": "Ensinar técnicas de comunicação para persuadir os pacientes a seguirem rigorosamente as orientações médicas.."
     },
     "correta": "B"
   },
@@ -4259,7 +4259,7 @@ window.BANCO_QUESTOES = [
       "A": "Prosseguir com o tratamento atualmente em uso e ajustar a dose de hidroclorotiazida, aumentando-a conforme necessário..",
       "B": "Manter a losartana, adicionar um bloqueador dos canais de cálcio e recomendar mudanças no estilo de vida..",
       "C": "Trocar a losartana pelo uso de enalapril e adicionar ao tratamento um inibidor de SGLT-2, com o objetivo de aprimorar o manejo das condições cardiovasculares..",
-      "D": "Interromper o uso de hidroclorotiazida e iniciar espironolactona para melhor controle da pressão arterial.. 12"
+      "D": "Interromper o uso de hidroclorotiazida e iniciar espironolactona para melhor controle da pressão arterial.."
     },
     "correta": "B"
   },
@@ -4272,7 +4272,7 @@ window.BANCO_QUESTOES = [
       "A": "Hepatite alcoólica: solicitar testes de função hepática e recomendar abstinência alcoólica imediata..",
       "B": "Colelitíase com obstrução biliar: proceder com o encaminhamento do paciente para avaliação cirúrgica agendada..",
       "C": "Neoplasia de pâncreas: solicitar ultrassonografia abdominal e tomografia de abdome, além de encaminhar para avaliação cirúrgica..",
-      "D": "Hepatite viral: solicitar sorologias para hepatites A, B e C e orientar sobre a higiene alimentar.. 13"
+      "D": "Hepatite viral: solicitar sorologias para hepatites A, B e C e orientar sobre a higiene alimentar.."
     },
     "correta": "C"
   },
@@ -4298,7 +4298,7 @@ window.BANCO_QUESTOES = [
       "A": "Substituir o leite materno por fórmula anti-refluxo, que é mais espessa e reduz a regurgitação..",
       "B": "Aconselhar a mãe a manter João em posição ereta após as mamadas e orientar a benignidade do caso..",
       "C": "Introduzir medicamentos para refluxo gastroesofágico, como inibidores da bomba de prótons, para controlar os sintomas..",
-      "D": "Encaminhar João para avaliação com gastroenterologista para investigação de doença do refluxo gastroesofágico (DRGE) severa.. 14"
+      "D": "Encaminhar João para avaliação com gastroenterologista para investigação de doença do refluxo gastroesofágico (DRGE) severa.."
     },
     "correta": "B"
   },
@@ -4311,7 +4311,7 @@ window.BANCO_QUESTOES = [
       "A": "Tratar a dor com medicamentos analgésicos comuns e pedir para a paciente retornar se os sintomas persistirem..",
       "B": "Encaminhar a paciente para um centro de referência especializado em doença falciforme, promovendo um acompanhamento contínuo e multidisciplinar..",
       "C": "Prescrever ácido fólico e penicilina e orientá-la a retornar em seis meses para uma nova avaliação dos sintomas..",
-      "D": "Aconselhar a paciente a buscar atendimento especializado fora da UBS, pois o acompanhamento da doença falciforme é feito em centros privados.. 15"
+      "D": "Aconselhar a paciente a buscar atendimento especializado fora da UBS, pois o acompanhamento da doença falciforme é feito em centros privados.."
     },
     "correta": "B"
   },
@@ -4324,7 +4324,7 @@ window.BANCO_QUESTOES = [
       "A": "É necessário insistir no questionamento a respeito da realização de um aborto provocado, pois este dado é fundamental para a definição da conduta a ser instituída..",
       "B": "Considerando a ausência de vitalidade fetal, deve-se instituir antibioticoterapia oral de amplo espectro e orientar o retorno para reavaliação em 48 horas..",
       "C": "Após a realização do tratamento adequado, é muito importante garantir, sem demora, o retorno da mulher para a abordagem sobre seu planejamento reprodutivo..",
-      "D": "Tendo em vista a elevada suspeição de que se trata de um abortamento provocado, o que configura crime, o médico da UBS deve notificar o caso às autoridades policiais.. 16"
+      "D": "Tendo em vista a elevada suspeição de que se trata de um abortamento provocado, o que configura crime, o médico da UBS deve notificar o caso às autoridades policiais.."
     },
     "correta": "C"
   },
@@ -4332,7 +4332,7 @@ window.BANCO_QUESTOES = [
     "id": "35_q24",
     "prova": "TEMFC 35",
     "numero": 24,
-    "enunciado": "Cod - 142 Analise as afirmativas abaixo a respeito dos riscos relacionados à terapia hormonal (TH) na menopausa: I. TH com estrogênio isolado está associada ao aumento do risco de câncer de mama ou ovário II. A associação com progestagênio anula o aumento do risco de câncer de endométrio determinado pelo uso de estrogênio III. O uso de TH combinada está relacionado ao aumento do peso corporal e do risco de desenvolver diabetes tipo 2 IV. A estrogenioterapia, com ou sem progestágeno, aumenta o risco de ocorrência de acidente vascular cerebral Então, assinale a alternativa que apresenta uma adequada classificação das afirmativas corretas:",
+    "enunciado": "Cod - 142 Analise as afirmativas abaixo a respeito dos riscos relacionados à terapia hormonal (TH) na menopausa:\n\nI. TH com estrogênio isolado está associada ao aumento do risco de câncer de mama ou ovário II. A associação com progestagênio anula o aumento do risco de câncer de endométrio determinado pelo uso de estrogênio III. O uso de TH combinada está relacionado ao aumento do peso corporal e do risco de desenvolver diabetes tipo 2 IV. A estrogenioterapia, com ou sem progestágeno, aumenta o risco de ocorrência de acidente vascular cerebral Então, assinale a alternativa que apresenta uma adequada classificação das afirmativas corretas:",
     "opcoes": {
       "A": "Todas estão corretas.",
       "B": "Somente I e III estão corretas.",
@@ -4345,12 +4345,12 @@ window.BANCO_QUESTOES = [
     "id": "35_q25",
     "prova": "TEMFC 35",
     "numero": 25,
-    "enunciado": "Cod - 143 A investigação das síndromes demenciais deve ser constituída por quatro etapas: anamnese, exame físico, testes neuropsicológicos e exames complementares. Assinale a alternativa que contenha uma afirmativa correta a respeito de uma destas etapas:",
+    "enunciado": "Cod - 143 A investigação das síndromes demenciais deve ser constituída por quatro etapas: anamnese, exame físico, testes neuropsicológicos e exames complementares.\n\nAssinale a alternativa que contenha uma afirmativa correta a respeito de uma destas etapas:",
     "opcoes": {
       "A": "Na anamnese, a queixa de esquecimento referida pelo próprio idoso é um preditor de disfunção cognitiva mais relevante do que a queixa apresentada por familiares ou cuidadores..",
       "B": "No exame físico, a presença de apraxia da marcha em quadro demencial inicial praticamente exclui a possibilidade diagnóstica de Doença de Alzheimer em sua forma pura..",
       "C": "Em relação aos testes neuropsicológicos, a utilização rotineira em idosos assintomáticos é recomendada para identificação precoce do quadro, quando há maior efetividade de medidas terapêuticas..",
-      "D": "Em relação aos exames complementares, a solicitação de neuroimagem é necessária, mas a avaliação laboratorial pode ser dispensada por não apresentar benefícios potenciais.. 17"
+      "D": "Em relação aos exames complementares, a solicitação de neuroimagem é necessária, mas a avaliação laboratorial pode ser dispensada por não apresentar benefícios potenciais.."
     },
     "correta": "B"
   },
@@ -4371,12 +4371,12 @@ window.BANCO_QUESTOES = [
     "id": "35_q27",
     "prova": "TEMFC 35",
     "numero": 27,
-    "enunciado": "Cod - 145 Uma mulher de 48 anos procura a Unidade Básica de Saúde com queixa de perda involuntária e recorrente de pequenas quantidades de urina ao tossir e rir, nos últimos seis meses. Ela se sente incomodada com a situação e está ansiosa para resolver o problema. Nega dor ou ardência ao urinar. Refere dois partos normais, sem complicações obstétricas, e ciclos menstruais regulares. Nega comorbidades e uso crônico de medicações. Ao exame físico, observa-se um índice de massa corporal (IMC) de 32 kg/m², sem outras alterações significativas, e o exame ginecológico encontra-se normal. Indique, dentre as alternativas abaixo, aquela que representa uma abordagem inicial adequada pelo médico de família e comunidade para a incontinência urinária desta paciente:",
+    "enunciado": "Cod - 145 Uma mulher de 48 anos procura a Unidade Básica de Saúde com queixa de perda involuntária e recorrente de pequenas quantidades de urina ao tossir e rir, nos últimos seis meses. Ela se sente incomodada com a situação e está ansiosa para resolver o problema. Nega dor ou ardência ao urinar. Refere dois partos normais, sem complicações obstétricas, e ciclos menstruais regulares. Nega comorbidades e uso crônico de medicações. Ao exame físico, observa-se um índice de massa corporal (IMC) de 32 kg/m², sem outras alterações significativas, e o exame ginecológico encontra-se normal.\n\nIndique, dentre as alternativas abaixo, aquela que representa uma abordagem inicial adequada pelo médico de família e comunidade para a incontinência urinária desta paciente:",
     "opcoes": {
       "A": "Orientar perda de peso e exercícios de fortalecimento do assoalho pélvico..",
       "B": "Orientar treinamento vesical e prescrever medicamento anticolinérgico..",
       "C": "Prescrever antibioticoterapia empírica para infecção do trato urinário..",
-      "D": "Solicitar ultrassonografia de vias urinárias e estudo urodinâmico.. 18"
+      "D": "Solicitar ultrassonografia de vias urinárias e estudo urodinâmico.."
     },
     "correta": "A"
   },
@@ -4402,7 +4402,7 @@ window.BANCO_QUESTOES = [
       "A": "Trata-se de amenorreia primária, com indicação de avaliar FSH e cariótipo genético..",
       "B": "Trata-se de amenorreia secundária, com indicação de avaliar FSH e retomar anticoncepcional..",
       "C": "Trata-se de amenorreia primária, com indicação de ultrassonografia e anticoncepcional..",
-      "D": "Trata-se de amenorreia secundária, avaliar prolactina, progestagênio e perfil metabólico.. 19"
+      "D": "Trata-se de amenorreia secundária, avaliar prolactina, progestagênio e perfil metabólico.."
     },
     "correta": "D"
   },
@@ -4428,7 +4428,7 @@ window.BANCO_QUESTOES = [
       "A": "Esclarecer a mãe que a otite de João é viral, sem indicação de antibioticoterapia, com provável resolução em 2 dias..",
       "B": "Por apresentar abaulamento bilateral, o tratamento deve conter, além do anti- histamínico, um corticoide para alívio dos sintomas..",
       "C": "João possui critérios para tratamento com antibiótico por 10 dias, mesmo na ausência de otorreia..",
-      "D": "Diante da ausência de sintomas severos, o tratamento indicado para João é analgésico simples de 6 em 6 horas.. 20"
+      "D": "Diante da ausência de sintomas severos, o tratamento indicado para João é analgésico simples de 6 em 6 horas.."
     },
     "correta": "C"
   },
@@ -4454,7 +4454,7 @@ window.BANCO_QUESTOES = [
       "A": "Apresenta anemia leve e deve ser prescrito sulfato ferroso 120g/dia, além de se verificar o tipo sanguíneo do pai e coombs indireto..",
       "B": "Apresenta-se normotensa e com glicemia adequada, sem necessidade de realizar novos exames glicêmicos durante a gestação..",
       "C": "Apresenta resultados incompletos, pois além da urina rotina é necessário avaliar urocultura mesmo na ausência de sintomas..",
-      "D": "Apresenta sorologias não reagentes, mas deve ser orientada quanto a imunização e métodos de precaução para não contrair toxoplasmose.. 21"
+      "D": "Apresenta sorologias não reagentes, mas deve ser orientada quanto a imunização e métodos de precaução para não contrair toxoplasmose.."
     },
     "correta": "C"
   },
@@ -4480,7 +4480,7 @@ window.BANCO_QUESTOES = [
       "A": "Nos acidentes por lepidópteros, aplicar álcool para imobilizar as vesículas de veneno e fazer curativo oclusivo no local afetado..",
       "B": "Nos acidentes por colubrídeos, iniciar antibiótico profilaxia imediata, devido à flora da cavidade oral destes animais..",
       "C": "Nos acidentes elapídicos, cuidado com a oferta oral de alimentos e líquidos, pela possível dificuldade de deglutição do acidentado..",
-      "D": "Nos acidentes botrópicos, lavar o local e aplicar torniquete em caso de afetar extremidades do corpo.. 22"
+      "D": "Nos acidentes botrópicos, lavar o local e aplicar torniquete em caso de afetar extremidades do corpo.."
     },
     "correta": "C"
   },
@@ -4506,7 +4506,7 @@ window.BANCO_QUESTOES = [
       "A": "Dengue..",
       "B": "Dermatite herpetiforme..",
       "C": "Doença de Kawasaki..",
-      "D": "Mononucleose infecciosa.. 23"
+      "D": "Mononucleose infecciosa.."
     },
     "correta": "C"
   },
@@ -4514,7 +4514,7 @@ window.BANCO_QUESTOES = [
     "id": "35_q38",
     "prova": "TEMFC 35",
     "numero": 38,
-    "enunciado": "Cod - 156 Em visita domiciliar a uma pessoa acamada, o médico de família e comunidade de uma Unidade de Atenção Primária à Saúde (UAPS), ouve a seguinte pergunta de um dos familiares: “E aí doutor, quando você volta?”. Marque a opção que inclui um dos aspectos fundamentais para gerenciamento de agendas nos casos que há necessidade de visitas domiciliares e respectivos retornos.",
+    "enunciado": "Cod - 156 Em visita domiciliar a uma pessoa acamada, o médico de família e comunidade de uma Unidade de Atenção Primária à Saúde (UAPS), ouve a seguinte pergunta de um dos familiares: “E aí doutor, quando você volta?”.\n\nMarque a opção que inclui um dos aspectos fundamentais para gerenciamento de agendas nos casos que há necessidade de visitas domiciliares e respectivos retornos.",
     "opcoes": {
       "A": "Aguardar o contato da família, sem programar, evitando excessos de visitas..",
       "B": "Avaliar vulnerabilidade e risco da pessoa que necessita de visita domiciliar..",
@@ -4532,7 +4532,7 @@ window.BANCO_QUESTOES = [
       "A": "Hanseníase..",
       "B": "Blefarite..",
       "C": "Conjuntivite infecciosa.",
-      "D": "Glaucoma.. 24"
+      "D": "Glaucoma.."
     },
     "correta": "D"
   },
@@ -4558,7 +4558,7 @@ window.BANCO_QUESTOES = [
       "A": "Ao se identificar situações de negligência ou qualquer forma de violência por parte dos pais ou responsáveis, é essencial realizar a notificação e adotar medidas que assegurem a proteção da criança ou do(a) adolescente..",
       "B": "A notificação deve ser informada à família ou responsáveis e, se estes não concordarem, a notificação não poderá ser feita e o profissional de saúde pode ser penalizado com multa por violação ética na relação entre médico, paciente e familiares..",
       "C": "A notificação de casos de violência deve ser direcionada exclusivamente ao Sistema de Vigilância de Violências e Acidentes, ficando a comunicação ao Conselho Tutelar a critério do profissional de saúde..",
-      "D": "Em casos de violência sexual, quando uma vítima menor de 18 anos expressa o desejo de interromper a gravidez, mas a família não concorda, deve-se encaminhar a vítima para o Centro de Atenção Psicossocial (CAPS) para uma avaliação psiquiátrica forense inicial.. 25"
+      "D": "Em casos de violência sexual, quando uma vítima menor de 18 anos expressa o desejo de interromper a gravidez, mas a família não concorda, deve-se encaminhar a vítima para o Centro de Atenção Psicossocial (CAPS) para uma avaliação psiquiátrica forense inicial.."
     },
     "correta": "A"
   },
@@ -4584,7 +4584,7 @@ window.BANCO_QUESTOES = [
       "A": "Realizar contenção física e tranquilização química com medicação intramuscular, solicitando remoção do paciente pelo Serviço de Atendimento Móvel de Urgência (SAMU- 192)..",
       "B": "Realizar contenção física e tranquilização química com medicação intramuscular, solicitando remoção do paciente pela Polícia Militar devido ao discurso de intenção homicida..",
       "C": "Oferecer tranquilização química com medicação oral e, em caso de recusa, liberar o paciente devido ao risco à equipe orientando o acompanhante chamar o SAMU-192 para remoção no território..",
-      "D": "Oferecer tranquilização química com medicação oral e, em caso de recusa, liberar o paciente devido ao risco à equipe e acionar a Polícia Militar para abordagem no território devido ao discurso de intenção homicida.. 26"
+      "D": "Oferecer tranquilização química com medicação oral e, em caso de recusa, liberar o paciente devido ao risco à equipe e acionar a Polícia Militar para abordagem no território devido ao discurso de intenção homicida.."
     },
     "correta": "A"
   },
@@ -4610,7 +4610,7 @@ window.BANCO_QUESTOES = [
       "A": "A glibenclamida pode ser utilizada como estratégia de tratamento da hiperglicemia, independentemente da taxa de filtração glomerular estimada..",
       "B": "A insulina é recomendada tratamento da hiperglicemia em indivíduos com diabetes tipo 2 com taxa de filtração glomerular estimada menor que 30 mL/min/1,73m², quando a hemoglobina glicada estiver acima da meta..",
       "C": "A metformina não pode ser indicada para início do tratamento da hiperglicemia para indivíduos com a taxa de filtração glomerular estimada menor que 60ml/min/1.73m²..",
-      "D": "A dapaglifozina é indicada como tratamento da hiperglicemia aos indivíduos com taxa de filtração glomerular estimada abaixo 45 mL/min/1,73m², cujas as metas de hemoglobina glicada não foram alcançadas com o uso de insulina e metformina.. 27"
+      "D": "A dapaglifozina é indicada como tratamento da hiperglicemia aos indivíduos com taxa de filtração glomerular estimada abaixo 45 mL/min/1,73m², cujas as metas de hemoglobina glicada não foram alcançadas com o uso de insulina e metformina.."
     },
     "correta": "B"
   },
@@ -4623,7 +4623,7 @@ window.BANCO_QUESTOES = [
       "A": "Mariana apresenta comportamentos de compulsão alimentar periódica ainda sem grande gravidade, é recomendado neste momento apenas encaminhamento para orientação nutricional, sem indicação de psicoterapia ou uso de medicações, mantendo- se o seguimento na atenção primária exclusivamente..",
       "B": "Mariana apresenta comportamentos de compulsão alimentar periódica com componentes purgativos indicativos de evolução à bulimia nervosa, é imprescindível o encaminhamento imediato ao Centro de Atenção Psicossocial para acompanhamento especializado com psiquiatria e equipe interdisciplinar..",
       "C": "Mariana apresenta comportamentos de compulsão alimentar periódica com relato de componente purgativo indicativo de evolução à bulimia nervosa, sendo recomendada neste momento indicação de Terapia Cognitivo Comportamental; caso indisponível ou não desejada, a prescrição de inibidores de recaptação de serotonina pode minimizar os episódios compulsivos e purgativos..",
-      "D": "Mariana apresenta comportamentos de compulsão alimentar periódica com componentes purgativos indicativos de evolução à bulimia nervosa, é recomendado encaminhamento para orientação nutricional, caso indisponível ou não desejada, a prescrição de inibidores de recaptação de serotonina podem minimizar os episódios compulsivos e purgativos.. 28"
+      "D": "Mariana apresenta comportamentos de compulsão alimentar periódica com componentes purgativos indicativos de evolução à bulimia nervosa, é recomendado encaminhamento para orientação nutricional, caso indisponível ou não desejada, a prescrição de inibidores de recaptação de serotonina podem minimizar os episódios compulsivos e purgativos.."
     },
     "correta": "C"
   },
@@ -4644,12 +4644,12 @@ window.BANCO_QUESTOES = [
     "id": "35_q48",
     "prova": "TEMFC 35",
     "numero": 48,
-    "enunciado": "Cod - 166 Pedro, 52 anos, morador da zona rural de uma região endêmica da Doença de Chagas, vem a consulta na UBS com queixa de dispneia aos pequenos esforços, edema de membros inferiores além de tontura e cansaço. Você conduz uma consulta centrada na pessoa, realiza o exame físico cuidadoso e diante da suspeita de Doença de Chagas na forma cardíaca crônica, solicita um Eletrocardiograma imediatamente. Assinale a alternativa com as possíveis alterações eletrocardiográficas que fortaleceriam as suspeitas diagnósticas:",
+    "enunciado": "Cod - 166 Pedro, 52 anos, morador da zona rural de uma região endêmica da Doença de Chagas, vem a consulta na UBS com queixa de dispneia aos pequenos esforços, edema de membros inferiores além de tontura e cansaço. Você conduz uma consulta centrada na pessoa, realiza o exame físico cuidadoso e diante da suspeita de Doença de Chagas na forma cardíaca crônica, solicita um Eletrocardiograma imediatamente.\n\nAssinale a alternativa com as possíveis alterações eletrocardiográficas que fortaleceriam as suspeitas diagnósticas:",
     "opcoes": {
       "A": "Frequência cardíaca maior que 130bpm ou menor que 50bpm..",
       "B": "Ritmo sinusal, QRS estreito, segmento ST isoelétrico..",
       "C": "QRS alargado (duração = 140 ms) com morfologia de bloqueio de ramo direito..",
-      "D": "Ritmo Sinusal, FC 88bpm, QRS estreito,elevação do segmento ST.. 29"
+      "D": "Ritmo Sinusal, FC 88bpm, QRS estreito,elevação do segmento ST.."
     },
     "correta": "C"
   },
@@ -4662,7 +4662,7 @@ window.BANCO_QUESTOES = [
       "A": "Tuberculose extrapulmonar..",
       "B": "Insuficiência Cardíaca..",
       "C": "Doença Pulmonar Obstrutiva Crônica..",
-      "D": "Pneumonia comunitária.. 30"
+      "D": "Pneumonia comunitária.."
     },
     "correta": "C"
   },
@@ -4688,7 +4688,7 @@ window.BANCO_QUESTOES = [
       "A": "Encaminhar para um serviço de urgência e emergência para prosseguir a investigação..",
       "B": "Aumentar a profilaxia com 200 mg de ácido acetilsalicílico e 40 mg de sinvastatina..",
       "C": "Traçar um eletrocardiograma na unidade para investigar arritmias cardíacas..",
-      "D": "Solicitar um ultrassom Doppler de carótidas para investigar ateromatose.. 31"
+      "D": "Solicitar um ultrassom Doppler de carótidas para investigar ateromatose.."
     },
     "correta": "A"
   },
@@ -4714,7 +4714,7 @@ window.BANCO_QUESTOES = [
       "A": "Encaminhar à cirurgia pediátrica para correção de hérnia umbilical..",
       "B": "Seguir a evolução da hérnia umbilical até aproximadamente 2 anos de idade..",
       "C": "Sugerir o uso de um esparadrapo um enfaixamento quando a criança tossir muito..",
-      "D": "Solicitar um exame de imagem para confirmar o diagnóstico de hérnia umbilical.. 32"
+      "D": "Solicitar um exame de imagem para confirmar o diagnóstico de hérnia umbilical.."
     },
     "correta": "B"
   },
@@ -4740,7 +4740,7 @@ window.BANCO_QUESTOES = [
       "A": "O princípio primeiro contato é realizado a partir da procura da população as unidades de saúde da família de referência..",
       "B": "O princípio longitudinalidade é fortalecido com as visitas regulares e facilitadas pelas embarcações das equipes de saúde da família..",
       "C": "O princípio competência cultural é dificultado pela diferença das crenças da população e da equipe..",
-      "D": "O princípio da integralidade é facilitado pois a equipe de saúde da família é o único recurso de saúde da população.. 33"
+      "D": "O princípio da integralidade é facilitado pois a equipe de saúde da família é o único recurso de saúde da população.."
     },
     "correta": "B"
   },
@@ -4766,7 +4766,7 @@ window.BANCO_QUESTOES = [
       "A": "Pessoas com menor grau de instrução e menor nível socioeconômico apresentam maiores taxas de sucesso de cessação do tabagismo, além de terem acesso às medicações antitabagismo..",
       "B": "Entre as medidas não farmacológicas, a abordagem em grupo mostra-se eficaz principalmente por encorajar o paciente a ser o responsável sobre seu tratamento por meio de pactuação efetiva entre paciente e profissional da saúde..",
       "C": "No tratamento farmacológico, a terapia combinada em geral é a de escolha, incluindo: Vareniclina + Bupropriona + Adesivos transdérmicos de nicotina..",
-      "D": "O Teste de Fagerström é utilizado para avaliação da gravidade da dependência nicotínica e o PAAPA (Pergunte, Avalie, Aconselhe, Prepare e Acompanhe) é uma das possibilidades de abordagem para mudança de hábitos/comportamentos.. 34"
+      "D": "O Teste de Fagerström é utilizado para avaliação da gravidade da dependência nicotínica e o PAAPA (Pergunte, Avalie, Aconselhe, Prepare e Acompanhe) é uma das possibilidades de abordagem para mudança de hábitos/comportamentos.."
     },
     "correta": "D"
   },
@@ -4779,7 +4779,7 @@ window.BANCO_QUESTOES = [
       "A": "A equipe deve orientar Regina sobre a importância de iniciar o rastreamento com o exame de Papanicolau para detectar possíveis lesões precursoras para mulheres de 25 a 64 anos, a cada 3 anos, após dois exames anuais consecutivos negativos. Orientar sobre a vacinação contra o HPV para suas filhas e oferecer educação em saúde para esclarecer a relação entre HPV e câncer de colo de útero..",
       "B": "O câncer de colo uterino é passível de prevenção secundária (rastreamento), e não é passível de prevenção primária (redução de alguns fatores de risco), já que esse tumor é causado pelo papilomavírus humano (HPV) e têm grande probabilidade de progredir para neoplasia intraepitelial cervical (NIC)..",
       "C": "A causa primária das lesões precursoras e do câncer do colo uterino é a infecção persistente ou crônica por um ou mais tipos de HPV “de alto risco” (ou oncogênicos), sendo os subtipos 6 e 11 mais comuns dentre os oncogênicos..",
-      "D": "O prognóstico do câncer de colo uterino depende da extensão da doença no momento do diagnóstico, estando sua mortalidade fortemente associada a mulheres acima de 25 anos e menores que 64 anos, com alta taxa de letalidade nesta faixa etária.. 35"
+      "D": "O prognóstico do câncer de colo uterino depende da extensão da doença no momento do diagnóstico, estando sua mortalidade fortemente associada a mulheres acima de 25 anos e menores que 64 anos, com alta taxa de letalidade nesta faixa etária.."
     },
     "correta": "A"
   },
@@ -4805,7 +4805,7 @@ window.BANCO_QUESTOES = [
       "A": "Encaminhar imediatamente ao pronto-socorro para intervenções à Síndrome Coronariana Aguda..",
       "B": "Encaminhar para a cardiologia para investigar o Bloqueio de Ramo Direito..",
       "C": "Realizar 300 mg de AAS e observar melhora da dor..",
-      "D": "Realizar nitrato na unidade e observar modificação do ECG.. 36"
+      "D": "Realizar nitrato na unidade e observar modificação do ECG.."
     },
     "correta": "A"
   },
@@ -4831,7 +4831,7 @@ window.BANCO_QUESTOES = [
       "A": "Dinâmica de grupos, teoria dos vínculos, grupos operativos, psicanálise, psicodinâmica, teoria da comunicação humana e teoria sistêmica são exemplos de aportes teórico técnicos que podem contribuir com a formação de grupos na APS, bem como sua facilitação..",
       "B": "Uma diferença importante da abordagem individual e da comunitária diz respeito a planejar e ter objetivos a partir de uma situação problema e pela organização das intenções de intervenções, que são essenciais na abordagem individual e dispensáveis ou secundários nos grupos terapêuticos..",
       "C": "Grupos de educação em saúde na APS vão, basicamente, responder às possibilidades que um facilitador tem de conduzir determinada temática com sua população adscrita, sendo a escolha do tema e a responsabilidade por transferência de informações, exclusiva do facilitador..",
-      "D": "Os grupos terapêuticos são práticas da Atenção Primária à Saúde e não devem acontecer em outros níveis de atenção, pois os mesmos respondem exclusivamente aos atributos essenciais e derivados da APS de maneira integral.. 37"
+      "D": "Os grupos terapêuticos são práticas da Atenção Primária à Saúde e não devem acontecer em outros níveis de atenção, pois os mesmos respondem exclusivamente aos atributos essenciais e derivados da APS de maneira integral.."
     },
     "correta": "A"
   },
@@ -4839,7 +4839,7 @@ window.BANCO_QUESTOES = [
     "id": "35_q63",
     "prova": "TEMFC 35",
     "numero": 63,
-    "enunciado": "Cod - 181 O estudo da Saúde Planetária nos permite o conhecimento dos impactos das mudanças climáticas à saúde. Os médicos e médicas de família e comunidade que estão próximo as pessoas em seus territórios têm, portanto, papel essencial no enfrentamento a crise climática através de ações de mitigação e adaptação. Marque a opção que mostra medidas que os médicos e médicas de família podem indicar buscando potencializar a saúde de seus pacientes e que promovem co-benefícios ao meio ambiente:",
+    "enunciado": "Cod - 181 O estudo da Saúde Planetária nos permite o conhecimento dos impactos das mudanças climáticas à saúde. Os médicos e médicas de família e comunidade que estão próximo as pessoas em seus territórios têm, portanto, papel essencial no enfrentamento a crise climática através de ações de mitigação e adaptação.\n\nMarque a opção que mostra medidas que os médicos e médicas de família podem indicar buscando potencializar a saúde de seus pacientes e que promovem co-benefícios ao meio ambiente:",
     "opcoes": {
       "A": "Orientar o uso desordenado dos recursos naturais e consumo de alimentos processados..",
       "B": "Incentivar transporte ativo e alimentação saudável principalmente com foco em dieta baseada em plantas..",
@@ -4857,7 +4857,7 @@ window.BANCO_QUESTOES = [
       "A": "Realizar Terapia Cognitivo Comportamental..",
       "B": "Orientar higiene do sono..",
       "C": "Educar o paciente sobre fibromialgia..",
-      "D": "Exercício físico resistido, de alto impacto e alta intensidade até 2-3 vezes na semana.. 38"
+      "D": "Exercício físico resistido, de alto impacto e alta intensidade até 2-3 vezes na semana.."
     },
     "correta": "D"
   },
@@ -4865,7 +4865,7 @@ window.BANCO_QUESTOES = [
     "id": "35_q65",
     "prova": "TEMFC 35",
     "numero": 65,
-    "enunciado": "Cod - 183 A população em situação de rua (PSR) tem particularidades que influenciam diretamente o cuidado em saúde que deve ser direcionado a esta população específica. Marque a alternativa correta quanto a essas especificidades.",
+    "enunciado": "Cod - 183 A população em situação de rua (PSR) tem particularidades que influenciam diretamente o cuidado em saúde que deve ser direcionado a esta população específica.\n\nMarque a alternativa correta quanto a essas especificidades.",
     "opcoes": {
       "A": "As mulheres são maioria entre esta população sendo importante ampliar as políticas de acesso para as mesmas..",
       "B": "A maioria das pessoas em situação de rua tem vínculos formais de trabalho, mesmo vivendo na rua..",
@@ -4883,7 +4883,7 @@ window.BANCO_QUESTOES = [
       "A": "Prescrever corticoterapia sistêmica, procurar organizar os cuidados gerais com a pele e buscar apoio psicológico para a criança..",
       "B": "Prescrever anti-histamínicos não sedativos, corticoides tópicos de baixa potência, encaminhar a dermatologia e acionar equipe e-multi..",
       "C": "Excluir infecção secundária, prescrever corticoide tópico e explorar a experiência da doença na dinâmica familiar..",
-      "D": "Prescrever imunomoduladores tópicos que apresentam resposta superior ao corticoides tópicos e encaminhar ao serviço social devidos aos custos.. 39"
+      "D": "Prescrever imunomoduladores tópicos que apresentam resposta superior ao corticoides tópicos e encaminhar ao serviço social devidos aos custos.."
     },
     "correta": "C"
   },
@@ -4909,7 +4909,7 @@ window.BANCO_QUESTOES = [
       "A": "Explorar o impacto da doença na vida sexual da paciente e prescrever estrogênio tópico vaginal que também tem ação comprovada na prevenção da recorrência da infecção urinária..",
       "B": "Explicar o mecanismo de resistência bacteriana em contraposição à explicação do “remédio fraco” e substituir o fármaco profilático por norfloxacino ou ciprofloxacino que possuem perfil de resistência menor..",
       "C": "Devido ao grande potencial preventivo da mudança de hábitos, identificar e corrigir comportamentos que possam estar facilitando a infecção recorrente utilizando a habilidade do/a MFC em abordar mudança de hábitos..",
-      "D": "Solicitar urocultura e somente considerar positivo caso haja presença de contagem de colônicas de bactérias > 100.000 UFC/ml. Caso contrário, investigar outras causas de disúria.. 40"
+      "D": "Solicitar urocultura e somente considerar positivo caso haja presença de contagem de colônicas de bactérias > 100.000 UFC/ml. Caso contrário, investigar outras causas de disúria.."
     },
     "correta": "A"
   },
@@ -4922,7 +4922,7 @@ window.BANCO_QUESTOES = [
       "A": "Entender que o paciente se encontrava no quarto estágio diante da morte (a depressão) e orientar a família acerca do suporte a ser oferecido (ficar ao seu lado, fazer um afago, ler ou rezar). Tratar a anemia grave e a constipação e referenciar para serviço de atenção domiciliar..",
       "B": "Trabalhar a espiritualidade do paciente e da família, utilizando perguntas como “em que medida fazer parte de um grupo religioso ou espiritual pode lhe ajudar”. Orientar a família que não há necessidade de acionar o SAMU nos episódios de crise..",
       "C": "Diagnosticar ansiedade, que não deve ser tomada como uma característica do fim da vida. Iniciar tratamento com antidepressivos e/ou com benzodiazepínicos. Abordar o entendimento e suporte da família em entrevista familiar..",
-      "D": "Realizar apoio espiritual ao paciente e sua família. Prescrever antidepressivos tricíclicos que também atuam como sedativos com potencial de melhorar o sono e consequentemente a disposição do paciente para as atividades de vida.. 41"
+      "D": "Realizar apoio espiritual ao paciente e sua família. Prescrever antidepressivos tricíclicos que também atuam como sedativos com potencial de melhorar o sono e consequentemente a disposição do paciente para as atividades de vida.."
     },
     "correta": "C"
   },
@@ -4935,7 +4935,7 @@ window.BANCO_QUESTOES = [
       "A": "Suspender o uso da carbamazepina e do valproato de sódio, substituindo-os por lamotrigina, levetiracetam ou oxcarbazepina..",
       "B": "Suspender o valproato de sódio, mantendo a carbamazepina e associada à fenitoína ou fenobarbital..",
       "C": "Substituir a carbamazepina pela oxcarbazepina, mantendo o valproato de sódio com dose diária maior que 1500 mg/dia..",
-      "D": "Manter a carbamazepina e substituir o valproato de sódio pela lamotrigina associada à fenitoína ou fenobarbital.. 42"
+      "D": "Manter a carbamazepina e substituir o valproato de sódio pela lamotrigina associada à fenitoína ou fenobarbital.."
     },
     "correta": "A"
   },
@@ -4943,12 +4943,12 @@ window.BANCO_QUESTOES = [
     "id": "35_q71",
     "prova": "TEMFC 35",
     "numero": 71,
-    "enunciado": "Cod - 189 Maria de Lourdes, 80 anos, vem à consulta com sua médica de família e comunidade queixando-se de tonturas ao ficar de pé e dificuldade para caminhar. Por causa disso, relata que apresentou dois episódios de queda em casa nos últimos seis meses, o que a restringiu de sair de casa. É moradora de uma região de favela, precisando subir vários lances de escada para chegar em sua casa, que é pequena e mal iluminada. Fica sozinha durante a maior parte do tempo, pois seus filhos trabalham e ela é viúva há cinco anos. É portadora de diabetes melito, hipertensão arterial, hipotireoidismo, obesidade (IMC = 33 kg/m²) e depressão. Ex-tabagista (abstêmia há cinco anos). Faz uso de metformina (1700 mg/dia), insulina NPH (20 UI antes do café e 10 UI antes de dormir), hidroclorotiazida (25 mg/dia), losartana (50 mg/dia), anlodipino (10 mg/dia), levotiroxina (50 mcg/dia), fluoxetina (20 mg/dia), clonazepam (0,5 mg/dia, à noite) e omeprazol (20 mg/dia). Ao exame físico, apresenta marcha de lenta em pequenos passos, com discreto alargamento da base de sustentação. Quando fica de pé, com olhos fechados, se desequilibra, mas não chega a cair. Percebe-se crepitação dos joelhos à movimentação articular passiva e reflexos aquileus abolidos. Pressão arterial (PA), sentada, de 140×80 mmHg, e em pé, após 3 minutos, de 100×70 mmHg. Julgue as proposições e marque qual alternativa apresenta as condutas mais adequadas para o manejo deste caso. I. Controle da hipotensão ortostática, com orientação de medidas comportamentais e desprescrição ou revisão da posologia dos medicamentos potencialmente hipotensores prescritos. II. Suspensão do uso da insulina e das medicações psicotrópicas, optando-se pela prescrição de dois antidiabéticos orais e fitoterápicos, uma vez que se trata de pessoa idosa octogenária. III. Indicação de melhorias no ambiente domiciliar, intervindo-se sobre a iluminação da casa e removendo-se obstáculos internos que podem dificultar a deambulação ou causar quedas. IV. Controle do diabetes melito, hipertensão arterial, hipotireoidismo e obesidade, comorbidades que em conjunto contribuem para agravar o quadro de desequilíbrio e tontura.",
+    "enunciado": "Cod - 189 Maria de Lourdes, 80 anos, vem à consulta com sua médica de família e comunidade queixando-se de tonturas ao ficar de pé e dificuldade para caminhar. Por causa disso, relata que apresentou dois episódios de queda em casa nos últimos seis meses, o que a restringiu de sair de casa. É moradora de uma região de favela, precisando subir vários lances de escada para chegar em sua casa, que é pequena e mal iluminada. Fica sozinha durante a maior parte do tempo, pois seus filhos trabalham e ela é viúva há cinco anos. É portadora de diabetes melito, hipertensão arterial, hipotireoidismo, obesidade (IMC = 33 kg/m²) e depressão. Ex-tabagista (abstêmia há cinco anos). Faz uso de metformina (1700 mg/dia), insulina NPH (20 UI antes do café e 10 UI antes de dormir), hidroclorotiazida (25 mg/dia), losartana (50 mg/dia), anlodipino (10 mg/dia), levotiroxina (50 mcg/dia), fluoxetina (20 mg/dia), clonazepam (0,5 mg/dia, à noite) e omeprazol (20 mg/dia). Ao exame físico, apresenta marcha de lenta em pequenos passos, com discreto alargamento da base de sustentação. Quando fica de pé, com olhos fechados, se desequilibra, mas não chega a cair. Percebe-se crepitação dos joelhos à movimentação articular passiva e reflexos aquileus abolidos. Pressão arterial (PA), sentada, de 140×80 mmHg, e em pé, após 3 minutos, de 100×70 mmHg. Julgue as proposições e marque qual alternativa apresenta as condutas mais adequadas para o manejo deste caso.\n\nI. Controle da hipotensão ortostática, com orientação de medidas comportamentais e desprescrição ou revisão da posologia dos medicamentos potencialmente hipotensores prescritos.\n\nII. Suspensão do uso da insulina e das medicações psicotrópicas, optando-se pela prescrição de dois antidiabéticos orais e fitoterápicos, uma vez que se trata de pessoa idosa octogenária.\n\nIII. Indicação de melhorias no ambiente domiciliar, intervindo-se sobre a iluminação da casa e removendo-se obstáculos internos que podem dificultar a deambulação ou causar quedas.\n\nIV. Controle do diabetes melito, hipertensão arterial, hipotireoidismo e obesidade, comorbidades que em conjunto contribuem para agravar o quadro de desequilíbrio e tontura.",
     "opcoes": {
       "A": "Apenas as afirmativas I, II e III estão corretas..",
       "B": "Apenas as afirmativas I, II e IV estão corretas..",
       "C": "Apenas as afirmativas II, III e IV estão corretas..",
-      "D": "Apenas as afirmativas I, III e IV estão corretas.. 43"
+      "D": "Apenas as afirmativas I, III e IV estão corretas.."
     },
     "correta": "D"
   },
@@ -4956,12 +4956,12 @@ window.BANCO_QUESTOES = [
     "id": "35_q72",
     "prova": "TEMFC 35",
     "numero": 72,
-    "enunciado": "Cod - 190 A lavagem otológica com jato de líquido aquecido em temperatura próxima à corporal humana é um procedimento comum em serviços de Atenção Primária à Saúde. O líquido é aplicado em jato de modo a criar um turbilhonamento e retirar rolhas de cerume impactados ou mesmo, corpos estranhos. O procedimento pode ser precedido de prescrição de ciclo de ceruminolítico. Avalie as três situações clínicas colocadas abaixo e sinalize aquelas em que a lavagem otológica está indicada. Caso 1: Criança de 12 anos com quadro de otalgia aguda há dois dias e relato de banho de piscina recente. Ao exame, percebe-se edema e otorreia purulenta volumosa. A lavagem otológica pode melhorar a absorção da medicação tópica otológica a ser prescrita. Caso 2: Mulher de 32 anos com prurido em conduto auditivo e hipoacusia bilateral, sem febre ou otalgia. Ao exame, percebe-se tampão de cerume impactado sem visualização de membrana timpânica. Nega histórico de ruptura de tímpano. Caso 3: Idoso de 78 anos e domiciliado, com menor interação e maior isolamento relatados pela filha e cuidadora, que questiona uma possível perda auditiva em visita domiciliar da Equipe de Saúde da Família. Ao exame, percebe-se tampão de cerume impactado. Nega relato anterior de ruptura de tímpano. A lavagem otológica pode melhorar a capacidade auditiva do idoso e pode ser realizada em domicílio. Assinale a alternativa que indica em qual(is) caso(s) a lavagem otológica foi corretamente prescrita:",
+    "enunciado": "Cod - 190 A lavagem otológica com jato de líquido aquecido em temperatura próxima à corporal humana é um procedimento comum em serviços de Atenção Primária à Saúde. O líquido é aplicado em jato de modo a criar um turbilhonamento e retirar rolhas de cerume impactados ou mesmo, corpos estranhos. O procedimento pode ser precedido de prescrição de ciclo de ceruminolítico. Avalie as três situações clínicas colocadas abaixo e sinalize aquelas em que a lavagem otológica está indicada. Caso 1: Criança de 12 anos com quadro de otalgia aguda há dois dias e relato de banho de piscina recente. Ao exame, percebe-se edema e otorreia purulenta volumosa. A lavagem otológica pode melhorar a absorção da medicação tópica otológica a ser prescrita. Caso 2: Mulher de 32 anos com prurido em conduto auditivo e hipoacusia bilateral, sem febre ou otalgia. Ao exame, percebe-se tampão de cerume impactado sem visualização de membrana timpânica. Nega histórico de ruptura de tímpano. Caso 3: Idoso de 78 anos e domiciliado, com menor interação e maior isolamento relatados pela filha e cuidadora, que questiona uma possível perda auditiva em visita domiciliar da Equipe de Saúde da Família. Ao exame, percebe-se tampão de cerume impactado. Nega relato anterior de ruptura de tímpano. A lavagem otológica pode melhorar a capacidade auditiva do idoso e pode ser realizada em domicílio.\n\nAssinale a alternativa que indica em qual(is) caso(s) a lavagem otológica foi corretamente prescrita:",
     "opcoes": {
       "A": "Apenas no caso 2..",
       "B": "Apenas nos casos 2 e 3..",
       "C": "Em todos os casos..",
-      "D": "Apenas nos casos 1 e 2.. 44"
+      "D": "Apenas nos casos 1 e 2.."
     },
     "correta": "B"
   },
@@ -4982,12 +4982,12 @@ window.BANCO_QUESTOES = [
     "id": "35_q74",
     "prova": "TEMFC 35",
     "numero": 74,
-    "enunciado": "Cod - 192 O campo da Saúde Planetária investiga as interdependências entre a saúde dos sistemas naturais do planeta e a saúde da civilização humana. Assinale, dentre as alternativas abaixo, aquela que indica uma conduta médica que poderia gerar co-benefício para o planeta e, ao mesmo tempo, auxiliar no tratamento de doenças crônicas:",
+    "enunciado": "Cod - 192 O campo da Saúde Planetária investiga as interdependências entre a saúde dos sistemas naturais do planeta e a saúde da civilização humana.\n\nAssinale, dentre as alternativas abaixo, aquela que indica uma conduta médica que poderia gerar co-benefício para o planeta e, ao mesmo tempo, auxiliar no tratamento de doenças crônicas:",
     "opcoes": {
       "A": "O desenvolvimento de tecnologia cirúrgica minimamente invasiva ou por utilização nanorrobôs..",
       "B": "O incentivo a deslocamentos urbanos por meio de transportes ativos como caminhadas ou bicicletas..",
       "C": "A promoção do aumento da densidade populacional em moradias precárias para a otimização dos recursos..",
-      "D": "A melhoria da qualidade do ar por meio do tratamento de pacientes com quadros respiratórios crônicos.. 45"
+      "D": "A melhoria da qualidade do ar por meio do tratamento de pacientes com quadros respiratórios crônicos.."
     },
     "correta": "B"
   },
@@ -5013,7 +5013,7 @@ window.BANCO_QUESTOES = [
       "A": "Explicar ao estudante que o uso de opioides é contraindicação absoluta na amamentação e sugerir que mantenha os analgésicos intensificando as medidas não farmacológicas..",
       "B": "Orientar ao estudante que prescreva codeína ou tramadol e realize o desmame da criança, oferecendo fórmulas infantis de 0 a 6 meses..",
       "C": "Informar ao estudante que morfina pode ser prescrita com cautela, pois sua excreção no leite materno é baixa desde que sua dose seja controlada e o bebê seja observado..",
-      "D": "Instruir o estudante a prosseguir para analgésicos opioides como coideína, sem restrições, já que esse é o único opioide que se provou não ser excretado no leite materno.. 46"
+      "D": "Instruir o estudante a prosseguir para analgésicos opioides como coideína, sem restrições, já que esse é o único opioide que se provou não ser excretado no leite materno.."
     },
     "correta": "C"
   },
@@ -5039,7 +5039,7 @@ window.BANCO_QUESTOES = [
       "A": "Potencializar as equipes de Saúde da Família através de formação na área dos matriciadores..",
       "B": "Incorporar às equipes de Saúde da Família profissionais de outras especialidades e profissões, tais como psicólogos, assistentes sociais ou pediatras..",
       "C": "Fortalecer as equipes de atenção primária à saúde tanto discutindo casos e fazendo educação permanente quanto, em menor grau, atendendo em conjunto..",
-      "D": "Aumentar a resolutividade da atenção primária à saúde através de atendimentos dos matriciadores à população do território da unidade básica de saúde.. 47"
+      "D": "Aumentar a resolutividade da atenção primária à saúde através de atendimentos dos matriciadores à população do território da unidade básica de saúde.."
     },
     "correta": "C"
   },
@@ -5047,7 +5047,7 @@ window.BANCO_QUESTOES = [
     "id": "35_q79",
     "prova": "TEMFC 35",
     "numero": 79,
-    "enunciado": "Cod - 197 Nem tudo são flores na medicina de família e comunidade. Assinale a alternativa mais apropriada sobre os problemas e desafios da especialidade:",
+    "enunciado": "Cod - 197 Nem tudo são flores na medicina de família e comunidade.\n\nAssinale a alternativa mais apropriada sobre os problemas e desafios da especialidade:",
     "opcoes": {
       "A": "A sofisticação dos princípios da nossa especialidade torna difícil para as pessoas que atendemos perceberem o quão bem desenvolvemos esses princípios..",
       "B": "Com o aprimoramento continuado da educação médica ao nível de graduação, nossa especialidade pode perder espaço..",
@@ -5065,7 +5065,7 @@ window.BANCO_QUESTOES = [
       "A": "Pesquisar os efeitos colaterais da medicação entre eles ganho de peso, sonolência e cefaleia e estimular atividades extraescolares..",
       "B": "Acionar a equipe multiprofissional, explorar o contexto da criança e sua família e reavaliar o diagnóstico para confirmação ou diagnóstico diferencial..",
       "C": "Encaminhar ao matriciamento de psiquiatria que deverá renovar a receita, mas orientar a tomada diária e regular da medicação..",
-      "D": "Renovar a receita diante da melhora do comportamento que confirma o diagnóstico e encaminhar ao serviço especializado.. 2"
+      "D": "Renovar a receita diante da melhora do comportamento que confirma o diagnóstico e encaminhar ao serviço especializado.."
     },
     "correta": "B"
   },
@@ -5190,7 +5190,7 @@ window.BANCO_QUESTOES = [
     "id": "36_q10",
     "prova": "TEMFC 36",
     "numero": 10,
-    "enunciado": "Tipo de Item: Multipla escolha - Resposta Única Homem trans, em uso de testosterona exógena há um ano, comparece à consulta na unidade básica de saúde. Apresenta níveis séricos de testosterona total de 1000 ng/dL e de estradiol de 400 pg/mL. Assinale a alternativa que representa a causa mais comum para os níveis de estradiol observados.",
+    "enunciado": "Tipo de Item: Multipla escolha - Resposta Única Homem trans, em uso de testosterona exógena há um ano, comparece à consulta na unidade básica de saúde. Apresenta níveis séricos de testosterona total de 1000 ng/dL e de estradiol de 400 pg/mL.\n\nAssinale a alternativa que representa a causa mais comum para os níveis de estradiol observados.",
     "opcoes": {
       "A": "Síndrome de ovário policístico.",
       "B": "Aromatização da testosterona.",
@@ -6108,5 +6108,1045 @@ window.BANCO_QUESTOES = [
       "D": "Acesso."
     },
     "correta": "A"
+  },
+  {
+    "id": "37_q31",
+    "prova": "TEMFC 37",
+    "numero": 31,
+    "enunciado": "Mulher cis, heterossexual, branca, 24 anos de idade, comparece à Unidade Básica de Saúde (UBS) em demanda espontânea, relatando sangramento vaginal. Ao ser atendida pela Médica de Família e Comunidade (MFC), refere que o sangramento iniciou há dois dias, após o marido chegar embriagado em casa e forçar relação sexual sem uso de preservativo. Durante a consulta, mostra-se apreensiva e relata que procurou atendimento apenas por estar preocupada com o sangramento. Considerando o contexto, qual das condutas a seguir é a mais adequada a ser adotada pela médica?",
+    "opcoes": {
+      "A": "Avaliar que a situação apresentada não se configura como violência, por se tratar de relação sexual ocorrida no contexto do matrimônio. Diante disso, a MFC deve realizar acolhimento com garantia de privacidade e sigilo, tratar a lesão física, elaborar plano compartilhado, ofertar testes rápidos e contracepção e orientar seguimento clínico, sem necessidade de notificação, por não se tratar de violência perante a lei.",
+      "B": "Garantir escuta qualificada com privacidade e sigilo, tratar a lesão física e ofertar contracepção de emergência, considerando o uso de levonorgestrel por via oral ou a inserção de Dispositivo Intrauterino (DIU) de cobre até 14 dias após a relação. Fornecer apoio psicossocial, respeitando a decisão da pessoa quanto à necessidade de notificação e denúncia aos órgãos responsáveis.",
+      "C": "Assegurar acolhimento com privacidade e sigilo, respeitar e validar o relato da pessoa, tratar a lesão física, elaborar plano de cuidado compartilhado, oferecer testes rápidos para Infecções Sexualmente Transmissíveis (IST) e contracepção de emergência. Realizar a notificação à vigilância epidemiológica, respeitando a decisão da pessoa quanto à denúncia policial.",
+      "D": "Oferecer escuta qualificada e sigilosa, tratar a lesão física, ofertar testes rápidos para ISTs, articular encaminhamento para serviço especializado em violência sexual com apoio psicossocial e manter acompanhamento pela UBS, ficando a definição sobre profilaxias, contracepção de emergência, denúncias e demais condutas condicionadas à avaliação do serviço de referência."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q32",
+    "prova": "TEMFC 37",
+    "numero": 32,
+    "enunciado": "Criança, sexo masculino, 2 anos de idade, é trazida às pressas pela mãe à UBS localizada em sua rua. A criança chega sonolenta, porém acordada, à avaliação médica. A mãe relata que o menino está gripado há um dia, com febre desde ontem, e que hoje desmaiou, apresentando enrijecimento do corpo, com braços e pernas contraídos, por cerca de um minuto. Está fazendo uso de paracetamol a cada seis horas. Isso nunca havia acontecido antes, e a mãe está muito preocupada. Na avaliação, apresenta: FR = 30 irpm, FC = 140 bpm, temperatura = 38,8°C, exames físico cardiovascular, neurológico e musculoesquelético sem alterações. Sobre o quadro clínico dessa criança, assinale a alternativa que melhor corresponde ao diagnóstico e à conduta esperada do médico.",
+    "opcoes": {
+      "A": "A preocupação da mãe é justificada, pois crise convulsiva nessa faixa etária associada a febre pode indicar comprometimento do sistema nervoso central. Nesse caso, além de acolher a mãe, está indicado encaminhar a criança para avaliação neurológica especializada e realização de eletroencefalograma e exames de imagem.",
+      "B": "Como o menino já se encontra responsivo, o MFC deve tranquilizar a mãe e iniciar rapidamente dipirona. Ele deve explicar que provavelmente se trata de uma situação isolada, com recuperação espontânea, orientando a evitar o uso de paracetamol, pois esse antitérmico pode estar associado ao desencadeamento da crise.",
+      "C": "Caso a crise da criança tivesse duração superior a cinco minutos, o MFC deveria realizar acesso venoso e acionar o serviço de urgência e emergência para acompanhamento do quadro. O MFC deve tranquilizar a mãe, pois a primeira crise de epilepsia tende a durar mais tempo, com pouco risco de sequelas.",
+      "D": "O MFC deve acolher e tranquilizar a mãe, identificando seus sentimentos, ideias e expectativas em relação à situação, e orientar que"
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q33",
+    "prova": "TEMFC 37",
+    "numero": 33,
+    "enunciado": "Mulher cis, parda, 25 anos de idade, procura a UBS relatando dor pélvica há cerca de dois anos, localizada abaixo do umbigo, de intensidade variável, que piora durante o período menstrual e nas relações sexuais. Refere episódios alternados de constipação e diarreia, sem queixas urinárias. Relata que sempre apresentou cólicas menstruais intensas e fluxo menstrual aumentado, porém refere estar cansada e desgastada por conviver continuamente com dor, com piora do humor e ansiedade. No último ano, realizou exame preventivo e ultrassonografia transvaginal, ambos sem alterações. Relata que nunca acompanhou corretamente devido à correria do dia a dia. Nega febre, corrimento vaginal ou perda ponderal. Considerando o quadro clínico apresentado, assinale a alternativa mais adequada.",
+    "opcoes": {
+      "A": "Embora o quadro clínico seja compatível, a ultrassonografia transvaginal normal descarta a hipótese de endometriose, sendo necessário encaminhar a paciente para o especialista focal para dar continuidade à investigação.",
+      "B": "A dor abdominal associada à constipação confirma o diagnóstico de síndrome do intestino irritável. Nesses casos, o cuidado pode ser mantido na Atenção Primária à Saúde (APS), não sendo necessário encaminhamento para especialista focal.",
+      "C": "Considerando a hipótese diagnóstica mais provável, a APS dispõe de alternativas de tratamento. Em casos refratários ou com complicações, a pessoa pode ser encaminhada ao especialista focal, que poderá indicar laparoscopia, por ser o exame mais eficaz.",
+      "D": "O quadro clínico e a ultrassonografia sem alterações apontam para doença inflamatória pélvica como hipótese mais provável. Nesses casos, o cuidado pode ser mantido na APS, não sendo necessário encaminhamento."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q34",
+    "prova": "TEMFC 37",
+    "numero": 34,
+    "enunciado": "Mulher, 22 anos de idade, em situação de rua há mais de dois anos, usuária de álcool e crack, é atendida pelo Médico de Família e Comunidade (MFC) na Unidade Básica de Saúde. Apresenta múltiplas lesões cutâneas há cerca de dois meses e relata a presença de “larvas” nas lesões, referindo necessidade de retirar as crostas para que elas saiam. Mantém convicção firme sobre essa percepção, sem concordância de terceiros. O parceiro informa nunca ter observado larvas e atribui o relato a alteração psíquica. Refere acesso diário a alimento, água e higiene, não desejando ir para abrigos. Ao exame físico, observam-se erosões cutâneas, áreas de liquinificação e lesões compatíveis com picadas de insetos, sem evidências de parasitoses. Encontra-se comunicativa e responsiva, porém desconfiada, afebril, sem flutuação do nível de consciência, agressividade, ideação suicida ou sinais neurológicos focais. Considerando o quadro clínico apresentado, assinale a alternativa que melhor representa a abordagem adequada.",
+    "opcoes": {
+      "A": "A presença de alucinações visuais, a faixa etária em torno dos 20 anos e o uso de substâncias apontam para transtorno psicótico primário como hipótese mais provável. Nesse caso, é necessária abordagem intersetorial, com articulação com CAPS e residências terapêuticas, para viabilizar abrigo definitivo.",
+      "B": "A vida na rua está associada à alta prevalência de parasitoses e lesões cutâneas relacionadas às condições de higiene. O MFC deve considerar essas especificidades e articular o cuidado com a dermatologia, incluindo biópsia, para exclusão de causa orgânica antes da investigação psiquiátrica.",
+      "C": "O MFC deve considerar os determinantes sociais da vida na rua, reconhecendo que restrições alimentares, condições de higiene, comportamento sexual e uso de álcool e drogas podem estar associados à psicose. Deve-se indicar internação compulsória para garantir direitos e tratamento, inviáveis no contexto da rua.",
+      "D": "A hipótese mais provável é psicose de causa secundária ao uso de álcool e outras drogas. Nesse contexto, o MFC deve realizar abordagem biopsicossocial, elaborar plano terapêutico compartilhado, articular-se com a rede intersetorial, priorizando cuidado em redução de danos e cuidado em liberdade."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q35",
+    "prova": "TEMFC 37",
+    "numero": 35,
+    "enunciado": "Homem, 47 anos de idade, pedreiro, procura a UBS por cefaleia há cerca de um ano, com piora nos últimos três meses. Relata dois padrões distintos de dor, que descreve da seguinte maneira: 1. Episódios quase diários de dor em pressão, bilateral, em faixa, de intensidade leve a moderada, sem náuseas ou fotofobia, que não pioram com atividade física e melhoram parcialmente com analgésicos comuns. 2. Crises episódicas, cerca de duas vezes por mês, de dor unilateral intensa na região frontotemporal direita, pulsátil, associada a náuseas, fotofobia e piora com esforço físico, com duração de até 24 horas. Refere ainda uso frequente de analgésicos (dipirona, paracetamol e ibuprofeno), em média 15 dias por mês, há quatro meses. Nega febre, perda ponderal, trauma craniano recente ou alteração do nível de consciência. Relata um episódio isolado, há 24 horas, de cefaleia súbita, intensa, “em trovoada”, que atingiu pico máximo em menos de um minuto, com duração de cerca de 30 minutos, sem déficits neurológicos associados. Exames físico e neurológico atuais sem alterações. Considerando o diagnóstico e o manejo da cefaleia na APS, qual é a melhor conduta nessa consulta?",
+    "opcoes": {
+      "A": "O quadro clínico refere-se a cefaleia do tipo tensional crônica associada à cefaleia por uso excessivo de analgésicos, não havendo, no momento, indicação de investigação complementar ou encaminhamento especializado. O manejo pelo médico de família deve incluir retirada gradual dos analgésicos e introdução de antidepressivo tricíclico.",
+      "B": "A presença de mais de um padrão de cefaleia ao longo do seguimento sugere etiologia secundária, sendo apropriada a solicitação pelo MFC de neuroimagem e o encaminhamento ao neurologista, mesmo na ausência de alterações ao exame neurológico.",
+      "C": "Embora o paciente apresente cefaleias primárias, como enxaqueca e cefaleia do tipo tensional, associadas à cefaleia por uso excessivo de analgésicos, o relato de cefaleia de início súbito, com pico de intensidade em curto intervalo de tempo, configura sinal de alerta, indicando investigação imediata e encaminhamento à urgência.",
+      "D": "Considerando a evolução crônica das cefaleias ao longo de meses e a ausência de progressão neurológica objetiva, a probabilidade de causa secundária é reduzida, sendo aceitável conduzir o caso na APS com otimização do tratamento das cefaleias primárias e reavaliação clínica seriada, sem necessidade de investigação imediata."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q36",
+    "prova": "TEMFC 37",
+    "numero": 36,
+    "enunciado": "Homem, 52 anos de idade, professor universitário, procura atendimento com sua médica de família e comunidade, com queixas de dificuldade para iniciar o sono e despertares noturnos frequentes há aproximadamente quatro meses. Relata latência do sono prolongada e despertares ao longo da madrugada, com sensação de sono não reparador. Evoluiu com fadiga diurna, irritabilidade e redução da concentração, com impacto funcional no trabalho, o que está lhe preocupando. Nega roncos habituais, pausas respiratórias, movimentos periódicos dos membros ou sonolência excessiva diurna. Não faz uso de álcool ou outras substâncias. Refere consumo diário de café até o início da noite. História pessoal de hipertensão arterial sistêmica, controlada com losartana 50 mg/dia. Avaliação clínica e exame físico sem alterações significativas. Rastreio para depressão e transtornos de ansiedade sem critérios diagnósticos. Após avaliação e diagnóstico, qual opção de tratamento é a mais adequada neste momento?",
+    "opcoes": {
+      "A": "Iniciar melatonina de liberação prolongada em uso contínuo como estratégia terapêutica inicial, considerando o perfil favorável de segurança e a cronicidade dos sintomas, associando intervenções estruturadas de higiene do sono — como regularização dos horários de se deitar e de despertar, redução do consumo vespertino de cafeína e adequação do ambiente de dormir — dentro de um plano de cuidado integral e longitudinal, com reavaliação clínica periódica da resposta terapêutica.",
+      "B": "Prescrever benzodiazepínico de curta meia-vida em baixa dose noturna por período limitado, visando alívio mais rápido dos sintomas e recuperação funcional inicial, associado a educação em higiene do sono, investigação de fatores psicossociais relacionados ao adoecimento e acompanhamento longitudinal na APS, com planejamento posterior de retirada gradual do medicamento.",
+      "C": "Iniciar antidepressivo com perfil sedativo, como trazodona ou amitriptilina em baixa dose, mesmo na ausência de transtorno depressivo maior, considerando possível benefício sobre a manutenção do sono, associando orientações de higiene do sono, avaliação dos contextos ocupacional e emocional e seguimento clínico contínuo, dentro de abordagem integral centrada na pessoa.",
+      "D": "Priorizar intervenção não farmacológica estruturada, baseada em terapia cognitivo-comportamental para insônia, associada a medidas sistematizadas de higiene do sono — incluindo controle de estímulos, regularização do ritmo sono-vigília e manejo do consumo de cafeína —, reservando tratamento farmacológico como adjuvante temporário, preferencialmente com hipnótico não benzodiazepínico, tipo zolpidem, na menor dose eficaz e por curto período, integrado ao acompanhamento longitudinal e à reavaliação periódica do plano terapêutico."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q37",
+    "prova": "TEMFC 37",
+    "numero": 37,
+    "enunciado": "Mulher de 67 anos de idade encontra-se em acompanhamento domiciliar pela equipe da Saúde da Família após alta hospitalar por fratura de colo de fêmur decorrente de queda da própria altura, tratada cirurgicamente. Refere menopausa aos 50 anos, sedentarismo e tabagismo ativo. É hipertensa, em uso regular de hidroclorotiazida e losartana. Nega alergias ou contraindicações medicamentosas conhecidas e apresenta função renal preservada. Qual é a terapia farmacológica de primeira linha mais adequada para redução do risco de novas fraturas nessa paciente?",
+    "opcoes": {
+      "A": "Iniciar bisfosfonato oral como estratégia de primeira linha para prevenção secundária de fraturas osteoporóticas.",
+      "B": "Iniciar terapia hormonal sistêmica com estrogênio, com o objetivo principal de reduzir o risco de novas fraturas.",
+      "C": "Prescrever calcitonina por via intranasal como tratamento farmacológico isolado para prevenção secundária de fraturas osteoporóticas.",
+      "D": "Instituir suplementação de cálcio e vitamina D e medidas não farmacológicas, sem introdução de medicação específica para redução da reabsorção óssea."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q38",
+    "prova": "TEMFC 37",
+    "numero": 38,
+    "enunciado": "Mulher de 45 anos de idade procura atendimento com MFC em UBS relatando ter percebido aumento de volume no pescoço após uma colega de trabalho ter sido recentemente diagnosticada com câncer de tireoide. Refere estar ansiosa e preocupada com a possibilidade de apresentar a mesma doença. Ao exame físico, observa-se nódulo palpável de aproximadamente 1 cm de diâmetro, localizado no lobo direito da tireoide, móvel à deglutição, indolor à palpação, sem sinais flogísticos locais. Não há linfonodomegalias cervicais palpáveis. A paciente nega disfagia, dispneia, rouquidão, perda de peso ou história prévia de radiação cervical. Diante do caso apresentado, assinale a alternativa que descreve a avaliação inicial e a conduta mais adequadas na APS.",
+    "opcoes": {
+      "A": "A identificação de hipertireoidismo no caso citado, baseada em exames laboratoriais, aumentaria a possibilidade de malignidade, levando à indicação de biópsia por punção aspirativa por agulha fina.",
+      "B": "A aparência hipoecogênica do nódulo à ultrassonografia, em comparação com o parênquima da tireoide, tranquilizaria a profissional quanto à possibilidade de tratar-se de uma lesão benigna, excluindo a necessidade de investigação adicional.",
+      "C": "Por se tratar de mulher na faixa etária entre 40 e 50 anos, haveria aumento da probabilidade de câncer de tireoide, o que justificaria a solicitação de investigação diagnóstica mais extensa pela MFC.",
+      "D": "A classificação do nódulo como TIRADS 3 na ultrassonografia da tireoide, associada a níveis séricos de TSH e T4 livre dentro da faixa de normalidade na investigação do caso apresentado, indicaria orientação para acompanhamento expectante de lesão benigna."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q39",
+    "prova": "TEMFC 37",
+    "numero": 39,
+    "enunciado": "Uma mulher de 78 anos de idade, portadora de Doença Pulmonar Obstrutiva Crônica (DPOC) em estágio avançado (GOLD 4) e neoplasia pulmonar metastática, está em acompanhamento pelo Serviço de Atenção Domiciliar (SAD) em modalidade de cuidados paliativos exclusivos. A paciente apresenta dispneia refratária em repouso, mesmo com uso otimizado de broncodilatadores, corticoide sistêmico e morfina regular (titulada para 10 mg a cada quatro horas por via subcutânea). Oximetria de pulso marca 86% em ar ambiente. A família encontra-se angustiada com o desconforto respiratório visível da paciente, que se mantém consciente, porém ansiosa e taquipneica. Não há desejo de transferência hospitalar expresso em diretivas antecipadas de vontade. Considerando o manejo de sintomas refratários em cuidados paliativos domiciliares, qual é a estratégia farmacológica para o controle de sintomas refratários?",
+    "opcoes": {
+      "A": "Iniciar antibioticoterapia empírica de amplo espectro via intramuscular, visando tratar provável pneumonia aspirativa oculta.",
+      "B": "Associar midazolam por via subcutânea, em dose baixa titulável, visando o controle do componente ansiogênico da dispneia.",
+      "C": "Prescrever oxigenoterapia suplementar via cateter nasal a 5 L/min, objetivando manter a saturação de oxigênio acima de 92%.",
+      "D": "Solicitar instalação de Ventilação Não Invasiva (VNI) no domicílio, visando reduzir o trabalho da musculatura acessória."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q40",
+    "prova": "TEMFC 37",
+    "numero": 40,
+    "enunciado": "Uma mulher cis, branca, de 30 anos de idade, agenda uma consulta na UBS Mandarim com a médica de família Sandra. É a primeira consulta com a médica. A paciente diz que tem sentido, há dois meses, uma sensação esquisita no peito, como se o coração estivesse palpitando. Acompanhando esse coração mais acelerado, também sente um pouco de falta de ar. Ao ser perguntada, nega ter tido síncope ou pré-síncope. Quando a médica questiona se a paciente está sentindo as palpitações agora, ela nega. Com relação ao caso clínico descrito, quanto a avaliação do quadro apresentado pela paciente, assinale a alternativa correta.",
+    "opcoes": {
+      "A": "Por ela não apresentar sintomas, não é obrigatório realizar, no exame físico, a medição da frequência cardíaca da paciente.",
+      "B": "Não há necessidade de solicitar o ECG de 12 derivações em repouso, visto que a paciente não apresenta sintomas no momento.",
+      "C": "Caso a paciente apresente episódios frequentes de palpitações, pode-se solicitar um Holter 24 horas, mesmo estando assintomática no momento da consulta.",
+      "D": "Por ser uma paciente jovem, pode-se solicitar o teste ergométrico, uma vez que a causa mais provável é uma arritmia ao exercício."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q41",
+    "prova": "TEMFC 37",
+    "numero": 41,
+    "enunciado": "Um médico da família vai atender pela primeira vez um homem de 50 anos de idade, cis, casado com uma mulher. O paciente tem vindo frequentemente ao acolhimento da UBS nos últimos dois meses, sempre por dor lombar, sendo atendido por médicos diferentes. A equipe então agenda uma consulta médica para conhecê-lo melhor. Durante todo o atendimento, o MFC demonstra interesse pela pessoa, faz contato visual, escuta atentamente, sem interrupções, suas frustrações com os atendimentos anteriores, valida seus sentimentos de desamparo e estabelece: \"A partir de agora, você terá um médico de referência. Conte comigo sempre que precisar\". Qual componente do método clínico centrado na pessoa se vê no caso apresentado?",
+    "opcoes": {
+      "A": "Explorando a saúde, a doença e a experiência da doença.",
+      "B": "Entendendo a pessoa como um todo.",
+      "C": "Elaborando um plano conjunto de manejo dos problemas.",
+      "D": "Intensificando a relação entre a pessoa e o médico."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q42",
+    "prova": "TEMFC 37",
+    "numero": 42,
+    "enunciado": "Mulher trans de 40 anos de idade procura a UBS logo de manhã porque está com dor no flanco esquerdo, de início súbito, desde a madrugada de hoje. Diz que não há posição de alívio, que está sentindo bastante enjoo e apresentou um episódio de vômito. Fez uso de paracetamol 1 g, teve um alívio momentâneo, mas, quando voltou a sentir muita dor na região pélvica, decidiu vir à UBS. Com relação ao manejo do caso apresentado, considerando se tratar de uma cólica renal por nefrolitíase, assinale a alternativa correta.",
+    "opcoes": {
+      "A": "Deve-se utilizar um antiespasmódico (como a escopolamina), uma vez que esse fármaco é superior aos AINEs no controle da dor, pois age diretamente na musculatura lisa do ureter, acelerando a expulsão do cálculo.",
+      "B": "Se a paciente apresentar febre ou sinais de sepse, a conduta imediata na UBS deve ser a antibioticoterapia intramuscular e o agendamento de ultrassonografia com urgência.",
+      "C": "Como a paciente não apresenta critérios de complicações (como febre ou insuficiência renal), o manejo pode ser realizado na UBS com AINEs e antieméticos.",
+      "D": "Nesse caso, é indicado para a paciente o início imediato de bloqueadores alfa-adrenérgicos (como a tansulosina) para garantir a analgesia e reduzir a necessidade de encaminhamento para o serviço de urgência."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q43",
+    "prova": "TEMFC 37",
+    "numero": 43,
+    "enunciado": "Criança de 4 anos de idade, sem comprovação vacinal prévia, é trazida à UBS com história de febre alta (39°C) iniciada há quatro dias, acompanhada de tosse seca intensa, coriza e hiperemia conjuntival com fotofobia. Hoje, a mãe notou o surgimento de manchas vermelhas que iniciaram atrás das orelhas e na linha do cabelo, progredindo para a face e o pescoço. Ao exame físico da cavidade oral, o médico visualiza pequenas lesões puntiformes brancas com halo eritematoso na mucosa jugal, na altura dos pré-molares. Com base no quadro clínico clássico descrito, qual é o diagnóstico provável e a respectiva orientação correta quanto ao período de transmissibilidade para isolamento domiciliar?",
+    "opcoes": {
+      "A": "Sarampo; a transmissão ocorre de quatro a seis dias, antes do início do exantema, até quatro dias após seu surgimento.",
+      "B": "Rubéola; a transmissão ocorre de sete dias antes até sete dias após o início do exantema, devendo-se evitar contato com gestantes.",
+      "C": "Escarlatina; a transmissão cessa após 24 horas de antibioticoterapia adequada com penicilina benzatina.",
+      "D": "Exantema súbito; a transmissão ocorre apenas durante a fase febril, cessando assim que o exantema aparece."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q44",
+    "prova": "TEMFC 37",
+    "numero": 44,
+    "enunciado": "O médico de família e comunidade de uma UBS está escalado hoje para os atendimentos de demanda espontânea. A pessoa que aparece na fila de atendimento é uma mulher, 50 anos de idade, paciente com poucos atendimentos na UBS (“é que eu não gosto de vir ao médico”). O médico permite que ela fale livremente sobre a sua queixa, que é uma lesão na boca, há aproximadamente dois meses, que não dói. Percebeu esse machucado quando foi passar fio dental nos dentes. O médico questiona ainda se a paciente está tendo dificuldade para comer e se emagreceu, o que ela nega. Quando questionada se é tabagista e etilista, a paciente diz que nunca bebeu nem fumou. Ao exame físico, o médico de família e comunidade logo nota uma placa esbranquiçada na gengiva labial inferior, à direita, de aproximadamente 3 cm. Ele tenta raspar a lesão, sem sucesso. Também não nota outras lesões similares nem linfonodomegalia. Considerando o caso citado, quanto ao possível diagnóstico e seguimento do caso dessa paciente, assinale a alternativa correta.",
+    "opcoes": {
+      "A": "Por se tratar de uma placa esbranquiçada que não é removível à raspagem, o diagnóstico mais provável é de uma candidíase pseudomembranosa, sendo indicado o tratamento empírico com nistatina antes de qualquer investigação invasiva.",
+      "B": "A principal hipótese diagnóstica é de leucoplasia oral. Por apresentar mais de 2 cm e estar localizada na gengiva, a conduta imediata do MFC deve ser a realização de uma biópsia incisional na UBS ou encaminhamento prioritário ao estomatologista/cirurgião bucomaxilofacial.",
+      "C": "Deve-se questionar a paciente sobre lesões na região vulvar, uma vez que não se pode descartar a hipótese diagnóstica de líquen plano. O tratamento preconizado é com corticoide sistêmico por 14 dias.",
+      "D": "Independente da aparência da lesão, a conduta padrão ouro para o rastreamento de câncer de orofaringe em pacientes assintomáticos acima de 50 anos de idade é a citologia esfoliativa anual, que deve ser coletada pelo MFC durante a consulta."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q45",
+    "prova": "TEMFC 37",
+    "numero": 45,
+    "enunciado": "Homem branco de 52 anos de idade apresenta rubor intenso unilateral na primeira articulação metatarsofalangiana direita, com início súbito e pico inflamatório em menos de 12 horas. Relata dois episódios semelhantes prévios. Na ausência de artrocentese, a médica opta por diagnóstico clínico de gota utilizando os critérios do American College of Rheumatology (ACR). Considerando que o paciente já preenche cinco critérios clínicos, qual achado adicional permitiria atingir o mínimo necessário para o diagnóstico de gota, segundo o ACR?",
+    "opcoes": {
+      "A": "Relato de consumo excessivo de álcool nas 24 horas pré-crise.",
+      "B": "Dosagem de ácido úrico sérico maior do que 10 mg/dL.",
+      "C": "Cristais de pirofosfato de cálcio no líquido sinovial.",
+      "D": "História familiar de artrite reumatoide."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q46",
+    "prova": "TEMFC 37",
+    "numero": 46,
+    "enunciado": "Mulher parda de 22 anos de idade, com dez semanas de gravidez, procura o médico de família e comunidade queixando-se de desconforto abdominal leve. Ela traz um exame parasitológico de fezes que revelou uma carga moderada de ovos de Ascaris lumbricoides. Está preocupada com a sua saúde e a do feto. De acordo com as recomendações da Organização Mundial da Saúde (OMS), qual é a conduta terapêutica mais adequada?",
+    "opcoes": {
+      "A": "Iniciar albendazol imediatamente, por ser uma droga segura na gestação.",
+      "B": "Iniciar ivermectina imediatamente, por ser mais segura no primeiro trimestre.",
+      "C": "Aguardar até o segundo trimestre para iniciar albendazol ou mebendazol.",
+      "D": "Aguardar até o segundo trimestre para iniciar ivermectina ou pirantel."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q47",
+    "prova": "TEMFC 37",
+    "numero": 47,
+    "enunciado": "Mulher cis, 27 anos de idade, queixa-se de acne desde a adolescência, mesmo após a realização de diferentes tratamentos tópicos ao longo da vida. Conta que as lesões pioram logo antes e durante o período menstrual e que afetam sua autoestima e seu bem-estar. Deseja realizar tratamento oral, pois viu, em pesquisa na internet, que seria o tratamento mais eficaz. No momento, está em um relacionamento estável e monogâmico com um homem cis, sem uso de preservativo ou qualquer outro método anticoncepcional. Ao exame físico, observam-se lesões não inflamatórias e inflamatórias, com muitas lesões nodulares e pustulosas e algumas císticas, por toda a face e esparsamente distribuídas no tórax e no tronco. Considerando o tratamento farmacológico da acne, assinale a alternativa correta.",
+    "opcoes": {
+      "A": "A isotretinoína oral, principal retinoide sistêmico para tratamento de acne moderada a grave, não poderá ser ofertada como possibilidade, por ser contraindicada para mulheres em idade fértil em todos os casos. O método de escolha neste caso, portanto, deve ser um antibiótico oral, como a doxiciclina, associado a peróxido de benzoíla tópico, com reavaliação em três meses.",
+      "B": "Por haver piora das lesões associada ao período menstrual, a melhor opção seria o tratamento hormonal com etinilestradiol e noretisterona, associada a um retinoide tópico como o adapaleno. O uso da isotretinoína oral está contraindicado em virtude da teratogenicidade e da margem de falha dos métodos contraceptivos, e o antibiótico oral deve ser prescrito apenas em último caso.",
+      "C": "A isotretinoína oral pode ser oferecida a mulheres em idade fértil, caso haja refratariedade a outros tratamentos de primeira linha, tópicos ou hormonais. Para tal, deve-se garantir o uso de dois métodos contraceptivos concomitantes, iniciados dois meses antes do início do tratamento e mantidos até dois meses após o seu fim, com a realização de testes de gravidez mensais.",
+      "D": "A isotretinoína oral, em combinação com um antibiótico oral, como a doxiciclina ou a tetraciclina, e um método hormonal como etinilestradiol + noretisterona, é o tratamento de escolha para o caso, devendo ser mantido por até seis a nove meses, a depender da resposta clínica. Deve-se realizar teste sorológico de gravidez previamente, não havendo necessidade de repetição após o início do método contraceptivo."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q48",
+    "prova": "TEMFC 37",
+    "numero": 48,
+    "enunciado": "Criança de 1 ano e 2 meses de idade, há três dias, apresenta diarreia aquosa e vômitos. Ao exame físico, o médico de família observa que o paciente está inquieto e irritável, apresenta olhos encovados e demonstra sede intensa, bebendo avidamente o líquido oferecido. Ao testar o turgor cutâneo, a prega retorna de forma lenta. De acordo com a classificação da OMS para doenças diarreicas e as recomendações de manejo, qual é o diagnóstico e a conduta terapêutica correta?",
+    "opcoes": {
+      "A": "Desidratação leve a moderada; a criança deve ser liberada para tratamento domiciliar (plano A), com aumento da oferta de líquidos e manutenção da dieta.",
+      "B": "Desidratação leve a moderada; a conduta indicada é a Terapia de Reidratação Oral (TRO) na unidade, com oferta de 50-100 mL/kg ao longo de 2-4 horas.",
+      "C": "Desidratação leve a moderada; deve-se priorizar o uso de antieméticos e hidratação oral com sucos de frutas ou água pura para repor o déficit.",
+      "D": "Desidratação grave (perda >10% do peso); deve-se iniciar imediatamente a reposição com cristaloide isotônico por via intravenosa ou intraóssea."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q49",
+    "prova": "TEMFC 37",
+    "numero": 49,
+    "enunciado": "Médica de família e comunidade atende, em Unidade Básica de Saúde, um biólogo de 32 anos, em tratamento com cloroquina devido a condição reumatológica preexistente. O homem procurou atendimento porque realizará uma expedição para a Amazônia, com previsão de duração de dez dias, e deseja ser orientado sobre quais medidas devem ser adotadas para evitar a infecção por malária.\n\nAssinale a alternativa que corretamente apresenta a conduta mais apropriada para a médica no caso apresentado.",
+    "opcoes": {
+      "A": "Manter o uso regular de cloroquina como estratégia suficiente de quimioprofilaxia, associando orientações gerais de proteção contra picadas de mosquitos durante a viagem.",
+      "B": "Realizar aconselhamento pré-viagem com orientações de proteção individual contra vetores e prescrever quimioprofilaxia antimalárica na UBS, considerando o deslocamento para área endêmica.",
+      "C": "Realizar aconselhamento pré-viagem, orientar medidas de prevenção contra picadas de mosquitos e encaminhar o viajante para serviço de referência habilitado para avaliação individualizada quanto à indicação de quimioprofilaxia.",
+      "D": "Priorizar atualização do calendário vacinal e orientar busca por atendimento apenas se surgirem sintomas febris durante ou após a viagem, visto não haver medidas preventivas específicas indicadas previamente."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q50",
+    "prova": "TEMFC 37",
+    "numero": 50,
+    "enunciado": "Médico de família e comunidade assume uma vaga na Atenção Primária à Saúde (APS) de uma região rural. Ele atende uma vez por mês em um ponto de apoio para uma comunidade de agricultores onde o acesso se dá por estrada de terra. Embora a comunidade seja pequena em número absoluto, ele observou que os exames do protocolo de diabetes estão desatualizados, e menos de 10% dos portadores dessa condição fizeram rastreio de retinopatia diabética no último ano. O município não possui retinógrafo digital. O médico então se programa para realizar uma capacitação em oftalmoscopia e planeja um dia de mutirão de avaliação para as pessoas hipertensas e diabéticas que moram na vila. A partir da análise apresentada, qual alternativa apresenta corretamente o princípio e o atributo da APS que serão fortalecidos com as ações do médico de família e comunidade?",
+    "opcoes": {
+      "A": "A atuação do MFC é influenciada pela comunidade; competência cultural.",
+      "B": "O MFC é um recurso de uma população definida; longitudinalidade.",
+      "C": "A relação médico-pessoa é fundamental para o desempenho do MFC; coordenação do cuidado.",
+      "D": "O MFC é um clínico qualificado; acesso de primeiro contato."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q51",
+    "prova": "TEMFC 37",
+    "numero": 51,
+    "enunciado": "A equipe da Unidade Básica de Saúde (UBS) discute o caso de um paciente de 72 anos de idade que sofreu um Acidente Vascular Encefálico (AVE) há 15 dias. O paciente recebeu alta hospitalar com sonda nasoenteral, apresenta hemiplegia à direita e afasia global. Reside apenas com a esposa de 65 anos, que possui osteoartrose severa nos joelhos e dificuldades para deambulação. O hospital de referência solicita a admissão do paciente no Serviço de Atenção Domiciliar (SAD/Melhor em Casa), na modalidade AD2, para reabilitação e manejo da dieta enteral. Diante dos critérios de elegibilidade e organização da atenção domiciliar previstos na legislação vigente e na literatura de referência, qual fator representa o principal impedimento para a admissão imediata desse paciente no SAD?",
+    "opcoes": {
+      "A": "A ausência de um cuidador apto a realizar os cuidados contínuos no domicílio nos intervalos das visitas da equipe.",
+      "B": "A necessidade de reabilitação fisioterapêutica, que é de responsabilidade exclusiva dos Centros Especializados em Reabilitação (CER).",
+      "C": "O uso de sonda nasoenteral, que exige monitoramento contínuo de enfermagem 24 horas, caracterizando internação hospitalar.",
+      "D": "A idade do paciente, visto que o programa Melhor em Casa prioriza crianças e gestantes de alto risco."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q52",
+    "prova": "TEMFC 37",
+    "numero": 52,
+    "enunciado": "Uma mulher de 45 anos de idade é atendida na UBS devido ao aparecimento súbito de assimetria facial há 24 horas. Nega mal-estar geral, mialgia, febre, erupção cutânea, cefaleia e viagem recente. Ao exame físico, observa-se, na hemiface direita: apagamento do sulco nasolabial, desvio da rima labial para a esquerda, impossibilidade de fechar completamente a pálpebra e incapacidade de franzir a testa. A força muscular e a sensibilidade estão preservadas nos quatro membros. O restante do exame neurológico e a otoscopia não apresentam alterações. Qual é o tratamento farmacológico indicado para todas as pessoas com o quadro clínico apresentado?",
+    "opcoes": {
+      "A": "Prednisolona.",
+      "B": "Aciclovir.",
+      "C": "Carbamazepina.",
+      "D": "Ibuprofeno."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q53",
+    "prova": "TEMFC 37",
+    "numero": 53,
+    "enunciado": "Um homem de 68 anos de idade, ex-tabagista (40 maços-ano), relata fadiga e perda involuntária de 8 kg (11% do peso corporal) em seis meses. Vive sozinho desde o falecimento da esposa (há oito meses) e relata baixa ingestão alimentar (\"sem ânimo para cozinhar\"), baseando sua dieta em pães e café. Ao exame: emagrecido, mucosas levemente hipocoradas, sem massas ou linfonodomegalias. Toque retal normal. Os exames laboratoriais iniciais revelam hemograma, eletrólitos, funções hepática e renal, TSH, albumina, glicemia e urina tipo I dentro dos limites da normalidade. Qual das alternativas a seguir inclui exames complementares que deveriam fazer parte do próximo passo de investigação do caso?",
+    "opcoes": {
+      "A": "Velocidade de Hemossedimentação (VHS), Proteína C-reativa (PCR), Lactato Desidrogenase (LDH), antígeno prostático específico (PSA) e pesquisa de sangue oculto nas fezes.",
+      "B": "Antígeno carcinoembrionário (CEA), antígeno carboidrato 19-9 (CA 19-9) e antígeno prostático específico (PSA).",
+      "C": "Ressonância magnética de abdome e pelve.",
+      "D": "Colonoscopia e endoscopia digestiva alta."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q54",
+    "prova": "TEMFC 37",
+    "numero": 54,
+    "enunciado": "Durante uma visita domiciliar, uma puérpera negra relatou ao Médico de Família e Comunidade que sentiu que suas queixas de dor durante o trabalho de parto foram minimizadas pelos profissionais da maternidade local. Qual conceito melhor explica a disparidade na qualidade do tratamento recebido por pessoas de grupos raciais ou étnicos nos serviços de saúde?",
+    "opcoes": {
+      "A": "Racismo institucional.",
+      "B": "Paternalismo médico.",
+      "C": "Estereótipo de gênero.",
+      "D": "Violência patrimonial."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q55",
+    "prova": "TEMFC 37",
+    "numero": 55,
+    "enunciado": "Um homem cis de 32 anos de idade procura uma Unidade Básica de Saúde para avaliação de início de Profilaxia Pré-Exposição (PrEP) para HIV. Nunca usou PrEP antes. Relata relação sexual com homens, múltiplos parceiros nos últimos seis meses e uso irregular de preservativo. Nega uso atual de drogas injetáveis. Refere diagnóstico prévio de hepatite B crônica, em acompanhamento irregular. Em uso atual de carbamazepina por epilepsia, que está controlada. Assintomático no momento da consulta. Peso atual de 65 kg. Traz exames realizados há dez dias: • Teste rápido para HIV: não reagente. • Teste rápido para sífilis: não reagente. • Creatinina sérica: 1,8 mg/dL (ClCr: 54,17 mL/min). • HBsAg: reagente. • Anti-HBs: não reagente. • ALT: 68 U/L (leve elevação). Considerando as diretrizes nacionais e as evidências atuais, qual é a conduta mais adequada com relação à prescrição de PrEP neste caso?",
+    "opcoes": {
+      "A": "Iniciar imediatamente PrEP oral diária com tenofovir/emtricitabina (TDF/FTC), pois o paciente apresenta indicação clínica inequívoca para profilaxia, e a hepatite B crônica constitui benefício adicional ao uso do tenofovir; a leve redução do clearance de creatinina e a elevação discreta de ALT não configuram impedimento para início da estratégia, devendo apenas ser realizado monitoramento laboratorial trimestral.",
+      "B": "Postergar o início da PrEP devido à depuração de creatinina inferior a 60 mL/min, contraindicação ao uso de TDF/FTC, realizando a investigação e o manejo da disfunção renal e reavaliar elegibilidade posteriormente. A infecção crônica pelo HBV não contraindica PrEP diária, porém exige encaminhamento para avaliação especializada e orientação formal quanto ao risco de exacerbação hepática caso a profilaxia seja interrompida sem acompanhamento médico.",
+      "C": "Prescrever PrEP sob demanda (esquema 2-1-1), estratégia preferível neste caso por reduzir exposição cumulativa ao tenofovir em indivíduo com disfunção renal leve e hepatite B crônica, mantendo eficácia preventiva equivalente ao regime diário em homens que fazem sexo com homens, independentemente de comorbidades hepáticas.",
+      "D": "Contraindicar o uso de PrEP para esse paciente devido à hepatite B crônica associada à elevação de transaminases e ao uso concomitante de carbamazepina, uma vez que o risco de hepatotoxicidade e interação medicamentosa supera o benefício preventivo, devendo ser indicada exclusivamente prevenção combinada não farmacológica até a resolução das alterações hepáticas."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q56",
+    "prova": "TEMFC 37",
+    "numero": 56,
+    "enunciado": "Uma pessoa de 82 anos de idade, com diagnóstico de hipertensão arterial sistêmica e fibrilação atrial crônica, comparece à UBS para consulta de rotina. Atualmente, faz uso de varfarina (com RNI estável), hidroclorotiazida e enalapril. A pessoa é independente para atividades de vida diária e não apresenta queixas cognitivas. Durante a revisão da farmacoterapia, o Médico de Família e Comunidade (MFC) observa que a pressão arterial é de 132x82 mmHg. A pessoa questiona se deve intensificar o tratamento para evitar um novo \"derrame\", pois leu que a pressão ideal deve ser \"12 por 8\". Considerando as evidências de prevenção quaternária e as metas terapêuticas para essa faixa etária, qual é a conduta mais adequada?",
+    "opcoes": {
+      "A": "Adicionar um terceiro anti-hipertensivo para atingir a meta de 120x80 mmHg, visando reduzir o risco absoluto de AVC.",
+      "B": "Manter a conduta atual, priorizando a estabilidade funcional e evitando o risco de quedas e síncope associado à hipotensão iatrogênica.",
+      "C": "Solicitar uma angiotomografia de carótidas para rastreamento de estenoses subclínicas antes de ajustar a medicação.",
+      "D": "Substituir a varfarina por um novo anticoagulante oral (DOAC) para garantir maior proteção contra eventos isquêmicos, independentemente do custo."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q57",
+    "prova": "TEMFC 37",
+    "numero": 57,
+    "enunciado": "Uma pessoa de 68 anos de idade procura a UBS queixando-se de dor intensa, em queimação, na região torácica esquerda, que se iniciou há 48 horas. Refere que a dor precede o aparecimento de pequenas bolhas agrupadas sobre uma base eritematosa, que seguem uma trajetória linear do dorso até a região esternal, respeitando a linha média. O exame físico confirma a presença de vesículas e crostas no dermátomo T4. A pessoa é diabética e faz uso de metformina. Qual é a conduta inicial mais adequada para esse caso, considerando o tempo de evolução e o perfil da pessoa?",
+    "opcoes": {
+      "A": "Prescrever aciclovir oral e orientar analgesia escalonada, visando reduzir a duração dos sintomas e o risco de neuralgia pós-herpética.",
+      "B": "Iniciar corticoterapia sistêmica isolada para reduzir a inflamação neural, dispensando o uso de antivirais após o aparecimento das crostas.",
+      "C": "Realizar coleta de material das vesículas para cultura viral antes de iniciar qualquer terapia, visando confirmar a etiologia.",
+      "D": "Prescrever antibioticoterapia tópica com neomicina para prevenir a infecção secundária (piodermite), sem necessidade de terapia antiviral."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q58",
+    "prova": "TEMFC 37",
+    "numero": 58,
+    "enunciado": "Uma pessoa de 34 anos de idade procura a Unidade Básica de Saúde, relatando, há cerca de dois meses, humor deprimido na maior parte dos dias, perda de interesse pelas atividades habituais e aumento do sono, chegando a dormir cerca de 12 horas por dia. Refere também redução de energia e dificuldade de concentração, com impacto no desempenho profissional. Nega ideação suicida no momento e não faz uso de álcool ou outras substâncias. Ao ser questionada sobre episódios prévios, relata que, há cerca de um ano, após um término afetivo, apresentou um período de aproximadamente dez dias em que se sentia com muita energia, dormia poucas horas por noite sem se sentir cansada e falava mais do que o habitual. Nesse período, teve aumento importante da produtividade no trabalho, mas também passou a perceber, em alguns momentos, que colegas comentavam negativamente sobre seu desempenho, sem confirmação clara. Refere ainda que realizou gastos que posteriormente considerou excessivos. Na ocasião, não procurou atendimento de saúde. Informa histórico familiar de esquizofrenia na mãe. Solicita a prescrição de antidepressivo, pois teme perder o emprego devido à baixa produtividade. Considerando o raciocínio clínico na atenção primária à saúde, qual é a conduta inicial mais adequada?",
+    "opcoes": {
+      "A": "Atender à expectativa da pessoa e prescrever um Inibidor Seletivo de Recaptação de Serotonina (ISRS), monitorando os riscos nas primeiras quatro semanas.",
+      "B": "Iniciar um estabilizador de humor ou antipsicótico atípico e realizar psicoeducação sobre a ciclicidade do transtorno.",
+      "C": "Solicitar exames laboratoriais e adotar a demora permitida por duas semanas antes de iniciar qualquer psicofármaco, visando descartar causas orgânicas primárias.",
+      "D": "Referenciar a pessoa ao psiquiatra (nível secundário) para confirmação diagnóstica, dado o histórico familiar."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q59",
+    "prova": "TEMFC 37",
+    "numero": 59,
+    "enunciado": "Uma pessoa de 54 anos de idade, com diagnóstico de diabetes melito tipo 2 (HbA1c recente de 7,2%), procura a UBS devido a uma lesão nodular intensamente dolorosa na região glútea esquerda, com seis dias de evolução. Ao exame, o Médico de Família e Comunidade (MFC) identifica uma massa eritematosa, quente, com 5 cm de diâmetro e flutuação central nítida. A pessoa está afebril, eupneica e sem sinais de toxemia. Durante a elaboração do plano conjunto de manejo, o MFC decide pela drenagem cirúrgica imediata. Considerando a fisiopatologia local e as diretrizes de técnica cirúrgica ambulatorial, qual estratégia garante a melhor eficácia anestésica e reduz o risco de recidiva?",
+    "opcoes": {
+      "A": "Injetar lidocaína com vasoconstritor diretamente na cavidade do abscesso, aproveitando a pressão hidrostática para dissecar as paredes internas antes da incisão.",
+      "B": "Realizar infiltração anestésica na derme íntegra ao redor da lesão e, após a incisão, proceder à exploração instrumental com pinça de ponta romba para romper septações e lóculos internos.",
+      "C": "Prescrever antibioticoterapia sistêmica por 48 horas antes do procedimento para reduzir o halo inflamatório e o edema, permitindo uma incisão menor e cicatrização por primeira intenção.",
+      "D": "Optar pela aspiração por agulha fina para reduzir a carga bacteriana, seguida de curativo compressivo, visando evitar a manipulação de tecidos em pessoas com comorbidades metabólicas."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q60",
+    "prova": "TEMFC 37",
+    "numero": 60,
+    "enunciado": "Mulher cis, negra, 57 anos de idade, com diagnóstico de DM 2 há um ano, com HbA1c de 8,1%. Realizou tratamento por nove meses com metformina associado a Modificação de Estilo de Vida (MEV). Chega hoje para consulta apresentando a seguinte avaliação clínica: HbA1c: 7,7%; boa adesão à MEV; intolerância gastrointestinal (apesar do uso correto de estratégias de aumento de dose e de liberação modificada); risco cardiovascular calculado: Qrisk 3 - 11,2%. Qual é a conduta mais adequada da(o) médica(o) de família diante do caso apresentado?",
+    "opcoes": {
+      "A": "Introdução de inibidor de DPP-4 ou pioglitazona ou sulfonilureia, sem a retirada da metformina.",
+      "B": "Troca da metformina por um inibidor de DPP-4 ou pioglitazona ou sulfonilureia.",
+      "C": "Introdução de um inibidor de SGLT2, sem a retirada de metformina.",
+      "D": "Troca da metformina por um inibidor de SGLT2."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q61",
+    "prova": "TEMFC 37",
+    "numero": 61,
+    "enunciado": "Mulher de 62 anos de idade, ex-tabagista, apresenta história de infarto prévio. Nos últimos meses, relata fadiga crônica e evolução de dispneia progressiva (há dois meses) que apresenta piora significativa em decúbito dorsal (ortopneia).\n\nAssinale a alternativa que relaciona corretamente dados de exame físico ou exames complementares ao diagnóstico de Insuficiência Cardíaca Congestiva (ICC), diferenciando-a de outras patologias.",
+    "opcoes": {
+      "A": "Presença de ritmo de galope por terceira bulha e radiografia de tórax com redistribuição de fluxo venoso para os ápices.",
+      "B": "Estertores crepitantes finos bilaterais tipos \"velcro\" e espirometria revelando padrão restritivo, sem turgência jugular.",
+      "C": "Sibilância difusa à ausculta e Volume Expiratório Forçado no primeiro segundo (VEF1) reduzido com melhora após broncodilatador.",
+      "D": "Ictus cordis visível no quinto espaço intercostal na linha hemiclavicular e ausência de turgência jugular."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q62",
+    "prova": "TEMFC 37",
+    "numero": 62,
+    "enunciado": "Criança do sexo masculino de 10 anos de idade apresenta ganho ponderal acentuado desde os 8 anos. Gosta de jogar futebol com os amigos, mas restringe-se à posição de goleiro por limitações físicas ao correr; em casa, o lazer é predominantemente sedentário (videogames). A mãe relata que o filho possui apetite aumentado, sem seletividade, consumindo grandes quantidades de alimentos, incluindo produtos ultraprocessados. O IMC dele é 23,3 kg/m², e a imagem que mostra a curva de crescimento do IMC segue conforme abaixo. Histórico familiar: pai com IMC 40 kg/m², mãe com IMC 28 kg/m² e irmã de 15 anos de idade com IMC 25 kg/m². No atendimento a uma criança com excesso de peso, a comunicação entre o médico, a criança e seus cuidadores é determinante para a adesão terapêutica. Com base nas diretrizes de comunicação e manejo comportamental, assinale a abordagem inicial correta.",
+    "opcoes": {
+      "A": "Utilizar a técnica de entrevista motivacional para estabelecer metas rígidas e padronizadas, lideradas pelo médico, focando a comunicação na criança e reforçando a necessidade clínica de perda ponderal rápida.",
+      "B": "Adotar uma linguagem que priorize a obesidade e focar o manejo comportamental em dietas restritivas individuais, orientando os familiares com peso normal a participarem das mudanças alimentares para evitar o desenvolvimento de transtornos por compulsão na criança.",
+      "C": "Aplicar a entrevista motivacional fundamentada na tomada de decisão compartilhada e nas motivações da própria família, utilizando linguagem que evite estigmas e envolvendo o núcleo familiar como modelo para identificar gatilhos (como tédio e stresse) e consolidar novos hábitos de vida.",
+      "D": "Estabelecer um plano de automonitoramento com foco em recompensas por metas de peso atingidas, tratando a criança de forma isolada por meio de uma abordagem diretiva da equipe multiprofissional, visando mitigar os impactos psicossociais do bullying."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q63",
+    "prova": "TEMFC 37",
+    "numero": 63,
+    "enunciado": "Homem, 65 anos de idade, procura a Unidade Básica de Saúde (UBS) relatando que, há três meses, apresenta dificuldade persistente para iniciar o sono, acorda entre as 3h e as 4h da madrugada, não conseguindo dormir novamente, o que o deixa extremamente fatigado durante o dia. Além disso, descreve episódios de agitação, irritabilidade e nervosismo. Seguindo um antigo costume familiar, o paciente revela que tenta tratar esses sintomas fazendo uso diário de um chá de algumas plantas que tem em casa. Durante a consulta, a médica adota uma postura empática, revê medicações (losartana, hidroclorotiazida, varfarina e sertralina) e esclarece que o uso de plantas medicinais pode ser uma opção segura e eficaz para o seu quadro.\n\nAssinale a alternativa que possui o fitoterápico mais indicado para esse paciente.",
+    "opcoes": {
+      "A": "O Hypericum perfuratum ou erva-de-são-joão é o fitoterápico mais indicado, já que não tem interações com as medicações em uso e tem efetividade para indução do sono e agitação. A dose é de no máximo 300 mg de extrato seco padronizado, três vezes ao dia.",
+      "B": "A Valeriana officinalis é o fitoterápico mais indicado, pois atua tanto na insônia quanto na agitação, apresenta menor potencial de dependência e preserva a fase REM do sono, apesar de poder causar agitação paradoxal. A dose recomendada é de no máximo 1.200 mg por dia, dividida em 2 a 3 tomadas.",
+      "C": "A Melissa officinalis ou capim-cidreira é a mais indicada, já que não tem interações com as medicações em uso e tem efetividade principalmente para indução do sono, porém deve-se ter precaução pelo seu poder de antagonizar medicamentos antidepressivos. A dose recomendada é de 1 colher de sobremesa de folhas para 1 xícara de chá de 1 a 3 vezes ao dia.",
+      "D": "A Chamomilla recutita L. ou camomila é o fitoterápico mais indicado, pois atua principalmente como um calmante potente, agindo consequentemente no sono, porém pode ter um efeito emético, ou seja, pode provocar vômitos. A posologia recomendada é de 1 colher de sobremesa de flores, administrada de 3 a 4 vezes ao dia."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q64",
+    "prova": "TEMFC 37",
+    "numero": 64,
+    "enunciado": "Mulher cisgênero de 37 anos de idade, G2P2, procura sua MFC solicitando implante subdérmico de etonogestrel (Implanon®) como método contraceptivo. Refere ciclos menstruais irregulares, IMC de 31 kg/m² e enxaqueca desde a adolescência, sem aura. Nega tabagismo. Seu antecedente pessoal de maior relevância inclui diagnóstico de carcinoma ductal invasivo de mama há 2 anos, tratado com cirurgia conservadora, quimioterapia e radioterapia. Encontra-se em seguimento oncológico, sem evidência de doença ativa, em uso contínuo de tamoxifeno. Exames laboratoriais recentes sem alterações. Com base nas recomendações atuais sobre contraceptivos, assinale a alternativa correta quanto à indicação do Implanon® nesse caso.",
+    "opcoes": {
+      "A": "O implante subdérmico de etonogestrel pode ser utilizado, por se tratar de método exclusivamente progestagênico.",
+      "B": "O implante subdérmico de etonogestrel é contraindicado apenas em casos de câncer de mama ativo.",
+      "C": "A principal contraindicação ao implante subdérmico de etonogestrel neste caso é a associação entre obesidade e enxaqueca, sendo preferível método combinado com estrogênio.",
+      "D": "O implante subdérmico de etonogestrel é contraindicado, pois história pessoal de câncer de mama hormônio-sensível constitui contraindicação absoluta aos métodos hormonais."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q65",
+    "prova": "TEMFC 37",
+    "numero": 65,
+    "enunciado": "Mulher cis de 28 anos de idade, G1P1, sexualmente ativa, procura a UBS para orientação contraceptiva. Encontra-se em amamentação há 7 meses, permanecendo ainda em amenorreia. Nega sintomas geniturinários, não apresenta sinais clínicos de infecção genital, e não há suspeita de gravidez. Relata desejo de evitar nova gestação pelos próximos anos e manifesta interesse pela inserção de um Dispositivo Intrauterino (DIU) de cobre após aconselhamento. Considerando as diretrizes atuais, quanto às indicações e ao manejo para inserção do DIU nesse caso, assinale a alternativa correta.",
+    "opcoes": {
+      "A": "A paciente é candidata ao DIU de cobre, que pode ser inserido durante a amamentação e na ausência de menstruação, desde que a gravidez seja excluída e não haja contraindicações clínicas ou anatômicas.",
+      "B": "A inserção do DIU de cobre em mulheres em amenorreia pós-parto é possível, porém recomenda-se aguardar pelo menos 12 meses após o parto para reduzir o risco de perfuração uterina associada à lactação.",
+      "C": "Embora o DIU de cobre possa ser utilizado durante a amamentação, a ausência de menstruação exige a realização obrigatória de ultrassonografia prévia para confirmação da integridade da cavidade uterina antes da inserção.",
+      "D": "A inserção do DIU de cobre em mulheres em amamentação deve ser evitada no pós-parto tardio, devido ao aumento do risco de doença inflamatória pélvica, mesmo na ausência de sinais clínicos de infecção."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q66",
+    "prova": "TEMFC 37",
+    "numero": 66,
+    "enunciado": "Uma mulher cisgênero de 35 anos de idade procura a UBS para consulta de rotina. Está assintomática, não apresenta doenças crônicas e não faz uso contínuo de medicamentos. Durante a anamnese, relata que iniciou atividade sexual aos 19 anos e que, desde então, manteve relações sexuais exclusivamente com mulheres, não tendo como prática habitual a penetração vaginal. Ao revisar o prontuário, o médico identifica que a paciente recebeu esquema completo de vacinação contra o HPV, não possui histórico de infecções sexualmente transmissíveis nem de alterações prévias em exames citopatológicos do colo do útero. O último exame citopatológico foi realizado há 4 anos. Diante desse contexto, considerando o citopatológico como o exame disponível, qual é a conduta mais adequada em relação ao rastreamento do câncer do colo do útero para essa paciente?",
+    "opcoes": {
+      "A": "Indicar alta do rastreamento, já que a paciente é vacinada para HPV e não tem sexo insertivo como prática.",
+      "B": "Indicar nova coleta nesta consulta e programar coletas anuais, já que a paciente apresenta alto risco para lesões precursoras.",
+      "C": "Seguir a rotina de rastreamento para todas as pessoas com útero/vagina e indicar nova coleta nesta consulta.",
+      "D": "Seguir a rotina de rastreamento para todas as pessoas com útero/vagina e indicar nova coleta em um ano."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q67",
+    "prova": "TEMFC 37",
+    "numero": 67,
+    "enunciado": "Lactente de 6 meses de idade comparece à consulta de rotina acompanhado dos pais. Desde o primeiro mês de vida, apresenta episódios frequentes de regurgitação e vômitos, em média de cinco a seis vezes ao dia, de forma contínua. Essa situação tem gerado ansiedade e preocupação nos pais, já que o quadro não melhora. A mãe retornou há dois meses ao trabalho, ocasião em que a criança passou a receber fórmula infantil e iniciou alimentação complementar, mantendo o aleitamento materno antes da saída da mãe para o trabalho e no período noturno. A avó materna, responsável pelos cuidados durante o dia, tem manifestado preocupação crescente, afirmando que “não pode ser normal” a persistência das regurgitações e dos vômitos. A criança não apresenta antecedentes relevantes. Ao exame físico, encontra-se em bom estado geral, com crescimento ponderoestatural e desenvolvimento neuropsicomotor adequados para a idade. Com base no caso apresentado, sobre o manejo dos sintomas gastroesofágicos, assinale a alternativa correta.",
+    "opcoes": {
+      "A": "Prescrever um procinético, como metoclopramida ou domperidona, é uma conduta adequada, pois pode reduzir os episódios de regurgitação e vômitos e contribuir para a tranquilização dos pais.",
+      "B": "Substituir a fórmula infantil em uso por uma fórmula vegetal, extensamente hidrolisada ou à base de aminoácidos, considerando a hipótese diagnóstica de alergia à proteína do leite de vaca.",
+      "C": "Prescrever um inibidor da bomba de prótons, como omeprazol, por um período de duas a quatro semanas, e reavaliar, considerando a persistência e a frequência dos sintomas, compatíveis com DRGE.",
+      "D": "Reforçar que se trata de refluxo gastroesofágico fisiológico do lactente, orientar que o quadro tende a melhorar espontaneamente até o final do primeiro ano de vida e esclarecer sinais de alerta que indicariam reavaliação."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q68",
+    "prova": "TEMFC 37",
+    "numero": 68,
+    "enunciado": "Mulher, 56 anos de idade, aposentada, mora sozinha desde o falecimento da mãe, há um ano, após ter exercido o papel de cuidadora exclusiva durante cinco anos, em decorrência de demência avançada. É portadora de hipertensão arterial sistêmica e diabetes mellitus tipo 2, com controle clínico adequado e boa adesão ao tratamento medicamentoso. Faz uso crônico de benzodiazepínico. Nos últimos 12 meses, realizou 18 consultas na Unidade Básica de Saúde, geralmente por queixas inespecíficas, como fadiga, dores difusas, tonturas e sensação persistente de mal-estar. Exames complementares realizados não evidenciaram alterações clínicas relevantes. Mantém independência funcional e nega humor deprimido persistente ou anedonia. A equipe observa baixo nível de atividade física e pouca participação social. A paciente demonstra preferência por se consultar sempre com o(a) mesmo(a) médico(a) e frequentemente verbaliza sentimentos de solidão. Parte da equipe manifesta preocupação com a elevada frequência de consultas e sugere limitar os atendimentos devido à alta demanda assistencial. Considerando o manejo de pessoas que se consultam frequentemente e apresentam sintomas persistentes de difícil caracterização na Atenção Primária à Saúde, qual é a conduta mais adequada?",
+    "opcoes": {
+      "A": "Validar o sofrimento relatado, mesmo na ausência de explicação biomédica definida, explicar que os exames normais afastam doença orgânica e orientar que novos retornos ocorram diante da piora dos sintomas ou de sinais de alarme.",
+      "B": "Validar o sofrimento relatado, mesmo na ausência de explicação biomédica definida, ampliar a investigação diagnóstica para descartar causas clínicas menos prevalentes e considerar encaminhamento para outras especialidades, para reduzir a incerteza diagnóstica.",
+      "C": "Validar o sofrimento relatado, mesmo na ausência de explicação biomédica definida, assegurar acompanhamento longitudinal com agenda programada e construir um plano de cuidado com intervenções graduais fundamentadas na compreensão do contexto de vida da paciente.",
+      "D": "Validar o sofrimento relatado, mesmo na ausência de explicação biomédica definida, tranquilizar sobre os sintomas, já que não há sinais de alerta, e propor intervenções centradas em mudanças comportamentais para reduzir a dependência da equipe."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q69",
+    "prova": "TEMFC 37",
+    "numero": 69,
+    "enunciado": "Mulher de 45 anos de idade procura a Unidade Básica de Saúde (UBS) por zumbido bilateral e dificuldade para compreender conversas em ambientes com ruído há cerca de 10 meses. Familiares notaram que ela tem falado mais alto nos últimos meses. Trabalha há 16 anos em metalúrgica, em setor com ruído intenso. Apesar disso, gosta do emprego. Nunca usou protetor auricular. Nega vertigem, otalgia, otorreia e sintomas gripais recentes. Otoscopia sem alterações. Considerando manutenção da saúde e prevenção de doença no contexto de saúde ocupacional, qual é a melhor conduta inicial na APS?",
+    "opcoes": {
+      "A": "Solicitar avaliação audiológica, notificação compulsória de agravo relacionado ao trabalho e carta à empresa sobre uso de EPI.",
+      "B": "Orientar afastamento definitivo de exposição ao ruído e abertura de processo de aposentadoria por incapacidade, pois a PAIR é progressiva mesmo após cessar a exposição.",
+      "C": "Notificar agravo relacionado ao trabalho e encaminhar para avaliação no Centro de Referência em Saúde do Trabalhador para definição de conduta e acompanhamento.",
+      "D": "Solicitar exame de imagem para investigação de causas centrais, devido à presença de zumbido crônico."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q70",
+    "prova": "TEMFC 37",
+    "numero": 70,
+    "enunciado": "Mulher negra de 38 anos de idade procura a Unidade Básica de Saúde (UBS) por dor lombar há 4 semanas, com piora progressiva. Conta que já procurou atendimento na Unidade de Pronto Atendimento (UPA), mas recebeu analgésicos e teve pouca melhora. Está afastada do trabalho informal há 3 semanas por limitação funcional. Refere que tem adiado retornos por experiências anteriores em que se sentiu desacreditada e tratada com grosseria. Nega febre, perda de peso, história de trauma ou deficit neurológico. Ao exame físico, há pontos-gatilho na musculatura paravertebral, sem sinais neurológicos focais. Considerando o cuidado na APS e os princípios da Política Nacional de Saúde Integral da População Negra, qual é a conduta mais adequada?",
+    "opcoes": {
+      "A": "Solicitar exames de imagem para evitar novo atraso diagnóstico, pois pessoas negras têm maior risco de lombalgia grave.",
+      "B": "Validar a experiência de sofrimento, investigar barreiras de acesso e pactuar plano de cuidado com seguimento, reconhecendo o impacto do racismo institucional no cuidado.",
+      "C": "Explicar que a lombalgia crônica é multifatorial e orientar atividade física, evitando discutir experiências de discriminação para não reforçar vitimização.",
+      "D": "Compartilhar cuidado com nível secundário devido a dor crônica refratária à analgesia."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q71",
+    "prova": "TEMFC 37",
+    "numero": 71,
+    "enunciado": "Criança de 7 anos de idade é trazida à Unidade Básica de Saúde (UBS) pela avó por crises recorrentes de “chiado no peito” há seis meses, com piora nas últimas três semanas. Teve dois atendimentos em pronto atendimento no último mês, com melhora após nebulizações. A família é migrante recente e tem dificuldade com o português. Moram em casa com umidade e mofo. A mãe trabalha em dois empregos e tem dificuldade de vir à UBS. A avó relata que a mãe tem receio de usar “bombinha” por medo de “viciar” e tem utilizado uma garrafada, orientada por uma benzedeira da comunidade. A escola informou faltas frequentes e mencionou possibilidade de acionar o Conselho Tutelar se não houver melhora da frequência. No exame, a criança está eupneica, SpO₂ de 97% em ar ambiente, com sibilos expiratórios discretos. Considerando a competência cultural aplicada ao caso e a coordenação do cuidado na APS, qual é a melhor conduta inicial?",
+    "opcoes": {
+      "A": "Organizar retorno em curto prazo com a mãe, registrar plano terapêutico para asma; contatar a escola após confirmar adesão ao tratamento e resposta clínica.",
+      "B": "Garantir mediação linguística adequada na próxima consulta, explorar modelo explicativo da família sobre o tratamento, pactuar início de terapia inalatória com verificação de técnica e articular resposta conjunta com a escola.",
+      "C": "Priorizar a investigação de fatores ambientais domiciliares e orientar medidas de controle de gatilhos; iniciar tratamento inalatório se houver recorrência de crise, mantendo acompanhamento.",
+      "D": "Emitir relatório para a escola, descrevendo o diagnóstico de asma e recomendando redução de atividades físicas, evitando nesse momento discutir sobre a garrafada para melhorar adesão terapêutica."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q72",
+    "prova": "TEMFC 37",
+    "numero": 72,
+    "enunciado": "Um MFC atende uma mulher cis, preta, de 65 anos de idade, na UBS. “Minhas pernas cansam muito, é só eu andar um pouco que começam a cansar, doer e logo tenho que parar”. Ela conta que nos últimos cinco meses, após andar de cinco a seis minutos no plano, as pernas doem, ela tem que parar por cerca de dez minutos e logo volta a andar. Continua fazendo suas tarefas em casa e também indo ao mercado sozinha. Ela tem expectativa de um remédio ou vitamina que melhore as pernas. Ao exame físico, pulsos pediosos diminuídos bilateralmente. A paciente é ex-tabagista, com carga de 30 maços/ano, e hipertensa. A pressão arterial na consulta é de 148 x 94mmHg. Faz uso contínuo de hidroclorotiazida. Com relação à conduta, assinale a alternativa correta.",
+    "opcoes": {
+      "A": "A paciente deve ser encaminhada para o pronto-socorro, para exames e avaliação em contexto de emergência.",
+      "B": "A terapia antiagregante plaquetária com aspirina ou clopidogrel está indicada nesse caso.",
+      "C": "Atividade física é contraindicada porque pode desencadear eventos isquêmicos agudos nesses casos.",
+      "D": "O controle agressivo de fatores de risco traz poucos benefícios para essa paciente."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q73",
+    "prova": "TEMFC 37",
+    "numero": 73,
+    "enunciado": "Vários meses após uma pessoa de 68 anos de idade mudar-se para a área de abrangência da unidade básica de saúde, já se realizaram todos os exames complementares e as interconsultas necessárias para sanar as dúvidas da primeira consulta. A pessoa tem demência vascular, hipertensão arterial sistêmica e dislipidemia de longa data e antecedentes de um episódio depressivo maior e de estenose de carótida; sem outras comorbidades dignas de nota. Está em uso de rivastigmina desde quando o declínio cognitivo chamou a atenção do(a) médico(a) anterior; ácido acetilsalicílico e atorvastatina desde o diagnóstico da estenose carotídea; citalopram desde pouco antes da rivastigmina; losartana e anlodipino de longa data; e já fez endarterectomia da carótida. Atualmente, mantém dependência leve a moderada para atividades instrumentais de vida diária, por vezes com agitação quando fica sem a medicação; pressão arterial e lipidograma dentro da meta. Qual dos seguintes medicamentos é o melhor candidato para desprescrição?",
+    "opcoes": {
+      "A": "Ácido acetilsalicílico.",
+      "B": "Anlodipino.",
+      "C": "Citalopram.",
+      "D": "Rivastigmina."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q74",
+    "prova": "TEMFC 37",
+    "numero": 74,
+    "enunciado": "Um homem com 45 anos de idade tem diagnóstico novo de hipertensão arterial sistêmica, sem lesão de órgãos-alvo. De acordo com a Diretriz Brasileira de Hipertensão de 2025, a forma mais recomendada para estratificar o risco cardiovascular dessa pessoa é:",
+    "opcoes": {
+      "A": "avaliando a adesão ao tratamento de forma centrada na pessoa.",
+      "B": "utilizando o escore de risco global de Framingham.",
+      "C": "utilizando o escore PREVENT para doenças ateroscleróticas.",
+      "D": "pela intersecção entre o número de fatores de risco e o estágio da hipertensão."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q75",
+    "prova": "TEMFC 37",
+    "numero": 75,
+    "enunciado": "Uma pessoa na meia-idade vem à consulta para conferir o resultado dos exames de rotina, e a pesquisa de sangue oculto nas fezes veio positiva. A anamnese e o exame físico apropriados não encontraram indício de origem ou causa do sangramento. O melhor exame complementar a ser pedido neste momento é:",
+    "opcoes": {
+      "A": "uma repetição da pesquisa de sangue oculto.",
+      "B": "uma ultrassonografia.",
+      "C": "uma endoscopia digestiva alta.",
+      "D": "uma colonoscopia."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q76",
+    "prova": "TEMFC 37",
+    "numero": 76,
+    "enunciado": "Uma mulher com 52 anos de idade vem à consulta com seu(sua) médico(a) de família(a) para descobrir a causa de uma tosse com início há três meses. A tosse é seca e associada a prurido faríngeo, mas sem dispneia ou outros sintomas. A tosse não é particularmente intensa, e a paciente tinha optado por não procurar atenção médica, até um parente receber o diagnóstico de pneumonia. A paciente começou a usar enalapril neste ano para hipertensão arterial, mas isso foi três semanas antes do início da tosse, e ela não tinha tosse na consulta de revisão da pressão arterial, duas semanas após o ajuste da medicação. A anamnese e o exame físico não encontraram outras alterações dignas de nota, e o Teste Rápido Molecular (TRM) foi negativo. Com relação ao plano terapêutico, assinale a alternativa correta.",
+    "opcoes": {
+      "A": "Prescrever anti-histamínico e descongestionante por duas semanas.",
+      "B": "Prescrever losartana, substituindo o enalapril, e reavaliar em três semanas.",
+      "C": "Prescrever amoxicilina com clavulanato por cinco dias.",
+      "D": "Prescrever inibidor de bomba de prótons por oito semanas."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q77",
+    "prova": "TEMFC 37",
+    "numero": 77,
+    "enunciado": "Você é chamado pela enfermeira de sua equipe para avaliar um homem cis, pardo, de 38 anos de idade, que está no acolhimento da unidade. O paciente se queixa de tremor, enjoo e insônia há um dia. Ele não frequenta a UBS, nega ter hipertensão ou diabetes. É tabagista, fuma dez cigarros por dia, e bebe “duas ou três doses” todos os dias. Nega uso de outras drogas. O médico aplica a escala Alcohol Use Disorders Identification Test - AUDIT com pontuação de 26. Por conta do álcool, já perdeu trabalhos, brigou com alguns membros de sua família e já se envolveu em brigas físicas. O paciente está tentando parar de beber, e sua última dose de bebida foi há 24 horas. Ele mora sozinho em uma quitinete atualmente e está desempregado. Sua irmã mora próximo; no entanto, agora eles não estão muito próximos porque ela sempre insistia para ele beber menos, oferecia ajuda, e isso levou a muitas brigas, porém ele sabe que podia contar com ela. Nunca tentou parar de beber antes porque achava que não era um problema, mas começou a ver muitos prejuízos na bebida. O paciente quer parar de beber e quer começar algum tratamento. Qual a conduta mais adequada neste caso?",
+    "opcoes": {
+      "A": "Devemos iniciar diazepam via oral 10 mg 6/6 horas no primeiro dia, reduzindo para 10 mg 8/8 horas no segundo e no terceiro dia, com planos de parar no quinto ou no sexto dia, mantendo retornos breves, ácido fólico via oral e tiamina, preferencialmente intravenosa ou intramuscular.",
+      "B": "O paciente pode ter ansiedade junto com o uso de bebida alcoólica; deve- se iniciar inibidores seletivos de recaptura de serotonina, como sertralina 50 mg, uma vez ao dia, por 30 dias, aumentando a dose posteriormente, além da tiamina intravenosa ou intramuscular e retornos breves em 24-48 horas.",
+      "C": "O primeiro passo para o tratamento é avaliar os estágios de mudança e fazer entrevista motivacional com elementos da terapia cognitivo- comportamental para identificar situações ou emoções que levam ao uso de álcool. Isso pode ser feito semanalmente e reavaliar uso de medicação após.",
+      "D": "O tratamento para uso de álcool deve ser feito preferencialmente no CAPS AD da região ou em ambiente de pronto-socorro com psiquiatra, com discussão e comunicação com a equipe de saúde da família, que deve focar principalmente nas comorbidades clínicas."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q78",
+    "prova": "TEMFC 37",
+    "numero": 78,
+    "enunciado": "Um médico atende uma mulher branca, cis, de 62 anos de idade, na UBS. Ela tem diabetes tipo 2, e sua última hemoglobina glicada é de 8,1%. Ela usa metformina 850 mg 8/8 horas e gliclazida 60 mg dois comprimidos pela manhã. Já é bem aderente a grupos de atividade física da UBS e também a consultas com a nutricionista. O médico pensa em como melhorar o controle do diabetes dela e lembra de um artigo que apresentava um novo remédio, Glucomin®. Era um ensaio randomizado duplo-cego, de um estudo em que era comparado o Glucomin® com a metformina, contra a metformina e um placebo. O desfecho foi a melhora da hemoglobina glicada em 1 ano. Cada grupo tinha 200 pacientes. No grupo que usou Glucomin®, 50% dos pacientes tiveram a melhora da glicada, e, no grupo com placebo, só 45% dos pacientes tiveram melhora de glicada. O estudo conclui que o novo medicamento melhora em 10% o controle do diabetes. O resultado era “risco relativo de 0,90 (intervalo de confiança de 95% 0,75 a 1,09)”. O Glucomin® ainda não está disponível no SUS, e a paciente fala que talvez seja pesado para ela comprar, mas que ela faria este esforço. Sobre a interpretação e a aplicação deste estudo na prática clínica, podemos afirmar que:",
+    "opcoes": {
+      "A": "um risco relativo de 0,9 mostra que o novo medicamento é menos eficaz que o anterior, portanto não deveria ser usado.",
+      "B": "a escolha do desfecho de hemoglobina glicada é relevante, pois esse é o principal objetivo ao tratar diabetes.",
+      "C": "devemos sempre prescrever os melhores medicamentos para os pacientes, como forma de advocacia e de pressionar a adoção de novas tecnologias pelo sistema público.",
+      "D": "o intervalo de confiança largo mostra que temos pouca certeza sobre o resultado real desse medicamento, apesar de a medida pontual apontar um benefício pequeno."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q79",
+    "prova": "TEMFC 37",
+    "numero": 79,
+    "enunciado": "Um homem de 54 anos de idade entra no seu consultório. Ele quer ver resultados de exames pedidos por conta de dor na região do períneo há 4 meses. Os exames mostram sorologias negativas para Infecções Sexualmente Transmissíveis, assim como um exame de Urina 1 e urocultura negativos. Ele já tentou usar analgésicos simples e anti-inflamatórios de horário para a dor, sem melhora. Não usou nenhum outro medicamento nesse período. Os sintomas incomodam no dia a dia, está pensando sempre nisso e deixou de fazer atividade física por conta dos sintomas. Agora está ficando muito preocupado com a dor, teme que seja alguma doença grave que não foi encontrada ainda. Tem dor leve ao evacuar. Nega sintomas urinários como hematúria, disúria, jato fraco, polaciúria ou noctúria. No exame físico, sem dor à palpação muscular, porém a próstata é dolorosa ao toque. O que é correto afirmar sobre o caso?",
+    "opcoes": {
+      "A": "Trata-se de prostatite bacteriana aguda, e deve-se prescrever antibiótico com boa penetração na próstata por 2 semanas, além de manter analgesia e orientar sobre sinais de alarme para piora.",
+      "B": "Não se pode excluir a presença de condições como doença inflamatória intestinal, câncer de reto e câncer de próstata, sendo importante seguir na investigação.",
+      "C": "Medicamentos alfabloqueadores como tansulosina podem ser usados nesse caso, associados à educação do paciente e à manutenção do analgésico simples.",
+      "D": "A educação ao paciente e o apoio psicológico são essenciais na síndrome de dor pélvica crônica, além disso podemos tentar analgesia com medicações como pregabalina e amitriptilina nesse caso."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q80",
+    "prova": "TEMFC 37",
+    "numero": 80,
+    "enunciado": "Uma criança parda de 1 ano e 8 meses de idade é levada à UBS pela mãe, que está preocupada com a presença de sangue vermelho vivo, em quantidade moderada, com aspecto de \"geleia de groselha\", em meio a poucas fezes, há aproximadamente 8 horas. A mãe refere que a criança estava brincando normalmente, sem queixas de dor abdominal, febre ou vômitos antes do ocorrido. A criança está constipada há 4 dias. Ao exame físico, a Médica de Família e Comunidade observa que o menino está pálido, ativo, afebril (36,8°C), com frequência cardíaca de 130 batimentos por minuto e abdome flácido, indolor à palpação, sem massas ou visceromegalias. O toque retal não revela fissuras anais ou sangue macroscópico na luva, apenas fezes com vestígios de sangue. Com relação ao caso, qual é o próximo passo mais adequado a ser recomendado pela Médica de Família e Comunidade para essa criança?",
+    "opcoes": {
+      "A": "Iniciar tratamento com antibióticos de amplo espectro para gastroenterite infecciosa.",
+      "B": "Orientar hidratação oral com reposição salina, observação domiciliar e retorno em caso de piora dos sintomas.",
+      "C": "Solicitar exames laboratoriais completos (hemograma, exame parasitológico de fezes e sangue oculto nas fezes) e aguardar os resultados para decidir a conduta.",
+      "D": "Encaminhar para avaliação com cirurgião pediátrico e solicitar cintilografia com tecnécio-99m."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q81",
+    "prova": "TEMFC 37",
+    "numero": 81,
+    "enunciado": "Uma mulher cis, negra, de 36 anos de idade, sem histórico familiar de câncer de mama, comparece à UBS com queixa de mastalgia bilateral de intensidade leve a moderada há 3 meses. A dor piora logo antes do início do seu período menstrual e melhora alguns dias depois. Ao exame físico, a Médica de Família e Comunidade identifica nodularidade difusa em toda a extensão das duas mamas. A pele sobrejacente está íntegra, sem sinais de retração ou alteração da coloração. Axilas sem linfonodomegalia palpável. Considerando o quadro clínico apresentado, qual é o diagnóstico mais provável?",
+    "opcoes": {
+      "A": "Fibroadenoma.",
+      "B": "Câncer de mama.",
+      "C": "Alterações fibrocísticas da mama.",
+      "D": "Mastite."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q82",
+    "prova": "TEMFC 37",
+    "numero": 82,
+    "enunciado": "Uma mulher cis, branca, de 41 anos de idade, procura a Unidade Básica de Saúde (UBS) para acompanhamento de hipertensão arterial recentemente diagnosticada. Durante a consulta, relata dificuldade em aderir ao tratamento e menciona conflitos frequentes com a mãe, que reside no mesmo domicílio e opina de forma constante sobre sua alimentação e o uso de medicamentos. Refere ainda que seu pai faleceu precocemente por infarto agudo do miocárdio e que possui uma irmã com diabetes mellitus tipo 2. O médico decide utilizar o genograma como um instrumento de abordagem familiar para melhor compreensão do contexto. Por qual motivo o genograma pode ser útil na abordagem do caso descrito?",
+    "opcoes": {
+      "A": "O genograma possibilitaria a representação gráfica da estrutura familiar da paciente, incluindo as relações familiares e os possíveis afetos e conflitos, permitindo visualizar com mais clareza as relações da família com serviços e instituições do território.",
+      "B": "O genograma pode ser utilizado para organizar informações sobre a composição, os conflitos e a história familiar da paciente, permitindo identificar padrões transgeracionais para ajudar na construção de um plano compartilhado de cuidado.",
+      "C": "O genograma é o instrumento mais indicado para compreender as queixas da paciente. Nele, geralmente representamos pelo menos duas gerações familiares, o que pode ajudar na identificação de conflitos e na análise dos vínculos entre os membros da família.",
+      "D": "O genograma organizaria informações sobre a estrutura e a história familiar e ajudaria a identificar a pessoa-índice, que é a primeira pessoa do histórico familiar do paciente a apresentar o problema trazido para a consulta, reforçando a visualização transgeracional do caso."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q83",
+    "prova": "TEMFC 37",
+    "numero": 83,
+    "enunciado": "Uma mulher preta, funcionária doméstica, de 45 anos de idade, com diabetes tipo 2 mal controlado, apresenta baixa adesão ao plano alimentar. Ao ser questionada, responde de forma defensiva: “Todo médico fala a mesma coisa. Não é tão simples mudar minha alimentação.” Segundo as tarefas da entrevista motivacional, qual é a melhor conduta de comunicação nesse momento?",
+    "opcoes": {
+      "A": "Reafirmar a importância do controle glicêmico, dos riscos e repetir as orientações dietéticas.",
+      "B": "Confrontar discretamente a fala, destacando que a responsabilidade pelo tratamento é da pessoa.",
+      "C": "Reconhecer a dificuldade expressa e convidar a pessoa a verbalizar suas motivações e prioridades atuais.",
+      "D": "Postergar o tema alimentação para outro momento e focar no ajuste medicamentoso."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q84",
+    "prova": "TEMFC 37",
+    "numero": 84,
+    "enunciado": "Homem cis, negro, de 23 anos de idade, procura a Unidade Básica de Saúde com queixa de dor cervical há cerca de quatro meses. Relata dor de início gradual, localizada principalmente na região posterior do pescoço e na cintura escapular. Refere sensação de rigidez cervical que surge ao longo do dia, especialmente após longos períodos em postura mantida durante o trabalho, com intensificação da dor com movimentos do pescoço e ao final do expediente. Nega despertar noturno por dor. Relata alívio parcial com repouso e uso eventual de analgésicos comuns, percebendo redução da intensidade da dor nos períodos em que permanece menos tempo em postura fixa. Ao exame físico, a palpação do músculo trapézio reproduz a dor referida para a região cervical. Observa-se dor à palpação da musculatura paravertebral cervical e na musculatura do trapézio na região do ombro, com limitação dolorosa da amplitude de movimento no pescoço. Força muscular e reflexos osteotendíneos nos membros superiores são normais. Considerando o quadro clínico apresentado e a indicação de investigação por exame de imagem na atenção primária à saúde, qual é a conduta inicial mais adequada?",
+    "opcoes": {
+      "A": "Solicitar ressonância magnética da coluna cervical e marcadores inflamatórios para investigação de possível espondiloartrite, associando uso de analgésicos, anti-inflamatório não esteroide e fisioterapia, conforme o resultado apresentado nos exames.",
+      "B": "Não solicitar exame de imagem no momento, prescrever relaxante muscular em razão da dor miofascial e orientar repouso, evitando atividade física devido ao padrão de dor inflamatória com piora ao movimento.",
+      "C": "Considerando a duração prolongada da dor em pessoa jovem, solicitar radiografia da coluna cervical para afastar alterações estruturais e indicar tratamento específico para dor miofascial, como agulhamento a seco ou compressão isquêmica.",
+      "D": "Não solicitar exame de imagem no momento e pensar em técnicas como agulhamento a seco, além de medidas educativas como ajustes posturais, compressa morna local e exercícios progressivos, conforme tolerância e evolução clínica."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q85",
+    "prova": "TEMFC 37",
+    "numero": 85,
+    "enunciado": "Homem cis, branco, 35 anos de idade, caminhoneiro, procura a UBS com queixas de coriza aquosa abundante, lacrimejamento com sensação de ardor nos olhos e espirros frequentes há 3 dias. Refere que os sintomas pioram em ambientes fechados e quentes e que melhoram ao ar livre. Nega febre ou dor de garganta. Já tomou anti-histamínico sem melhora significativa e comenta: \"Estou cansado dos remédios que me deixam sonolento, mas nada funciona de verdade. Um amigo falou que um 'remedinho natural' o curou de uma gripe semelhante, e ele disse que o médico usou algo que era parecido com o que causava a doença\". Considerando o princípio fundamental que orienta a prática homeopática, como se daria a escolha de um medicamento para o quadro desse paciente, segundo a homeopatia?",
+    "opcoes": {
+      "A": "Pela utilização de uma substância que suprima a resposta inflamatória e o excesso de secreções.",
+      "B": "Pela administração de uma substância em doses infinitesimais que, em um indivíduo saudável, provocaria sintomas semelhantes aos desse paciente.",
+      "C": "Pela indicação de um extrato vegetal com propriedades antialérgicas e descongestionantes concentradas.",
+      "D": "Pela identificação da causa etiológica específica dos sintomas e seu tratamento direto com um agente oposto."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q86",
+    "prova": "TEMFC 37",
+    "numero": 86,
+    "enunciado": "Mulher, cis, branca, 88 anos de idade, é trazida pela filha com queixa de que a mãe não tem dormido à noite e que, durante o dia, cochila após o almoço e fica sonolenta. A idosa é totalmente dependente para atividades instrumentais e básicas de vida, portadora de Alzheimer em fase avançada, com disfagia importante dificultando a alimentação, hipotireoidismo, hipertensão arterial e diabetes melito sem lesão de órgão-alvo, sem evacuar há cinco dias. Exames recentes: creatinina 0,6; Taxa de Filtração Glomerular 68 (mL/min/1,73 m²); glicemia 74 mg/dL; hemoglobina glicada 5,7%; TSH 0,15 microUI/mL. Em uso de: donepezila 10 mg, 1 comprimido (cp) pela manhã; gliclazida 60 mg, 1 cp de manhã; hidroclorotiazida 25 mg, 1 cp de manhã; enalapril 5 mg, 1 cp de manhã; levotiroxina 150 mcg, 1 cp de manhã; óleo mineral, 1 colher de chá ao dia; ibuprofeno quando tem dor. Ao exame: emagrecida, desidratada, hipocorada, anictérica, com contraturas musculares. FC 72 bpm, PA 100 x 50 mmHg. Murmúrio vesicular fisiológico, sem ruídos adventícios, eupneica. Abdome livre, sem massas palpáveis. Toque retal com fezes endurecidas. Com relação a esse caso, qual é a conduta mais adequada para a desprescrição de seus medicamentos, visando um cuidado integral, seguro e centrado na qualidade de vida?",
+    "opcoes": {
+      "A": "Suspender a gliclazida devido à hipoglicemia e reduzir a levotiroxina pelo TSH suprimido, mantendo os demais anti-hipertensivos e a donepezila para controle dos respectivos quadros.",
+      "B": "Administrar um sedativo hipnótico para a insônia noturna, aumentar a dose de óleo mineral para a constipação e considerar um estimulante de apetite para a disfagia, sem revisar as medicações atuais.",
+      "C": "Conduzir uma revisão sistemática e gradual de todas as medicações, priorizando a desprescrição de donepezila, gliclazida, hidroclorotiazida e ibuprofeno, reduzir a levotiroxina, retirar óleo mineral e reavaliar o enalapril, sempre em conjunto com a família e monitorando a paciente.",
+      "D": "Encaminhar para especialistas (endocrinologista, neurologista, cardiologista) para que cada um avalie os medicamentos de sua área, antes de qualquer modificação, para garantir a segurança da paciente."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q87",
+    "prova": "TEMFC 37",
+    "numero": 87,
+    "enunciado": "Mulher, 34 anos de idade, procura a Unidade Básica de Saúde por sofrimento emocional persistente. Relata que foi designada como homem no nascimento devido ao seu sexo biológico masculino e, há cerca de dois anos, se reconhece como mulher, passando a viver socialmente de acordo com esse reconhecimento. Conta que, desde então, vem fazendo uso de estradiol 2 mg/dia e espironolactona 200 mg/dia, para modificações corporais, com orientações que pesquisou na internet. Refere que vem apresentando tristeza intensa com choro fácil ultimamente. Relata desconforto intenso e duradouro quando precisa utilizar nome, documentos e pronomes masculinos, situação que a tem levado a evitar atendimentos de saúde, compromissos profissionais e interações sociais. Informa desejo contínuo de alinhar características corporais ao gênero vivenciado e refere impacto significativo na qualidade de vida e no funcionamento cotidiano. Nega histórico de transtornos psicóticos e não descreve as queixas como preocupação com questões estéticas isoladas. Considerando os cuidados de pessoas transgênero na APS e os critérios clínicos utilizados para caracterizar situações de disforia de gênero, assinale a alternativa correta.",
+    "opcoes": {
+      "A": "A identificação com um gênero diferente do atribuído ao nascimento e o desejo de modificar características corporais, mesmo que persistentes, não caracterizam disforia de gênero, visto que a paciente ainda não realizou procedimentos cirúrgicos de afirmação de gênero.",
+      "B": "A paciente reúne elementos compatíveis com disforia de gênero; no entanto, o reconhecimento dessa situação deve ocorrer após estabilização do sofrimento emocional atual, visto que sintomas como tristeza intensa podem interferir na adequada caracterização do caso.",
+      "C": "O sofrimento apresentado pela paciente pode ser explicado pelo uso de hormônios sem o acompanhamento médico adequado, e não há elementos suficientes que permitam caracterizar disforia de gênero enquanto não houver avaliação especializada.",
+      "D": "A paciente apresenta incongruência de gênero, associada a sofrimento clinicamente relevante e prejuízo funcional, cabendo ao profissional da APS reconhecer esse contexto e organizar o cuidado em saúde de forma longitudinal."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q88",
+    "prova": "TEMFC 37",
+    "numero": 88,
+    "enunciado": "Mulher, 13 anos de idade, adolescente cis, parda, vem à consulta com sua mãe. Antes de entrar no seu consultório, a Agente Comunitária de Saúde (ACS) traz a queixa da mãe com grande preocupação, pois ela desconfia que a filha tem sido abusada sexualmente por um amigo do pai, de quem ela se separou litigiosamente há cinco anos, mantendo guarda compartilhada. Ao entrar na consulta, mesmo após você cumprimentá-la diretamente, a adolescente não faz contato visual, mantendo um semblante entristecido e tímido. A mãe conta que, após retornar dos últimos finais de semana em que esteve na casa do pai, a adolescente, antes bastante alegre e comunicativa, passou a apresentar mudanças de comportamento. Após muitas tentativas de conversa, a adolescente conta a você que o amigo de seu pai a tocou inapropriadamente, sem seu consentimento, e tem lhe enviado mensagens convidando-a para sair. Com relação ao caso citado, considerando o atributo da coordenação do cuidado e articulação com a rede de cuidado e apoio social, assinale a alternativa correta.",
+    "opcoes": {
+      "A": "Não se pode caracterizar o abuso sofrido pela adolescente como violência sexual, uma vez que não houve fato consumado a partir das informações trazidas à consulta. Deve-se recorrer à abordagem familiar junto da adolescente, do seu pai e da sua mãe, bem como matriciamento com psicólogo da equipe multiprofissional, se disponível, ou encaminhamento a serviço de psicologia, para o melhor cuidado da adolescente e da sua família.",
+      "B": "Trata-se de um caso de suspeita de violência sexual na infância e adolescência. Inicialmente, deve-se notificar o Conselho Tutelar, bem como proceder à realização de encaminhamento à Delegacia da Criança e do Adolescente. A despeito do desejo da adolescente, encaminhá-la para investigação nessa delegacia, por ser menor de idade. Posteriormente, é necessário encaminhamento a serviço de psicologia para acompanhamento adequado da adolescente e de sua família.",
+      "C": "A adolescente pode estar sofrendo violência sexual, cujos principais sintomas podem ser tristeza, mudanças comportamentais, ideação suicida e queda do rendimento escolar. Neste caso, deve-se proceder à escuta qualificada junto à equipe multiprofissional, para compreender as circunstâncias da violência e quais são suas necessidades de cuidado. Deve-se realizar a notificação de violência no SINAN e comunicação ao Conselho Tutelar, priorizando o cuidado à sua saúde e a proteção contra maiores agravos.",
+      "D": "Neste caso, deve-se priorizar a realização do exame físico, a fim de descartar violência sexual. Caso haja estigmas de violência, o Conselho Tutelar deve ser acionado imediatamente, a fim de rever a guarda paterna. A família deve ser encaminhada ao ambulatório de psicologia e ao CREAS, onde haverá profissionais capacitados para cuidar da adolescente, diferentemente da Atenção Primária à Saúde."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q89",
+    "prova": "TEMFC 37",
+    "numero": 89,
+    "enunciado": "Gestante, 29 anos de idade, G1P0A0, realiza acompanhamento pré-natal desde o início da gravidez em outro serviço, de onde vem encaminhada para seguimento por outra equipe de saúde da família. Ao atendê-la, verifica-se que está com 30 semanas de gestação, sem intercorrências ou diagnósticos até o presente momento, sendo sua gestação caracterizada como de risco habitual. Realizou exames de primeiro trimestre e TOTG, sem alterações, recebeu vacinas para covid-19, influenza, dTpa e completou o esquema para hepatite B. Com relação aos suplementos, está em uso de sulfato ferroso 40 mg/dia, tendo interrompido o uso de ácido fólico há 12 semanas. Nesta consulta, de acordo com as atuais diretrizes de cuidado ao pré-natal de risco habitual, quais condutas devem ser tomadas pelo(a) médico(a) de família e comunidade?",
+    "opcoes": {
+      "A": "Aferir pressão arterial, peso e IMC; solicitar hemograma, glicose em jejum, EAS, urocultura, toxoplasmose IgG e IgM; e orientar sobre sinais de alerta, agendando a próxima consulta para o mês seguinte com o(a) enfermeiro(a) da equipe.",
+      "B": "Aferir pressão arterial, peso e IMC; solicitar exames de rotina para o terceiro trimestre; e encaminhar para vacinação contra o Vírus Sincicial Respiratório (VSR), que deve ser aplicada a partir da 28ª semana gestacional, sem restrição de idade materna.",
+      "C": "Aferir pressão arterial, peso e IMC; solicitar exames de rotina para o terceiro trimestre, suspender sulfato ferroso caso não haja anemia em novo hemograma; encaminhar para vacinação contra o Vírus Sincicial Respiratório (VSR) até no máximo 32 semanas de gestação.",
+      "D": "Aferir pressão arterial, peso e IMC; solicitar exames de rotina para o terceiro trimestre; introduzir acetilsalicílico 100 mg/dia e carbonato de cálcio 1.200 mg/dia para prevenção de pré-eclâmpsia; orientar sobre sinais de alerta; e agendar consulta para o mês seguinte com o(a) enfermeiro(a) da equipe."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q90",
+    "prova": "TEMFC 37",
+    "numero": 90,
+    "enunciado": "Mulher, 37 anos de idade, comparece à UBS no segundo dia pós-parto para consulta compartilhada de puerpério e avaliação do recém-nascido. Realizou pré-natal em outro município e não apresenta Caderneta de Gestante, nem relatório de alta hospitalar. Refere parto induzido com 37 semanas de gestação e informa estar em uso de metildopa 2.000 mg/dia. Nega cefaleia, alterações visuais, epigastralgia, náuseas ou vômitos. Ao exame físico, apresenta pressão arterial de 140 x 95 mmHg. Diante desse cenário, qual deve ser a conduta do(a) médico(a) de família e comunidade?",
+    "opcoes": {
+      "A": "A metildopa, em decorrência de sua correlação com o desenvolvimento de depressão e diante do controle insuficiente neste caso, deve ser trocada por outra classe de anti-hipertensivo com pouca secreção no leite materno, como o enalapril, com ajuste e monitoramento até a normalização dos valores pressóricos.",
+      "B": "A puérpera deve ser encaminhada com celeridade à maternidade de referência, uma vez que ainda não houve controle adequado dos níveis pressóricos, sendo necessária avaliação por especialista focal, em decorrência do risco de eclâmpsia.",
+      "C": "Deve-se solicitar monitoramento ambulatorial da pressão arterial, uma vez que a tendência é a normalização da pressão arterial dentro de seis semanas, devendo-se suspender a metildopa, a fim de não mascarar uma possível hipertensão essencial.",
+      "D": "Trata-se de um caso de hipertensão arterial essencial, uma vez que não houve a resolução do quadro de hipertensão após o parto. Neste caso, deve- se manter a metildopa e acrescentar um diurético, como a furosemida, uma vez que os IECA, como o enalapril, apresentam alta secreção no leite materno."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q91",
+    "prova": "TEMFC 37",
+    "numero": 91,
+    "enunciado": "Mulher cis preta, 25 anos de idade, vive em uma comunidade quilombola composta por 150 famílias, cuja principal atividade é a agricultura familiar, localizado a cerca de 30 km da Unidade Básica de Saúde (UBS) mais próxima. Mora com o seu esposo e, pela primeira vez, busca atendimento no serviço, em decorrência de atraso menstrual de 20 dias e náuseas, que acredita se tratarem de sintomas de gravidez. Para as náuseas, tem feito uso de chá de boldo, indicado pela raizeira da comunidade, o que lhe trouxe melhora. Após realização do teste rápido de gravidez, com resultado positivo, a paciente expressa preocupação, pois a maioria das mulheres de sua família não realizou o cuidado pré-natal, recorrendo à UBS ou ao hospital mais próximo apenas em último caso, devido à distância e ao receio de serem destratadas. A respeito do caso dessa paciente, levando-se em consideração o cuidado à população quilombola e a Política Nacional de Saúde Integral da População Negra (PNSIPN), assinale a alternativa correta.",
+    "opcoes": {
+      "A": "A paciente deve ser orientada sobre a necessidade de comparecer a todas as consultas agendadas na unidade, caso contrário, não será possível o acompanhamento adequado da gestação. Além disso, deve-se desaconselhar o uso de quaisquer fitoterápicos, por não haver estudos suficientes de sua segurança em gestantes.",
+      "B": "A equipe precisa elaborar estratégias, junto à gestão municipal, para a garantia do acesso dessa paciente ao cuidado pré-natal adequado, em acordo com a PNSIPN, uma vez que o fato de gestantes negras, incluindo as quilombolas, terem menos consultas de pré-natal que gestantes brancas é uma das expressões do racismo institucional.",
+      "C": "Durante o seguimento pré-natal, deve-se ter especial atenção aos agravos mais comuns na população negra, como hipertensão, por meio da aferição da pressão arterial em toda consulta e da estratificação do risco de pré- eclâmpsia, bem como à anemia falciforme, que deve ser pesquisada caso a paciente tenha algum sintoma ou história familiar.",
+      "D": "A paciente deve ser tranquilizada com relação à qualidade da assistência, pois a taxa de mortalidade materna tem apresentado declínio no Brasil independentemente de raça/cor, etnia ou território, em virtude das novas tecnologias incorporadas ao cuidado pré-natal e ao parto."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q92",
+    "prova": "TEMFC 37",
+    "numero": 92,
+    "enunciado": "A estratégia das Escolas Promotoras de Saúde (EPS) busca superar o modelo biomédico tradicional, integrando mudanças no currículo, no ambiente escolar e na parceria com a comunidade. Ao analisar as evidências científicas sobre a eficácia dessa estratégia, observa-se que nem todos os desfechos de saúde apresentam os mesmos resultados positivos.\n\nAssinale a alternativa que indica corretamente os indicadores no quais a estratégia de EPS demonstrou melhor impacto positivo e eficácia comprovada.",
+    "opcoes": {
+      "A": "Redução significativa do uso de álcool e drogas ilícitas, bem como melhoria nos indicadores de saúde sexual e reprodutiva.",
+      "B": "Aumento comprovado do desempenho acadêmico escolar e redução diagnóstica de transtornos de saúde mental.",
+      "C": "Melhora nos Índices de Massa Corporal (IMC), aumento da aptidão física e redução de comportamentos agressivos do tipo bullying.",
+      "D": "Erradicação de doenças infectocontagiosas no ambiente escolar e aumento da cobertura vacinal para níveis acima de 95%."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q93",
+    "prova": "TEMFC 37",
+    "numero": 93,
+    "enunciado": "Gestante, parda, 18 anos de idade, com 30 semanas de gestação e G2P1A0, comparece à unidade básica de saúde para consulta de pré-natal. Durante a avaliação do cartão vacinal, o médico indica a vacina contra o Vírus Sincicial Respiratório (VSR). A paciente mostra-se preocupada e relata que seu primeiro filho teve um quadro grave de bronquiolite por VSR, necessitando de internação em Unidade de Terapia Intensiva. Ela questiona se, devido a esse histórico familiar de gravidade, a conduta não deveria ser diferente, focando na proteção direta do bebê. Considerando a Estratégia de Vacinação contra o VSR em Gestantes (Ministério da Saúde, 2026) e as evidências sobre a prevenção da doença, assinale a alternativa que apresenta a conduta mais adequada.",
+    "opcoes": {
+      "A": "O médico deve acolher a preocupação e adiar a vacinação até a 32ª semana, pois a aplicação antes desse período, embora permitida, tem menor eficácia na transferência de anticorpos em mulheres com histórico de filhos previamente infectados.",
+      "B": "A vacinação deve ser recomendada e realizada imediatamente, pois a estratégia nacional indica dose única a partir da 28ª semana de gestação para todas as gestantes, independentemente do histórico de saúde dos irmãos e da idade materna.",
+      "C": "Devido ao antecedente de doença grave no irmão, a vacinação materna deve ser substituída pela prescrição de imunoprofilaxia passiva (anticorpo monoclonal) para o recém-nascido, em doses mensais, iniciando logo após o nascimento.",
+      "D": "A vacina pode ser administrada hoje. Contudo, devido ao histórico de risco familiar, recomenda-se que a vacinação não seja feita concomitantemente com a de dTpa, devendo-se respeitar um intervalo mínimo de 15 dias para assegurar a máxima resposta imunológica."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q94",
+    "prova": "TEMFC 37",
+    "numero": 94,
+    "enunciado": "Um médico acaba de assumir uma equipe da Estratégia Saúde da Família em uma área periurbana, caracterizada por alta vulnerabilidade social e escassez de dados epidemiológicos prévios. A gestão municipal solicita um plano de ação imediato (para os próximos dois meses), porém os recursos financeiros e de tempo para a equipe são limitados. Em reunião com a equipe, o médico propõe realizar uma Estimativa Rápida Participativa. Um agente de saúde sugere então distribuir questionários fechados aleatoriamente pelas ruas para obter uma amostragem sobre as doenças locais. Considerando os princípios metodológicos da Estimativa Rápida, qual alternativa apresenta a melhor orientação do médico à equipe?",
+    "opcoes": {
+      "A": "Acolher a sugestão, pois o objetivo central da técnica é quantificar com precisão estatística o tamanho de cada problema.",
+      "B": "Restringir a coleta de dados aos prontuários da unidade de saúde, evitando o contato direto com a comunidade nesta etapa.",
+      "C": "Realizar um censo demográfico completo em 100% dos domicílios, para garantir a validade dos indicadores de morbidade.",
+      "D": "Substituir os questionários aleatórios por entrevistas semiestruturadas com informantes-chave selecionados no território."
+    },
+    "correta": "D"
+  },
+  {
+    "id": "37_q95",
+    "prova": "TEMFC 37",
+    "numero": 95,
+    "enunciado": "Homem, 45 anos de idade, refere de forma vaga e hesitante, durante uma consulta, que sua vida de casal \"não tem estado muito bem ultimamente\". Você suspeita que pode se tratar de uma queixa sobre sexualidade. No âmbito das competências de comunicação clínica e da abordagem inicial à sexualidade, a intervenção a ser realizada na sequência é:",
+    "opcoes": {
+      "A": "perguntar diretamente se o paciente sofre de disfunção erétil e quais as suas expectativas com relação à consulta.",
+      "B": "validar a queixa com técnicas não verbais e utilizar uma pergunta aberta para explorar o tema.",
+      "C": "contar um caso semelhante que melhorou após o uso de inibidores da PDE5 e checar contraindicações para esse paciente.",
+      "D": "utilizar perguntas abertas para compreender o relacionamento e convidar a parceria para abordagem conjunta do tema."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q96",
+    "prova": "TEMFC 37",
+    "numero": 96,
+    "enunciado": "Mulher, 72 anos de idade, apresenta hipertensão, depressão e dor crônica secundária à osteoartrite, vem à consulta queixando-se de tontura, boca seca e constipação intestinal há duas semanas. Faz uso de hidroclorotiazida 25 mg, losartana 50 mg, sertralina 50 mg e amitriptilina 50 mg. Iniciou uso de prometazina 25 mg recentemente por insônia, após recomendação de sua amiga. Ao exame físico: mucosa oral seca, PA sentada de 122 x 85 mmHg, PA em posição ortostática de 125 x 74 mmHg, FC 92 bpm, sem deficits neurológicos focais. Para o manejo medicamentoso inicial, deve-se:",
+    "opcoes": {
+      "A": "substituir prometazina e amitriptilina por quetiapina.",
+      "B": "manter esquema terapêutico e adicionar laxante osmótico.",
+      "C": "desprescrever hidroclorotiazida e prometazina.",
+      "D": "substituir sertralina e amitriptilina por duloxetina."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q97",
+    "prova": "TEMFC 37",
+    "numero": 97,
+    "enunciado": "Criança de 4 anos de idade apresenta quadro de asma com tosse diurna três vezes na semana, usando medicação de resgate uma vez na semana e com despertares noturnos duas vezes na semana. Em visita domiciliar, identifica-se que a família de cinco pessoas vive em cômodo único, pouco ventilado, com mofo nas paredes, em uma rua não pavimentada. A avó provê a maior parte das despesas com sua aposentadoria, cuida da criança enquanto os pais fazem \"bicos\" e é tabagista. Tendo em vista os determinantes sociais desse caso, você deve incluir no plano terapêutico da criança:",
+    "opcoes": {
+      "A": "educação em saúde para os familiares sobre a história natural da asma; confeccionar espaçador artesanal; manejar caso como \"asma não controlada\", de acordo com protocolos clínicos e diretrizes terapêuticas do Ministério da Saúde.",
+      "B": "entrevista motivacional com a avó para abordagem do tabagismo; articular inclusão em benefícios sociais para segurança alimentar e habitacional; ações comunitárias de educação em saúde sobre cidadania e direitos.",
+      "C": "encaminhar a família ao Centro de Referência de Assistência Social; realizar visitas domiciliares com equipe multidisciplinar; notificar o Conselho Tutelar por negligência e maus-tratos da família.",
+      "D": "educação em saúde para os familiares sobre riscos ambientais; condicionar o tratamento da criança à atitude da avó; manejar o caso como \"asma grave\", de acordo com protocolos clínicos e diretrizes terapêuticas do Ministério da Saúde."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q98",
+    "prova": "TEMFC 37",
+    "numero": 98,
+    "enunciado": "Homem de 47 anos de idade, natural de área rural do interior de Minas Gerais, reside em zona urbana há 20 anos. Comparece à consulta na atenção primária para avaliação de fadiga leve e episódios esporádicos de palpitações. Relata ter vivido em casa de pau a pique na infância. Exame físico sem alterações relevantes. ECG evidencia bloqueio de ramo direito associado a hemibloqueio anterior esquerdo. Qual é a estratégia mais adequada para confirmação diagnóstica?",
+    "opcoes": {
+      "A": "Solicitar um único teste sorológico convencional para Trypanosoma cruzi e confirmar o diagnóstico caso o resultado seja reagente.",
+      "B": "Realizar pesquisa parasitológica direta em sangue periférico como método preferencial para confirmação diagnóstica na fase crônica.",
+      "C": "Solicitar dois testes sorológicos com princípios metodológicos distintos e considerar diagnóstico quando ambos apresentarem resultado reagente.",
+      "D": "Solicitar PCR para Trypanosoma cruzi como exame inicial confirmatório, considerando maior sensibilidade na fase crônica."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q99",
+    "prova": "TEMFC 37",
+    "numero": 99,
+    "enunciado": "Um estudo de coorte prospectivo avaliou 2.000 adultos, acompanhados por dez anos para investigar a associação entre sedentarismo e desenvolvimento de hipertensão arterial. No início do estudo, todos estavam normotensos. Ao final do acompanhamento, observou-se incidência de hipertensão de 30% no grupo sedentário e 15% no grupo fisicamente ativo. O risco relativo calculado foi de 2,0 (IC 95%: 1,6–2,5). Considerando os conceitos de epidemiologia clínica e interpretação crítica de estudos científicos, qual é a interpretação mais adequada desses achados?",
+    "opcoes": {
+      "A": "O risco relativo indica que metade dos indivíduos sedentários desenvolverá hipertensão ao longo da vida, independentemente de outros fatores de risco.",
+      "B": "O intervalo de confiança demonstra ausência de associação estatisticamente significativa entre sedentarismo e hipertensão arterial.",
+      "C": "Indivíduos sedentários apresentaram risco duas vezes maior de desenvolver hipertensão em comparação aos fisicamente ativos durante o período estudado.",
+      "D": "A incidência observada permite concluir que o sedentarismo é causa suficiente isolada para o desenvolvimento de hipertensão arterial na população geral."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q100",
+    "prova": "TEMFC 37",
+    "numero": 100,
+    "enunciado": "Homem de 72 anos de idade, hipertenso e dislipidêmico, comparece à consulta por episódios de tontura aos esforços e redução da tolerância para caminhadas. Nega síncope recente. Ao exame: sopro sistólico rude com foco aórtico, irradiado para carótidas, de intensidade 4+/6+, com redução do componente aórtico da segunda bulha. PA: 130 x 70 mmHg. FC: 68 bpm. Sem sinais de congestão pulmonar. ECG com hipertrofia ventricular esquerda. O ecocardiograma solicitado evidencia área valvar aórtica de 0,8 cm² e gradiente médio de 45 mmHg, com fração de ejeção preservada. Considerando a abordagem terapêutica na atenção primária do caso citado, qual é a conduta mais adequada?",
+    "opcoes": {
+      "A": "Encaminhar para avaliação cardiológica especializada para consideração de intervenção valvar, diante de estenose aórtica grave sintomática.",
+      "B": "Iniciar vasodilatador arterial de longa duração para reduzir a pós-carga e manter acompanhamento clínico, sem necessidade de encaminhamento imediato.",
+      "C": "Manter seguimento clínico sem intervenção, pois a fração de ejeção preservada indica ausência de repercussão hemodinâmica significativa.",
+      "D": "Prescrever diurético de alça, em baixa dose, para reduzir sintomas aos esforços e reavaliar clinicamente após a otimização terapêutica."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q101",
+    "prova": "TEMFC 37",
+    "numero": 101,
+    "enunciado": "Um homem de 68 anos de idade, hipertenso e com diabetes mellitus tipo 2, independente para atividades de vida diária, procura a unidade de saúde com história de tosse produtiva há três dias, febre referida e prostração. A filha relata que ele está “mais confuso que o habitual” desde a manhã. Ao exame, apresenta: temperatura de 36,3°C, frequência respiratória de 32 irpm; PA de 88/56 mmHg; FC de 104 bpm; saturação de O₂ de 94% em ar ambiente; no momento, apresenta-se orientado no tempo e no espaço. Na ausculta respiratória, percebem-se estertores crepitantes na base pulmonar direita. Com base nos critérios clínicos e nas recomendações atuais para manejo da Pneumonia Adquirida na Comunidade (PAC) em idosos, qual é a conduta mais adequada?",
+    "opcoes": {
+      "A": "Prescrever amoxicilina oral e reavaliar em 48 horas na unidade.",
+      "B": "Prescrever amoxicilina + ácido clavulânico por via oral e acompanhar ambulatorialmente.",
+      "C": "Encaminhar para internamento hospitalar imediato e iniciar antibioticoterapia intravenosa.",
+      "D": "Solicitar radiografia de tórax antes de qualquer decisão terapêutica."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q102",
+    "prova": "TEMFC 37",
+    "numero": 102,
+    "enunciado": "Mulher de 54 anos de idade, professora, procura a unidade de saúde referindo ondas de calor intensas há um ano, com sudorese noturna que interfere no sono e na qualidade de vida. Última menstruação há 18 meses. Relata ser hipertensa controlada com losartana 50 mg, de 12 em 12 horas, e tem história prévia de trombose venosa profunda há 5 anos, após cirurgia ortopédica. Tem IMC 31 kg/m², nega tabagismo e história familiar para câncer de mama. Ao exame físico, não apresentou alterações relevantes e trouxe uma mamografia realizada há um ano, com BI RADS 2. Devido aos sintomas, ela pergunta para seu médico de família e comunidade sobre o uso de Terapia Hormonal da Menopausa (THM). Qual é a conduta mais adequada?",
+    "opcoes": {
+      "A": "Iniciar terapia hormonal sistêmica combinada por via oral, pois está dentro da “janela de oportunidade”.",
+      "B": "Iniciar estrogênio transdérmico associado a progesterona micronizada, por apresentar menor risco trombótico.",
+      "C": "Contraindicar terapia hormonal sistêmica e discutir alternativas não hormonais para controle dos sintomas vasomotores.",
+      "D": "Solicitar dosagem sérica de FSH para confirmar menopausa antes de decisão terapêutica."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q103",
+    "prova": "TEMFC 37",
+    "numero": 103,
+    "enunciado": "Homem, 40 anos de idade, comparece à sua primeira consulta em uma Unidade Básica de Saúde (UBS). Durante a anamnese, refere dor de cabeça há cerca de três meses, associada a dores na coluna, insônia e dificuldade de concentração. Trabalha como auxiliar de limpeza em um hospital da região há dois anos e relata conflitos com colegas, que o descrevem como “irritado” e de “pavio curto”. O paciente afirma: “Eles não entendem como é difícil ver tanta gente doente e morrendo todos os dias. É muito pesado vir trabalhar assim”. Durante a consulta, conta que perdeu o irmão há seis meses, vítima de um acidente de carro. O sepultamento ocorreu em sua cidade natal, e ele relata não ter conseguido se despedir, o que ainda lhe causa sofrimento intenso. Considerando o relato apresentado, qual é a hipótese diagnóstica mais adequada e a proposta de cuidado mais coerente no âmbito da Atenção Primária à Saúde?",
+    "opcoes": {
+      "A": "Depressão maior, pois a duração e a intensidade dos sintomas indicam transtorno mental estabelecido, sendo indicada avaliação psiquiátrica imediata, psicoterapia individual e início de antidepressivo.",
+      "B": "Luto complicado, demandando escuta qualificada, avaliação clínica das queixas somáticas e oferta de estratégias de cuidado não medicalizantes, com vigilância para possíveis agravamentos.",
+      "C": "Luto normal, uma vez que a perda ocorreu há menos de um ano, sendo esperado prejuízo funcional nesse período; recomenda-se aguardar evolução espontânea, sem necessidade de intervenções estruturadas.",
+      "D": "Tristeza, pois, até um ano após a perda, é uma reação esperada, que pode se associar a dores, irritabilidade e dificuldades para dormir; recomenda-se atividades que promovam bem-estar e o uso de analgésicos simples."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q104",
+    "prova": "TEMFC 37",
+    "numero": 104,
+    "enunciado": "Mulher, 68 anos de idade, portadora de neoplasia pulmonar avançada, é acompanhada pela equipe de Atenção Primária à Saúde em contexto de cuidados paliativos. Faz uso recente de morfina oral para controle da dor, com boa resposta analgésica. Após o início do opioide, passa a apresentar náuseas persistentes, sem vômitos, sem dor abdominal, sem sinais de obstrução intestinal ou gastroparesia e sem relação com alimentação. Ao exame clínico, não há alterações neurológicas ou gastrointestinais relevantes, sendo o quadro atribuído a náusea induzida por opioide, de provável origem central. Nesse caso, qual é o antiemético mais indicado para o manejo da náusea relacionada ao uso de morfina?",
+    "opcoes": {
+      "A": "Dimenidrinato.",
+      "B": "Metoclopramida.",
+      "C": "Haloperidol.",
+      "D": "Dexametasona."
+    },
+    "correta": "C"
+  },
+  {
+    "id": "37_q105",
+    "prova": "TEMFC 37",
+    "numero": 105,
+    "enunciado": "Mulher, 56 anos de idade, procura a Unidade Básica de Saúde (UBS) motivada a cessar o tabagismo. É fumante há 30 anos, consome cerca de 20 cigarros/dia e já tentou parar de fumar, sem sucesso. Refere infarto agudo do miocárdio há dez dias, encontra-se em acompanhamento cardiológico e faz uso de ácido acetilsalicílico, estatina e betabloqueador. Nega história de epilepsia, transtornos alimentares ou uso prévio de antidepressivos. Não está grávida nem amamentando. Considerando o caso apresentado e as contraindicações da terapia medicamentosa para cessação do tabagismo, qual das alternativas a seguir é contraindicada neste momento?",
+    "opcoes": {
+      "A": "Adesivo transdérmico de nicotina.",
+      "B": "Goma de nicotina.",
+      "C": "Cloridrato de bupropiona.",
+      "D": "Carbamazepina."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q106",
+    "prova": "TEMFC 37",
+    "numero": 106,
+    "enunciado": "Mulher parda, cis, hétero, de 42 anos de idade, pré-menopausa, procura sua médica de família por redução persistente do desejo sexual, com duração aproximada de 12 meses e impacto negativo em sua qualidade de vida. Relata relacionamento estável, ausência de dor à relação e lubrificação vaginal preservada. Não faz uso de antidepressivos ou outros fármacos associados à disfunção sexual. Exame físico sem alterações. Após avaliação clínica abrangente, a médica considera o papel da farmacoterapia no manejo da disfunção sexual. Com base nas evidências atuais, assinale a melhor conduta.",
+    "opcoes": {
+      "A": "Solicitar dosagem sérica de testosterona, pois valores reduzidos podem auxiliar na estratificação diagnóstica e na decisão terapêutica em mulheres pré-menopausa.",
+      "B": "Reconhecer que a testosterona não é indicada para mulheres pré- menopausa, independentemente do valor sérico, e que o manejo deve priorizar fatores psicossociais, relacionais e contextuais.",
+      "C": "Evitar testosterona, mas iniciar investigação laboratorial ampla (perfil hormonal completo, incluindo androgênios adrenais) como etapa necessária antes de qualquer intervenção farmacológica.",
+      "D": "Evitar testosterona, mas indicar DHEA oral após falha documentada de intervenções psicossociais estruturadas, uma vez que o sofrimento clínico é critério suficiente para tratamento medicamentoso."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q107",
+    "prova": "TEMFC 37",
+    "numero": 107,
+    "enunciado": "Homem de 29 anos de idade, homossexual, procura a unidade básica de saúde assintomático após testagem rápida reagente para sífilis, realizada em ação comunitária ontem. Nega diagnóstico ou tratamento prévio para sífilis. Relata relação sexual desprotegida com parceiro ocasional há cerca de três semanas. Com base nas evidências atuais sobre o diagnóstico laboratorial da sífilis, assinale a melhor alternativa.",
+    "opcoes": {
+      "A": "Diante da possível janela imunológica, o teste não treponêmico inicial pode ser dispensado, pois não contribui para o diagnóstico na fase muito precoce.",
+      "B": "Solicitar um segundo teste treponêmico com metodologia diferente caso o teste não treponêmico seja não reagente.",
+      "C": "Em indivíduos assintomáticos e de maior risco, um teste treponêmico positivo é suficiente para confirmar infecção ativa, independentemente do tempo desde a exposição.",
+      "D": "Solicitar teste não treponêmico e, se o resultado for negativo, descartar sífilis ativa, não sendo necessária a realização de testes adicionais."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q108",
+    "prova": "TEMFC 37",
+    "numero": 108,
+    "enunciado": "Uma equipe de Saúde da Família de um território urbano observa aumento progressivo da demanda assistencial, com agenda médica constantemente lotada, dificuldade de acesso a consultas e queixas recorrentes de usuários sobre falta de acompanhamento longitudinal. Em reunião de equipe, a equipe identifica tensão entre a organização da agenda, as prioridades assistenciais e as expectativas da comunidade, apesar de a população adscrita registrada estar formalmente dentro dos limites previstos. Com base nos princípios do SUS e da Atenção Primária à Saúde, assinale a melhor estratégia para o enfrentamento da situação.",
+    "opcoes": {
+      "A": "Utilizar espaços de participação social para discutir os critérios de acesso, prioridades assistenciais e organização da agenda, pactuando ajustes no processo de trabalho.",
+      "B": "Priorizar o atendimento por demanda espontânea, restringindo temporariamente consultas programadas, como forma de responder à pressão assistencial do território.",
+      "C": "Manter o processo de trabalho vigente, reforçando orientações aos usuários sobre o uso adequado do serviço em uma campanha de educação em saúde.",
+      "D": "Solicitar à gestão municipal a ampliação do número de equipes e/ou a redução do território adscrito, uma vez que essa definição é responsabilidade da gestão."
+    },
+    "correta": "A"
+  },
+  {
+    "id": "37_q109",
+    "prova": "TEMFC 37",
+    "numero": 109,
+    "enunciado": "Homem, 34 anos de idade, com diabetes e hipertensão arterial, encontra-se sob custódia há dois anos. A Equipe de Atenção Primária Prisional diagnostica tuberculose e identifica que protocolos rígidos de segurança impedem a regularidade das doses de insulina e da dieta especial, enquanto a cela superlotada impossibilita o isolamento respiratório adequado. Considerando as diretrizes da Política Nacional de Atenção Integral à Saúde das Pessoas Privadas de Liberdade (PNAISP), qual a conduta de gestão e cuidado adequada para este cenário?",
+    "opcoes": {
+      "A": "Priorizar o isolamento em cela disciplinar para controle epidemiológico, delegando a gestão da dieta e medicação à administração prisional.",
+      "B": "Acionar o Grupo Condutor da PNAISP para articular junto à gestão prisional a adequação dos protocolos de segurança.",
+      "C": "Solicitar a transferência imediata do paciente para um hospital de custódia, minimizando os riscos de disseminação da tuberculose.",
+      "D": "Acionar a administração prisional para priorizar o tratamento medicamentoso da tuberculose e flexibilizar medidas de controle glicêmico."
+    },
+    "correta": "B"
+  },
+  {
+    "id": "37_q110",
+    "prova": "TEMFC 37",
+    "numero": 110,
+    "enunciado": "Mulher trans de 29 anos procura a unidade básica de saúde para seguimento do cuidado em saúde. Relata que utilizava anticoncepcional comum oral em dose desconhecida, sem acompanhamento clínico ou laboratorial, tendo suspendido o uso há cerca de um mês por insatisfação com os resultados em sua feminilização. Nega eventos tromboembólicos prévios, doença cardiovascular, hepatopatia ou transtornos psiquiátricos. É tabagista. No momento, encontra-se assintomática e deseja retomar a hormonização de forma segura. Considerando as recomendações atuais para o cuidado de mulheres trans adultas, assinale a melhor conduta.",
+    "opcoes": {
+      "A": "Retomar o uso de etinilestradiol previamente utilizado pela paciente, ajustando doses conforme resposta clínica, uma vez que já houve exposição prévia sem eventos adversos.",
+      "B": "Solicitar a suspensão temporária da hormonização e encaminhar a paciente para serviço especializado, aguardando avaliação multiprofissional antes do reinício do tratamento hormonal.",
+      "C": "Realizar avaliação clínica e laboratorial inicial, discutir objetivos, expectativas e riscos e prescrever a hormonização com estradiol, associado a antiandrogênico.",
+      "D": "Priorizar a supressão androgênica, adiando o uso de estrógenos até avaliação por serviço especializado, devido ao risco tromboembólico associado ao tabagismo."
+    },
+    "correta": "C"
   }
 ];
