@@ -9,11 +9,10 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="TMFC">
     <meta name="color-scheme" content="light">
-    <title>The Bare Minimum: TMFC Edition</title>
+    <title>The Bare Minimum: MFC Edition</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-    <!-- Carrega o banco gerado pelo seu extrair_questoes.py -->
     <script src="questoes_mfc.js"></script>
     <style>
         :root {
@@ -21,17 +20,17 @@
             --card: #EFECE4;
             --fg: #1F242B;
             --mut: #57606A;
-            --acc: #1E5B70;
-            --acc-bg: #DDE5E4;
-            --hint: #B4690E;
-            --hint-t: #8A4F08;
-            --hint-bg: #F1E6D3;
-            --ok: #3E6B5C;
-            --ok-t: #2F5446;
-            --ok-bg: #E0E6DE;
-            --err: #B85443;
-            --err-t: #9C4132;
-            --err-bg: #F1E0D8;
+            --acc: #7B2D43;
+            --acc-bg: #F2E2E6;
+            --hint: #B8860B;
+            --hint-t: #856006;
+            --hint-bg: #F5EBD1;
+            --ok: #4A6B46;
+            --ok-t: #355032;
+            --ok-bg: #E2EBE0;
+            --err: #A63A3A;
+            --err-t: #852929;
+            --err-bg: #F4DFDF;
             --bd: #D9D4C7;
             --line: #7C8087;
             box-sizing: border-box;
@@ -156,12 +155,19 @@
             animation: spin .7s linear infinite
         }
 
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
         /* Cards e Streak */
         .card {
             background: var(--card);
             border: 1px solid var(--bd);
             border-radius: 14px;
-            padding: 18px
+            padding: 18px;
+            width: 100%
         }
 
         .streak .top {
@@ -253,29 +259,21 @@
         }
 
         .tag.neutral {
-            background: #E3DFD3;
-            color: #474D54
+            background: #E2EBE0;
+            color: #355032
         }
 
-        /* Questão & Alternativas */
-        .q-meta {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 10px
-        }
-
+        /* Questão e Alternativas (coluna única para textos médicos extensos) */
         .q {
-            font: 400 17px/1.6 Roboto, system-ui, sans-serif;
+            font: 400 17.5px/1.55 Roboto, system-ui, sans-serif;
             margin: 0 0 16px;
-            color: var(--fg)
+            white-space: pre-line
         }
 
         .opts {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
             margin-bottom: 14px
         }
 
@@ -294,16 +292,15 @@
         .opt {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
-            width: 100%;
+            gap: 10px;
             text-align: left;
             min-height: 48px;
-            padding: 11px 13px;
+            padding: 12px 14px;
             border: 1px solid var(--line);
             background: var(--bg);
             border-radius: 10px;
-            font-size: 15px;
-            line-height: 1.5;
+            font-weight: 400;
+            line-height: 1.45;
             transition: background .15s, border-color .15s
         }
 
@@ -312,58 +309,40 @@
             background: #FCFBF8
         }
 
-        .opt:disabled {
-            cursor: default
-        }
-
-        .opt-let {
+        .opt .let {
+            flex: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 25px;
-            height: 25px;
-            border-radius: 7px;
+            width: 24px;
+            height: 24px;
+            border-radius: 99px;
             background: var(--card);
             border: 1px solid var(--bd);
-            font-weight: 700;
             font-size: 12.5px;
-            color: var(--fg);
-            flex: none;
+            font-weight: 700;
+            color: var(--mut);
             margin-top: 1px
         }
 
-        .opt.ok {
-            background: var(--ok-bg);
-            border-color: var(--ok);
-            color: var(--ok-t);
+        .opt.sel {
+            border-color: var(--acc);
+            background: var(--acc-bg);
+            box-shadow: inset 0 0 0 1px var(--acc);
             font-weight: 500
         }
 
-        .opt.ok .opt-let {
-            background: var(--ok);
-            border-color: var(--ok);
-            color: #fff
-        }
-
-        .opt.no {
-            background: var(--err-bg);
-            border-color: var(--err);
-            color: var(--err-t);
-            font-weight: 500
-        }
-
-        .opt.no .opt-let {
-            background: var(--err);
-            border-color: var(--err);
-            color: #fff
+        .opt.sel .let {
+            background: var(--acc);
+            color: #fff;
+            border-color: var(--acc)
         }
 
         /* Inputs, Botões, Feedback & Explicação */
         input[type=text],
         input[type=password],
-        input[type=number],
-        textarea,
-        select {
+        input:not([type]),
+        textarea {
             width: 100%;
             min-height: 44px;
             padding: 10px 12px;
@@ -383,6 +362,16 @@
             min-height: 110px;
             resize: vertical;
             font: 13px/1.4 ui-monospace, Menlo, monospace
+        }
+
+        select {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg);
+            margin-bottom: 12px
         }
 
         .row {
@@ -418,20 +407,12 @@
             gap: 6px
         }
 
-        .danger {
-            background: transparent;
-            border: 1px solid var(--err);
-            color: var(--err-t);
-            border-radius: 10px;
-            padding: 10px 14px;
-            min-height: 44px
-        }
-
         .fb {
-            padding: 10px 12px;
+            padding: 12px 14px;
             border-radius: 10px;
             margin-bottom: 12px;
-            font-size: 15px
+            font-size: 15px;
+            line-height: 1.5
         }
 
         .fb.ok {
@@ -452,24 +433,19 @@
             color: var(--err-t)
         }
 
-        .fb.info {
-            background: var(--acc-bg);
-            border-left: 4px solid var(--acc);
-            color: var(--acc)
-        }
-
         .exp {
             margin-top: 12px;
-            padding: 12px;
+            padding: 14px;
             border-left: 4px solid var(--hint);
             background: var(--hint-bg);
             border-radius: 0 10px 10px 0;
             font-size: 15px;
-            line-height: 1.6
+            line-height: 1.65;
+            white-space: pre-line
         }
 
         .exp::before {
-            content: "Coment\00e1rio cl\00edn\0069co \00b7 ";
+            content: "Comentário · ";
             font-weight: 700;
             color: var(--hint-t)
         }
@@ -526,13 +502,6 @@
             font-size: 14px
         }
 
-        .lbl {
-            display: block;
-            font-size: 13px;
-            color: var(--mut);
-            margin: 0 0 4px
-        }
-
         input.xn {
             width: 90px;
             margin: 0 10px 0 0;
@@ -540,24 +509,16 @@
             font-weight: 600
         }
 
-        .hidden {
-            display: none !important
+        .nt {
+            border-left: 4px solid var(--hint);
+            background: var(--hint-bg)
         }
 
-        .spinner {
-            display: inline-block;
-            width: 14px;
-            height: 14px;
-            border: 2px solid var(--line);
-            border-top-color: var(--acc);
-            border-radius: 50%;
-            animation: spin .7s linear infinite
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg)
-            }
+        .lbl {
+            display: block;
+            font-size: 13px;
+            color: var(--mut);
+            margin: 0 0 4px
         }
 
         /* Navegação Inferior (Mobile) e Superior (Desktop) */
@@ -578,11 +539,11 @@
         nav button {
             flex: 1 1 0;
             min-width: 0;
-            max-width: 130px;
+            max-width: 160px;
             background: none;
             border: 0;
             border-radius: 10px;
-            padding: 8px 2px;
+            padding: 8px 4px;
             min-height: 44px;
             font-size: 12.5px;
             line-height: 1.2;
@@ -641,12 +602,12 @@
         @media (min-width:768px) {
             body {
                 font-size: 17px;
-                padding: 24px 24px 40px
+                padding: 24px 24px 48px
             }
 
             main,
             .hd {
-                max-width: 760px
+                max-width: 920px
             }
 
             .hd h1 {
@@ -658,11 +619,24 @@
             }
 
             .q {
-                font-size: 18px
+                font-size: 18.5px
+            }
+
+            .card {
+                padding: 22px 24px
+            }
+
+            .stats {
+                gap: 12px
+            }
+
+            .stat {
+                padding: 10px 14px
             }
 
             nav button {
-                font-size: 14px
+                font-size: 14.5px;
+                max-width: 180px
             }
 
             #toast {
@@ -688,36 +662,33 @@
                 right: auto;
                 bottom: auto;
                 width: 100%;
-                max-width: 760px;
-                margin: 0 auto 18px;
+                max-width: 920px;
+                margin: 0 auto 16px;
                 border: 1px solid var(--bd);
                 border-radius: 14px;
                 z-index: 5;
                 padding: 6px
             }
-        }
 
-        @media (min-width:1040px) {
-
-            .hd,
-            nav {
-                max-width: 1040px
+            main.today {
+                grid-template-columns: 1fr
             }
 
-            main.hoje {
-                max-width: 1040px;
-                grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-                align-items: start
+            main.today .streak {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px
             }
 
-            main.hoje .streak,
-            main.hoje .topic {
-                grid-column: 1
+            main.today .streak .top {
+                flex: 0 0 auto
             }
 
-            main.hoje .ex {
-                grid-column: 2;
-                grid-row: 1/span 3
+            main.today .streak .stats {
+                margin-top: 0;
+                flex: 1 1 auto;
+                max-width: 540px
             }
         }
     </style>
@@ -729,13 +700,12 @@
 
     <header class="hd">
         <div>
-            <h1>The Bare Minimum: TMFC Edition</h1>
-            <p>by Oona S. Erdmann</p>
+            <h1>The Bare Minimum: MFC Edition</h1>
+            <p>by Oona S. Erdmann · Preparação TMFC</p>
         </div>
         <div class="hd-right">
-            <span class="sync-pill" id="cloudSyncStatus">Salvo localmente</span>
-            <button class="refresh-btn" id="forceRefreshBtn" onclick="forceAppUpdate()"
-                title="Atualizar app e sincronizar">
+            <span class="sync-pill" id="syncBadge">Salvo localmente</span>
+            <button class="refresh-btn" id="forceRefreshBtn" title="Atualizar app e sincronizar">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 2v6h-6" />
@@ -748,271 +718,223 @@
         </div>
     </header>
 
-    <main id="main" class="hoje">
-        <!-- ABA 1: HOJE -->
-        <div id="tab-hoje" style="display:contents">
-            <div class="card streak">
-                <div class="top">
-                    <div class="n">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="currentColor"
-                                d="M12 2.5c.6 3.2 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.8 2.2-5 .3 1.8 1.1 2.8 2.3 3 .2-3.4-.6-6 1-9z" />
-                            <path class="fi"
-                                d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.4-2.4 2-3.8.8 1.2 3.6 2.2 3.6 3.8A2.8 2.8 0 0 1 12 21z" />
-                        </svg>
-                        <span id="streakNumber">0</span>
-                    </div>
-                    <div class="l" id="streakTextBlock">
-                        Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.
-                    </div>
-                </div>
-                <div class="stats">
-                    <div class="stat">
-                        <small>Mais forte</small>
-                        <b id="bestTopicName">—</b>
-                        <small id="bestTopicAcc">Sem acertos ainda</small>
-                    </div>
-                    <div class="stat">
-                        <small>A melhorar</small>
-                        <b id="worstTopicName">—</b>
-                        <small id="worstTopicAcc">Sem pontos fracos ainda</small>
-                    </div>
-                    <div class="stat">
-                        <small>Exercícios</small>
-                        <b id="totalSolvedCount">0</b>
-                        <small id="overallAccuracySub">resolvidos · 0% acerto</small>
-                    </div>
-                </div>
-            </div>
-
-            <div class="topic">
-                <span>Tópico de hoje</span>
-                <b id="todayTopicLabel">—</b>
-                <span class="tag neutral" id="todayExamBadge">TMFC</span>
-                <span class="tag" id="todayKindBadge">Tópico novo</span>
-            </div>
-
-            <div class="card ex" id="todayQuestionCard"></div>
-        </div>
-
-        <!-- ABA 2: PRATICAR -->
-        <div id="tab-praticar" class="hidden">
-            <div id="practiceSetupPanel" class="card">
-                <h2>Praticar mais</h2>
-                <p class="h">Escolha um tema da MFC, uma edição da prova ou deixe em Misto. No modo Misto, os temas são
-                    sorteados pelo seu histórico: o que você mais erra aparece com mais frequência e vai espaçando
-                    conforme você acerta.</p>
-
-                <label class="lbl" for="topicSelect">Tema ou Prova</label>
-                <select id="topicSelect"></select>
-
-                <label class="lbl" for="practiceCountInput">Número de questões</label>
-                <div class="row">
-                    <input class="xn" type="number" id="practiceCountInput" min="1" max="20" value="5">
-                    <button class="pri" onclick="startPracticeSession()">Começar</button>
-                </div>
-
-                <p class="h" style="margin:12px 0 0">De 1 a 20 questões. Elas não afetam o seu streak, mas alimentam a
-                    revisão espaçada.</p>
-
-                <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)">
-                    <h2 style="font-size:15px">Em foco na revisão</h2>
-                    <div id="reviewFocusContainer"></div>
-                </div>
-            </div>
-
-            <div id="practiceSessionPanel" class="hidden" style="display:grid;gap:14px">
-                <div class="card">
-                    <div class="row" style="justify-content:space-between">
-                        <div>
-                            <h2 id="practiceSessionTitle">Sessão extra</h2>
-                            <p class="h" style="margin:0" id="practiceProgressBadge">Questão 1 de 5</p>
-                        </div>
-                        <button class="ghost" onclick="exitPracticeSession()">Encerrar sessão</button>
-                    </div>
-                </div>
-                <div class="card" id="practiceQuestionCard"></div>
-            </div>
-        </div>
-
-        <!-- ABA 3: REFORÇO -->
-        <div id="tab-reforco" class="hidden">
-            <div id="reforcoEmptyPanel" class="card empty">
-                <b>Nenhuma lista de reforço</b>
-                Se você errar o exercício do dia, 5 exercícios do mesmo tema aparecem aqui.<br>
-                <button class="ghost" onclick="switchTab('hoje')">Ir para o exercício de hoje</button>
-            </div>
-
-            <div id="reforcoActivePanel" class="hidden" style="display:grid;gap:14px">
-                <div class="card">
-                    <div class="row" style="justify-content:space-between">
-                        <div>
-                            <h2 id="reforcoTopicBadge">Reforço</h2>
-                            <p class="h" style="margin:0" id="reforcoCounterText">Exercício 1 de 5</p>
-                        </div>
-                        <button class="ghost" onclick="clearReforco()">Descartar lista</button>
-                    </div>
-                </div>
-                <div class="card" id="reforcoQuestionCard"></div>
-            </div>
-        </div>
-
-        <!-- ABA 4: HISTÓRICO -->
-        <div id="tab-historico" class="hidden">
-            <div class="card">
-                <h2>Histórico</h2>
-                <p class="h" id="historyCountPill">0 exercícios</p>
-                <div id="historyListContainer"></div>
-            </div>
-        </div>
-
-        <!-- ABA 5: DADOS -->
-        <div id="tab-dados" class="hidden" style="display:grid;gap:14px">
-            <div class="card">
-                <h2>Sincronização na Nuvem (GitHub Gist)</h2>
-                <p class="h" id="ghSyncStatusDetail">Cole seu Personal Access Token do GitHub (permissão "gist") para
-                    sincronizar automaticamente entre o Mac e o iPhone.</p>
-                <label class="lbl" for="ghTokenInput">GitHub Personal Access Token (permissão "gist")</label>
-                <input type="password" id="ghTokenInput" placeholder="ghp_... ou github_pat_...">
-                <div class="row">
-                    <button class="pri" onclick="connectGitHubSync()">Conectar & Sincronizar</button>
-                    <button class="ghost hidden" id="ghDisconnectBtn" onclick="disconnectGitHubSync()">Desconectar
-                        nuvem</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <h2>Inteligência Artificial (Gemini)</h2>
-                <p class="h" id="apiKeyStatusText">Chave salva apenas localmente neste aparelho para comentar questões e
-                    corrigir provas sem gabarito oficial (ex: TMFC 33).</p>
-                <label class="lbl" for="apiKeyInput">Chave da API Google Gemini (gemini-3.5-flash-lite)</label>
-                <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
-                <div class="row">
-                    <button class="pri" onclick="saveApiKey()">Salvar chave IA</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <h2>Backup & Zerar</h2>
-                <p class="h">Exporte ou importe seu progresso manualmente em JSON.</p>
-                <div class="row">
-                    <button class="pri" onclick="exportBackup()">Baixar arquivo (.json)</button>
-                    <label class="ghost" style="cursor:pointer">
-                        Importar backup (.json)
-                        <input type="file" accept=".json,application/json" class="hidden"
-                            onchange="importBackup(event)">
-                    </label>
-                    <button class="danger" onclick="resetAllData()">Apagar tudo</button>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <nav role="tablist">
-        <button class="on" data-tab="hoje" onclick="switchTab('hoje')">Hoje</button>
-        <button data-tab="praticar" onclick="switchTab('praticar')">Praticar</button>
-        <button data-tab="reforco" id="navReforcoBtn" onclick="switchTab('reforco')">Reforço</button>
-        <button data-tab="historico" onclick="switchTab('historico')">Histórico</button>
-        <button data-tab="dados" onclick="switchTab('dados')">Dados</button>
-    </nav>
-
+    <main id="main"></main>
+    <nav id="nav"></nav>
     <div id="toast"></div>
 
     <script>
-        // ==========================================
-        // 1. BANCO DE QUESTÕES & CLASSIFICAÇÃO POR TEMA
-        // ==========================================
-        const RAW_QUESTIONS = Array.isArray(window.BANCO_QUESTOES) ? window.BANCO_QUESTOES : [];
+        const KEY = 'mfc-diaria-v1';
+        const GIST_FILE = 'mfc_progress_sync.json';
+        const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+        const $ = s => document.querySelector(s);
+        const FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c.6 3.2 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.8 2.2-5 .3 1.8 1.1 2.8 2.3 3 .2-3.4-.6-6 1-9z"/><path class="fi" d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.4-2.4 2-3.8.8 1.2 3.6 2.2 3.6 3.8A2.8 2.8 0 0 1 12 21z"/></svg>';
+        const pad = n => String(n).padStart(2, '0');
+        const dstr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x };
+        const today = () => dstr(new Date());
 
-        const TOPIC_RULES = [
-            { topic: "Saúde da Mulher & Pré-natal", regex: /gestant|pré-natal|parto|puerpério|amamenta|mama|mamografia|colo do útero|citopatológic|hpv|anticoncep|contracep|climatério|menopausa|sangramento uterino|vulvovaginit|eclâmpsia|pré-eclâmpsia/i },
-            { topic: "Saúde da Criança & Puericultura", regex: /criança|lactente|recém-nascido|neonato|pediatr|puericultura|crescimento|desenvolvimento infantil|vacina|imuniza|bronquiolite|asma infantil|otite|amigdalite|aleitamento/i },
-            { topic: "Cardiologia, HAS & Diabetes", regex: /hipertens|pressão arterial|diabetes|glicemia|hemoglobina glicada|insulina|metformina|dislipidemia|estatina|insuficiência cardíaca|infarto|angina|fibrilação atrial|risco cardiovascular/i },
-            { topic: "Saúde Mental & Dependências", regex: /depress|ansiedade|pânico|suicídio|esquizofrenia|bipolar|álcool|tabagismo|cigarro|benzodiazepínic|antidepressivo|insônia|demência|alzheimer/i },
-            { topic: "Abordagem Familiar, Comunitária & MFC", regex: /família|genograma|ecomapa|firo|practice|ciclo de vida|abordagem comunitária|território|visita domiciliar|método clínico centrado|pessoa|prevenção quaternária|rastreamento|sobre diagnóstico|sobrediagnóstico/i },
-            { topic: "SUS, Gestão & Políticas Públicas", regex: /sus|atenção primária|esf|estratégia saúde da família|pnab|financiamento|controle social|conselho de saúde|territorialização|acolhimento|regulação|epidemiologia|incidência|prevalência|sensibilidade|especificidade/i },
-            { topic: "Infectologia & Dermatologia", regex: /tuberculose|hanseníase|dengue|arbovirose|sífilis|hiv|aids|hepatite|infecção urinária|itu|pneumonia|celulite|erisipela|escabiose|micose|dermatite|psoríase/i },
-            { topic: "Locomotor, Dor & Cuidados Paliativos", regex: /lombalgia|osteoartrite|artrose|fibromialgia|gota|osteoporose|fratura|paliativo|dor crônica|opioide|terminalidade/i }
-        ];
+        function rng(s) {
+            let h = 1779033703 ^ s.length;
+            for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19 }
+            let a = h >>> 0;
+            return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
+        }
 
-        function classifyTopic(q) {
-            if (q.tema) return q.tema;
-            const text = `${q.enunciado || ""} ${Object.values(q.opcoes || {}).join(" ")}`;
-            for (const rule of TOPIC_RULES) {
-                if (rule.regex.test(text)) return rule.topic;
+        // ==========================================
+        // BANCO DE QUESTÕES (Carregado de questoes_mfc.js)
+        // ==========================================
+        const BANK = Array.isArray(window.QUESTOES_MFC) ? window.QUESTOES_MFC : [];
+        const TOPICS = [...new Set(BANK.map(q => q.tema))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        const TOPIC_IDX = Object.fromEntries(TOPICS.map((t, i) => [t, i]));
+
+        function getQuestionById(id) {
+            return BANK.find(q => q.id === id) || null;
+        }
+
+        function pickQuestionForTopic(topicName, seed, excludeIds) {
+            const R = rng(seed + '|' + topicName);
+            let pool = BANK.filter(q => q.tema === topicName);
+            if (!pool.length) pool = BANK;
+            if (!pool.length) return null;
+            const fresh = pool.filter(q => !excludeIds || !excludeIds.has(q.id));
+            const cand = fresh.length ? fresh : pool;
+            const raw = cand[Math.floor(R() * cand.length)];
+            const opts = [...raw.opcoes];
+            for (let i = opts.length - 1; i > 0; i--) {
+                const j = Math.floor(R() * (i + 1));
+                [opts[i], opts[j]] = [opts[j], opts[i]];
             }
-            return "Clínica Geral & Urgências na APS";
-        }
-
-        function normalizeExamLabel(label) {
-            return String(label || "TMFC").replace(/TEMFC/gi, "TMFC");
-        }
-
-        const QUESTIONS = RAW_QUESTIONS.map(q => ({
-            ...q,
-            prova: normalizeExamLabel(q.prova),
-            tema: classifyTopic(q)
-        }));
-
-        // ==========================================
-        // 2. ESTADO PERSISTENTE BLINDADO + GITHUB GIST SYNC
-        // ==========================================
-        const STORAGE_KEY = "tmfc_bare_minimum_v2";
-        const LEGACY_KEYS = ["temfc_bare_minimum_v2", "temfc_bare_minimum_v1"];
-        const GIST_FILENAME = "temfc_progress_sync.json";
-
-        let state = {
-            updatedAt: 0,
-            apiKey: "",
-            ghToken: "",
-            gistId: "",
-            streak: 0,
-            lastCompletedDate: null,
-            todayDate: null,
-            todayQuestionId: null,
-            todayAnsweredOption: null,
-            todayIsCorrect: null,
-            todayExplanation: "",
-            reforcoTopic: null,
-            reforcoQueueIds: [],
-            reforcoIndex: 0,
-            reforcoAnswers: {},
-            history: [],
-            topicStats: {},
-            explanationsCache: {}
-        };
-
-        let activeTab = "hoje";
-        let practiceSession = null;
-        let toastTimer = null;
-
-        function showToast(msg) {
-            const t = document.getElementById("toast");
-            t.textContent = msg;
-            t.classList.add("show");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+            return {
+                qid: raw.id,
+                t: TOPIC_IDX[raw.tema] ?? 0,
+                tema: raw.tema,
+                subtema: raw.subtema || '',
+                banca: raw.banca || 'TMFC',
+                ano: raw.ano || '',
+                q: raw.enunciado,
+                opts,
+                a: raw.correta,
+                exp: raw.explicacao || 'Revise os protocolos clínicos vigentes da SBMFC e do Ministério da Saúde.'
+            };
         }
 
         // ==========================================
-        // 3. ATUALIZAÇÃO RÁPIDA NO IPHONE (BOTÃO + PULL-TO-REFRESH)
+        // REVISÃO ESPAÇADA (FSRS ADAPTADO POR TEMA)
+        // ==========================================
+        const dd = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+        const Rn = (m, date) => Math.pow(1 + 19 / 81 * Math.max(0, dd(m.last, date)) / m.s, -.5);
+
+        function upd(t, ok, date, g) {
+            g = g || (ok ? 3 : 1);
+            const m = S.mem[t] || (S.mem[t] = { s: 1, d: 5, last: null, n: 0, h: 0, m: 0, e: 0, cs: 0 }), mu = g === 2 ? .6 : g === 4 ? 1.3 : 1;
+            if (m.last != null) {
+                const R = Rn(m, date);
+                m.s = ok ? m.s * (1 + (.05 + 10 * (11 - m.d) / 10 * Math.pow(m.s, -.2) * (Math.exp(.9 * (1 - R)) - 1)) * mu) : Math.max(.4, Math.min(m.s, .5 * Math.pow(m.s, .7)));
+            } else {
+                m.s = ok ? (g === 2 ? 1.1 : g === 4 ? 2 : 1.5) : .5;
+            }
+            m.d = Math.min(10, Math.max(1, m.d + (ok ? (g === 2 ? .2 : g === 4 ? -.5 : -.3) : 1)));
+            m.e = .7 * m.e + .3 * (ok ? (g === 2 ? .3 : 0) : 1);
+            m.cs = ok ? (g === 2 ? (m.cs || 0) : (m.cs || 0) + 1) : 0;
+            ok ? m.h++ : m.m++;
+            m.n++;
+            m.last = date;
+        }
+
+        function buildMem() {
+            S.mem = {};
+            [...S.history].sort((a, b) => a.date < b.date ? -1 : 1).forEach(h => {
+                const idx = TOPIC_IDX[h.tema] != null ? TOPIC_IDX[h.tema] : h.t;
+                if (idx != null) upd(idx, h.ok, h.date, h.g);
+            });
+        }
+
+        const errP = m => (m.m / m.n + m.e) / 2;
+        const iv = m => Math.max(1, Math.round(m.s * Math.pow(1 - errP(m), 1.5)));
+        const TS = {};
+        const KIND = { 'novo': 'Tema novo', 'revisão': 'Revisão espaçada', 'repetição': 'Reforço de tema' };
+        const seen = t => !!(S.mem && S.mem[t] && S.mem[t].n);
+        const mastered = t => !!(S.mem && S.mem[t] && (S.mem[t].cs || 0) >= 2);
+        const isDue = t => { const m = S.mem[t]; return !!(m && m.n && dd(m.last, today()) >= iv(m)) };
+
+        function solvedIds() {
+            const set = new Set();
+            (S.history || []).forEach(h => { if (h.qid) set.add(h.qid) });
+            return set;
+        }
+
+        function pickDaily(td) {
+            if (!TOPICS.length) return { t: 0, kind: 'novo' };
+            const T = TOPICS.map((_, t) => t);
+            const due = T.filter(t => seen(t) && isDue(t)).sort((a, b) => wt(b) - wt(a));
+            const learn = T.filter(t => seen(t) && !mastered(t)).sort((a, b) => errP(S.mem[b]) - errP(S.mem[a]));
+            const fresh = T.filter(t => !seen(t));
+            const last = [...S.history].filter(h => h.date < td).sort((a, b) => a.date < b.date ? 1 : -1)[0];
+            const lastRev = !!(last && last.kind && last.kind !== 'novo');
+            if (due.length && !lastRev) return { t: due[0], kind: 'revisão' };
+            if (fresh.length) {
+                const R = rng('mfc-fresh|' + td);
+                return { t: fresh[Math.floor(R() * fresh.length)], kind: 'novo' };
+            }
+            if (learn.length) return { t: learn[0], kind: 'repetição' };
+            if (due.length) return { t: due[0], kind: 'revisão' };
+            return { t: pickW(), kind: 'revisão' };
+        }
+
+        function wt(t) {
+            const m = S.mem[t];
+            return m ? .2 + 2.5 * Math.min(2, dd(m.last, today()) / iv(m)) + 5 * errP(m) : .35;
+        }
+        function pickW(ex) {
+            const w = TOPICS.map((_, t) => ex && ex.has(t) ? 0 : wt(t));
+            const sum = w.reduce((a, b) => a + b, 0);
+            if (sum <= 0) return 0;
+            let r = Math.random() * sum;
+            for (let t = 0; t < w.length; t++) { r -= w[t]; if (r <= 0) return t }
+            return w.length - 1;
+        }
+        function dueTxt(m) {
+            const df = dd(today(), dstr(addDays(new Date(m.last + 'T12:00'), Math.max(1, iv(m)))));
+            return df <= 0 ? 'revisar agora' : 'próxima em ' + df + (df === 1 ? ' dia' : ' dias');
+        }
+
+        function statsHTML() {
+            const L = TOPICS.map((_, t) => t).filter(t => S.mem[t] && S.mem[t].n);
+            const M = t => S.mem[t], sc = t => (M(t).h + 1) / (M(t).n + 2), tot = L.reduce((a, t) => a + M(t).n, 0);
+            const srt = [...L].sort((a, b) => sc(b) - sc(a) || M(b).n - M(a).n || b - a);
+            const best = srt.find(t => M(t).h > 0);
+            let worst = [...srt].reverse().find(t => M(t).m > 0);
+            if (worst === best) worst = undefined;
+            const c = (l, v, x) => `<div class="stat"><small>${l}</small><b>${v}</b><small>${x}</small></div>`;
+            const pc = t => Math.round(100 * M(t).h / M(t).n) + '% de acerto';
+            return `<div class="stats">${c('Mais forte', best != null ? TOPICS[best] : '—', best != null ? pc(best) : 'Sem acertos ainda')}${c('A melhorar', worst != null ? TOPICS[worst] : '—', worst != null ? pc(worst) : 'Sem pontos fracos ainda')}${c('Questões', tot, (tot === 1 ? 'resolvida' : 'resolvidas') + ' · ' + BANK.length + ' no banco')}</div>`;
+        }
+
+        function curHTML(L, o, pf, label) {
+            const N = L.length, f = L.findIndex(i => i.ok === null);
+            if (o.cur == null) o.cur = f < 0 ? N - 1 : f;
+            const c = Math.min(o.cur, N - 1), it = L[c], done = it.ok !== null;
+            return `<div class="card"><p class="h">${label} ${c + 1} de ${N}${pf ? ' · <b>' + it.tema + '</b>' : ''}</p>${pb(it, pf + c, done)}${done && c < N - 1 ? `<div class="row" style="margin-top:12px"><button class="${it.ok ? 'pri' : 'ghost'}" data-a="nx" data-k="${pf || 'p'}">Próxima questão →</button></div>` : ''}${pf && it.ok === false ? `<div class="row" style="margin-top:12px"><button class="pri" data-a="xrein" data-k="${c}">Reforçar este tema</button></div>` : ''}</div>`;
+        }
+
+        function acedHTML() {
+            return `<div class="card"><h2>Reforço concluído!</h2><p class="h">Você acertou todas as questões de reforço deste tema. Quer praticar mais? Escolha quantas questões; os temas são sorteados pela sua revisão espaçada.</p><div class="row" style="align-items:center"><input class="xn" id="xn" inputmode="numeric" value="${xn}" aria-label="Número de questões"><button class="pri" data-a="xstart">Praticar mais</button></div></div>`;
+        }
+
+        function focusHTML() {
+            const f = TOPICS.map((_, t) => t).filter(t => S.mem[t]).sort((a, b) => wt(b) - wt(a)).slice(0, 4);
+            return `<div style="margin-top:16px"><h2 style="font-size:15px">Em foco na revisão</h2>` + (f.length ? f.map(t => { const m = S.mem[t]; return `<div class="sm" style="margin:4px 0">${TOPICS[t]} · ${Math.round(100 * m.m / m.n)}% de erros · ${dueTxt(m)}</div>` }).join('') : '<p class="h">Ainda sem dados. Resolva questões para o app aprender onde você erra.</p>') + '</div>';
+        }
+
+        // ==========================================
+        // PERSISTÊNCIA LOCAL + FALLBACK WINDOW.NAME
+        // ==========================================
+        let S = null;
+        function loadLocal() {
+            let loaded = null;
+            try { loaded = JSON.parse(localStorage.getItem(KEY)) } catch (e) { }
+            try {
+                if (window.name && window.name.startsWith('{')) {
+                    const w = JSON.parse(window.name);
+                    if (w.__mfc_state && (!loaded || (w.__mfc_state.upd || 0) > (loaded.upd || 0))) loaded = w.__mfc_state;
+                }
+            } catch (e) { }
+            if (!loaded || !Array.isArray(loaded.history)) S = { history: [], practice: null };
+            else S = loaded;
+        }
+        function persistLocal() {
+            try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { }
+            try { window.name = JSON.stringify({ __mfc_state: S }) } catch (e) { }
+        }
+        const save = () => { S.upd = Date.now(); persistLocal(); schedPush() };
+        function streak() {
+            const ds = new Set(S.history.map(h => h.date));
+            let d = new Date();
+            if (!ds.has(dstr(d))) d = addDays(d, -1);
+            let n = 0;
+            while (ds.has(dstr(d))) { n++; d = addDays(d, -1) }
+            return n;
+        }
+        let view = 'today', P = null, pe = false, pick = {}, clearArm = false, tt, xn = 5;
+        const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 1800) };
+
+        // ==========================================
+        // ATUALIZAÇÃO RÁPIDA NO IPHONE (BOTÃO + PULL-TO-REFRESH)
         // ==========================================
         async function forceAppUpdate() {
-            const btn = document.getElementById("forceRefreshBtn");
-            if (btn) btn.classList.add("spinning");
-            showToast("Atualizando app...");
+            const btn = $('#forceRefreshBtn');
+            if (btn) btn.classList.add('spinning');
+            toast('Atualizando app...');
             try {
-                if (state.ghToken) {
-                    await pullFromGitHubGist();
-                }
-                if ("caches" in window) {
+                if (S && S.ghToken) await pullGist();
+                if ('caches' in window) {
                     const names = await caches.keys();
                     await Promise.all(names.map(n => caches.delete(n)));
                 }
-                if (location.protocol.startsWith("http")) {
-                    await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" });
+                if (location.protocol.startsWith('http')) {
+                    await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' });
                     const url = new URL(location.href);
-                    url.searchParams.set("u", Date.now());
+                    url.searchParams.set('u', Date.now());
                     location.replace(url.toString());
                 } else {
                     location.reload();
@@ -1023,969 +945,390 @@
         }
 
         (function initPullToRefresh() {
-            let startY = 0;
-            let pulling = false;
-            const bar = document.getElementById("ptrBar");
-
-            window.addEventListener("touchstart", e => {
-                if (window.scrollY <= 0 && e.touches.length === 1) {
-                    startY = e.touches[0].clientY;
-                    pulling = true;
-                } else {
-                    pulling = false;
-                }
+            let startY = 0, pulling = false;
+            const bar = $('#ptrBar');
+            window.addEventListener('touchstart', e => {
+                if (window.scrollY <= 0 && e.touches.length === 1) { startY = e.touches[0].clientY; pulling = true }
+                else pulling = false;
             }, { passive: true });
-
-            window.addEventListener("touchmove", e => {
+            window.addEventListener('touchmove', e => {
                 if (!pulling) return;
                 const dy = e.touches[0].clientY - startY;
                 if (dy > 15 && window.scrollY <= 0) {
                     const clamped = Math.min(dy * 0.45, 72);
-                    bar.classList.add("vis");
+                    bar.classList.add('vis');
                     bar.style.transform = `translate(-50%, ${clamped - 56}px)`;
-                    bar.textContent = dy > 95 ? "↻ Solte para atualizar" : "↓ Puxe para atualizar";
+                    bar.textContent = dy > 95 ? '↻ Solte para atualizar' : '↓ Puxe para atualizar';
                 } else {
-                    bar.classList.remove("vis");
+                    bar.classList.remove('vis');
                 }
             }, { passive: true });
-
-            window.addEventListener("touchend", e => {
+            window.addEventListener('touchend', e => {
                 if (!pulling) return;
                 pulling = false;
                 const endY = e.changedTouches[0]?.clientY || startY;
                 const dy = endY - startY;
-                bar.style.transform = "translate(-50%, -70px)";
-                bar.classList.remove("vis");
-                if (dy > 95 && window.scrollY <= 0) {
-                    forceAppUpdate();
-                }
+                bar.style.transform = 'translate(-50%, -70px)';
+                bar.classList.remove('vis');
+                if (dy > 95 && window.scrollY <= 0) forceAppUpdate();
             }, { passive: true });
         })();
 
-        function getTodayStr() {
-            const now = new Date();
-            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-        }
-
-        function addDaysStr(days) {
-            const d = new Date();
-            d.setDate(d.getDate() + days);
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-        }
-
-        function persistLocalOnly() {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
-            try { window.name = JSON.stringify({ __tmfc_state: state }); } catch (e) { }
-        }
-
-        function loadLocalOnly() {
-            let loaded = null;
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) loaded = JSON.parse(raw);
-                if (!loaded) {
-                    for (const oldKey of LEGACY_KEYS) {
-                        const oldRaw = localStorage.getItem(oldKey);
-                        if (oldRaw) {
-                            loaded = JSON.parse(oldRaw);
-                            break;
-                        }
-                    }
-                }
-            } catch (e) { }
-            try {
-                if (window.name && window.name.startsWith("{")) {
-                    const winParsed = JSON.parse(window.name);
-                    const wState = winParsed.__tmfc_state || winParsed.__temfc_state;
-                    if (wState && (!loaded || (wState.updatedAt || 0) > (loaded.updatedAt || 0))) {
-                        loaded = wState;
-                    }
-                }
-            } catch (e) { }
-            if (loaded) {
-                state = { ...state, ...loaded };
-                persistLocalOnly();
+        // ==========================================
+        // RENDERIZAÇÃO DE QUESTÃO E TELAS
+        // ==========================================
+        function pb(p, k, done) {
+            if (!done && !TS[k]) TS[k] = Date.now();
+            const meta = [p.banca, p.ano, p.subtema].filter(Boolean).join(' · ');
+            let h = (meta ? `<span class="tag" style="display:inline-block;margin-bottom:10px">${meta}</span>` : '') + `<p class="q">${p.q}</p>`;
+            if (!done) {
+                h += `<div class="opts">${p.opts.map((o, idx) => `<button class="opt${pick[k] === o ? ' sel' : ''}" data-a="pick" data-k="${k}" data-i="${idx}"><span class="let">${LETTERS[idx] || ''}</span><span>${o}</span></button>`).join('')}</div>`;
+                h += `<div class="row"><button class="pri" data-a="check" data-k="${k}">Responder</button>`;
+            } else {
+                h += `<div class="fb ${p.ok ? 'ok' : 'no'}"><strong class="lb">${p.ok ? '✓ Correto!' : '✗ Não foi dessa vez.'}</strong><br>Sua resposta: <b>${p.user}</b>${p.ok ? '' : '<br>Correta: <b>' + p.a + '</b>'}${p.ok && p.g === 2 ? ' · acerto difícil: a revisão volta mais cedo' : p.ok && p.g === 4 ? ' · acerto fácil' : ''}</div><div class="row">`;
             }
+            h += `<button class="ghost" data-a="exp" data-k="${k}">${p.e ? 'Ocultar' : 'Mostrar'} comentário</button>`;
+            return h + `</div>` + (p.e ? `<div class="exp">${p.exp}</div>` : '');
         }
 
-        async function saveState(syncCloud = true) {
-            state.updatedAt = Date.now();
-            persistLocalOnly();
-            if (syncCloud && state.ghToken) {
-                await pushToGitHubGist();
+        function missingBankHTML() {
+            return `<div class="card empty"><b>Banco de questões não encontrado</b>Verifique se o arquivo <code>questoes_mfc.js</code> está na mesma pasta que este <code>index.html</code> no repositório e atualize a página.</div>`;
+        }
+
+        function vToday() {
+            if (!BANK.length) return missingBankHTML();
+            const td = today(), rec = S.history.find(h => h.date === td);
+            let t, kind;
+            if (rec) {
+                t = TOPIC_IDX[rec.tema] != null ? TOPIC_IDX[rec.tema] : rec.t;
+                kind = rec.kind;
+            } else {
+                if (!S.dl || S.dl.date !== td || S.dl.t == null || !TOPICS[S.dl.t]) {
+                    const pk = pickDaily(td);
+                    S.dl = { date: td, t: pk.t, kind: pk.kind };
+                }
+                t = S.dl.t;
+                kind = S.dl.kind;
             }
+            const topicName = TOPICS[t] || TOPICS[0];
+            let p = pickQuestionForTopic(topicName, td, solvedIds());
+            if (rec) {
+                const orig = rec.qid ? getQuestionById(rec.qid) : null;
+                p = {
+                    qid: rec.qid || '',
+                    t,
+                    tema: rec.tema || topicName,
+                    subtema: rec.subtema || (orig && orig.subtema) || '',
+                    banca: rec.banca || (orig && orig.banca) || 'TMFC',
+                    ano: rec.ano || (orig && orig.ano) || '',
+                    q: rec.q,
+                    a: rec.a,
+                    exp: rec.x || (orig && orig.explicacao) || p.exp,
+                    user: rec.user,
+                    ok: rec.ok,
+                    e: rec.exp,
+                    g: rec.g
+                };
+            } else {
+                p.e = pe;
+            }
+            p.kind = kind;
+            P = p;
+            const s = streak();
+            let h = `<div class="card streak"><div class="top"><div class="n">${FLAME}<span>${s}</span></div><div class="l">${s === 0 ? 'Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.' : (s === 1 ? 'dia seguido' : 'dias seguidos') + (rec ? '<br>Hoje está feito. Parabéns!' : '<br>Resolva hoje para manter a sequência.')}</div></div>${statsHTML()}</div>`;
+            h += `<div class="topic">Tema de hoje <b>${p.tema}</b>${kind ? `<span class="tag neutral">${KIND[kind]}</span>` : ''}</div>`;
+            h += `<div class="card ex">${pb(p, 'T', !!rec)}`;
+            if (rec) {
+                h += rec.ok ? `<div class="row" style="margin-top:12px"><button class="pri" data-a="tab" data-v="extra">Praticar mais →</button></div>` : `<p class="h" style="margin:12px 0 0">Vamos reforçar este tema com questões direcionadas.</p><div class="row"><button class="pri" data-a="go">Fazer reforço agora →</button></div>`;
+                h += `<p class="h" style="margin:14px 0 0">Volte amanhã: o app alterna entre revisão espaçada e temas novos.</p>`;
+            }
+            return h + `</div>`;
         }
 
-        function setSyncBadge(text) {
-            const el = document.getElementById("cloudSyncStatus");
-            if (el) el.textContent = text;
+        function vPractice() {
+            if (!BANK.length) return missingBankHTML();
+            const pr = S.practice;
+            if (!pr) return `<div class="card empty"><b>Nenhuma lista de reforço</b>Se você errar a questão do dia, uma bateria de reforço do mesmo tema aparece aqui.<br><button class="ghost" data-a="tab" data-v="today">Ir para a questão de hoje</button></div>`;
+            const N = pr.items.length, dn = pr.items.filter(i => i.ok !== null).length, hit = pr.items.filter(i => i.ok).length;
+            return `<div class="card"><h2>Reforço: ${pr.tema}</h2><p class="h">${dn}/${N} feitas · ${hit} acertos${dn === N ? (hit === N ? ' · Tudo certo!' : ' · Revise os comentários') : ''}</p><div class="row"><button class="ghost" data-a="discard">Descartar lista</button></div></div>` + curHTML(pr.items, pr, '', 'Questão') + (dn === N && hit === N ? acedHTML() : '');
         }
 
-        function getSyncablePayload() {
-            const copy = { ...state };
-            delete copy.ghToken;
-            delete copy.apiKey;
-            return copy;
+        function vHist() {
+            const H = [...S.history].sort((a, b) => a.date < b.date ? 1 : -1);
+            if (!H.length) return `<div class="card empty"><b>Nenhum registro ainda</b>Suas questões resolvidas aparecem aqui, com data, tema e resultado.<br><button class="pri" data-a="tab" data-v="today">Resolver a de hoje</button></div>`;
+            const hit = H.filter(h => h.ok).length;
+            return `<div class="card"><h2>Histórico</h2><p class="h">${H.length} questões · ${hit} acertos (${Math.round(100 * hit / H.length)}%)</p>${H.map(h => `<div class="hi"><span class="d">${h.date.slice(8)}/${h.date.slice(5, 7)}</span><span><b>${h.tema || TOPICS[h.t] || 'MFC'}</b> ${h.ok ? '✓' : '✗'}</span><span class="sm">${h.q.slice(0, 140)}${h.q.length > 140 ? '...' : ''}</span><span class="sm">Sua resposta: ${h.user}${h.ok ? '' : ' · Correta: ' + h.a}${h.kind ? ' · ' + KIND[h.kind] : ''}</span></div>`).join('')}</div>`;
         }
 
-        async function findOrCreateGist(token) {
-            const listResp = await fetch("https://api.github.com/gists", {
-                headers: { Authorization: `Bearer ${token}` }
+        function topicOpts() {
+            let h = '<option value="-1">Misto (revisão inteligente)</option>';
+            TOPICS.forEach((nome, i) => {
+                const qtd = BANK.filter(q => q.tema === nome).length;
+                h += `<option value="${i}">${nome} (${qtd})</option>`;
             });
-            if (!listResp.ok) throw new Error("Token do GitHub inválido ou sem permissão 'gist'.");
-            const gists = await listResp.json();
-            const existing = gists.find(g => g.files && g.files[GIST_FILENAME]);
-            if (existing) return existing.id;
+            return h;
+        }
 
-            const createResp = await fetch("https://api.github.com/gists", {
-                method: "POST",
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    "Content-Type": "application/json"
-                },
+        function vExtra() {
+            if (!BANK.length) return missingBankHTML();
+            const ex = S.extra;
+            if (!ex) return `<div class="card"><h2>Praticar mais</h2><p class="h">Escolha um tema específico do TMFC ou deixe em Misto. No modo Misto, os temas são sorteados pelo seu histórico: o que você mais erra aparece com mais frequência e vai espaçando conforme você acerta.</p><label class="lbl" for="xt">Tema</label><select id="xt">${topicOpts()}</select><label class="lbl" for="xn">Número de questões</label><div class="row" style="align-items:center"><input class="xn" id="xn" inputmode="numeric" value="${xn}" aria-label="Número de questões"><button class="pri" data-a="xstart">Começar</button></div><p class="h" style="margin:12px 0 0">De 1 a 20 questões. Elas não afetam o seu streak, mas alimentam a revisão espaçada.</p>${focusHTML()}</div>`;
+            const N = ex.items.length, dn = ex.items.filter(i => i.ok !== null).length, hit = ex.items.filter(i => i.ok).length;
+            return `<div class="card"><h2>Sessão extra${ex.fix >= 0 ? ': ' + TOPICS[ex.fix] : ''}</h2><p class="h">${dn}/${N} feitas · ${hit} acertos${dn === N ? ' · Sessão concluída!' : ''}</p><div class="row"><button class="${dn === N ? 'pri' : 'ghost'}" data-a="xend">${dn === N ? 'Nova sessão' : 'Encerrar sessão'}</button></div></div>` + curHTML(ex.items, ex, 'x', 'Questão');
+        }
+
+        function vData() {
+            const ghStatus = S.ghToken ? `✓ Conectado ao GitHub Gist (${S.gistId || 'sincronizando'}). Seu streak e histórico sincronizam automaticamente entre Mac e iPhone.` : 'Cole o mesmo Personal Access Token do GitHub (permissão "gist") para sincronizar automaticamente entre o computador e o iPhone.';
+            return `<div class="card"><h2>Sincronização na Nuvem (GitHub Gist)</h2><p class="h">${ghStatus}</p><label class="lbl" for="ghTok">GitHub Personal Access Token (permissão "gist")</label><input type="password" id="ghTok" placeholder="ghp_... ou github_pat_..." value="${S.ghToken || ''}"><div class="row"><button class="pri" data-a="ghsync">Conectar & Sincronizar</button>${S.ghToken ? '<button class="ghost" data-a="ghdisc">Desconectar nuvem</button>' : ''}</div></div><div class="card"><h2>Exportar</h2><p class="h">Copie este JSON para guardar seu progresso.</p><textarea id="ex" readonly></textarea><div class="row"><button class="pri" data-a="copy">Copiar JSON</button><button class="ghost" data-a="dl">Baixar arquivo</button></div></div><div class="card"><h2>Importar</h2><p class="h">Cole um JSON exportado ou escolha um arquivo. Isso substitui os dados atuais.</p><textarea id="im" placeholder='{"history":[...]}'></textarea><input type="file" id="fi" accept=".json,application/json" style="margin-bottom:12px"><div class="row"><button class="pri" data-a="import">Importar</button></div></div><div class="card"><h2>Zerar</h2><div class="row"><button class="ghost" data-a="clear">${clearArm ? 'Clique de novo para confirmar' : 'Apagar tudo'}</button></div></div>`;
+        }
+
+        const V = { today: vToday, extra: vExtra, practice: vPractice, hist: vHist, data: vData };
+        function render() {
+            if (!S.mem) buildMem();
+            const pend = S.practice ? S.practice.items.filter(i => i.ok === null).length : 0;
+            $('#nav').innerHTML = [['today', 'Hoje'], ['extra', 'Praticar'], ['practice', 'Reforço' + (pend ? ' · ' + pend : '')], ['hist', 'Histórico'], ['data', 'Dados']].map(([k, l]) => `<button class="${view === k ? 'on' : ''}" data-a="tab" data-v="${k}">${l}</button>`).join('');
+            $('#main').className = view;
+            $('#main').innerHTML = V[view]();
+            if (view === 'data') $('#ex').value = JSON.stringify(getSyncPayload(), null, 1);
+        }
+
+        const item = k => k === 'T' ? P : k[0] === 'x' ? S.extra.items[+k.slice(1)] : S.practice.items[+k];
+
+        function mkPractice(temaName, excludeQid) {
+            const td = today();
+            for (const k in TS) if (k !== 'T') delete TS[k];
+            const used = solvedIds();
+            if (excludeQid) used.add(excludeQid);
+            const avail = BANK.filter(q => q.tema === temaName && q.id !== excludeQid);
+            const count = Math.min(5, Math.max(1, avail.length || 1));
+            const items = [];
+            for (let i = 0; i < count; i++) {
+                const q = pickQuestionForTopic(temaName, td + Date.now() + '|r' + i, used);
+                if (q) {
+                    used.add(q.qid);
+                    items.push({ ...q, user: null, ok: null, e: false });
+                }
+            }
+            S.practice = { date: td, tema: temaName, items };
+        }
+
+        function check(k) {
+            const it = item(k), v = pick[k];
+            if (!v) return toast('Selecione uma alternativa antes de responder.');
+            const ok = v === it.a;
+            const sec = TS[k] ? (Date.now() - TS[k]) / 1000 : null;
+            const g = ok ? (it.e ? 2 : (sec != null && sec >= 120 && sec <= 900 ? 2 : (sec != null && sec <= 30 ? 4 : 3))) : 1;
+            delete TS[k];
+            it.g = g;
+            const tIdx = TOPIC_IDX[it.tema] != null ? TOPIC_IDX[it.tema] : it.t;
+            upd(tIdx, ok, today(), g);
+            if (k === 'T') {
+                S.history.push({
+                    date: today(),
+                    qid: P.qid,
+                    t: tIdx,
+                    tema: P.tema,
+                    subtema: P.subtema,
+                    banca: P.banca,
+                    ano: P.ano,
+                    q: P.q,
+                    a: P.a,
+                    user: v,
+                    ok,
+                    exp: !!P.e,
+                    x: P.exp,
+                    kind: P.kind,
+                    g
+                });
+                pe = false;
+                if (!ok) mkPractice(P.tema, P.qid);
+            } else {
+                it.user = v;
+                it.ok = ok;
+            }
+            delete pick[k];
+            save();
+            render();
+        }
+
+        $('#forceRefreshBtn').addEventListener('click', forceAppUpdate);
+
+        document.addEventListener('click', async e => {
+            const b = e.target.closest('[data-a]'); if (!b) return;
+            const a = b.dataset.a, k = b.dataset.k;
+            if (a === 'tab') { view = b.dataset.v; clearArm = false; render(); scrollTo(0, 0) }
+            else if (a === 'go') { view = 'practice'; render(); scrollTo(0, 0) }
+            else if (a === 'pick') {
+                const it = item(k), idx = +b.dataset.i;
+                if (it && it.opts[idx] != null) { pick[k] = it.opts[idx]; render() }
+            }
+            else if (a === 'check') check(k);
+            else if (a === 'exp') {
+                if (k === 'T') {
+                    const r = S.history.find(h => h.date === today());
+                    if (r) r.exp = !r.exp; else pe = !pe;
+                } else {
+                    const it = item(k); it.e = !it.e;
+                }
+                save(); render();
+            }
+            else if (a === 'discard') { S.practice = null; save(); render() }
+            else if (a === 'xstart') {
+                for (const k2 in TS) if (k2 !== 'T') delete TS[k2];
+                let n = parseInt($('#xn').value);
+                if (!(n >= 1)) return toast('Digite um número de 1 a 20.');
+                n = Math.min(n, 20); xn = n;
+                const s = 'x' + Date.now(), usedTopics = new Set(), usedQids = solvedIds(), tp = $('#xt') ? +$('#xt').value : -1;
+                const items = [];
+                for (let i = 0; i < n; i++) {
+                    const t = tp >= 0 ? tp : pickW(usedTopics);
+                    usedTopics.add(t);
+                    if (usedTopics.size >= TOPICS.length) usedTopics.clear();
+                    const q = pickQuestionForTopic(TOPICS[t], s + '|' + i, usedQids);
+                    if (q) { usedQids.add(q.qid); items.push({ ...q, user: null, ok: null, e: false }) }
+                }
+                S.extra = { fix: tp, items };
+                view = 'extra'; save(); render(); scrollTo(0, 0);
+            }
+            else if (a === 'nx') {
+                const o = k === 'x' ? S.extra : S.practice, L = o.items, f = L.findIndex(i => i.ok === null), c = o.cur != null ? o.cur : (f < 0 ? L.length - 1 : f);
+                o.cur = Math.min(c + 1, L.length - 1); save(); render(); scrollTo(0, 0);
+            }
+            else if (a === 'xend') { S.extra = null; save(); render() }
+            else if (a === 'xrein') {
+                const it = S.extra.items[+k];
+                mkPractice(it.tema, it.qid);
+                save(); view = 'practice'; render(); scrollTo(0, 0);
+            }
+            else if (a === 'ghsync') {
+                const tok = $('#ghTok').value.trim();
+                if (!tok) return toast('Cole seu token do GitHub.');
+                S.ghToken = tok; S.gistId = ''; persistLocal();
+                await pullGist(); await doPush(); render();
+            }
+            else if (a === 'ghdisc') {
+                delete S.ghToken; delete S.gistId; persistLocal();
+                setSyncBadge('Salvo localmente'); render(); toast('Nuvem desconectada.');
+            }
+            else if (a === 'copy') {
+                const t = $('#ex'); t.select();
+                (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => toast('Copiado!')).catch(() => { try { document.execCommand('copy'); toast('Copiado!') } catch (x) { toast('Selecione e copie manualmente.') } });
+            }
+            else if (a === 'dl') {
+                try {
+                    const tx = JSON.stringify(getSyncPayload(), null, 1), u = URL.createObjectURL(new Blob([tx], { type: 'application/json' })), l = document.createElement('a');
+                    l.href = u; l.download = 'mfc-backup-' + today() + '.json'; document.body.appendChild(l); l.click(); l.remove();
+                    setTimeout(() => URL.revokeObjectURL(u), 1500); toast('Arquivo baixado.');
+                } catch (x) { toast('Não foi possível baixar. Use Copiar JSON.') }
+            }
+            else if (a === 'import') {
+                try {
+                    const d = JSON.parse($('#im').value);
+                    if (!Array.isArray(d.history)) throw 0;
+                    const tok = S.ghToken, gid = S.gistId;
+                    S = { history: d.history, practice: d.practice || null, extra: d.extra || null, mem: d.mem || null, dl: d.dl || null, ghToken: tok, gistId: gid };
+                    save(); view = 'hist'; render(); toast('Importado!');
+                } catch (x) { toast('JSON inválido. Confira o conteúdo.') }
+            }
+            else if (a === 'clear') {
+                if (!clearArm) { clearArm = true; render() }
+                else {
+                    const tok = S.ghToken, gid = S.gistId;
+                    S = { history: [], practice: null, ghToken: tok, gistId: gid };
+                    clearArm = false; save(); render(); toast('Dados apagados.');
+                }
+            }
+        });
+
+        document.addEventListener('change', e => {
+            if (e.target.id === 'fi' && e.target.files[0]) {
+                const f = new FileReader();
+                f.onload = () => { $('#im').value = f.result };
+                f.readAsText(e.target.files[0]);
+            }
+        });
+
+        // ==========================================
+        // SINCRONIZAÇÃO NA NUVEM VIA GITHUB GIST
+        // ==========================================
+        let pt = null, pushing = false, again = false;
+        function setSyncBadge(t) { const el = $('#syncBadge'); if (el) el.textContent = t }
+        function getSyncPayload() {
+            return { versao: 1, upd: S.upd || Date.now(), history: S.history, practice: S.practice || null, extra: S.extra || null, mem: S.mem || null, dl: S.dl || null };
+        }
+        function schedPush() { if (!S.ghToken) return; clearTimeout(pt); pt = setTimeout(doPush, 700) }
+        async function findOrCreateMfcGist(token) {
+            const listResp = await fetch('https://api.github.com/gists', { headers: { Authorization: `Bearer ${token}` } });
+            if (!listResp.ok) throw new Error('Token inválido ou sem permissão gist');
+            const gists = await listResp.json();
+            const existing = gists.find(g => g.files && g.files[GIST_FILE]);
+            if (existing) return existing.id;
+            const createResp = await fetch('https://api.github.com/gists', {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    description: "The Bare Minimum: TMFC Edition — Progresso Sincronizado",
+                    description: 'The Bare Minimum: MFC Edition — Progresso Sincronizado',
                     public: false,
-                    files: {
-                        [GIST_FILENAME]: { content: JSON.stringify(getSyncablePayload(), null, 2) }
-                    }
+                    files: { [GIST_FILE]: { content: JSON.stringify(getSyncPayload(), null, 1) } }
                 })
             });
-            if (!createResp.ok) throw new Error("Não foi possível criar o Gist.");
+            if (!createResp.ok) throw new Error('Falha ao criar Gist');
             const created = await createResp.json();
             return created.id;
         }
-
-        async function pullFromGitHubGist() {
-            if (!state.ghToken) return;
-            setSyncBadge("Sincronizando...");
+        async function pullGist() {
+            if (!S.ghToken) return;
+            setSyncBadge('Sincronizando...');
             try {
-                if (!state.gistId) {
-                    state.gistId = await findOrCreateGist(state.ghToken);
-                    persistLocalOnly();
-                }
-                const resp = await fetch(`https://api.github.com/gists/${state.gistId}`, {
-                    headers: { Authorization: `Bearer ${state.ghToken}` }
-                });
-                if (!resp.ok) throw new Error("Falha ao ler Gist.");
-                const gistData = await resp.json();
-                const fileObj = gistData.files?.[GIST_FILENAME];
-                if (fileObj && fileObj.content) {
-                    const remoteState = JSON.parse(fileObj.content);
-                    if ((remoteState.updatedAt || 0) > (state.updatedAt || 0)) {
-                        const savedToken = state.ghToken;
-                        const savedGistId = state.gistId;
-                        const savedApiKey = state.apiKey;
-                        state = {
-                            ...state,
-                            ...remoteState,
-                            ghToken: savedToken,
-                            gistId: savedGistId,
-                            apiKey: savedApiKey
-                        };
-                        persistLocalOnly();
-                    } else if ((state.updatedAt || 0) > (remoteState.updatedAt || 0)) {
-                        await pushToGitHubGist();
+                if (!S.gistId) { S.gistId = await findOrCreateMfcGist(S.ghToken); persistLocal() }
+                const resp = await fetch(`https://api.github.com/gists/${S.gistId}`, { headers: { Authorization: `Bearer ${S.ghToken}` } });
+                if (!resp.ok) throw new Error('Falha ao ler Gist');
+                const data = await resp.json();
+                const content = data.files?.[GIST_FILE]?.content;
+                if (content) {
+                    const remote = JSON.parse(content);
+                    if (Array.isArray(remote.history) && (remote.upd || 0) > (S.upd || 0)) {
+                        const tok = S.ghToken, gid = S.gistId;
+                        S = { ...remote, ghToken: tok, gistId: gid };
+                        persistLocal();
+                        render();
+                        toast('Progresso sincronizado ✓');
+                    } else if ((S.upd || 0) > (remote.upd || 0)) {
+                        await doPush();
                     }
                 }
-                setSyncBadge("Nuvem sincronizada ✓");
-            } catch (err) {
-                console.error(err);
-                setSyncBadge("Erro na sincronização");
+                setSyncBadge('Nuvem sincronizada ✓');
+            } catch (e) {
+                console.error(e);
+                setSyncBadge('Erro na sincronização');
             }
         }
-
-        async function pushToGitHubGist() {
-            if (!state.ghToken) return;
-            setSyncBadge("Salvando na nuvem...");
+        async function doPush() {
+            if (!S.ghToken) return;
+            if (pushing) { again = true; return }
+            pushing = true;
+            setSyncBadge('Salvando na nuvem...');
+            if (!S.upd) { S.upd = Date.now(); persistLocal() }
             try {
-                if (!state.gistId) state.gistId = await findOrCreateGist(state.ghToken);
-                const resp = await fetch(`https://api.github.com/gists/${state.gistId}`, {
-                    method: "PATCH",
-                    headers: {
-                        Authorization: `Bearer ${state.ghToken}`,
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        files: {
-                            [GIST_FILENAME]: { content: JSON.stringify(getSyncablePayload(), null, 2) }
-                        }
-                    })
+                if (!S.gistId) S.gistId = await findOrCreateMfcGist(S.ghToken);
+                const resp = await fetch(`https://api.github.com/gists/${S.gistId}`, {
+                    method: 'PATCH',
+                    headers: { Authorization: `Bearer ${S.ghToken}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ files: { [GIST_FILE]: { content: JSON.stringify(getSyncPayload(), null, 1) } } })
                 });
-                if (!resp.ok) throw new Error("Falha ao salvar no Gist.");
-                setSyncBadge("Nuvem sincronizada ✓");
-            } catch (err) {
-                console.error(err);
-                setSyncBadge("Salvo localmente (offline)");
+                if (!resp.ok) throw new Error('Falha ao salvar Gist');
+                setSyncBadge('Nuvem sincronizada ✓');
+            } catch (e) {
+                console.error(e);
+                setSyncBadge('Salvo localmente (offline)');
             }
+            pushing = false;
+            if (again) { again = false; doPush() }
         }
 
-        // ==========================================
-        // 4. SELEÇÃO INTELIGENTE DA QUESTÃO DO DIA
-        // ==========================================
-        function pickSmartQuestion(filterFn = null) {
-            if (QUESTIONS.length === 0) return null;
-            const answeredIds = new Set(state.history.map(h => h.id));
-            let pool = filterFn ? QUESTIONS.filter(filterFn) : [...QUESTIONS];
-            if (pool.length === 0) pool = [...QUESTIONS];
-
-            const unseen = pool.filter(q => !answeredIds.has(q.id));
-            const candidates = unseen.length > 0 ? unseen : pool;
-
-            const today = getTodayStr();
-            const weighted = [];
-            for (const q of candidates) {
-                const st = state.topicStats[q.tema];
-                let weight = 1;
-                if (st) {
-                    const errRate = st.total > 0 ? (st.errors / st.total) : 0;
-                    if (errRate >= 0.4) weight += 3;
-                    if (st.nextReviewDate && st.nextReviewDate <= today) weight += 2;
-                }
-                for (let i = 0; i < weight; i++) weighted.push(q);
-            }
-            return weighted[Math.floor(Math.random() * weighted.length)];
-        }
-
-        async function ensureDailyQuestion() {
-            const today = getTodayStr();
-            if (state.lastCompletedDate && state.lastCompletedDate !== today) {
-                const last = new Date(state.lastCompletedDate + "T00:00:00");
-                const curr = new Date(today + "T00:00:00");
-                const diff = Math.round((curr - last) / (1000 * 60 * 60 * 24));
-                if (diff > 1) state.streak = 0;
-            }
-
-            if (state.todayDate !== today || !state.todayQuestionId || !QUESTIONS.some(q => q.id === state.todayQuestionId)) {
-                const chosen = pickSmartQuestion();
-                state.todayDate = today;
-                state.todayQuestionId = chosen ? chosen.id : null;
-                state.todayAnsweredOption = null;
-                state.todayIsCorrect = null;
-                state.todayExplanation = "";
-                await saveState(true);
-            }
-        }
-
-        // ==========================================
-        // 5. REGISTRO DE RESPOSTA & REVISÃO ESPAÇADA
-        // ==========================================
-        async function recordAnswer(question, selectedLetter, isCorrect, isDaily = false) {
-            const today = getTodayStr();
-            if (!state.topicStats[question.tema]) {
-                state.topicStats[question.tema] = {
-                    total: 0, correct: 0, errors: 0, intervalDays: 1, nextReviewDate: today
-                };
-            }
-            const ts = state.topicStats[question.tema];
-            ts.total += 1;
-            if (isCorrect) {
-                ts.correct += 1;
-                ts.intervalDays = Math.min(14, (ts.intervalDays || 1) * 2);
-                ts.nextReviewDate = addDaysStr(ts.intervalDays);
-            } else {
-                ts.errors += 1;
-                ts.intervalDays = 1;
-                ts.nextReviewDate = addDaysStr(1);
-            }
-
-            state.history.unshift({
-                id: question.id,
-                prova: normalizeExamLabel(question.prova),
-                numero: question.numero,
-                tema: question.tema,
-                enunciado: question.enunciado,
-                selected: selectedLetter,
-                correctOption: question.correta,
-                isCorrect,
-                date: today
-            });
-            if (state.history.length > 300) state.history.pop();
-
-            if (isDaily) {
-                state.todayAnsweredOption = selectedLetter;
-                state.todayIsCorrect = isCorrect;
-                if (state.lastCompletedDate !== today) {
-                    state.streak = (state.streak || 0) + 1;
-                    state.lastCompletedDate = today;
-                }
-                if (!isCorrect) {
-                    const sameTopic = QUESTIONS.filter(q => q.tema === question.tema && q.id !== question.id);
-                    const pool = sameTopic.length >= 5 ? sameTopic : QUESTIONS.filter(q => q.id !== question.id);
-                    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
-                    state.reforcoTopic = question.tema;
-                    state.reforcoQueueIds = shuffled.map(q => q.id);
-                    state.reforcoIndex = 0;
-                    state.reforcoAnswers = {};
-                }
-            }
-
-            await saveState(true);
-            updateReforcoBadge();
-        }
-
-        // ==========================================
-        // 6. INTEGRAÇÃO COM IA (gemini-3.5-flash-lite)
-        // ==========================================
-        async function evaluateWithAI(question, selectedLetter) {
-            if (!state.apiKey) {
-                return {
-                    correctLetter: null,
-                    explanation: "Esta questão (como as do TMFC 33) não possui gabarito oficial no PDF. Adicione sua chave da API do Gemini na aba 'Dados' para corrigir e comentar automaticamente."
-                };
-            }
-
-            const prompt = `Você é um preceptor especialista em Medicina de Família e Comunidade (SBMFC / TMFC).
-Analise a questão abaixo da prova ${question.prova}:
-
-Enunciado: ${question.enunciado}
-Alternativas:
-A) ${question.opcoes.A}
-B) ${question.opcoes.B}
-C) ${question.opcoes.C}
-D) ${question.opcoes.D}
-
-${question.correta ? `Gabarito oficial: ${question.correta}.` : "Esta prova não possui gabarito oficial publicado."}
-O residente marcou a letra: ${selectedLetter}.
-
-Responda EXATAMENTE neste formato JSON puro (sem markdown):
-{"gabarito": "A", "explicacao": "Explicação clínica objetiva e didática em 1 parágrafo curto sobre por que a alternativa correta é a melhor conduta na APS e por que as demais estão incorretas."}`;
-
-            try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${state.apiKey}`;
-                const resp = await fetch(url, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-                });
-                const data = await resp.json();
-                if (data.error) throw new Error(data.error.message || "Erro na API Gemini");
-                const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-                if (jsonMatch) {
-                    const parsed = JSON.parse(jsonMatch[0]);
-                    const letter = (parsed.gabarito || "").trim().toUpperCase().charAt(0);
-                    return {
-                        correctLetter: ["A", "B", "C", "D"].includes(letter) ? letter : question.correta,
-                        explanation: parsed.explicacao || rawText
-                    };
-                }
-                return { correctLetter: question.correta, explanation: rawText };
-            } catch (err) {
-                return {
-                    correctLetter: question.correta,
-                    explanation: `Não foi possível consultar a IA agora (${err.message}).`
-                };
-            }
-        }
-
-        // ==========================================
-        // 7. RENDERIZAÇÃO DE COMPONENTES DE QUESTÃO
-        // ==========================================
-        function escapeHTML(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function renderQuestionHTML(question, config) {
-            if (!question) {
-                return `<p class="h">Nenhuma questão carregada. Verifique se o arquivo <code>questoes_mfc.js</code> está na mesma pasta do <code>index.html</code>.</p>`;
-            }
-
-            const {
-                answeredOption, isCorrect, explanation, showExplanation,
-                isLoadingAI, onSelectFnName, onToggleExpFnName, nextActionHTML, footerNoteHTML
-            } = config;
-
-            const isAnswered = Boolean(answeredOption);
-            const letters = ["A", "B", "C", "D"];
-
-            const optionsHTML = letters.map(letter => {
-                const text = question.opcoes?.[letter] || "";
-                let cls = "opt";
-                if (isAnswered) {
-                    if (question.correta === letter) cls += " ok";
-                    else if (answeredOption === letter && isCorrect === false) cls += " no";
-                }
-                return `
-      <button class="${cls}" ${isAnswered || isLoadingAI ? "disabled" : ""} onclick="${onSelectFnName}('${letter}')">
-        <span class="opt-let">${letter}</span>
-        <span>${escapeHTML(text)}</span>
-      </button>
-    `;
-            }).join("");
-
-            let feedbackHTML = "";
-            if (isLoadingAI) {
-                feedbackHTML = `<div class="fb info"><span class="spinner" style="margin-right:8px;vertical-align:middle"></span>Analisando questão com IA...</div>`;
-            } else if (isAnswered) {
-                if (isCorrect === true) {
-                    feedbackHTML = `<div class="fb ok"><strong class="lb">✓ Correto!</strong> Sua resposta: <b>${answeredOption}</b> · próxima revisão em ${state.topicStats[question.tema]?.intervalDays || 2} dia(s)</div>`;
-                } else if (isCorrect === false) {
-                    feedbackHTML = `<div class="fb no"><strong class="lb">✗ Não foi dessa vez.</strong> Sua resposta: <b>${answeredOption}</b> · Correta: <b>${question.correta}</b></div>`;
-                } else {
-                    feedbackHTML = `<div class="fb info">Resposta registrada: <b>${answeredOption}</b> · Questão sem gabarito oficial</div>`;
-                }
-            }
-
-            const expBox = (isAnswered && showExplanation)
-                ? `<div class="exp">${explanation ? escapeHTML(explanation) : '<span class="spinner"></span> Gerando explicação clínica...'}</div>`
-                : "";
-
-            const actionsHTML = isAnswered ? `
-    <div class="row">
-      <button class="ghost" onclick="${onToggleExpFnName}()">${showExplanation ? "Ocultar explicação" : "Mostrar explicação"}</button>
-      ${nextActionHTML || ""}
-    </div>
-    ${expBox}
-    ${footerNoteHTML || ""}
-  ` : "";
-
-            return `
-    <div class="q-meta">
-      <span class="tag">${escapeHTML(normalizeExamLabel(question.prova))} · Questão ${question.numero}</span>
-      <span class="tag neutral">${escapeHTML(question.tema)}</span>
-    </div>
-    <p class="q">${escapeHTML(question.enunciado)}</p>
-    <div class="opts">${optionsHTML}</div>
-    ${feedbackHTML}
-    ${actionsHTML}
-  `;
-        }
-
-        // ==========================================
-        // 8. CONTROLADORES DA ABA HOJE
-        // ==========================================
-        let todayShowExplanation = false;
-        let todayLoadingAI = false;
-
-        function renderTodayTab() {
-            const streak = state.streak || 0;
-            const doneToday = Boolean(state.todayAnsweredOption);
-            document.getElementById("streakNumber").textContent = streak;
-
-            const block = document.getElementById("streakTextBlock");
-            if (streak === 0) {
-                block.innerHTML = "Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.";
-            } else {
-                const unit = streak === 1 ? "dia seguido" : "dias seguidos";
-                const sub = doneToday ? "Hoje está feito. Parabéns!" : "Resolva hoje para manter a sequência.";
-                block.innerHTML = `${unit}<br>${sub}`;
-            }
-
-            const entries = Object.entries(state.topicStats).filter(([, v]) => v.total > 0);
-            if (entries.length > 0) {
-                const sortedByAcc = [...entries].sort((a, b) => (b[1].correct / b[1].total) - (a[1].correct / a[1].total));
-                const best = sortedByAcc[0];
-                const worst = sortedByAcc[sortedByAcc.length - 1];
-
-                document.getElementById("bestTopicName").textContent = best[0];
-                document.getElementById("bestTopicAcc").textContent = `${Math.round((best[1].correct / best[1].total) * 100)}% de acerto`;
-
-                document.getElementById("worstTopicName").textContent = worst[0];
-                document.getElementById("worstTopicAcc").textContent = `${Math.round((worst[1].correct / worst[1].total) * 100)}% de acerto`;
-            } else {
-                document.getElementById("bestTopicName").textContent = "—";
-                document.getElementById("bestTopicAcc").textContent = "Sem acertos ainda";
-                document.getElementById("worstTopicName").textContent = "—";
-                document.getElementById("worstTopicAcc").textContent = "Sem pontos fracos ainda";
-            }
-
-            const totalSolved = state.history.length;
-            const totalCorrect = state.history.filter(h => h.isCorrect === true).length;
-            const globalAcc = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
-            document.getElementById("totalSolvedCount").textContent = totalSolved;
-            document.getElementById("overallAccuracySub").textContent = `${totalSolved === 1 ? "resolvido" : "resolvidos"} · ${globalAcc}% acerto`;
-
-            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
-            if (q) {
-                document.getElementById("todayTopicLabel").textContent = q.tema;
-                document.getElementById("todayExamBadge").textContent = normalizeExamLabel(q.prova);
-                document.getElementById("todayKindBadge").textContent = (state.topicStats[q.tema]?.total > 0) ? "Revisão" : "Tópico novo";
-            }
-
-            const nextBtnHTML = state.todayIsCorrect === false
-                ? `<button class="pri" onclick="switchTab('reforco')">Fazer reforço agora →</button>`
-                : `<button class="pri" onclick="switchTab('praticar')">Praticar mais →</button>`;
-
-            const extraNote = state.todayIsCorrect === false
-                ? `<p class="h" style="margin:12px 0 0">Vamos reforçar este tema com 5 exercícios.</p>`
-                : `<p class="h" style="margin:12px 0 0">Volte amanhã: o app escolhe entre revisão e tópico novo.</p>`;
-
-            document.getElementById("todayQuestionCard").innerHTML = renderQuestionHTML(q, {
-                answeredOption: state.todayAnsweredOption,
-                isCorrect: state.todayIsCorrect,
-                explanation: state.todayExplanation || state.explanationsCache[q?.id],
-                showExplanation: todayShowExplanation,
-                isLoadingAI: todayLoadingAI,
-                onSelectFnName: "answerTodayQuestion",
-                onToggleExpFnName: "toggleTodayExplanation",
-                nextActionHTML: nextBtnHTML,
-                footerNoteHTML: extraNote
-            });
-        }
-
-        async function answerTodayQuestion(letter) {
-            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
-            if (!q || state.todayAnsweredOption) return;
-
-            if (q.correta) {
-                const isCorrect = letter === q.correta;
-                await recordAnswer(q, letter, isCorrect, true);
-                renderTodayTab();
-            } else {
-                todayLoadingAI = true;
-                renderTodayTab();
-                const aiRes = await evaluateWithAI(q, letter);
-                todayLoadingAI = false;
-                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
-                state.todayExplanation = aiRes.explanation;
-                state.explanationsCache[q.id] = aiRes.explanation;
-                const isCorrect = q.correta ? (letter === q.correta) : null;
-                await recordAnswer(q, letter, isCorrect, true);
-                renderTodayTab();
-            }
-        }
-
-        async function toggleTodayExplanation() {
-            todayShowExplanation = !todayShowExplanation;
-            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
-            if (todayShowExplanation && q && !state.todayExplanation && !state.explanationsCache[q.id]) {
-                renderTodayTab();
-                const aiRes = await evaluateWithAI(q, state.todayAnsweredOption);
-                state.todayExplanation = aiRes.explanation;
-                state.explanationsCache[q.id] = aiRes.explanation;
-                await saveState(true);
-            }
-            renderTodayTab();
-        }
-
-        // ==========================================
-        // 9. CONTROLADORES DA ABA PRATICAR
-        // ==========================================
-        function populateTopicDropdown() {
-            const select = document.getElementById("topicSelect");
-            const topicsSet = new Set(QUESTIONS.map(q => q.tema));
-            const examsSet = new Set(QUESTIONS.map(q => normalizeExamLabel(q.prova)));
-
-            let html = `<option value="MISTO">Misto (revisão inteligente)</option>`;
-            html += `<optgroup label="Por Tema da Medicina de Família">`;
-            Array.from(topicsSet).sort().forEach(t => {
-                const count = QUESTIONS.filter(q => q.tema === t).length;
-                html += `<option value="TEMA:${escapeHTML(t)}">${escapeHTML(t)} (${count})</option>`;
-            });
-            html += `</optgroup><optgroup label="Por Edição da Prova">`;
-            Array.from(examsSet).sort().forEach(p => {
-                const count = QUESTIONS.filter(q => normalizeExamLabel(q.prova) === p).length;
-                html += `<option value="PROVA:${escapeHTML(p)}">${escapeHTML(p)} (${count})</option>`;
-            });
-            html += `</optgroup>`;
-            select.innerHTML = html;
-        }
-
-        function renderReviewFocusList() {
-            const container = document.getElementById("reviewFocusContainer");
-            const today = getTodayStr();
-            const entries = Object.entries(state.topicStats);
-
-            if (entries.length === 0) {
-                container.innerHTML = `<p class="h">Ainda sem dados. Resolva exercícios para o app aprender onde você erra.</p>`;
-                return;
-            }
-
-            const sorted = entries.sort((a, b) => (b[1].errors / Math.max(1, b[1].total)) - (a[1].errors / Math.max(1, a[1].total))).slice(0, 5);
-            container.innerHTML = sorted.map(([tema, st]) => {
-                const errPct = Math.round((st.errors / Math.max(1, st.total)) * 100);
-                let dueLabel = "revisar agora";
-                if (st.nextReviewDate && st.nextReviewDate > today) {
-                    const diff = Math.round((new Date(st.nextReviewDate + "T00:00:00") - new Date(today + "T00:00:00")) / (1000 * 60 * 60 * 24));
-                    dueLabel = diff === 1 ? "próxima em 1 dia" : `próxima em ${diff} dias`;
-                }
-                return `<div class="sm" style="margin:4px 0">${escapeHTML(tema)} · ${errPct}% de erros · ${dueLabel}</div>`;
-            }).join("");
-        }
-
-        function startPracticeSession() {
-            const choice = document.getElementById("topicSelect").value;
-            let count = parseInt(document.getElementById("practiceCountInput").value, 10) || 5;
-            count = Math.max(1, Math.min(20, count));
-
-            let filterFn = null;
-            let label = "Sessão extra";
-            if (choice.startsWith("TEMA:")) {
-                const t = choice.replace("TEMA:", "");
-                filterFn = q => q.tema === t;
-                label = `Sessão extra: ${t}`;
-            } else if (choice.startsWith("PROVA:")) {
-                const p = choice.replace("PROVA:", "");
-                filterFn = q => normalizeExamLabel(q.prova) === p;
-                label = `Sessão extra: ${p}`;
-            }
-
-            const selectedQueue = [];
-            const usedIds = new Set();
-            for (let i = 0; i < count; i++) {
-                const q = pickSmartQuestion(item => (!filterFn || filterFn(item)) && !usedIds.has(item.id));
-                if (q) {
-                    usedIds.add(q.id);
-                    selectedQueue.push(q);
-                }
-            }
-            if (selectedQueue.length === 0) return showToast("Nenhuma questão encontrada.");
-
-            practiceSession = { label, queue: selectedQueue, index: 0, answers: {}, showExp: false, loadingAI: false };
-            document.getElementById("practiceSetupPanel").classList.add("hidden");
-            document.getElementById("practiceSessionPanel").classList.remove("hidden");
-            renderPracticeQuestion();
-        }
-
-        function exitPracticeSession() {
-            practiceSession = null;
-            document.getElementById("practiceSessionPanel").classList.add("hidden");
-            document.getElementById("practiceSetupPanel").classList.remove("hidden");
-            renderReviewFocusList();
-        }
-
-        function renderPracticeQuestion() {
-            if (!practiceSession) return;
-            const { label, queue, index, answers, showExp, loadingAI } = practiceSession;
-            const q = queue[index];
-            const ans = answers[q.id];
-            const hits = Object.values(answers).filter(a => a.isCorrect).length;
-
-            document.getElementById("practiceSessionTitle").textContent = label;
-            document.getElementById("practiceProgressBadge").textContent = `Questão ${index + 1} de ${queue.length} · ${hits} acertos`;
-
-            const isLast = index >= queue.length - 1;
-            const nextBtnHTML = isLast
-                ? `<button class="pri" onclick="exitPracticeSession()">Concluir sessão ✓</button>`
-                : `<button class="pri" onclick="nextPracticeQuestion()">Próxima questão →</button>`;
-
-            document.getElementById("practiceQuestionCard").innerHTML = renderQuestionHTML(q, {
-                answeredOption: ans?.selected || null,
-                isCorrect: ans ? ans.isCorrect : null,
-                explanation: ans?.explanation || state.explanationsCache[q.id],
-                showExplanation: showExp,
-                isLoadingAI: loadingAI,
-                onSelectFnName: "answerPracticeQuestion",
-                onToggleExpFnName: "togglePracticeExplanation",
-                nextActionHTML: nextBtnHTML
-            });
-        }
-
-        async function answerPracticeQuestion(letter) {
-            if (!practiceSession) return;
-            const q = practiceSession.queue[practiceSession.index];
-            if (practiceSession.answers[q.id]) return;
-
-            if (q.correta) {
-                const isCorrect = letter === q.correta;
-                practiceSession.answers[q.id] = { selected: letter, isCorrect };
-                await recordAnswer(q, letter, isCorrect, false);
-                renderPracticeQuestion();
-            } else {
-                practiceSession.loadingAI = true;
-                renderPracticeQuestion();
-                const aiRes = await evaluateWithAI(q, letter);
-                practiceSession.loadingAI = false;
-                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
-                state.explanationsCache[q.id] = aiRes.explanation;
-                const isCorrect = q.correta ? (letter === q.correta) : null;
-                practiceSession.answers[q.id] = { selected: letter, isCorrect, explanation: aiRes.explanation };
-                await recordAnswer(q, letter, isCorrect, false);
-                renderPracticeQuestion();
-            }
-        }
-
-        async function togglePracticeExplanation() {
-            if (!practiceSession) return;
-            practiceSession.showExp = !practiceSession.showExp;
-            const q = practiceSession.queue[practiceSession.index];
-            const ans = practiceSession.answers[q.id];
-            if (practiceSession.showExp && !state.explanationsCache[q.id]) {
-                renderPracticeQuestion();
-                const aiRes = await evaluateWithAI(q, ans?.selected);
-                state.explanationsCache[q.id] = aiRes.explanation;
-                await saveState(true);
-            }
-            renderPracticeQuestion();
-        }
-
-        function nextPracticeQuestion() {
-            if (!practiceSession) return;
-            if (practiceSession.index < practiceSession.queue.length - 1) {
-                practiceSession.index += 1;
-                practiceSession.showExp = false;
-                renderPracticeQuestion();
-                scrollTo(0, 0);
-            }
-        }
-
-        // ==========================================
-        // 10. CONTROLADORES DA ABA REFORÇO
-        // ==========================================
-        let reforcoShowExp = false;
-        let reforcoLoadingAI = false;
-
-        function updateReforcoBadge() {
-            const btn = document.getElementById("navReforcoBtn");
-            const remaining = (state.reforcoQueueIds || []).filter(id => !state.reforcoAnswers[id]).length;
-            btn.textContent = remaining > 0 ? `Reforço · ${remaining}` : "Reforço";
-        }
-
-        function renderReforcoTab() {
-            updateReforcoBadge();
-            const hasQueue = Array.isArray(state.reforcoQueueIds) && state.reforcoQueueIds.length > 0;
-            if (!hasQueue) {
-                document.getElementById("reforcoEmptyPanel").classList.remove("hidden");
-                document.getElementById("reforcoActivePanel").classList.add("hidden");
-                return;
-            }
-
-            document.getElementById("reforcoEmptyPanel").classList.add("hidden");
-            document.getElementById("reforcoActivePanel").classList.remove("hidden");
-
-            const idx = Math.min(state.reforcoIndex || 0, state.reforcoQueueIds.length - 1);
-            const qId = state.reforcoQueueIds[idx];
-            const q = QUESTIONS.find(item => item.id === qId);
-            const ans = state.reforcoAnswers[qId];
-            const doneCount = Object.keys(state.reforcoAnswers).length;
-            const hits = Object.values(state.reforcoAnswers).filter(a => a.isCorrect).length;
-
-            document.getElementById("reforcoTopicBadge").textContent = `Reforço: ${state.reforcoTopic || "Tema"}`;
-            document.getElementById("reforcoCounterText").textContent = `Exercício ${idx + 1} de ${state.reforcoQueueIds.length} · ${doneCount}/5 feitos · ${hits} acertos`;
-
-            const isLast = idx >= state.reforcoQueueIds.length - 1;
-            const nextBtnHTML = isLast
-                ? `<button class="pri" onclick="clearReforco()">Concluir reforço ✓</button>`
-                : `<button class="pri" onclick="nextReforcoQuestion()">Próximo exercício →</button>`;
-
-            document.getElementById("reforcoQuestionCard").innerHTML = renderQuestionHTML(q, {
-                answeredOption: ans?.selected || null,
-                isCorrect: ans ? ans.isCorrect : null,
-                explanation: ans?.explanation || state.explanationsCache[q?.id],
-                showExplanation: reforcoShowExp,
-                isLoadingAI: reforcoLoadingAI,
-                onSelectFnName: "answerReforcoQuestion",
-                onToggleExpFnName: "toggleReforcoExplanation",
-                nextActionHTML: nextBtnHTML
-            });
-        }
-
-        async function answerReforcoQuestion(letter) {
-            const qId = state.reforcoQueueIds[state.reforcoIndex];
-            const q = QUESTIONS.find(item => item.id === qId);
-            if (!q || state.reforcoAnswers[qId]) return;
-
-            if (q.correta) {
-                const isCorrect = letter === q.correta;
-                state.reforcoAnswers[qId] = { selected: letter, isCorrect };
-                await recordAnswer(q, letter, isCorrect, false);
-                renderReforcoTab();
-            } else {
-                reforcoLoadingAI = true;
-                renderReforcoTab();
-                const aiRes = await evaluateWithAI(q, letter);
-                reforcoLoadingAI = false;
-                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
-                state.explanationsCache[q.id] = aiRes.explanation;
-                const isCorrect = q.correta ? (letter === q.correta) : null;
-                state.reforcoAnswers[qId] = { selected: letter, isCorrect, explanation: aiRes.explanation };
-                await recordAnswer(q, letter, isCorrect, false);
-                renderReforcoTab();
-            }
-        }
-
-        async function toggleReforcoExplanation() {
-            reforcoShowExp = !reforcoShowExp;
-            const qId = state.reforcoQueueIds[state.reforcoIndex];
-            const q = QUESTIONS.find(item => item.id === qId);
-            const ans = state.reforcoAnswers[qId];
-            if (reforcoShowExp && q && !state.explanationsCache[q.id]) {
-                renderReforcoTab();
-                const aiRes = await evaluateWithAI(q, ans?.selected);
-                state.explanationsCache[q.id] = aiRes.explanation;
-                await saveState(true);
-            }
-            renderReforcoTab();
-        }
-
-        async function nextReforcoQuestion() {
-            if (state.reforcoIndex < state.reforcoQueueIds.length - 1) {
-                state.reforcoIndex += 1;
-                reforcoShowExp = false;
-                await saveState(true);
-                renderReforcoTab();
-                scrollTo(0, 0);
-            }
-        }
-
-        async function clearReforco() {
-            state.reforcoTopic = null;
-            state.reforcoQueueIds = [];
-            state.reforcoIndex = 0;
-            state.reforcoAnswers = {};
-            reforcoShowExp = false;
-            await saveState(true);
-            renderReforcoTab();
-        }
-
-        // ==========================================
-        // 11. HISTÓRICO & DADOS
-        // ==========================================
-        function renderHistoryTab() {
-            const container = document.getElementById("historyListContainer");
-            const hits = state.history.filter(h => h.isCorrect === true).length;
-            const pct = state.history.length ? Math.round((hits / state.history.length) * 100) : 0;
-            document.getElementById("historyCountPill").textContent = `${state.history.length} exercícios · ${hits} acertos (${pct}%)`;
-
-            if (state.history.length === 0) {
-                container.innerHTML = `<p class="h">Nenhum registro ainda. Seus exercícios resolvidos aparecem aqui.</p>`;
-                return;
-            }
-
-            container.innerHTML = state.history.slice(0, 60).map(item => {
-                const dt = item.date ? `${item.date.slice(8)}/${item.date.slice(5, 7)}` : "";
-                const mark = item.isCorrect === true ? "✓" : item.isCorrect === false ? "✗" : "•";
-                const gab = item.isCorrect === false && item.correctOption ? ` · Correta: ${item.correctOption}` : "";
-                return `
-      <div class="hi">
-        <span class="d">${dt}</span>
-        <span><b>${escapeHTML(item.tema)}</b> ${mark} <span class="tag neutral" style="margin-left:4px">${escapeHTML(normalizeExamLabel(item.prova))} Q${item.numero}</span></span>
-        <span class="sm">${escapeHTML((item.enunciado || "").slice(0, 140))}...</span>
-        <span class="sm">Sua resposta: ${item.selected}${gab}</span>
-      </div>
-    `;
-            }).join("");
-        }
-
-        function renderDadosTab() {
-            const apiInput = document.getElementById("apiKeyInput");
-            const apiStatus = document.getElementById("apiKeyStatusText");
-            if (state.apiKey) {
-                apiInput.value = state.apiKey;
-                apiStatus.textContent = "✓ Chave da API configurada neste aparelho (modelo gemini-3.5-flash-lite).";
-            }
-
-            const ghInput = document.getElementById("ghTokenInput");
-            const ghStatus = document.getElementById("ghSyncStatusDetail");
-            const discBtn = document.getElementById("ghDisconnectBtn");
-            if (state.ghToken) {
-                ghInput.value = state.ghToken;
-                ghStatus.textContent = `✓ Conectado ao GitHub Gist (${state.gistId || "sincronizando"}). Seu streak e histórico sincronizam automaticamente entre Mac e iPhone.`;
-                discBtn.classList.remove("hidden");
-            } else {
-                ghInput.value = "";
-                ghStatus.textContent = 'Cole seu Personal Access Token do GitHub (permissão "gist") para sincronizar automaticamente entre o Mac e o iPhone.';
-                discBtn.classList.add("hidden");
-            }
-        }
-
-        async function connectGitHubSync() {
-            const token = document.getElementById("ghTokenInput").value.trim();
-            if (!token) return showToast("Cole seu token do GitHub.");
-            state.ghToken = token;
-            state.gistId = "";
-            persistLocalOnly();
-            await pullFromGitHubGist();
-            await pushToGitHubGist();
-            renderDadosTab();
-            renderTodayTab();
-            showToast("Nuvem sincronizada ✓");
-        }
-
-        function disconnectGitHubSync() {
-            state.ghToken = "";
-            state.gistId = "";
-            persistLocalOnly();
-            setSyncBadge("Salvo localmente");
-            renderDadosTab();
-            showToast("Nuvem desconectada.");
-        }
-
-        async function saveApiKey() {
-            state.apiKey = document.getElementById("apiKeyInput").value.trim();
-            persistLocalOnly();
-            renderDadosTab();
-            showToast("Chave da IA salva!");
-        }
-
-        function exportBackup() {
-            const blob = new Blob([JSON.stringify(getSyncablePayload(), null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `tmfc-backup-${getTodayStr()}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast("Backup baixado!");
-        }
-
-        function importBackup(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = async e => {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    state = { ...state, ...imported };
-                    await saveState(true);
-                    switchTab("hoje");
-                    showToast("Backup importado!");
-                } catch (err) {
-                    showToast("Arquivo JSON inválido.");
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        async function resetAllData() {
-            if (confirm("Deseja realmente apagar todo o histórico e reiniciar seu streak?")) {
-                localStorage.removeItem(STORAGE_KEY);
-                LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
-                window.name = "";
-                location.reload();
-            }
-        }
-
-        // ==========================================
-        // 12. NAVEGAÇÃO ENTRE ABAS & INICIALIZAÇÃO
-        // ==========================================
-        function switchTab(tabName) {
-            activeTab = tabName;
-            document.getElementById("main").className = tabName;
-            document.querySelectorAll("nav button").forEach(btn => {
-                btn.classList.toggle("on", btn.dataset.tab === tabName);
-            });
-
-            document.getElementById("tab-hoje").style.display = tabName === "hoje" ? "contents" : "none";
-            ["praticar", "reforco", "historico", "dados"].forEach(id => {
-                document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabName);
-            });
-
-            if (tabName === "hoje") renderTodayTab();
-            if (tabName === "praticar") {
-                populateTopicDropdown();
-                renderReviewFocusList();
-            }
-            if (tabName === "reforco") renderReforcoTab();
-            if (tabName === "historico") renderHistoryTab();
-            if (tabName === "dados") renderDadosTab();
-            scrollTo(0, 0);
-        }
-
-        window.addEventListener("DOMContentLoaded", async () => {
-            loadLocalOnly();
-            if (state.ghToken) {
-                await pullFromGitHubGist();
-            }
-            await ensureDailyQuestion();
-            updateReforcoBadge();
-            switchTab("hoje");
-        });
+        loadLocal();
+        render();
+        if (S.ghToken) pullGist();
     </script>
 </body>
 
