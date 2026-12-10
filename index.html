@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
     <!-- Carrega o banco gerado pelo seu extrair_questoes.py -->
     <script src="questoes_mfc.js"></script>
+    <!-- PDF.js para leitura direta de PDFs de concursos no navegador -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
         :root {
             --bg: #F7F5F0;
@@ -257,6 +259,11 @@
             color: #474D54
         }
 
+        .tag.warn {
+            background: var(--hint-bg);
+            color: var(--hint-t)
+        }
+
         /* Questão & Alternativas */
         .q-meta {
             display: flex;
@@ -269,7 +276,8 @@
         .q {
             font: 400 17px/1.6 Roboto, system-ui, sans-serif;
             margin: 0 0 16px;
-            color: var(--fg)
+            color: var(--fg);
+            white-space: pre-line
         }
 
         .opts {
@@ -362,6 +370,7 @@
         input[type=text],
         input[type=password],
         input[type=number],
+        input[type=date],
         textarea,
         select {
             width: 100%;
@@ -390,6 +399,18 @@
             flex-wrap: wrap;
             gap: 8px;
             align-items: center
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        @media (max-width:500px) {
+            .grid-2 {
+                grid-template-columns: 1fr
+            }
         }
 
         .pri {
@@ -475,9 +496,38 @@
         }
 
         .exp::before {
-            content: "Coment\00e1rio cl\00edn\0069co \00b7 ";
+            content: "Coment\00e1rio cl\00edn\0069co / gabarito \00b7 ";
             font-weight: 700;
             color: var(--hint-t)
+        }
+
+        /* Cronograma de Provas */
+        .exam-plan-card {
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px
+        }
+
+        .exam-plan-card:last-child {
+            margin-bottom: 0
+        }
+
+        .prog-track {
+            width: 100%;
+            height: 8px;
+            background: #E2DDD1;
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 8px 0
+        }
+
+        .prog-fill {
+            height: 100%;
+            background: var(--acc);
+            border-radius: 99px;
+            transition: width .25s ease
         }
 
         /* Bloco de Preview / Lista Anki */
@@ -861,23 +911,84 @@
                 </div>
             </div>
 
+            <!-- 1 QUESTÃO DIÁRIA FIXA DO TMFC -->
             <div class="topic">
-                <span>Tópico de hoje</span>
+                <span>TMFC · Questão diária</span>
                 <b id="todayTopicLabel">—</b>
                 <span class="tag neutral" id="todayExamBadge">TMFC</span>
                 <span class="tag" id="todayKindBadge">Tópico novo</span>
             </div>
 
             <div class="card ex" id="todayQuestionCard"></div>
+
+            <!-- CRONOGRAMA DE PROVAS / CONCURSOS EM MENTE -->
+            <div class="card" id="examPlannerCard">
+                <div class="row" style="justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+                    <div>
+                        <h2 id="examPlannerHeading">Tem alguma prova em mente?</h2>
+                        <p class="h" style="margin:0" id="examPlannerSub">Adicione uma ou mais provas (ex.: Pinhais FAFIPA) para gerar uma meta diária direcionada até o dia da prova, mantendo 1 questão do TMFC/dia.</p>
+                    </div>
+                    <button class="ghost" onclick="toggleAddExamForm()">+ Adicionar prova</button>
+                </div>
+
+                <!-- Formulário de nova prova / upload de PDFs -->
+                <div id="addExamFormPanel" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)">
+                    <label class="lbl" for="newExamNameInput">Nome da prova / concurso</label>
+                    <input type="text" id="newExamNameInput" placeholder="Ex.: Pinhais - Médico ESF (FAFIPA)">
+
+                    <div class="grid-2">
+                        <div>
+                            <label class="lbl" for="newExamDateInput">Data da prova</label>
+                            <input type="date" id="newExamDateInput">
+                        </div>
+                        <div>
+                            <label class="lbl" for="newExamMinutesInput">Tempo diário disponível (minutos)</label>
+                            <input type="number" id="newExamMinutesInput" min="10" max="360" value="30">
+                        </div>
+                    </div>
+
+                    <label class="lbl" for="newExamSourceSelect">Fonte das questões</label>
+                    <select id="newExamSourceSelect" onchange="toggleExamSourceInputs()">
+                        <option value="UPLOAD">Fazer upload de PDF(s) agora (prova + gabarito)</option>
+                        <option value="PRELOADED">Usar prova já extraída no banco (pdfs_concursos)</option>
+                    </select>
+
+                    <div id="examUploadInputs">
+                        <label class="lbl" for="examPdfFilesInput">PDF da Prova (pode selecionar prova e gabarito juntos)</label>
+                        <input type="file" id="examPdfFilesInput" accept=".pdf,application/pdf" multiple style="margin-bottom:12px">
+                    </div>
+
+                    <div id="examPreloadedInputs" class="hidden">
+                        <label class="lbl" for="preloadedExamSelect">Prova extraída pelo Python</label>
+                        <select id="preloadedExamSelect"></select>
+                    </div>
+
+                    <div class="row">
+                        <button class="pri" id="createExamPlanBtn" onclick="createExamPlan()">Criar cronograma</button>
+                        <button class="ghost" onclick="toggleAddExamForm(false)">Cancelar</button>
+                    </div>
+                </div>
+
+                <!-- Lista de provas ativas e progresso -->
+                <div id="activeExamsSummaryList" style="margin-top:12px"></div>
+            </div>
+
+            <!-- Fila mesclada do dia para as provas ativas -->
+            <div id="examDailyQueueWrapper" class="hidden" style="display:grid;gap:14px">
+                <div class="topic">
+                    <span>Meta de hoje · Concursos</span>
+                    <b id="examQueueHeaderTitle">Questão 1 de 5</b>
+                    <span class="tag warn" id="examQueueBadge">Cronograma ativo</span>
+                </div>
+                <div class="card ex" id="examDailyQuestionCard"></div>
+            </div>
         </div>
 
         <!-- ABA 2: PRATICAR -->
         <div id="tab-praticar" class="hidden">
             <div id="practiceSetupPanel" class="card">
                 <h2>Praticar mais</h2>
-                <p class="h">Escolha um tema da MFC, uma edição da prova ou deixe em Misto. No modo Misto, os temas são
-                    sorteados pelo seu histórico: o que você mais erra aparece com mais frequência e vai espaçando
-                    conforme você acerta.</p>
+                <p class="h">Escolha um tema da MFC, uma disciplina de concurso, uma edição da prova ou deixe em Misto. No modo Misto, os temas são sorteados pelo seu histórico: o que você mais erra aparece com mais frequência e vai espaçando conforme você acerta.</p>
 
                 <label class="lbl" for="topicSelect">Tema ou Prova</label>
                 <select id="topicSelect"></select>
@@ -888,8 +999,7 @@
                     <button class="pri" onclick="startPracticeSession()">Começar</button>
                 </div>
 
-                <p class="h" style="margin:12px 0 0">De 1 a 20 questões. Elas não afetam o seu streak, mas alimentam a
-                    revisão espaçada.</p>
+                <p class="h" style="margin:12px 0 0">De 1 a 20 questões. Elas não afetam o seu streak, mas alimentam a revisão espaçada.</p>
 
                 <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)">
                     <h2 style="font-size:15px">Em foco na revisão</h2>
@@ -1017,6 +1127,10 @@
     <div id="toast"></div>
 
     <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        }
+
         // ==========================================
         // 1. BANCO DE QUESTÕES & CLASSIFICAÇÃO POR TEMA
         // ==========================================
@@ -1046,8 +1160,9 @@
             return String(label || "TMFC").replace(/TEMFC/gi, "TMFC");
         }
 
-        const QUESTIONS = RAW_QUESTIONS.map(q => ({
+        const BASE_QUESTIONS = RAW_QUESTIONS.map(q => ({
             ...q,
+            categoria: q.categoria || "TMFC",
             prova: normalizeExamLabel(q.prova),
             tema: classifyTopic(q)
         }));
@@ -1079,7 +1194,14 @@
             history: [],
             topicStats: {},
             explanationsCache: {},
-            ankiCards: []
+            ankiCards: [],
+            // Novos campos para cronograma de concursos
+            uploadedExamQuestions: [],
+            examPlans: [],
+            examDailyDate: null,
+            examDailyQueue: [],
+            examDailyIndex: 0,
+            examDailyAnswers: {}
         };
 
         let activeTab = "hoje";
@@ -1087,12 +1209,21 @@
         let toastTimer = null;
         let ankiGeneratingIds = new Set();
 
+        function getAllQuestions() {
+            const uploaded = Array.isArray(state.uploadedExamQuestions) ? state.uploadedExamQuestions : [];
+            return [...BASE_QUESTIONS, ...uploaded];
+        }
+
+        function getTmfcQuestions() {
+            return getAllQuestions().filter(q => (q.categoria || "TMFC") === "TMFC");
+        }
+
         function showToast(msg) {
             const t = document.getElementById("toast");
             t.textContent = msg;
             t.classList.add("show");
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+            toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
         }
 
         // ==========================================
@@ -1174,6 +1305,12 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
         }
 
+        function daysUntil(dateStr) {
+            const today = new Date(getTodayStr() + "T00:00:00");
+            const target = new Date(dateStr + "T00:00:00");
+            return Math.round((target - today) / (1000 * 60 * 60 * 24));
+        }
+
         function persistLocalOnly() {
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
             try { window.name = JSON.stringify({ __tmfc_state: state }); } catch (e) { }
@@ -1206,6 +1343,10 @@
             if (loaded) {
                 state = { ...state, ...loaded };
                 if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
+                if (!Array.isArray(state.examPlans)) state.examPlans = [];
+                if (!Array.isArray(state.uploadedExamQuestions)) state.uploadedExamQuestions = [];
+                if (!Array.isArray(state.examDailyQueue)) state.examDailyQueue = [];
+                if (!state.examDailyAnswers) state.examDailyAnswers = {};
                 persistLocalOnly();
             }
         }
@@ -1286,6 +1427,8 @@
                             apiKey: savedApiKey
                         };
                         if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
+                        if (!Array.isArray(state.examPlans)) state.examPlans = [];
+                        if (!Array.isArray(state.uploadedExamQuestions)) state.uploadedExamQuestions = [];
                         persistLocalOnly();
                     } else if ((state.updatedAt || 0) > (remoteState.updatedAt || 0)) {
                         await pushToGitHubGist();
@@ -1324,13 +1467,344 @@
         }
 
         // ==========================================
-        // 4. SELEÇÃO INTELIGENTE DA QUESTÃO DO DIA
+        // 4. LEITURA DE PDF DE CONCURSO NO NAVEGADOR
         // ==========================================
-        function pickSmartQuestion(filterFn = null) {
-            if (QUESTIONS.length === 0) return null;
+        async function extractTextFromPdfFile(file) {
+            if (!window.pdfjsLib) throw new Error("Biblioteca PDF.js não carregada.");
+            const buffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+            const pages = [];
+            for (let p = 1; p <= pdf.numPages; p++) {
+                const page = await pdf.getPage(p);
+                const content = await page.getTextContent();
+                let lastY = null;
+                let line = "";
+                const lines = [];
+                for (const item of content.items) {
+                    const y = Math.round(item.transform[5]);
+                    if (lastY !== null && Math.abs(y - lastY) > 4) {
+                        lines.push(line.trim());
+                        line = "";
+                    }
+                    line += item.str + " ";
+                    lastY = y;
+                }
+                if (line.trim()) lines.push(line.trim());
+                pages.push(lines.join("\n"));
+            }
+            return pages.join("\n");
+        }
+
+        function parseAnswerKeyFromText(text) {
+            const clean = text.replace(/\b20\d{2}\b/g, "");
+            const map = {};
+            const rx = /(?:Quest[ãa]o\s*)?\b(\d{1,3})\s*(?:[-–—.:)|\s]+)\s*([A-Ea-e]|anulada|ANULADA|x|X|\*)\b/g;
+            let m;
+            while ((m = rx.exec(clean)) !== null) {
+                const num = parseInt(m[1], 10);
+                const ans = m[2].toUpperCase();
+                if (num >= 1 && num <= 120 && !map[num]) {
+                    map[num] = ["ANULADA", "X", "*"].includes(ans) ? "ANULADA" : ans;
+                }
+            }
+            return map;
+        }
+
+        function detectDiscipline(prevText, currentDisc) {
+            const tail = prevText.slice(-400);
+            const rules = [
+                [/L[ÍI]NGUA\s+PORTUGUESA/i, "Língua Portuguesa"],
+                [/RACIOC[ÍI]NIO\s+L[ÓO]GICO|MATEM[ÁA]TICA/i, "Raciocínio Lógico"],
+                [/NO[ÇC][ÕO]ES\s+DE\s+INFORM[ÁA]TICA|INFORM[ÁA]TICA/i, "Informática"],
+                [/CONHECIMENTOS\s+GERAIS|ATUALIDADES/i, "Conhecimentos Gerais"],
+                [/CONHECIMENTOS\s+ESPEC[ÍI]FICOS/i, "Conhecimentos Específicos"],
+                [/LEGISLA[ÇC][ÃA]O|SA[ÚU]DE\s+P[ÚU]BLICA|SUS/i, "Legislação & SUS"]
+            ];
+            for (const [rx, label] of rules) {
+                if (rx.test(tail)) return label;
+            }
+            return currentDisc;
+        }
+
+        function parseQuestionsFromExamText(rawText, examName, planId, externalGabarito = {}) {
+            const parts = rawText.split(/\nGABARITO(?:\s+PRELIMINAR|\s+DEFINITIVO|\s+OFICIAL)?\b/i);
+            const examBody = parts[0];
+            const inlineGab = parts.length > 1 ? parseAnswerKeyFromText(parts[1]) : {};
+            const gabarito = { ...inlineGab, ...externalGabarito };
+
+            const blocks = examBody.split(/\n(?:QUEST[ÃA]O\s+)?(\d{1,2})\s*(?:[-–—.)]|\n)\s*/i);
+            const results = [];
+            let currentDisc = "Conhecimentos Específicos";
+
+            for (let i = 1; i < blocks.length - 1; i += 2) {
+                currentDisc = detectDiscipline(blocks[i - 1], currentDisc);
+                const num = parseInt(blocks[i], 10);
+                if (num < 1 || num > 100) continue;
+                const resp = gabarito[num];
+                if (resp === "ANULADA") continue;
+
+                const content = blocks[i + 1].trim();
+                const m5 = content.match(/(.*?)\n\(?A\s*[-.)]\s*(.*?)\n\(?B\s*[-.)]\s*(.*?)\n\(?C\s*[-.)]\s*(.*?)\n\(?D\s*[-.)]\s*(.*?)\n\(?E\s*[-.)]\s*(.*)/s);
+                const m4 = !m5 ? content.match(/(.*?)\n\(?A\s*[-.)]\s*(.*?)\n\(?B\s*[-.)]\s*(.*?)\n\(?C\s*[-.)]\s*(.*?)\n\(?D\s*[-.)]\s*(.*)/s) : null;
+
+                if (!m5 && !m4) continue;
+                const m = m5 || m4;
+                const opcoes = {
+                    A: m[2].replace(/\s+/g, " ").trim(),
+                    B: m[3].replace(/\s+/g, " ").trim(),
+                    C: m[4].replace(/\s+/g, " ").trim(),
+                    D: m[5].replace(/\s+/g, " ").trim()
+                };
+                if (m5) {
+                    opcoes.E = m[6].replace(/\s+/g, " ").trim();
+                }
+
+                results.push({
+                    id: `plan_${planId}_q${num}_${results.length}`,
+                    planId,
+                    categoria: "CONCURSO",
+                    prova: examName,
+                    tema: currentDisc,
+                    numero: num,
+                    enunciado: m[1].replace(/\s+/g, " ").trim(),
+                    opcoes,
+                    correta: resp || null
+                });
+            }
+            return results;
+        }
+
+        // ==========================================
+        // 5. CRONOGRAMA DE PROVAS & MESCLAGEM DE METAS
+        // ==========================================
+        function getActiveExamPlans() {
+            const today = getTodayStr();
+            return (state.examPlans || []).filter(p => p.examDate >= today);
+        }
+
+        function computeDailyQuotaForPlan(plan) {
+            const remDays = Math.max(1, daysUntil(plan.examDate) + 1);
+            const answeredSet = new Set(state.history.map(h => h.id));
+            const allQ = getAllQuestions().filter(q => plan.questionIds.includes(q.id));
+            const remainingQ = allQ.filter(q => !answeredSet.has(q.id)).length;
+
+            // Estimativa de ~3 min por questão (com leitura e comentário)
+            const timeCap = Math.max(1, Math.floor((plan.dailyMinutes || 30) / 3));
+            const paceNeeded = remainingQ > 0 ? Math.ceil(remainingQ / remDays) : 0;
+            if (remainingQ === 0) return 0;
+            return Math.max(1, Math.min(timeCap, Math.max(paceNeeded, Math.min(remainingQ, 3))));
+        }
+
+        async function rebuildMergedExamDailyQueue(forceRebuild = false) {
+            const today = getTodayStr();
+            const activePlans = getActiveExamPlans();
+
+            if (activePlans.length === 0) {
+                if (state.examDailyQueue.length > 0 || state.examDailyDate !== null) {
+                    state.examDailyQueue = [];
+                    state.examDailyDate = null;
+                    state.examDailyIndex = 0;
+                    state.examDailyAnswers = {};
+                    await saveState(true);
+                }
+                return;
+            }
+
+            if (!forceRebuild && state.examDailyDate === today && state.examDailyQueue.length > 0) {
+                return;
+            }
+
+            const answeredSet = new Set(state.history.map(h => h.id));
+            const allQ = getAllQuestions();
+
+            // Ordena planos pela prova mais próxima
+            const sortedPlans = [...activePlans].sort((a, b) => a.examDate.localeCompare(b.examDate));
+            const buckets = [];
+
+            for (const plan of sortedPlans) {
+                const quota = computeDailyQuotaForPlan(plan);
+                if (quota <= 0) continue;
+                const planQuestions = allQ.filter(q => plan.questionIds.includes(q.id));
+                const unseen = planQuestions.filter(q => !answeredSet.has(q.id));
+                const pool = unseen.length > 0 ? unseen : planQuestions;
+
+                // Prioriza matérias/temas com maior taxa de erro
+                const weighted = [...pool].sort((a, b) => {
+                    const stA = state.topicStats[a.tema];
+                    const stB = state.topicStats[b.tema];
+                    const errA = stA && stA.total > 0 ? stA.errors / stA.total : 0.25;
+                    const errB = stB && stB.total > 0 ? stB.errors / stB.total : 0.25;
+                    return (errB - errA) + (Math.random() * 0.2 - 0.1);
+                });
+
+                buckets.push({
+                    plan,
+                    items: weighted.slice(0, quota).map(q => ({
+                        questionId: q.id,
+                        planId: plan.id,
+                        planName: plan.name
+                    }))
+                });
+            }
+
+            // Mescla em round-robin intercalando as provas ativas
+            const merged = [];
+            let added = true;
+            let idx = 0;
+            while (added) {
+                added = false;
+                for (const b of buckets) {
+                    if (idx < b.items.length) {
+                        merged.push(b.items[idx]);
+                        added = true;
+                    }
+                }
+                idx++;
+            }
+
+            state.examDailyDate = today;
+            state.examDailyQueue = merged;
+            state.examDailyIndex = 0;
+            state.examDailyAnswers = {};
+            await saveState(true);
+        }
+
+        function toggleAddExamForm(forceState = null) {
+            const panel = document.getElementById("addExamFormPanel");
+            const show = forceState !== null ? forceState : panel.classList.contains("hidden");
+            panel.classList.toggle("hidden", !show);
+            if (show) {
+                populatePreloadedExamsDropdown();
+                const dateInput = document.getElementById("newExamDateInput");
+                if (!dateInput.value) dateInput.value = "2027-01-24";
+            }
+        }
+
+        function toggleExamSourceInputs() {
+            const mode = document.getElementById("newExamSourceSelect").value;
+            document.getElementById("examUploadInputs").classList.toggle("hidden", mode !== "UPLOAD");
+            document.getElementById("examPreloadedInputs").classList.toggle("hidden", mode !== "PRELOADED");
+        }
+
+        function populatePreloadedExamsDropdown() {
+            const sel = document.getElementById("preloadedExamSelect");
+            const concursoQs = BASE_QUESTIONS.filter(q => q.categoria === "CONCURSO");
+            const exams = Array.from(new Set(concursoQs.map(q => q.prova)));
+            if (exams.length === 0) {
+                sel.innerHTML = `<option value="">Nenhuma prova em pdfs_concursos ainda</option>`;
+            } else {
+                sel.innerHTML = exams.map(ex => {
+                    const count = concursoQs.filter(q => q.prova === ex).length;
+                    return `<option value="${escapeHTML(ex)}">${escapeHTML(ex)} (${count} questões)</option>`;
+                }).join("");
+            }
+        }
+
+        async function createExamPlan() {
+            const name = document.getElementById("newExamNameInput").value.trim();
+            const examDate = document.getElementById("newExamDateInput").value;
+            const dailyMinutes = parseInt(document.getElementById("newExamMinutesInput").value, 10) || 30;
+            const sourceMode = document.getElementById("newExamSourceSelect").value;
+
+            if (!name) return showToast("Informe o nome da prova.");
+            if (!examDate) return showToast("Informe a data da prova.");
+            if (daysUntil(examDate) < 0) return showToast("A data da prova precisa ser hoje ou futura.");
+
+            const btn = document.getElementById("createExamPlanBtn");
+            btn.disabled = true;
+            btn.textContent = "Processando...";
+
+            try {
+                const planId = "exam_" + Date.now();
+                let questionIds = [];
+
+                if (sourceMode === "UPLOAD") {
+                    const files = Array.from(document.getElementById("examPdfFilesInput").files || []);
+                    if (files.length === 0) {
+                        btn.disabled = false;
+                        btn.textContent = "Criar cronograma";
+                        return showToast("Selecione pelo menos o PDF da prova.");
+                    }
+
+                    let combinedGabarito = {};
+                    const examTexts = [];
+
+                    for (const f of files) {
+                        const txt = await extractTextFromPdfFile(f);
+                        if (/gabarito/i.test(f.name) && txt.length < 15000) {
+                            combinedGabarito = { ...combinedGabarito, ...parseAnswerKeyFromText(txt) };
+                        } else {
+                            examTexts.push(txt);
+                        }
+                    }
+
+                    let extractedAll = [];
+                    for (const txt of examTexts) {
+                        const qs = parseQuestionsFromExamText(txt, name, planId, combinedGabarito);
+                        extractedAll = extractedAll.concat(qs);
+                    }
+
+                    if (extractedAll.length === 0) {
+                        throw new Error("Não foi possível identificar questões neste PDF. Tente rodar o extrair_questoes.py no computador.");
+                    }
+
+                    state.uploadedExamQuestions.push(...extractedAll);
+                    questionIds = extractedAll.map(q => q.id);
+                } else {
+                    const chosenExam = document.getElementById("preloadedExamSelect").value;
+                    if (!chosenExam) {
+                        btn.disabled = false;
+                        btn.textContent = "Criar cronograma";
+                        return showToast("Nenhuma prova pré-carregada selecionada.");
+                    }
+                    questionIds = BASE_QUESTIONS
+                        .filter(q => q.categoria === "CONCURSO" && q.prova === chosenExam)
+                        .map(q => q.id);
+                }
+
+                state.examPlans.push({
+                    id: planId,
+                    name,
+                    examDate,
+                    dailyMinutes,
+                    questionIds,
+                    createdAt: getTodayStr()
+                });
+
+                await rebuildMergedExamDailyQueue(true);
+                toggleAddExamForm(false);
+                document.getElementById("newExamNameInput").value = "";
+                document.getElementById("examPdfFilesInput").value = "";
+                renderTodayTab();
+                showToast(`Cronograma criado (${questionIds.length} questões)!`);
+            } catch (err) {
+                console.error(err);
+                showToast(err.message || "Erro ao criar cronograma.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Criar cronograma";
+            }
+        }
+
+        async function removeExamPlan(planId) {
+            if (!confirm("Remover esta prova do cronograma?")) return;
+            state.examPlans = (state.examPlans || []).filter(p => p.id !== planId);
+            state.uploadedExamQuestions = (state.uploadedExamQuestions || []).filter(q => q.planId !== planId);
+            await rebuildMergedExamDailyQueue(true);
+            renderTodayTab();
+            showToast("Prova removida do cronograma.");
+        }
+
+        // ==========================================
+        // 6. SELEÇÃO INTELIGENTE DA QUESTÃO DO DIA (TMFC)
+        // ==========================================
+        function pickSmartQuestion(filterFn = null, onlyTmfc = false) {
+            const sourcePool = onlyTmfc ? getTmfcQuestions() : getAllQuestions();
+            if (sourcePool.length === 0) return null;
+
             const answeredIds = new Set(state.history.map(h => h.id));
-            let pool = filterFn ? QUESTIONS.filter(filterFn) : [...QUESTIONS];
-            if (pool.length === 0) pool = [...QUESTIONS];
+            let pool = filterFn ? sourcePool.filter(filterFn) : [...sourcePool];
+            if (pool.length === 0) pool = [...sourcePool];
 
             const unseen = pool.filter(q => !answeredIds.has(q.id));
             const candidates = unseen.length > 0 ? unseen : pool;
@@ -1352,6 +1826,8 @@
 
         async function ensureDailyQuestion() {
             const today = getTodayStr();
+            const tmfcPool = getTmfcQuestions();
+
             if (state.lastCompletedDate && state.lastCompletedDate !== today) {
                 const last = new Date(state.lastCompletedDate + "T00:00:00");
                 const curr = new Date(today + "T00:00:00");
@@ -1359,8 +1835,8 @@
                 if (diff > 1) state.streak = 0;
             }
 
-            if (state.todayDate !== today || !state.todayQuestionId || !QUESTIONS.some(q => q.id === state.todayQuestionId)) {
-                const chosen = pickSmartQuestion();
+            if (state.todayDate !== today || !state.todayQuestionId || !tmfcPool.some(q => q.id === state.todayQuestionId)) {
+                const chosen = pickSmartQuestion(null, true);
                 state.todayDate = today;
                 state.todayQuestionId = chosen ? chosen.id : null;
                 state.todayAnsweredOption = null;
@@ -1371,7 +1847,7 @@
         }
 
         // ==========================================
-        // 5. REGISTRO DE RESPOSTA & REVISÃO ESPAÇADA
+        // 7. REGISTRO DE RESPOSTA & REVISÃO ESPAÇADA
         // ==========================================
         async function recordAnswer(question, selectedLetter, isCorrect, isDaily = false) {
             const today = getTodayStr();
@@ -1403,7 +1879,7 @@
                 isCorrect,
                 date: today
             });
-            if (state.history.length > 300) state.history.pop();
+            if (state.history.length > 400) state.history.pop();
 
             if (isDaily) {
                 state.todayAnsweredOption = selectedLetter;
@@ -1413,8 +1889,9 @@
                     state.lastCompletedDate = today;
                 }
                 if (!isCorrect) {
-                    const sameTopic = QUESTIONS.filter(q => q.tema === question.tema && q.id !== question.id);
-                    const pool = sameTopic.length >= 5 ? sameTopic : QUESTIONS.filter(q => q.id !== question.id);
+                    const poolAll = getAllQuestions();
+                    const sameTopic = poolAll.filter(q => q.tema === question.tema && q.id !== question.id);
+                    const pool = sameTopic.length >= 5 ? sameTopic : poolAll.filter(q => q.id !== question.id);
                     const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
                     state.reforcoTopic = question.tema;
                     state.reforcoQueueIds = shuffled.map(q => q.id);
@@ -1428,31 +1905,32 @@
         }
 
         // ==========================================
-        // 6. INTEGRAÇÃO COM IA (gemini-3.5-flash) & ANKI
+        // 8. INTEGRAÇÃO COM IA (gemini-3.5-flash) & ANKI
         // ==========================================
         async function evaluateWithAI(question, selectedLetter) {
             if (!state.apiKey) {
                 return {
                     correctLetter: null,
-                    explanation: "Esta questão (como as do TMFC 33) não possui gabarito oficial no PDF. Adicione sua chave da API do Gemini na aba 'Dados' para corrigir e comentar automaticamente."
+                    explanation: "Esta questão não possui gabarito oficial cadastrado. Adicione sua chave da API do Gemini na aba 'Dados' para corrigir e comentar automaticamente."
                 };
             }
 
-            const prompt = `Você é um preceptor especialista em Medicina de Família e Comunidade (SBMFC / TMFC).
-Analise a questão abaixo da prova ${question.prova}:
+            const optsText = Object.entries(question.opcoes || {})
+                .map(([k, v]) => `${k}) ${v}`)
+                .join("\n");
+
+            const prompt = `Você é um professor especialista em concursos médicos e Medicina de Família e Comunidade.
+Analise a questão abaixo da prova ${question.prova} (${question.tema}):
 
 Enunciado: ${question.enunciado}
 Alternativas:
-A) ${question.opcoes.A}
-B) ${question.opcoes.B}
-C) ${question.opcoes.C}
-D) ${question.opcoes.D}
+${optsText}
 
-${question.correta ? `Gabarito oficial: ${question.correta}.` : "Esta prova não possui gabarito oficial publicado."}
-O residente marcou a letra: ${selectedLetter}.
+${question.correta ? `Gabarito oficial: ${question.correta}.` : "Esta questão não possui gabarito oficial vinculado."}
+O candidato marcou a letra: ${selectedLetter}.
 
 Responda EXATAMENTE neste formato JSON puro (sem markdown):
-{"gabarito": "A", "explicacao": "Explicação clínica objetiva e didática em 1 parágrafo curto sobre por que a alternativa correta é a melhor conduta na APS e por que as demais estão incorretas."}`;
+{"gabarito": "A", "explicacao": "Explicação objetiva e didática em 1 parágrafo curto sobre por que a alternativa correta está certa e o erro das demais."}`;
 
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
@@ -1469,7 +1947,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                     const parsed = JSON.parse(jsonMatch[0]);
                     const letter = (parsed.gabarito || "").trim().toUpperCase().charAt(0);
                     return {
-                        correctLetter: ["A", "B", "C", "D"].includes(letter) ? letter : question.correta,
+                        correctLetter: ["A", "B", "C", "D", "E"].includes(letter) ? letter : question.correta,
                         explanation: parsed.explicacao || rawText
                     };
                 }
@@ -1490,7 +1968,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
         }
 
         async function generateAnkiForQuestion(questionId) {
-            const q = QUESTIONS.find(item => item.id === questionId);
+            const q = getAllQuestions().find(item => item.id === questionId);
             if (!q) return;
 
             if (!state.apiKey) {
@@ -1503,23 +1981,24 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             reRenderCurrentView();
 
             const expContext = state.explanationsCache[q.id] || state.todayExplanation || "";
-            const prompt = `Você é um especialista em Medicina de Família e Comunidade (SBMFC / TMFC) e criação de flashcards de repetição espaçada no estilo AnKing (nota tipo Cloze-AnKingMaster-v2).
+            const optsText = Object.entries(q.opcoes || {})
+                .map(([k, v]) => `${k}) ${v}`)
+                .join("\n");
 
-Com base na questão abaixo da prova ${q.prova}, crie de 1 a 3 flashcards focados EXCLUSIVAMENTE nos conceitos-chave clínicos, critérios diagnósticos, rastreamento, abordagem familiar/comunitária ou condutas na APS cobrados na questão (NÃO copie o caso clínico inteiro; transforme o princípio médico em afirmações diretas e atômicas).
+            const prompt = `Você é um especialista em Medicina de Família e Comunidade e concursos públicos, criando flashcards no estilo AnKing (nota tipo Cloze-AnKingMaster-v2).
+
+Com base na questão abaixo da prova ${q.prova}, crie de 1 a 3 flashcards focados EXCLUSIVAMENTE nos conceitos-chave, regras legais, critérios diagnósticos ou condutas cobradas na questão.
 
 Questão:
 ${q.enunciado}
 Alternativas:
-A) ${q.opcoes.A}
-B) ${q.opcoes.B}
-C) ${q.opcoes.C}
-D) ${q.opcoes.D}
+${optsText}
 Gabarito: ${q.correta || "Não informado"}
-${expContext ? `Comentário clínico: ${expContext}` : ""}
+${expContext ? `Comentário: ${expContext}` : ""}
 
 Regras obrigatórias para os 3 campos do tipo de nota Cloze-AnKingMaster-v2:
-1. "text": Frase curta, direta e de alto rendimento com omissão Cloze no formato {{c1::termo-chave}} (pode usar {{c1::...}} e {{c2::...}} se fizer sentido). Use <b>...</b> para destacar palavras-chave de contexto.
-2. "extra": Pérola clínica complementar, justificativa fisiopatológica/epidemiológica, critérios ou diagnóstico diferencial que aparece no verso após responder (use <br> para quebras de linha se necessário).
+1. "text": Frase curta, direta e de alto rendimento com omissão Cloze no formato {{c1::termo-chave}}. Use <b>...</b> para destacar palavras-chave.
+2. "extra": Pérola complementar, justificativa ou pegadinha da banca (use <br> para quebras de linha se necessário).
 3. "lecture_notes": Referência curta do tema e prova (ex: "${q.tema} · ${q.prova} Q${q.numero}").
 
 Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
@@ -1542,7 +2021,8 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 const cardsList = Array.isArray(parsed.cards) ? parsed.cards : [];
                 if (cardsList.length === 0) throw new Error("Nenhum card gerado.");
 
-                const cleanTag = `TMFC::${q.tema.replace(/[^a-zA-Z0-9À-ÿ]+/g, "_")}`;
+                const prefix = (q.categoria === "CONCURSO") ? "Concurso" : "TMFC";
+                const cleanTag = `${prefix}::${q.tema.replace(/[^a-zA-Z0-9À-ÿ]+/g, "_")}`;
                 cardsList.forEach((c, idx) => {
                     state.ankiCards.unshift({
                         uid: `${q.id}_${Date.now()}_${idx}`,
@@ -1687,7 +2167,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 7. RENDERIZAÇÃO DE COMPONENTES DE QUESTÃO
+        // 9. RENDERIZAÇÃO DE COMPONENTES DE QUESTÃO
         // ==========================================
         function escapeHTML(str) {
             return String(str || "")
@@ -1708,7 +2188,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             } = config;
 
             const isAnswered = Boolean(answeredOption);
-            const letters = ["A", "B", "C", "D"];
+            const letters = Object.keys(question.opcoes || {}).filter(l => question.opcoes[l]);
 
             const optionsHTML = letters.map(letter => {
                 const text = question.opcoes?.[letter] || "";
@@ -1739,7 +2219,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             }
 
             const expBox = (isAnswered && showExplanation)
-                ? `<div class="exp">${explanation ? escapeHTML(explanation) : '<span class="spinner"></span> Gerando explicação clínica...'}</div>`
+                ? `<div class="exp">${explanation ? escapeHTML(explanation) : '<span class="spinner"></span> Gerando explicação...'}</div>`
                 : "";
 
             const isGeneratingAnki = ankiGeneratingIds.has(question.id);
@@ -1789,10 +2269,143 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 8. CONTROLADORES DA ABA HOJE
+        // 10. CONTROLADORES DA ABA HOJE (TMFC + CONCURSOS)
         // ==========================================
         let todayShowExplanation = false;
         let todayLoadingAI = false;
+        let examShowExplanation = false;
+        let examLoadingAI = false;
+
+        function renderExamPlannerSection() {
+            const activePlans = getActiveExamPlans();
+            const allQ = getAllQuestions();
+            const answeredSet = new Set(state.history.map(h => h.id));
+
+            const heading = document.getElementById("examPlannerHeading");
+            const sub = document.getElementById("examPlannerSub");
+            const summaryList = document.getElementById("activeExamsSummaryList");
+            const queueWrapper = document.getElementById("examDailyQueueWrapper");
+
+            if (activePlans.length === 0) {
+                heading.textContent = "Tem alguma prova em mente?";
+                sub.textContent = "Adicione uma ou mais provas (ex.: Pinhais FAFIPA) para gerar uma meta diária direcionada até o dia da prova, mantendo 1 questão do TMFC/dia.";
+                summaryList.innerHTML = "";
+                queueWrapper.classList.add("hidden");
+                return;
+            }
+
+            heading.textContent = activePlans.length === 1
+                ? "Prova ativa no cronograma"
+                : `${activePlans.length} provas mescladas no cronograma`;
+            sub.textContent = "Metas diárias calculadas pelo tempo disponível e dias até cada prova, em paralelo à questão diária do TMFC.";
+
+            summaryList.innerHTML = activePlans.map(plan => {
+                const daysLeft = Math.max(0, daysUntil(plan.examDate));
+                const totalQ = plan.questionIds.length;
+                const solvedQ = plan.questionIds.filter(id => answeredSet.has(id)).length;
+                const pct = totalQ > 0 ? Math.round((solvedQ / totalQ) * 100) : 0;
+                const dailyQuota = computeDailyQuotaForPlan(plan);
+                const dateFormatted = `${plan.examDate.slice(8)}/${plan.examDate.slice(5, 7)}/${plan.examDate.slice(0, 4)}`;
+
+                return `
+                    <div class="exam-plan-card">
+                        <div class="row" style="justify-content:space-between;align-items:flex-start">
+                            <div>
+                                <b>${escapeHTML(plan.name)}</b>
+                                <div class="sm" style="margin-top:2px">
+                                    Prova em <b>${dateFormatted}</b> (${daysLeft === 0 ? "é hoje!" : `${daysLeft} dia(s)`}) · ${plan.dailyMinutes} min/dia · Meta: <b>${dailyQuota} questão(ões)/dia</b>
+                                </div>
+                            </div>
+                            <button class="danger" style="min-height:32px;padding:4px 10px;font-size:12.5px" onclick="removeExamPlan('${escapeHTML(plan.id)}')">Encerrar</button>
+                        </div>
+                        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+                        <div class="sm">${solvedQ} de ${totalQ} questões concluídas (${pct}%)</div>
+                    </div>
+                `;
+            }).join("");
+
+            const queue = state.examDailyQueue || [];
+            if (queue.length === 0) {
+                queueWrapper.classList.add("hidden");
+                return;
+            }
+
+            queueWrapper.classList.remove("hidden");
+            const idx = Math.min(state.examDailyIndex || 0, queue.length - 1);
+            const item = queue[idx];
+            const q = allQ.find(x => x.id === item.questionId);
+            const ans = state.examDailyAnswers[item.questionId];
+            const doneTodayCount = Object.keys(state.examDailyAnswers).length;
+
+            document.getElementById("examQueueHeaderTitle").textContent = `Questão ${idx + 1} de ${queue.length} (${doneTodayCount}/${queue.length} feitas hoje)`;
+            document.getElementById("examQueueBadge").textContent = item.planName;
+
+            const isLast = idx >= queue.length - 1;
+            const nextBtnHTML = isLast
+                ? `<button class="pri" onclick="showToast('Meta diária de concursos concluída! ✓')">Meta do dia concluída ✓</button>`
+                : `<button class="pri" onclick="nextExamDailyQuestion()">Próxima da meta →</button>`;
+
+            document.getElementById("examDailyQuestionCard").innerHTML = renderQuestionHTML(q, {
+                answeredOption: ans?.selected || null,
+                isCorrect: ans ? ans.isCorrect : null,
+                explanation: ans?.explanation || state.explanationsCache[q?.id],
+                showExplanation: examShowExplanation,
+                isLoadingAI: examLoadingAI,
+                onSelectFnName: "answerExamDailyQuestion",
+                onToggleExpFnName: "toggleExamDailyExplanation",
+                nextActionHTML: nextBtnHTML
+            });
+        }
+
+        async function answerExamDailyQuestion(letter) {
+            const queue = state.examDailyQueue || [];
+            const item = queue[state.examDailyIndex || 0];
+            if (!item) return;
+            const q = getAllQuestions().find(x => x.id === item.questionId);
+            if (!q || state.examDailyAnswers[q.id]) return;
+
+            if (q.correta) {
+                const isCorrect = letter === q.correta;
+                state.examDailyAnswers[q.id] = { selected: letter, isCorrect };
+                await recordAnswer(q, letter, isCorrect, false);
+                renderTodayTab();
+            } else {
+                examLoadingAI = true;
+                renderTodayTab();
+                const aiRes = await evaluateWithAI(q, letter);
+                examLoadingAI = false;
+                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
+                state.explanationsCache[q.id] = aiRes.explanation;
+                const isCorrect = q.correta ? (letter === q.correta) : null;
+                state.examDailyAnswers[q.id] = { selected: letter, isCorrect, explanation: aiRes.explanation };
+                await recordAnswer(q, letter, isCorrect, false);
+                renderTodayTab();
+            }
+        }
+
+        async function toggleExamDailyExplanation() {
+            examShowExplanation = !examShowExplanation;
+            const queue = state.examDailyQueue || [];
+            const item = queue[state.examDailyIndex || 0];
+            const q = item ? getAllQuestions().find(x => x.id === item.questionId) : null;
+            const ans = q ? state.examDailyAnswers[q.id] : null;
+            if (examShowExplanation && q && !state.explanationsCache[q.id]) {
+                renderTodayTab();
+                const aiRes = await evaluateWithAI(q, ans?.selected);
+                state.explanationsCache[q.id] = aiRes.explanation;
+                await saveState(true);
+            }
+            renderTodayTab();
+        }
+
+        async function nextExamDailyQuestion() {
+            if (state.examDailyIndex < (state.examDailyQueue || []).length - 1) {
+                state.examDailyIndex += 1;
+                examShowExplanation = false;
+                await saveState(true);
+                renderTodayTab();
+            }
+        }
 
         function renderTodayTab() {
             const streak = state.streak || 0;
@@ -1801,10 +2414,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
 
             const block = document.getElementById("streakTextBlock");
             if (streak === 0) {
-                block.innerHTML = "Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.";
+                block.innerHTML = "Nenhum dia seguido ainda.<br>Resolva a questão diária do TMFC para começar.";
             } else {
                 const unit = streak === 1 ? "dia seguido" : "dias seguidos";
-                const sub = doneToday ? "Hoje está feito. Parabéns!" : "Resolva hoje para manter a sequência.";
+                const sub = doneToday ? "Questão do TMFC feita. Parabéns!" : "Resolva o TMFC de hoje para manter a sequência.";
                 block.innerHTML = `${unit}<br>${sub}`;
             }
 
@@ -1832,7 +2445,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             document.getElementById("totalSolvedCount").textContent = totalSolved;
             document.getElementById("overallAccuracySub").textContent = `${totalSolved === 1 ? "resolvido" : "resolvidos"} · ${globalAcc}% acerto`;
 
-            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
+            const q = getAllQuestions().find(item => item.id === state.todayQuestionId);
             if (q) {
                 document.getElementById("todayTopicLabel").textContent = q.tema;
                 document.getElementById("todayExamBadge").textContent = normalizeExamLabel(q.prova);
@@ -1845,7 +2458,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
 
             const extraNote = state.todayIsCorrect === false
                 ? `<p class="h" style="margin:12px 0 0">Vamos reforçar este tema com 5 exercícios.</p>`
-                : `<p class="h" style="margin:12px 0 0">Volte amanhã: o app escolhe entre revisão e tópico novo.</p>`;
+                : `<p class="h" style="margin:12px 0 0">A questão diária do TMFC segue ativa todos os dias.</p>`;
 
             document.getElementById("todayQuestionCard").innerHTML = renderQuestionHTML(q, {
                 answeredOption: state.todayAnsweredOption,
@@ -1858,10 +2471,12 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 nextActionHTML: nextBtnHTML,
                 footerNoteHTML: extraNote
             });
+
+            renderExamPlannerSection();
         }
 
         async function answerTodayQuestion(letter) {
-            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
+            const q = getAllQuestions().find(item => item.id === state.todayQuestionId);
             if (!q || state.todayAnsweredOption) return;
 
             if (q.correta) {
@@ -1884,7 +2499,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
 
         async function toggleTodayExplanation() {
             todayShowExplanation = !todayShowExplanation;
-            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
+            const q = getAllQuestions().find(item => item.id === state.todayQuestionId);
             if (todayShowExplanation && q && !state.todayExplanation && !state.explanationsCache[q.id]) {
                 renderTodayTab();
                 const aiRes = await evaluateWithAI(q, state.todayAnsweredOption);
@@ -1896,22 +2511,23 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 9. CONTROLADORES DA ABA PRATICAR
+        // 11. CONTROLADORES DA ABA PRATICAR
         // ==========================================
         function populateTopicDropdown() {
             const select = document.getElementById("topicSelect");
-            const topicsSet = new Set(QUESTIONS.map(q => q.tema));
-            const examsSet = new Set(QUESTIONS.map(q => normalizeExamLabel(q.prova)));
+            const allQ = getAllQuestions();
+            const topicsSet = new Set(allQ.map(q => q.tema));
+            const examsSet = new Set(allQ.map(q => normalizeExamLabel(q.prova)));
 
             let html = `<option value="MISTO">Misto (revisão inteligente)</option>`;
-            html += `<optgroup label="Por Tema da Medicina de Família">`;
+            html += `<optgroup label="Por Tema / Disciplina">`;
             Array.from(topicsSet).sort().forEach(t => {
-                const count = QUESTIONS.filter(q => q.tema === t).length;
+                const count = allQ.filter(q => q.tema === t).length;
                 html += `<option value="TEMA:${escapeHTML(t)}">${escapeHTML(t)} (${count})</option>`;
             });
-            html += `</optgroup><optgroup label="Por Edição da Prova">`;
+            html += `</optgroup><optgroup label="Por Edição / Concurso">`;
             Array.from(examsSet).sort().forEach(p => {
-                const count = QUESTIONS.filter(q => normalizeExamLabel(q.prova) === p).length;
+                const count = allQ.filter(q => normalizeExamLabel(q.prova) === p).length;
                 html += `<option value="PROVA:${escapeHTML(p)}">${escapeHTML(p)} (${count})</option>`;
             });
             html += `</optgroup>`;
@@ -1960,7 +2576,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             const selectedQueue = [];
             const usedIds = new Set();
             for (let i = 0; i < count; i++) {
-                const q = pickSmartQuestion(item => (!filterFn || filterFn(item)) && !usedIds.has(item.id));
+                const q = pickSmartQuestion(item => (!filterFn || filterFn(item)) && !usedIds.has(item.id), false);
                 if (q) {
                     usedIds.add(q.id);
                     selectedQueue.push(q);
@@ -2057,7 +2673,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 10. CONTROLADORES DA ABA REFORÇO
+        // 12. CONTROLADORES DA ABA REFORÇO
         // ==========================================
         let reforcoShowExp = false;
         let reforcoLoadingAI = false;
@@ -2082,7 +2698,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
 
             const idx = Math.min(state.reforcoIndex || 0, state.reforcoQueueIds.length - 1);
             const qId = state.reforcoQueueIds[idx];
-            const q = QUESTIONS.find(item => item.id === qId);
+            const q = getAllQuestions().find(item => item.id === qId);
             const ans = state.reforcoAnswers[qId];
             const doneCount = Object.keys(state.reforcoAnswers).length;
             const hits = Object.values(state.reforcoAnswers).filter(a => a.isCorrect).length;
@@ -2109,7 +2725,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
 
         async function answerReforcoQuestion(letter) {
             const qId = state.reforcoQueueIds[state.reforcoIndex];
-            const q = QUESTIONS.find(item => item.id === qId);
+            const q = getAllQuestions().find(item => item.id === qId);
             if (!q || state.reforcoAnswers[qId]) return;
 
             if (q.correta) {
@@ -2134,7 +2750,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         async function toggleReforcoExplanation() {
             reforcoShowExp = !reforcoShowExp;
             const qId = state.reforcoQueueIds[state.reforcoIndex];
-            const q = QUESTIONS.find(item => item.id === qId);
+            const q = getAllQuestions().find(item => item.id === qId);
             const ans = state.reforcoAnswers[qId];
             if (reforcoShowExp && q && !state.explanationsCache[q.id]) {
                 renderReforcoTab();
@@ -2166,7 +2782,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 11. HISTÓRICO & DADOS
+        // 13. HISTÓRICO & DADOS
         // ==========================================
         function renderHistoryTab() {
             const container = document.getElementById("historyListContainer");
@@ -2207,7 +2823,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             const discBtn = document.getElementById("ghDisconnectBtn");
             if (state.ghToken) {
                 ghInput.value = state.ghToken;
-                ghStatus.textContent = `✓ Conectado ao GitHub Gist (${state.gistId || "sincronizando"}). Seu streak e histórico sincronizam automaticamente entre Mac e iPhone.`;
+                ghStatus.textContent = `✓ Conectado ao GitHub Gist (${state.gistId || "sincronizando"}). Seu streak, histórico e cronogramas sincronizam automaticamente entre Mac e iPhone.`;
                 discBtn.classList.remove("hidden");
             } else {
                 ghInput.value = "";
@@ -2265,6 +2881,8 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                     const imported = JSON.parse(e.target.result);
                     state = { ...state, ...imported };
                     if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
+                    if (!Array.isArray(state.examPlans)) state.examPlans = [];
+                    if (!Array.isArray(state.uploadedExamQuestions)) state.uploadedExamQuestions = [];
                     await saveState(true);
                     updateAnkiBadge();
                     switchTab("hoje");
@@ -2286,7 +2904,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 12. NAVEGAÇÃO ENTRE ABAS & INICIALIZAÇÃO
+        // 14. NAVEGAÇÃO ENTRE ABAS & INICIALIZAÇÃO
         // ==========================================
         function switchTab(tabName) {
             activeTab = tabName;
@@ -2318,6 +2936,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 await pullFromGitHubGist();
             }
             await ensureDailyQuestion();
+            await rebuildMergedExamDailyQueue(false);
             updateReforcoBadge();
             updateAnkiBadge();
             switchTab("hoje");
