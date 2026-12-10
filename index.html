@@ -2,817 +2,853 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#F7F5F0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="TEMFC">
+    <meta name="color-scheme" content="light">
     <title>The Bare Minimum: TEMFC Edition</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
     <!-- Carrega o banco gerado pelo seu extrair_questoes.py -->
     <script src="questoes_mfc.js"></script>
     <style>
         :root {
-            --bg-page: #faf9f5;
-            --bg-card: #f4f1ea;
-            --bg-white: #ffffff;
-            --border: #e5e0d5;
-            --border-strong: #d4cec0;
-            --text-main: #242926;
-            --text-muted: #68655e;
-            --accent: #224b5c;
-            --accent-hover: #193947;
-            --accent-soft: #e3ecef;
-            --success-bg: #e7f3ec;
-            --success-border: #3a835b;
-            --success-text: #1e5638;
-            --error-bg: #fbeaea;
-            --error-border: #c44545;
-            --error-text: #8c2626;
-            --radius-lg: 16px;
-            --radius-md: 12px;
+            --bg: #F7F5F0;
+            --card: #EFECE4;
+            --fg: #1F242B;
+            --mut: #57606A;
+            --acc: #1E5B70;
+            --acc-bg: #DDE5E4;
+            --hint: #B4690E;
+            --hint-t: #8A4F08;
+            --hint-bg: #F1E6D3;
+            --ok: #3E6B5C;
+            --ok-t: #2F5446;
+            --ok-bg: #E0E6DE;
+            --err: #B85443;
+            --err-t: #9C4132;
+            --err-bg: #F1E0D8;
+            --bd: #D9D4C7;
+            --line: #7C8087;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light;
         }
 
         * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+            -webkit-text-size-adjust: 100%
         }
 
         body {
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-weight: 400;
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            line-height: 1.65;
-            min-height: 100vh;
-            padding: 32px 20px 64px;
-            -webkit-font-smoothing: antialiased;
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 16px/1.55 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+            padding: 16px 16px 96px;
+            overflow-wrap: anywhere;
+            -webkit-font-smoothing: antialiased
         }
 
-        .container {
-            max-width: 860px;
+        main {
+            width: 100%;
+            max-width: 640px;
             margin: 0 auto;
+            display: grid;
+            gap: 14px
+        }
+
+        main>* {
+            min-width: 0
         }
 
         /* Cabeçalho */
-        header {
-            margin-bottom: 20px;
-        }
-
-        header h1 {
-            font-size: 1.55rem;
-            font-weight: 700;
-            letter-spacing: -0.015em;
-            color: var(--text-main);
-            line-height: 1.25;
-        }
-
-        header p {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin-top: 3px;
-        }
-
-        /* Barra de Abas */
-        .nav-tabs {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 7px;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            appearance: none;
-            border: none;
-            background: transparent;
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            padding: 8px 22px;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .tab-btn:hover {
-            color: var(--text-main);
-            background-color: rgba(255, 255, 255, 0.6);
-        }
-
-        .tab-btn.active {
-            background-color: var(--accent-soft);
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .tab-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: #c44545;
-            color: #fff;
-            font-size: 0.7rem;
-            font-weight: 700;
-            border-radius: 999px;
-            padding: 1px 6px;
-            margin-left: 6px;
-        }
-
-        /* Cartões Base */
-        .card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 22px 24px;
+        .hd {
             width: 100%;
-        }
-
-        /* Box Superior de Streak & Temas */
-        .summary-strip {
-            margin-bottom: 18px;
-            padding: 18px 24px;
-        }
-
-        .summary-top-row {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 20px;
-            align-items: center;
-        }
-
-        @media (max-width: 720px) {
-            .summary-top-row {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-        }
-
-        .streak-block {
+            max-width: 640px;
+            margin: 0 auto 14px;
+            padding: 4px 2px 12px;
+            border-bottom: 1px solid var(--bd);
             display: flex;
-            align-items: center;
-            gap: 12px;
-            padding-right: 18px;
-            border-right: 1px solid var(--border);
-        }
-
-        @media (max-width: 720px) {
-            .streak-block {
-                border-right: none;
-                padding-right: 0;
-            }
-        }
-
-        .streak-number {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 1.85rem;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1;
-        }
-
-        .streak-text strong {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .streak-text span {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        .stats-mini-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-
-        @media (max-width: 560px) {
-            .stats-mini-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .stat-box {
-            background-color: var(--bg-white);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 9px 12px;
-        }
-
-        .stat-box .label {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            margin-bottom: 2px;
-        }
-
-        .stat-box .value {
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.3;
-        }
-
-        .stat-box .sub {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .summary-topic-bar {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-        }
-
-        .summary-topic-left {
-            display: flex;
+            align-items: flex-end;
             flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
+            gap: 8px
         }
 
-        .summary-topic-bar strong {
-            color: var(--text-main);
-            font-weight: 700;
+        .hd h1 {
+            font: 700 20px/1.25 Roboto, system-ui, sans-serif;
+            margin: 0
         }
 
-        /* Pills / Badges */
-        .pill {
+        .hd p {
+            margin: 2px 0 0;
+            font-size: 13px;
+            color: var(--mut)
+        }
+
+        .sync-pill {
             display: inline-block;
-            font-size: 0.75rem;
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--mut)
+        }
+
+        /* Cards e Streak */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 18px
+        }
+
+        .streak .top {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .streak .n {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--hint-t)
+        }
+
+        .streak .n svg {
+            width: 40px;
+            height: 40px;
+            flex: none;
+            color: var(--hint)
+        }
+
+        .fi {
+            fill: var(--card)
+        }
+
+        .streak .l {
+            color: var(--mut);
+            font-size: 14px;
+            line-height: 1.45
+        }
+
+        /* Estatísticas */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 14px
+        }
+
+        .stat {
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 8px 10px;
+            min-width: 0
+        }
+
+        .stat small {
+            display: block;
+            color: var(--mut);
+            font-size: 12px;
+            line-height: 1.3
+        }
+
+        .stat b {
+            display: block;
+            font-size: 14px;
             font-weight: 500;
-            padding: 3px 11px;
-            border-radius: 999px;
-            background-color: var(--accent-soft);
-            color: var(--accent);
+            margin: 2px 0;
+            line-height: 1.3
         }
 
-        .pill-neutral {
-            background-color: #eae6dc;
-            color: #4f4d47;
-        }
-
-        /* Área da Questão */
-        .question-meta {
+        /* Faixa do Tópico */
+        .topic {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            justify-content: space-between;
             gap: 8px;
-            margin-bottom: 16px;
-            width: 100%;
+            color: var(--mut);
+            font-size: 14px
         }
 
-        .question-stem {
-            width: 100%;
-            font-size: 0.98rem;
-            font-weight: 400;
-            color: var(--text-main);
-            line-height: 1.72;
-            text-align: left;
-            margin-bottom: 20px;
+        .topic b {
+            color: var(--fg);
+            font-size: 17px
         }
 
-        .options-list {
+        .tag {
+            background: var(--acc-bg);
+            color: var(--acc);
+            border-radius: 99px;
+            padding: 1px 10px;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .tag.neutral {
+            background: #E3DFD3;
+            color: #474D54
+        }
+
+        /* Questão & Alternativas */
+        .q-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px
+        }
+
+        .q {
+            font: 400 17px/1.6 Roboto, system-ui, sans-serif;
+            margin: 0 0 16px;
+            color: var(--fg)
+        }
+
+        .opts {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            margin-bottom: 18px;
-            width: 100%;
+            gap: 8px;
+            margin-bottom: 14px
         }
 
-        .option-btn {
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .opt {
             display: flex;
             align-items: flex-start;
-            gap: 13px;
+            gap: 12px;
             width: 100%;
             text-align: left;
-            background-color: var(--bg-white);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 13px 16px;
-            font-family: inherit;
-            font-size: 0.94rem;
-            font-weight: 400;
-            line-height: 1.6;
-            color: var(--text-main);
-            cursor: pointer;
-            transition: all 0.15s ease;
+            min-height: 48px;
+            padding: 11px 13px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 1.5;
+            transition: background .15s, border-color .15s
         }
 
-        .option-btn:hover:not(:disabled) {
-            border-color: var(--accent);
-            background-color: #fcfcfa;
+        .opt:hover:not(:disabled) {
+            border-color: var(--acc);
+            background: #FCFBF8
         }
 
-        .option-btn:disabled {
-            cursor: default;
+        .opt:disabled {
+            cursor: default
         }
 
-        .option-letter {
+        .opt-let {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 26px;
-            height: 26px;
+            width: 25px;
+            height: 25px;
             border-radius: 7px;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
+            background: var(--card);
+            border: 1px solid var(--bd);
             font-weight: 700;
-            font-size: 0.8rem;
-            color: var(--text-main);
-            flex-shrink: 0;
-            margin-top: 2px;
+            font-size: 12.5px;
+            color: var(--fg);
+            flex: none;
+            margin-top: 1px
         }
 
-        .option-btn.selected-correct {
-            background-color: var(--success-bg);
-            border-color: var(--success-border);
-            color: var(--success-text);
+        .opt.ok {
+            background: var(--ok-bg);
+            border-color: var(--ok);
+            color: var(--ok-t);
+            font-weight: 500
         }
 
-        .option-btn.selected-correct .option-letter {
-            background-color: var(--success-border);
-            border-color: var(--success-border);
-            color: #fff;
+        .opt.ok .opt-let {
+            background: var(--ok);
+            border-color: var(--ok);
+            color: #fff
         }
 
-        .option-btn.selected-wrong {
-            background-color: var(--error-bg);
-            border-color: var(--error-border);
-            color: var(--error-text);
+        .opt.no {
+            background: var(--err-bg);
+            border-color: var(--err);
+            color: var(--err-t);
+            font-weight: 500
         }
 
-        .option-btn.selected-wrong .option-letter {
-            background-color: var(--error-border);
-            border-color: var(--error-border);
-            color: #fff;
+        .opt.no .opt-let {
+            background: var(--err);
+            border-color: var(--err);
+            color: #fff
         }
 
-        /* Banner de Feedback */
-        .feedback-banner {
+        /* Inputs, Botões, Feedback & Explicação */
+        input[type=text],
+        input[type=password],
+        input[type=number],
+        textarea,
+        select {
             width: 100%;
-            border-radius: var(--radius-md);
-            padding: 13px 16px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 16px;
-            border-left: 4px solid;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg);
+            margin-bottom: 12px
         }
 
-        .feedback-banner.correct {
-            background-color: var(--success-bg);
-            border-color: var(--success-border);
-            color: var(--success-text);
+        input[type=file] {
+            width: 100%;
+            max-width: 100%;
+            font-size: 14px
         }
 
-        .feedback-banner.wrong {
-            background-color: var(--error-bg);
-            border-color: var(--error-border);
-            color: var(--error-text);
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+            font: 13px/1.4 ui-monospace, Menlo, monospace
         }
 
-        /* Botões */
-        .btn {
-            appearance: none;
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 500;
-            padding: 10px 18px;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            transition: all 0.15s ease;
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center
+        }
+
+        .pri {
+            background: var(--acc);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 18px;
+            min-height: 44px;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px
         }
 
-        .btn-outline {
-            background-color: var(--bg-white);
-            border: 1.5px solid var(--border-strong);
-            color: var(--text-main);
-        }
-
-        .btn-outline:hover {
-            background-color: #f7f5ef;
-            border-color: var(--text-muted);
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            border: 1.5px solid var(--accent);
-            color: #ffffff;
-            font-weight: 700;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
-            border-color: var(--accent-hover);
-        }
-
-        .btn-danger {
-            background-color: #fff;
-            border: 1.5px solid #d99b9b;
-            color: #9e2a2b;
-        }
-
-        .btn-danger:hover {
-            background-color: #fbeaea;
-        }
-
-        .actions-stack {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .helper-note {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-top: 12px;
-        }
-
-        /* Caixa de Explicação */
-        .explanation-box {
-            margin-top: 6px;
-            margin-bottom: 8px;
-            background-color: var(--bg-white);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 16px 18px;
-            font-size: 0.92rem;
-            color: var(--text-main);
-            line-height: 1.7;
-            width: 100%;
-        }
-
-        .explanation-box h4 {
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--accent);
-            margin-bottom: 6px;
-        }
-
-        /* Formulários & Outras Abas */
-        .form-group {
-            margin-top: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.84rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-
-        select,
-        input[type="number"],
-        input[type="password"],
-        input[type="text"] {
-            width: 100%;
-            font-family: inherit;
-            font-size: 0.93rem;
-            color: var(--text-main);
-            background-color: var(--bg-white);
-            border: 1.5px solid var(--border-strong);
-            border-radius: var(--radius-md);
+        .ghost {
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 10px;
             padding: 10px 14px;
-            outline: none;
-        }
-
-        select:focus,
-        input:focus {
-            border-color: var(--accent);
-        }
-
-        .inline-start-row {
-            display: flex;
+            min-height: 44px;
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
-            margin-top: 6px;
+            justify-content: center;
+            gap: 6px
         }
 
-        .inline-start-row input[type="number"] {
+        .danger {
+            background: transparent;
+            border: 1px solid var(--err);
+            color: var(--err-t);
+            border-radius: 10px;
+            padding: 10px 14px;
+            min-height: 44px
+        }
+
+        .fb {
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 15px
+        }
+
+        .fb.ok {
+            background: var(--ok-bg);
+            border-left: 4px solid var(--ok)
+        }
+
+        .fb.ok .lb {
+            color: var(--ok-t)
+        }
+
+        .fb.no {
+            background: var(--err-bg);
+            border-left: 4px solid var(--err)
+        }
+
+        .fb.no .lb {
+            color: var(--err-t)
+        }
+
+        .fb.info {
+            background: var(--acc-bg);
+            border-left: 4px solid var(--acc);
+            color: var(--acc)
+        }
+
+        .exp {
+            margin-top: 12px;
+            padding: 12px;
+            border-left: 4px solid var(--hint);
+            background: var(--hint-bg);
+            border-radius: 0 10px 10px 0;
+            font-size: 15px;
+            line-height: 1.6
+        }
+
+        .exp::before {
+            content: "Coment\00e1rio cl\00edn\0069co \00b7 ";
+            font-weight: 700;
+            color: var(--hint-t)
+        }
+
+        /* Listas, Histórico & Vazios */
+        .empty {
+            text-align: center;
+            color: var(--mut);
+            padding: 28px 12px
+        }
+
+        .empty b {
+            display: block;
+            color: var(--fg);
+            font-size: 17px;
+            margin-bottom: 6px
+        }
+
+        .empty button {
+            margin-top: 14px
+        }
+
+        .hi {
+            display: grid;
+            grid-template-columns: 52px 1fr;
+            gap: 4px 10px;
+            padding: 10px 0;
+            border-top: 1px solid var(--bd)
+        }
+
+        .hi:first-of-type {
+            border-top: 0
+        }
+
+        .hi .d {
+            color: var(--mut);
+            font-size: 14px
+        }
+
+        .sm {
+            font-size: 14px;
+            color: var(--mut);
+            grid-column: 2
+        }
+
+        h2 {
+            font: 500 18px Roboto, system-ui, sans-serif;
+            margin: 0 0 6px
+        }
+
+        p.h {
+            margin: 0 0 10px;
+            color: var(--mut);
+            font-size: 14px
+        }
+
+        .lbl {
+            display: block;
+            font-size: 13px;
+            color: var(--mut);
+            margin: 0 0 4px
+        }
+
+        input.xn {
             width: 90px;
+            margin: 0 10px 0 0;
             text-align: center;
-            font-weight: 700;
-        }
-
-        .focus-list {
-            margin-top: 22px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border);
-        }
-
-        .focus-list h4 {
-            font-size: 0.88rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--text-main);
-        }
-
-        .focus-item {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            padding: 4px 0;
-        }
-
-        .focus-item strong {
-            color: var(--text-main);
-            font-weight: 500;
-        }
-
-        /* Aba Reforço Vazia */
-        .empty-state {
-            text-align: center;
-            padding: 40px 24px;
-        }
-
-        .empty-state h3 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .empty-state p {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        /* Histórico */
-        .history-item {
-            background-color: var(--bg-white);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 14px 16px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .sync-badge {
-            font-size: 0.76rem;
-            color: var(--text-muted);
+            font-weight: 600
         }
 
         .hidden {
-            display: none !important;
+            display: none !important
         }
 
         .spinner {
             display: inline-block;
             width: 14px;
             height: 14px;
-            border: 2px solid var(--border-strong);
-            border-top-color: var(--accent);
+            border: 2px solid var(--line);
+            border-top-color: var(--acc);
             border-radius: 50%;
-            animation: spin 0.7s linear infinite;
+            animation: spin .7s linear infinite
         }
 
         @keyframes spin {
             to {
-                transform: rotate(360deg);
+                transform: rotate(360deg)
+            }
+        }
+
+        /* Navegação Inferior (Mobile) e Superior (Desktop) */
+        nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            background: var(--card);
+            border-top: 1px solid var(--bd);
+            padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+            z-index: 10
+        }
+
+        nav button {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: 130px;
+            background: none;
+            border: 0;
+            border-radius: 10px;
+            padding: 8px 2px;
+            min-height: 44px;
+            font-size: 12.5px;
+            line-height: 1.2;
+            color: var(--mut)
+        }
+
+        nav button.on {
+            background: var(--acc-bg);
+            color: var(--acc);
+            font-weight: 700
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: 90px;
+            transform: translateX(-50%);
+            max-width: 90vw;
+            background: var(--fg);
+            color: var(--bg);
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-size: 14px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s;
+            z-index: 20
+        }
+
+        #toast.show {
+            opacity: 1
+        }
+
+        @media (max-width:420px) {
+            .stats {
+                grid-template-columns: 1fr
+            }
+
+            .stat {
+                display: grid;
+                grid-template-columns: 96px 1fr;
+                column-gap: 10px;
+                align-items: baseline
+            }
+
+            .stat small:first-child {
+                grid-row: 1/span 2
+            }
+
+            .stat b,
+            .stat small:last-child {
+                grid-column: 2
+            }
+        }
+
+        @media (min-width:768px) {
+            body {
+                font-size: 17px;
+                padding: 24px 24px 40px
+            }
+
+            main,
+            .hd {
+                max-width: 760px
+            }
+
+            .hd h1 {
+                font-size: 24px
+            }
+
+            .hd p {
+                font-size: 14px
+            }
+
+            .q {
+                font-size: 18px
+            }
+
+            nav button {
+                font-size: 14px
+            }
+
+            #toast {
+                bottom: 24px
+            }
+        }
+
+        @media (min-width:820px) {
+            body {
+                display: flex;
+                flex-direction: column
+            }
+
+            .hd {
+                order: -2
+            }
+
+            nav {
+                order: -1;
+                position: sticky;
+                top: 8px;
+                left: auto;
+                right: auto;
+                bottom: auto;
+                width: 100%;
+                max-width: 760px;
+                margin: 0 auto 18px;
+                border: 1px solid var(--bd);
+                border-radius: 14px;
+                z-index: 5;
+                padding: 6px
+            }
+        }
+
+        @media (min-width:1040px) {
+
+            .hd,
+            nav {
+                max-width: 1040px
+            }
+
+            main.hoje {
+                max-width: 1040px;
+                grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+                align-items: start
+            }
+
+            main.hoje .streak,
+            main.hoje .topic {
+                grid-column: 1
+            }
+
+            main.hoje .ex {
+                grid-column: 2;
+                grid-row: 1/span 3
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <!-- Cabeçalho -->
-        <header>
+
+    <header class="hd">
+        <div>
             <h1>The Bare Minimum: TEMFC Edition</h1>
-            <p>by Oona S. Erdmann · Caderno de Estudo & Revisão Espaçada</p>
-        </header>
+            <p>by Oona S. Erdmann</p>
+        </div>
+        <span class="sync-pill" id="cloudSyncStatus">Salvo localmente</span>
+    </header>
 
-        <!-- Barra de Abas -->
-        <nav class="nav-tabs" role="tablist">
-            <button class="tab-btn active" data-tab="hoje" onclick="switchTab('hoje')">Hoje</button>
-            <button class="tab-btn" data-tab="praticar" onclick="switchTab('praticar')">Praticar</button>
-            <button class="tab-btn" data-tab="reforco" onclick="switchTab('reforco')">
-                Reforço<span id="reforcoBadge" class="tab-badge hidden">5</span>
-            </button>
-            <button class="tab-btn" data-tab="historico" onclick="switchTab('historico')">Histórico</button>
-            <button class="tab-btn" data-tab="dados" onclick="switchTab('dados')">Dados</button>
-        </nav>
-
-        <!-- ==========================================
-             ABA 1: HOJE
-             ========================================== -->
-        <section id="tab-hoje">
-            <!-- Box Horizontal de Streak & Temas -->
-            <div class="card summary-strip">
-                <div class="summary-top-row">
-                    <div class="streak-block">
-                        <div class="streak-number">
-                            <span>🔥</span>
-                            <span id="streakNumber">0</span>
-                        </div>
-                        <div class="streak-text">
-                            <strong id="streakLabel">dias seguidos</strong>
-                            <span id="streakSub">Resolva a questão de hoje!</span>
-                        </div>
+    <main id="main" class="hoje">
+        <!-- ABA 1: HOJE -->
+        <div id="tab-hoje" style="display:contents">
+            <div class="card streak">
+                <div class="top">
+                    <div class="n">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="currentColor"
+                                d="M12 2.5c.6 3.2 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.8 2.2-5 .3 1.8 1.1 2.8 2.3 3 .2-3.4-.6-6 1-9z" />
+                            <path class="fi"
+                                d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.4-2.4 2-3.8.8 1.2 3.6 2.2 3.6 3.8A2.8 2.8 0 0 1 12 21z" />
+                        </svg>
+                        <span id="streakNumber">0</span>
                     </div>
-
-                    <div class="stats-mini-grid">
-                        <div class="stat-box">
-                            <div class="label">Mais forte</div>
-                            <div class="value" id="bestTopicName">—</div>
-                            <div class="sub" id="bestTopicAcc">sem dados</div>
-                        </div>
-                        <div class="stat-box">
-                            <div class="label">A melhorar</div>
-                            <div class="value" id="worstTopicName">—</div>
-                            <div class="sub" id="worstTopicAcc">sem dados</div>
-                        </div>
-                        <div class="stat-box">
-                            <div class="label">Exercícios</div>
-                            <div class="value" id="totalSolvedCount">0</div>
-                            <div class="sub" id="overallAccuracySub">0% de acerto</div>
-                        </div>
+                    <div class="l" id="streakTextBlock">
+                        Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.
                     </div>
                 </div>
-
-                <div class="summary-topic-bar">
-                    <div class="summary-topic-left">
-                        <span>Tema de hoje:</span>
-                        <strong id="todayTopicLabel">—</strong>
-                        <span class="pill pill-neutral" id="todayExamBadge">TEMFC</span>
-                        <span class="pill" id="todayKindBadge">Questão do dia</span>
+                <div class="stats">
+                    <div class="stat">
+                        <small>Mais forte</small>
+                        <b id="bestTopicName">—</b>
+                        <small id="bestTopicAcc">Sem acertos ainda</small>
                     </div>
-                    <span class="sync-badge" id="cloudSyncStatus">Salvo localmente</span>
+                    <div class="stat">
+                        <small>A melhorar</small>
+                        <b id="worstTopicName">—</b>
+                        <small id="worstTopicAcc">Sem pontos fracos ainda</small>
+                    </div>
+                    <div class="stat">
+                        <small>Exercícios</small>
+                        <b id="totalSolvedCount">0</b>
+                        <small id="overallAccuracySub">resolvidos · 0% acerto</small>
+                    </div>
                 </div>
             </div>
 
-            <!-- Cartão Principal da Questão do Dia -->
-            <div class="card" id="todayQuestionCard"></div>
-        </section>
+            <div class="topic">
+                <span>Tópico de hoje</span>
+                <b id="todayTopicLabel">—</b>
+                <span class="tag neutral" id="todayExamBadge">TEMFC</span>
+                <span class="tag" id="todayKindBadge">Tópico novo</span>
+            </div>
 
-        <!-- ==========================================
-             ABA 2: PRATICAR
-             ========================================== -->
-        <section id="tab-praticar" class="hidden">
+            <div class="card ex" id="todayQuestionCard"></div>
+        </div>
+
+        <!-- ABA 2: PRATICAR -->
+        <div id="tab-praticar" class="hidden">
             <div id="practiceSetupPanel" class="card">
-                <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">Praticar mais</h2>
-                <p style="font-size: 0.9rem; color: var(--text-muted);">
-                    Escolha um tema da MFC, uma edição específica da prova ou deixe em Misto. No modo Misto, os temas
-                    com maior taxa de erro aparecem com mais frequência e vão espaçando conforme você acerta.
-                </p>
+                <h2>Praticar mais</h2>
+                <p class="h">Escolha um tema da MFC, uma edição da prova ou deixe em Misto. No modo Misto, os temas são
+                    sorteados pelo seu histórico: o que você mais erra aparece com mais frequência e vai espaçando
+                    conforme você acerta.</p>
 
-                <div class="form-group">
-                    <label for="topicSelect">Tema ou Prova</label>
-                    <select id="topicSelect"></select>
+                <label class="lbl" for="topicSelect">Tema ou Prova</label>
+                <select id="topicSelect"></select>
+
+                <label class="lbl" for="practiceCountInput">Número de questões</label>
+                <div class="row">
+                    <input class="xn" type="number" id="practiceCountInput" min="1" max="20" value="5">
+                    <button class="pri" onclick="startPracticeSession()">Começar</button>
                 </div>
 
-                <div class="form-group">
-                    <label for="practiceCountInput">Número de questões</label>
-                    <div class="inline-start-row">
-                        <input type="number" id="practiceCountInput" min="1" max="20" value="5">
-                        <button class="btn btn-primary" onclick="startPracticeSession()">Começar</button>
-                    </div>
-                </div>
+                <p class="h" style="margin:12px 0 0">De 1 a 20 questões. Elas não afetam o seu streak, mas alimentam a
+                    revisão espaçada.</p>
 
-                <p class="helper-note">De 1 a 20 questões. Elas não afetam o seu streak diário, mas alimentam a revisão
-                    espaçada.</p>
-
-                <div class="focus-list">
-                    <h4>Em foco na revisão</h4>
+                <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)">
+                    <h2 style="font-size:15px">Em foco na revisão</h2>
                     <div id="reviewFocusContainer"></div>
                 </div>
             </div>
 
-            <!-- Sessão Ativa de Prática -->
-            <div id="practiceSessionPanel" class="hidden">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <span class="pill" id="practiceProgressBadge">Questão 1 de 5</span>
-                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.82rem;"
-                        onclick="exitPracticeSession()">
-                        ← Trocar tema
-                    </button>
+            <div id="practiceSessionPanel" class="hidden" style="display:grid;gap:14px">
+                <div class="card">
+                    <div class="row" style="justify-content:space-between">
+                        <div>
+                            <h2 id="practiceSessionTitle">Sessão extra</h2>
+                            <p class="h" style="margin:0" id="practiceProgressBadge">Questão 1 de 5</p>
+                        </div>
+                        <button class="ghost" onclick="exitPracticeSession()">Encerrar sessão</button>
+                    </div>
                 </div>
                 <div class="card" id="practiceQuestionCard"></div>
             </div>
-        </section>
+        </div>
 
-        <!-- ==========================================
-             ABA 3: REFORÇO
-             ========================================== -->
-        <section id="tab-reforco" class="hidden">
-            <div id="reforcoEmptyPanel" class="card empty-state">
-                <h3>Nenhuma lista de reforço</h3>
-                <p>Se você errar o exercício do dia, 5 exercícios do mesmo tema aparecem aqui.</p>
-                <button class="btn btn-outline" onclick="switchTab('hoje')">Ir para o exercício de hoje</button>
+        <!-- ABA 3: REFORÇO -->
+        <div id="tab-reforco" class="hidden">
+            <div id="reforcoEmptyPanel" class="card empty">
+                <b>Nenhuma lista de reforço</b>
+                Se você errar o exercício do dia, 5 exercícios do mesmo tema aparecem aqui.<br>
+                <button class="ghost" onclick="switchTab('hoje')">Ir para o exercício de hoje</button>
             </div>
 
-            <div id="reforcoActivePanel" class="hidden">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <div>
-                        <span class="pill" id="reforcoTopicBadge">Reforço</span>
-                        <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 8px;"
-                            id="reforcoCounterText">1 de 5</span>
+            <div id="reforcoActivePanel" class="hidden" style="display:grid;gap:14px">
+                <div class="card">
+                    <div class="row" style="justify-content:space-between">
+                        <div>
+                            <h2 id="reforcoTopicBadge">Reforço</h2>
+                            <p class="h" style="margin:0" id="reforcoCounterText">Exercício 1 de 5</p>
+                        </div>
+                        <button class="ghost" onclick="clearReforco()">Descartar lista</button>
                     </div>
-                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.82rem;"
-                        onclick="clearReforco()">
-                        Concluir reforço
-                    </button>
                 </div>
                 <div class="card" id="reforcoQuestionCard"></div>
             </div>
-        </section>
+        </div>
 
-        <!-- ==========================================
-             ABA 4: HISTÓRICO
-             ========================================== -->
-        <section id="tab-historico" class="hidden">
+        <!-- ABA 4: HISTÓRICO -->
+        <div id="tab-historico" class="hidden">
             <div class="card">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                    <div>
-                        <h2 style="font-size: 1.15rem; font-weight: 700;">Histórico de respostas</h2>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);">Últimas questões resolvidas no seu
-                            caderno</p>
-                    </div>
-                    <span class="pill" id="historyCountPill">0 resolvidas</span>
-                </div>
+                <h2>Histórico</h2>
+                <p class="h" id="historyCountPill">0 exercícios</p>
                 <div id="historyListContainer"></div>
             </div>
-        </section>
+        </div>
 
-        <!-- ==========================================
-             ABA 5: DADOS & SINCRONIZAÇÃO MULTI-DISPOSITIVO
-             ========================================== -->
-        <section id="tab-dados" class="hidden">
+        <!-- ABA 5: DADOS -->
+        <div id="tab-dados" class="hidden" style="display:grid;gap:14px">
             <div class="card">
-                <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">Dados, Nuvem & Inteligência
-                    Artificial</h2>
-                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">
-                    Seu progresso sincroniza via GitHub Gist sem enviar chaves secretas para a nuvem. A chave da API
-                    Gemini fica guardada apenas localmente em cada dispositivo.
-                </p>
-
-                <!-- Sincronização na Nuvem via GitHub Gist -->
-                <div class="form-group">
-                    <label for="ghTokenInput">Sincronização na Nuvem — GitHub Personal Access Token (permissão
-                        "gist")</label>
-                    <div class="inline-start-row">
-                        <input type="password" id="ghTokenInput" placeholder="ghp_... ou github_pat_...">
-                        <button class="btn btn-primary" onclick="connectGitHubSync()">Conectar & Sincronizar</button>
-                    </div>
-                    <p class="helper-note" id="ghSyncStatusDetail">Não conectado (usando apenas memória do navegador).
-                    </p>
-                </div>
-
-                <!-- Chave API Gemini -->
-                <div class="form-group"
-                    style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);">
-                    <label for="apiKeyInput">Chave da API Google Gemini (modelo gemini-3.5-flash-lite — salva só neste
-                        aparelho)</label>
-                    <div class="inline-start-row">
-                        <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
-                        <button class="btn btn-outline" onclick="saveApiKey()">Salvar chave IA</button>
-                    </div>
-                    <p class="helper-note" id="apiKeyStatusText">Nenhuma chave salva ainda.</p>
-                </div>
-
-                <!-- Backup Manual & Reset -->
-                <div
-                    style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px;">
-                    <button class="btn btn-outline" onclick="exportBackup()">Exportar progresso (.json)</button>
-                    <label class="btn btn-outline" style="cursor: pointer;">
-                        Importar backup (.json)
-                        <input type="file" accept=".json" class="hidden" onchange="importBackup(event)">
-                    </label>
-                    <button class="btn btn-danger" onclick="resetAllData()">Resetar progresso</button>
+                <h2>Sincronização na Nuvem (GitHub Gist)</h2>
+                <p class="h" id="ghSyncStatusDetail">Cole seu Personal Access Token do GitHub (permissão "gist") para
+                    sincronizar automaticamente entre o Mac e o iPhone.</p>
+                <label class="lbl" for="ghTokenInput">GitHub Personal Access Token (permissão "gist")</label>
+                <input type="password" id="ghTokenInput" placeholder="ghp_... ou github_pat_...">
+                <div class="row">
+                    <button class="pri" onclick="connectGitHubSync()">Conectar & Sincronizar</button>
+                    <button class="ghost hidden" id="ghDisconnectBtn" onclick="disconnectGitHubSync()">Desconectar
+                        nuvem</button>
                 </div>
             </div>
-        </section>
-    </div>
+
+            <div class="card">
+                <h2>Inteligência Artificial (Gemini)</h2>
+                <p class="h" id="apiKeyStatusText">Chave salva apenas localmente neste aparelho para comentar questões e
+                    corrigir provas sem gabarito oficial (ex: TEMFC 33).</p>
+                <label class="lbl" for="apiKeyInput">Chave da API Google Gemini (gemini-3.5-flash-lite)</label>
+                <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
+                <div class="row">
+                    <button class="pri" onclick="saveApiKey()">Salvar chave IA</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Backup & Zerar</h2>
+                <p class="h">Exporte ou importe seu progresso manualmente em JSON.</p>
+                <div class="row">
+                    <button class="pri" onclick="exportBackup()">Baixar arquivo (.json)</button>
+                    <label class="ghost" style="cursor:pointer">
+                        Importar backup (.json)
+                        <input type="file" accept=".json,application/json" class="hidden"
+                            onchange="importBackup(event)">
+                    </label>
+                    <button class="danger" onclick="resetAllData()">Apagar tudo</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav role="tablist">
+        <button class="on" data-tab="hoje" onclick="switchTab('hoje')">Hoje</button>
+        <button data-tab="praticar" onclick="switchTab('praticar')">Praticar</button>
+        <button data-tab="reforco" id="navReforcoBtn" onclick="switchTab('reforco')">Reforço</button>
+        <button data-tab="historico" onclick="switchTab('historico')">Histórico</button>
+        <button data-tab="dados" onclick="switchTab('dados')">Dados</button>
+    </nav>
+
+    <div id="toast"></div>
 
     <script>
         // ==========================================
@@ -826,7 +862,7 @@
             { topic: "Cardiologia, HAS & Diabetes", regex: /hipertens|pressão arterial|diabetes|glicemia|hemoglobina glicada|insulina|metformina|dislipidemia|estatina|insuficiência cardíaca|infarto|angina|fibrilação atrial|risco cardiovascular/i },
             { topic: "Saúde Mental & Dependências", regex: /depress|ansiedade|pânico|suicídio|esquizofrenia|bipolar|álcool|tabagismo|cigarro|benzodiazepínic|antidepressivo|insônia|demência|alzheimer/i },
             { topic: "Abordagem Familiar, Comunitária & MFC", regex: /família|genograma|ecomapa|firo|practice|ciclo de vida|abordagem comunitária|território|visita domiciliar|método clínico centrado|pessoa|prevenção quaternária|rastreamento|sobre diagnóstico|sobrediagnóstico/i },
-            { topic: "SUS, Gestão & Políticas Públicas", regex: /sus|atenção primária|esf|estratégia saúde da família|pnAB|financiamento|controle social|conselho de saúde|territorialização|acolhimento|regulação|epidemiologia|incidência|prevalência|sensibilidade|especificidade/i },
+            { topic: "SUS, Gestão & Políticas Públicas", regex: /sus|atenção primária|esf|estratégia saúde da família|pnab|financiamento|controle social|conselho de saúde|territorialização|acolhimento|regulação|epidemiologia|incidência|prevalência|sensibilidade|especificidade/i },
             { topic: "Infectologia & Dermatologia", regex: /tuberculose|hanseníase|dengue|arbovirose|sífilis|hiv|aids|hepatite|infecção urinária|itu|pneumonia|celulite|erisipela|escabiose|micose|dermatite|psoríase/i },
             { topic: "Locomotor, Dor & Cuidados Paliativos", regex: /lombalgia|osteoartrite|artrose|fibromialgia|gota|osteoporose|fratura|paliativo|dor crônica|opioide|terminalidade/i }
         ];
@@ -874,13 +910,19 @@
 
         let activeTab = "hoje";
         let practiceSession = null;
+        let toastTimer = null;
+
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+        }
 
         function getTodayStr() {
             const now = new Date();
-            const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, "0");
-            const d = String(now.getDate()).padStart(2, "0");
-            return `${y}-${m}-${d}`;
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
         }
 
         function addDaysStr(days) {
@@ -890,16 +932,8 @@
         }
 
         function persistLocalOnly() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                console.warn("localStorage indisponível:", e);
-            }
-            try {
-                window.name = JSON.stringify({
-                    __temfc_state: state
-                });
-            } catch (e) { }
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
+            try { window.name = JSON.stringify({ __temfc_state: state }); } catch (e) { }
         }
 
         function loadLocalOnly() {
@@ -908,7 +942,6 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) loaded = JSON.parse(raw);
             } catch (e) { }
-
             try {
                 if (window.name && window.name.startsWith("{")) {
                     const winParsed = JSON.parse(window.name);
@@ -919,10 +952,7 @@
                     }
                 }
             } catch (e) { }
-
-            if (loaded) {
-                state = { ...state, ...loaded };
-            }
+            if (loaded) state = { ...state, ...loaded };
         }
 
         async function saveState(syncCloud = true) {
@@ -938,7 +968,6 @@
             if (el) el.textContent = text;
         }
 
-        // NUNCA envia credenciais (ghToken ou apiKey) para o Gist
         function getSyncablePayload() {
             const copy = { ...state };
             delete copy.ghToken;
@@ -965,13 +994,11 @@
                     description: "The Bare Minimum: TEMFC Edition — Progresso Sincronizado",
                     public: false,
                     files: {
-                        [GIST_FILENAME]: {
-                            content: JSON.stringify(getSyncablePayload(), null, 2)
-                        }
+                        [GIST_FILENAME]: { content: JSON.stringify(getSyncablePayload(), null, 2) }
                     }
                 })
             });
-            if (!createResp.ok) throw new Error("Não foi possível criar o Gist de sincronização.");
+            if (!createResp.ok) throw new Error("Não foi possível criar o Gist.");
             const created = await createResp.json();
             return created.id;
         }
@@ -1019,9 +1046,7 @@
             if (!state.ghToken) return;
             setSyncBadge("Salvando na nuvem...");
             try {
-                if (!state.gistId) {
-                    state.gistId = await findOrCreateGist(state.ghToken);
-                }
+                if (!state.gistId) state.gistId = await findOrCreateGist(state.ghToken);
                 const resp = await fetch(`https://api.github.com/gists/${state.gistId}`, {
                     method: "PATCH",
                     headers: {
@@ -1030,9 +1055,7 @@
                     },
                     body: JSON.stringify({
                         files: {
-                            [GIST_FILENAME]: {
-                                content: JSON.stringify(getSyncablePayload(), null, 2)
-                            }
+                            [GIST_FILENAME]: { content: JSON.stringify(getSyncablePayload(), null, 2) }
                         }
                     })
                 });
@@ -1077,9 +1100,7 @@
                 const last = new Date(state.lastCompletedDate + "T00:00:00");
                 const curr = new Date(today + "T00:00:00");
                 const diff = Math.round((curr - last) / (1000 * 60 * 60 * 24));
-                if (diff > 1) {
-                    state.streak = 0;
-                }
+                if (diff > 1) state.streak = 0;
             }
 
             if (state.todayDate !== today || !state.todayQuestionId || !QUESTIONS.some(q => q.id === state.todayQuestionId)) {
@@ -1098,14 +1119,9 @@
         // ==========================================
         async function recordAnswer(question, selectedLetter, isCorrect, isDaily = false) {
             const today = getTodayStr();
-
             if (!state.topicStats[question.tema]) {
                 state.topicStats[question.tema] = {
-                    total: 0,
-                    correct: 0,
-                    errors: 0,
-                    intervalDays: 1,
-                    nextReviewDate: today
+                    total: 0, correct: 0, errors: 0, intervalDays: 1, nextReviewDate: today
                 };
             }
             const ts = state.topicStats[question.tema];
@@ -1136,12 +1152,10 @@
             if (isDaily) {
                 state.todayAnsweredOption = selectedLetter;
                 state.todayIsCorrect = isCorrect;
-
                 if (state.lastCompletedDate !== today) {
                     state.streak = (state.streak || 0) + 1;
                     state.lastCompletedDate = today;
                 }
-
                 if (!isCorrect) {
                     const sameTopic = QUESTIONS.filter(q => q.tema === question.tema && q.id !== question.id);
                     const pool = sameTopic.length >= 5 ? sameTopic : QUESTIONS.filter(q => q.id !== question.id);
@@ -1189,14 +1203,10 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                 const resp = await fetch(url, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: prompt }] }]
-                    })
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
                 const data = await resp.json();
-                if (data.error) {
-                    throw new Error(data.error.message || "Erro na API Gemini");
-                }
+                if (data.error) throw new Error(data.error.message || "Erro na API Gemini");
                 const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
                 const jsonMatch = rawText.match(/\{[\s\S]*\}/);
                 if (jsonMatch) {
@@ -1229,19 +1239,12 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
 
         function renderQuestionHTML(question, config) {
             if (!question) {
-                return `<p style="color: var(--text-muted);">Nenhuma questão carregada. Verifique se o arquivo <code>questoes_mfc.js</code> está na mesma pasta do <code>index.html</code>.</p>`;
+                return `<p class="h">Nenhuma questão carregada. Verifique se o arquivo <code>questoes_mfc.js</code> está na mesma pasta do <code>index.html</code>.</p>`;
             }
 
             const {
-                answeredOption,
-                isCorrect,
-                explanation,
-                showExplanation,
-                isLoadingAI,
-                onSelectFnName,
-                onToggleExpFnName,
-                nextActionHTML,
-                footerNoteHTML
+                answeredOption, isCorrect, explanation, showExplanation,
+                isLoadingAI, onSelectFnName, onToggleExpFnName, nextActionHTML, footerNoteHTML
             } = config;
 
             const isAnswered = Boolean(answeredOption);
@@ -1249,80 +1252,55 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
 
             const optionsHTML = letters.map(letter => {
                 const text = question.opcoes?.[letter] || "";
-                let cls = "option-btn";
+                let cls = "opt";
                 if (isAnswered) {
-                    if (question.correta === letter) {
-                        cls += " selected-correct";
-                    } else if (answeredOption === letter && isCorrect === false) {
-                        cls += " selected-wrong";
-                    }
+                    if (question.correta === letter) cls += " ok";
+                    else if (answeredOption === letter && isCorrect === false) cls += " no";
                 }
                 return `
-                    <button class="${cls}" ${isAnswered || isLoadingAI ? "disabled" : ""} onclick="${onSelectFnName}('${letter}')">
-                        <span class="option-letter">${letter}</span>
-                        <span>${escapeHTML(text)}</span>
-                    </button>
-                `;
+      <button class="${cls}" ${isAnswered || isLoadingAI ? "disabled" : ""} onclick="${onSelectFnName}('${letter}')">
+        <span class="opt-let">${letter}</span>
+        <span>${escapeHTML(text)}</span>
+      </button>
+    `;
             }).join("");
 
             let feedbackHTML = "";
             if (isLoadingAI) {
-                feedbackHTML = `
-                    <div class="feedback-banner correct" style="background: var(--accent-soft); border-color: var(--accent); color: var(--accent);">
-                        <span class="spinner" style="margin-right: 8px; vertical-align: middle;"></span>
-                        Analisando questão com IA (gemini-3.5-flash-lite)...
-                    </div>
-                `;
+                feedbackHTML = `<div class="fb info"><span class="spinner" style="margin-right:8px;vertical-align:middle"></span>Analisando questão com IA...</div>`;
             } else if (isAnswered) {
                 if (isCorrect === true) {
-                    feedbackHTML = `
-                        <div class="feedback-banner correct">
-                            ✓ Correto! Sua resposta: <strong>${answeredOption}</strong> · revisão agendada para ${state.topicStats[question.tema]?.intervalDays || 2} dia(s)
-                        </div>
-                    `;
+                    feedbackHTML = `<div class="fb ok"><strong class="lb">✓ Correto!</strong> Sua resposta: <b>${answeredOption}</b> · próxima revisão em ${state.topicStats[question.tema]?.intervalDays || 2} dia(s)</div>`;
                 } else if (isCorrect === false) {
-                    feedbackHTML = `
-                        <div class="feedback-banner wrong">
-                            ✕ Incorreto. Você marcou <strong>${answeredOption}</strong> · Gabarito: <strong>${question.correta}</strong> (5 questões de reforço liberadas)
-                        </div>
-                    `;
+                    feedbackHTML = `<div class="fb no"><strong class="lb">✗ Não foi dessa vez.</strong> Sua resposta: <b>${answeredOption}</b> · Correta: <b>${question.correta}</b></div>`;
                 } else {
-                    feedbackHTML = `
-                        <div class="feedback-banner correct" style="background: var(--accent-soft); border-color: var(--accent); color: var(--accent);">
-                            Resposta registrada: <strong>${answeredOption}</strong> · Questão sem gabarito oficial
-                        </div>
-                    `;
+                    feedbackHTML = `<div class="fb info">Resposta registrada: <b>${answeredOption}</b> · Questão sem gabarito oficial</div>`;
                 }
             }
 
-            const explanationSection = (isAnswered && showExplanation) ? `
-                <div class="explanation-box">
-                    <h4>Comentário & Raciocínio Clínico</h4>
-                    <div>${explanation ? escapeHTML(explanation) : '<span class="spinner"></span> Gerando explicação clínica...'}</div>
-                </div>
-            ` : "";
+            const expBox = (isAnswered && showExplanation)
+                ? `<div class="exp">${explanation ? escapeHTML(explanation) : '<span class="spinner"></span> Gerando explicação clínica...'}</div>`
+                : "";
 
-            const actionsSection = isAnswered ? `
-                <div class="actions-stack">
-                    <button class="btn btn-outline" onclick="${onToggleExpFnName}()">
-                        ${showExplanation ? "Ocultar explicação" : "Mostrar explicação"}
-                    </button>
-                    ${explanationSection}
-                    ${nextActionHTML || ""}
-                </div>
-                ${footerNoteHTML || ""}
-            ` : "";
+            const actionsHTML = isAnswered ? `
+    <div class="row">
+      <button class="ghost" onclick="${onToggleExpFnName}()">${showExplanation ? "Ocultar explicação" : "Mostrar explicação"}</button>
+      ${nextActionHTML || ""}
+    </div>
+    ${expBox}
+    ${footerNoteHTML || ""}
+  ` : "";
 
             return `
-                <div class="question-meta">
-                    <span class="pill">${escapeHTML(question.prova)} · Questão ${question.numero}</span>
-                    <span class="pill pill-neutral">${escapeHTML(question.tema)}</span>
-                </div>
-                <div class="question-stem">${escapeHTML(question.enunciado)}</div>
-                <div class="options-list">${optionsHTML}</div>
-                ${feedbackHTML}
-                ${actionsSection}
-            `;
+    <div class="q-meta">
+      <span class="tag">${escapeHTML(question.prova)} · Questão ${question.numero}</span>
+      <span class="tag neutral">${escapeHTML(question.tema)}</span>
+    </div>
+    <p class="q">${escapeHTML(question.enunciado)}</p>
+    <div class="opts">${optionsHTML}</div>
+    ${feedbackHTML}
+    ${actionsHTML}
+  `;
         }
 
         // ==========================================
@@ -1335,10 +1313,15 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             const streak = state.streak || 0;
             const doneToday = Boolean(state.todayAnsweredOption);
             document.getElementById("streakNumber").textContent = streak;
-            document.getElementById("streakLabel").textContent = streak === 1 ? "dia seguido" : "dias seguidos";
-            document.getElementById("streakSub").textContent = doneToday
-                ? "Hoje está feito. Parabéns!"
-                : "Resolva a questão de hoje!";
+
+            const block = document.getElementById("streakTextBlock");
+            if (streak === 0) {
+                block.innerHTML = "Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.";
+            } else {
+                const unit = streak === 1 ? "dia seguido" : "dias seguidos";
+                const sub = doneToday ? "Hoje está feito. Parabéns!" : "Resolva hoje para manter a sequência.";
+                block.innerHTML = `${unit}<br>${sub}`;
+            }
 
             const entries = Object.entries(state.topicStats).filter(([, v]) => v.total > 0);
             if (entries.length > 0) {
@@ -1353,16 +1336,16 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                 document.getElementById("worstTopicAcc").textContent = `${Math.round((worst[1].correct / worst[1].total) * 100)}% de acerto`;
             } else {
                 document.getElementById("bestTopicName").textContent = "—";
-                document.getElementById("bestTopicAcc").textContent = "sem dados";
+                document.getElementById("bestTopicAcc").textContent = "Sem acertos ainda";
                 document.getElementById("worstTopicName").textContent = "—";
-                document.getElementById("worstTopicAcc").textContent = "sem dados";
+                document.getElementById("worstTopicAcc").textContent = "Sem pontos fracos ainda";
             }
 
             const totalSolved = state.history.length;
             const totalCorrect = state.history.filter(h => h.isCorrect === true).length;
             const globalAcc = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
             document.getElementById("totalSolvedCount").textContent = totalSolved;
-            document.getElementById("overallAccuracySub").textContent = `resolvidos · ${globalAcc}% acerto`;
+            document.getElementById("overallAccuracySub").textContent = `${totalSolved === 1 ? "resolvido" : "resolvidos"} · ${globalAcc}% acerto`;
 
             const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
             if (q) {
@@ -1372,8 +1355,12 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             }
 
             const nextBtnHTML = state.todayIsCorrect === false
-                ? `<button class="btn btn-primary" onclick="switchTab('reforco')">Ir para reforço (5 questões) →</button>`
-                : `<button class="btn btn-primary" onclick="switchTab('praticar')">Praticar mais →</button>`;
+                ? `<button class="pri" onclick="switchTab('reforco')">Fazer reforço agora →</button>`
+                : `<button class="pri" onclick="switchTab('praticar')">Praticar mais →</button>`;
+
+            const extraNote = state.todayIsCorrect === false
+                ? `<p class="h" style="margin:12px 0 0">Vamos reforçar este tema com 5 exercícios.</p>`
+                : `<p class="h" style="margin:12px 0 0">Volte amanhã: o app escolhe entre revisão e tópico novo.</p>`;
 
             document.getElementById("todayQuestionCard").innerHTML = renderQuestionHTML(q, {
                 answeredOption: state.todayAnsweredOption,
@@ -1384,7 +1371,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                 onSelectFnName: "answerTodayQuestion",
                 onToggleExpFnName: "toggleTodayExplanation",
                 nextActionHTML: nextBtnHTML,
-                footerNoteHTML: `<p class="helper-note">Volte amanhã: o app escolhe entre revisão e tópico novo.</p>`
+                footerNoteHTML: extraNote
             });
         }
 
@@ -1401,9 +1388,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                 renderTodayTab();
                 const aiRes = await evaluateWithAI(q, letter);
                 todayLoadingAI = false;
-                if (aiRes.correctLetter) {
-                    q.correta = aiRes.correctLetter;
-                }
+                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
                 state.todayExplanation = aiRes.explanation;
                 state.explanationsCache[q.id] = aiRes.explanation;
                 const isCorrect = q.correta ? (letter === q.correta) : null;
@@ -1437,17 +1422,14 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             html += `<optgroup label="Por Tema da Medicina de Família">`;
             Array.from(topicsSet).sort().forEach(t => {
                 const count = QUESTIONS.filter(q => q.tema === t).length;
-                html += `<option value="TEMA:${escapeHTML(t)}">${escapeHTML(t)} (${count} questões)</option>`;
+                html += `<option value="TEMA:${escapeHTML(t)}">${escapeHTML(t)} (${count})</option>`;
             });
-            html += `</optgroup>`;
-
-            html += `<optgroup label="Por Edição da Prova">`;
+            html += `</optgroup><optgroup label="Por Edição da Prova">`;
             Array.from(examsSet).sort().forEach(p => {
                 const count = QUESTIONS.filter(q => q.prova === p).length;
-                html += `<option value="PROVA:${escapeHTML(p)}">${escapeHTML(p)} (${count} questões)</option>`;
+                html += `<option value="PROVA:${escapeHTML(p)}">${escapeHTML(p)} (${count})</option>`;
             });
             html += `</optgroup>`;
-
             select.innerHTML = html;
         }
 
@@ -1457,24 +1439,19 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             const entries = Object.entries(state.topicStats);
 
             if (entries.length === 0) {
-                container.innerHTML = `<p class="focus-item">Resolva algumas questões para o algoritmo calcular os temas prioritários de revisão.</p>`;
+                container.innerHTML = `<p class="h">Ainda sem dados. Resolva exercícios para o app aprender onde você erra.</p>`;
                 return;
             }
 
-            const sorted = entries.sort((a, b) => {
-                const errA = a[1].errors / Math.max(1, a[1].total);
-                const errB = b[1].errors / Math.max(1, b[1].total);
-                return errB - errA;
-            }).slice(0, 6);
-
+            const sorted = entries.sort((a, b) => (b[1].errors / Math.max(1, b[1].total)) - (a[1].errors / Math.max(1, a[1].total))).slice(0, 5);
             container.innerHTML = sorted.map(([tema, st]) => {
                 const errPct = Math.round((st.errors / Math.max(1, st.total)) * 100);
-                let dueLabel = "próxima hoje";
+                let dueLabel = "revisar agora";
                 if (st.nextReviewDate && st.nextReviewDate > today) {
                     const diff = Math.round((new Date(st.nextReviewDate + "T00:00:00") - new Date(today + "T00:00:00")) / (1000 * 60 * 60 * 24));
                     dueLabel = diff === 1 ? "próxima em 1 dia" : `próxima em ${diff} dias`;
                 }
-                return `<div class="focus-item"><strong>${escapeHTML(tema)}</strong> · ${errPct}% de erros · ${dueLabel}</div>`;
+                return `<div class="sm" style="margin:4px 0">${escapeHTML(tema)} · ${errPct}% de erros · ${dueLabel}</div>`;
             }).join("");
         }
 
@@ -1484,12 +1461,15 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             count = Math.max(1, Math.min(20, count));
 
             let filterFn = null;
+            let label = "Sessão extra";
             if (choice.startsWith("TEMA:")) {
                 const t = choice.replace("TEMA:", "");
                 filterFn = q => q.tema === t;
+                label = `Sessão extra: ${t}`;
             } else if (choice.startsWith("PROVA:")) {
                 const p = choice.replace("PROVA:", "");
                 filterFn = q => q.prova === p;
+                label = `Sessão extra: ${p}`;
             }
 
             const selectedQueue = [];
@@ -1501,17 +1481,9 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                     selectedQueue.push(q);
                 }
             }
+            if (selectedQueue.length === 0) return showToast("Nenhuma questão encontrada.");
 
-            if (selectedQueue.length === 0) return;
-
-            practiceSession = {
-                queue: selectedQueue,
-                index: 0,
-                answers: {},
-                showExp: false,
-                loadingAI: false
-            };
-
+            practiceSession = { label, queue: selectedQueue, index: 0, answers: {}, showExp: false, loadingAI: false };
             document.getElementById("practiceSetupPanel").classList.add("hidden");
             document.getElementById("practiceSessionPanel").classList.remove("hidden");
             renderPracticeQuestion();
@@ -1526,16 +1498,18 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
 
         function renderPracticeQuestion() {
             if (!practiceSession) return;
-            const { queue, index, answers, showExp, loadingAI } = practiceSession;
+            const { label, queue, index, answers, showExp, loadingAI } = practiceSession;
             const q = queue[index];
             const ans = answers[q.id];
+            const hits = Object.values(answers).filter(a => a.isCorrect).length;
 
-            document.getElementById("practiceProgressBadge").textContent = `Questão ${index + 1} de ${queue.length}`;
+            document.getElementById("practiceSessionTitle").textContent = label;
+            document.getElementById("practiceProgressBadge").textContent = `Questão ${index + 1} de ${queue.length} · ${hits} acertos`;
 
             const isLast = index >= queue.length - 1;
             const nextBtnHTML = isLast
-                ? `<button class="btn btn-primary" onclick="exitPracticeSession()">Concluir sessão ✓</button>`
-                : `<button class="btn btn-primary" onclick="nextPracticeQuestion()">Próxima questão →</button>`;
+                ? `<button class="pri" onclick="exitPracticeSession()">Concluir sessão ✓</button>`
+                : `<button class="pri" onclick="nextPracticeQuestion()">Próxima questão →</button>`;
 
             document.getElementById("practiceQuestionCard").innerHTML = renderQuestionHTML(q, {
                 answeredOption: ans?.selected || null,
@@ -1593,6 +1567,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                 practiceSession.index += 1;
                 practiceSession.showExp = false;
                 renderPracticeQuestion();
+                scrollTo(0, 0);
             }
         }
 
@@ -1603,14 +1578,9 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
         let reforcoLoadingAI = false;
 
         function updateReforcoBadge() {
-            const badge = document.getElementById("reforcoBadge");
+            const btn = document.getElementById("navReforcoBtn");
             const remaining = (state.reforcoQueueIds || []).filter(id => !state.reforcoAnswers[id]).length;
-            if (remaining > 0) {
-                badge.textContent = remaining;
-                badge.classList.remove("hidden");
-            } else {
-                badge.classList.add("hidden");
-            }
+            btn.textContent = remaining > 0 ? `Reforço · ${remaining}` : "Reforço";
         }
 
         function renderReforcoTab() {
@@ -1629,14 +1599,16 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             const qId = state.reforcoQueueIds[idx];
             const q = QUESTIONS.find(item => item.id === qId);
             const ans = state.reforcoAnswers[qId];
+            const doneCount = Object.keys(state.reforcoAnswers).length;
+            const hits = Object.values(state.reforcoAnswers).filter(a => a.isCorrect).length;
 
-            document.getElementById("reforcoTopicBadge").textContent = `Reforço · ${state.reforcoTopic || "Tema"}`;
-            document.getElementById("reforcoCounterText").textContent = `Exercício ${idx + 1} de ${state.reforcoQueueIds.length}`;
+            document.getElementById("reforcoTopicBadge").textContent = `Reforço: ${state.reforcoTopic || "Tema"}`;
+            document.getElementById("reforcoCounterText").textContent = `Exercício ${idx + 1} de ${state.reforcoQueueIds.length} · ${doneCount}/5 feitos · ${hits} acertos`;
 
             const isLast = idx >= state.reforcoQueueIds.length - 1;
             const nextBtnHTML = isLast
-                ? `<button class="btn btn-primary" onclick="clearReforco()">Finalizar lista de reforço ✓</button>`
-                : `<button class="btn btn-primary" onclick="nextReforcoQuestion()">Próximo exercício →</button>`;
+                ? `<button class="pri" onclick="clearReforco()">Concluir reforço ✓</button>`
+                : `<button class="pri" onclick="nextReforcoQuestion()">Próximo exercício →</button>`;
 
             document.getElementById("reforcoQuestionCard").innerHTML = renderQuestionHTML(q, {
                 answeredOption: ans?.selected || null,
@@ -1694,6 +1666,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                 reforcoShowExp = false;
                 await saveState(true);
                 renderReforcoTab();
+                scrollTo(0, 0);
             }
         }
 
@@ -1712,33 +1685,27 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
         // ==========================================
         function renderHistoryTab() {
             const container = document.getElementById("historyListContainer");
-            document.getElementById("historyCountPill").textContent = `${state.history.length} resolvidas`;
+            const hits = state.history.filter(h => h.isCorrect === true).length;
+            const pct = state.history.length ? Math.round((hits / state.history.length) * 100) : 0;
+            document.getElementById("historyCountPill").textContent = `${state.history.length} exercícios · ${hits} acertos (${pct}%)`;
 
             if (state.history.length === 0) {
-                container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Nenhuma questão respondida ainda.</p>`;
+                container.innerHTML = `<p class="h">Nenhum registro ainda. Seus exercícios resolvidos aparecem aqui.</p>`;
                 return;
             }
 
             container.innerHTML = state.history.slice(0, 60).map(item => {
-                const statusPill = item.isCorrect === true
-                    ? `<span class="pill" style="background: var(--success-bg); color: var(--success-text);">✓ Acertou (${item.selected})</span>`
-                    : item.isCorrect === false
-                        ? `<span class="pill" style="background: var(--error-bg); color: var(--error-text);">✕ Errou (${item.selected} · Gab: ${item.correctOption})</span>`
-                        : `<span class="pill pill-neutral">Marcou ${item.selected}</span>`;
-
+                const dt = item.date ? `${item.date.slice(8)}/${item.date.slice(5, 7)}` : "";
+                const mark = item.isCorrect === true ? "✓" : item.isCorrect === false ? "✗" : "•";
+                const gab = item.isCorrect === false && item.correctOption ? ` · Correta: ${item.correctOption}` : "";
                 return `
-                    <div class="history-item">
-                        <div style="flex: 1; min-width: 0;">
-                            <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">
-                                <strong>${escapeHTML(item.prova)} · Q${item.numero}</strong> · ${escapeHTML(item.tema)} · ${item.date}
-                            </div>
-                            <div style="font-size: 0.88rem; color: var(--text-main);">
-                                ${escapeHTML((item.enunciado || "").slice(0, 150))}...
-                            </div>
-                        </div>
-                        <div style="flex-shrink: 0;">${statusPill}</div>
-                    </div>
-                `;
+      <div class="hi">
+        <span class="d">${dt}</span>
+        <span><b>${escapeHTML(item.tema)}</b> ${mark} <span class="tag neutral" style="margin-left:4px">${escapeHTML(item.prova)} Q${item.numero}</span></span>
+        <span class="sm">${escapeHTML((item.enunciado || "").slice(0, 140))}...</span>
+        <span class="sm">Sua resposta: ${item.selected}${gab}</span>
+      </div>
+    `;
             }).join("");
         }
 
@@ -1748,23 +1715,25 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             if (state.apiKey) {
                 apiInput.value = state.apiKey;
                 apiStatus.textContent = "✓ Chave da API configurada neste aparelho (modelo gemini-3.5-flash-lite).";
-            } else {
-                apiStatus.textContent = "Nenhuma chave salva ainda.";
             }
 
             const ghInput = document.getElementById("ghTokenInput");
             const ghStatus = document.getElementById("ghSyncStatusDetail");
+            const discBtn = document.getElementById("ghDisconnectBtn");
             if (state.ghToken) {
                 ghInput.value = state.ghToken;
-                ghStatus.textContent = `✓ Conectado ao GitHub Gist (${state.gistId || "sincronizando"}). Seus dados ficam salvos na nuvem entre dispositivos.`;
+                ghStatus.textContent = `✓ Conectado ao GitHub Gist (${state.gistId || "sincronizando"}). Seu streak e histórico sincronizam automaticamente entre Mac e iPhone.`;
+                discBtn.classList.remove("hidden");
             } else {
-                ghStatus.textContent = "Não conectado (usando apenas memória do navegador).";
+                ghInput.value = "";
+                ghStatus.textContent = 'Cole seu Personal Access Token do GitHub (permissão "gist") para sincronizar automaticamente entre o Mac e o iPhone.';
+                discBtn.classList.add("hidden");
             }
         }
 
         async function connectGitHubSync() {
             const token = document.getElementById("ghTokenInput").value.trim();
-            if (!token) return;
+            if (!token) return showToast("Cole seu token do GitHub.");
             state.ghToken = token;
             state.gistId = "";
             persistLocalOnly();
@@ -1772,12 +1741,23 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             await pushToGitHubGist();
             renderDadosTab();
             renderTodayTab();
+            showToast("Nuvem sincronizada ✓");
+        }
+
+        function disconnectGitHubSync() {
+            state.ghToken = "";
+            state.gistId = "";
+            persistLocalOnly();
+            setSyncBadge("Salvo localmente");
+            renderDadosTab();
+            showToast("Nuvem desconectada.");
         }
 
         async function saveApiKey() {
             state.apiKey = document.getElementById("apiKeyInput").value.trim();
             persistLocalOnly();
             renderDadosTab();
+            showToast("Chave da IA salva!");
         }
 
         function exportBackup() {
@@ -1788,6 +1768,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             a.download = `temfc-backup-${getTodayStr()}.json`;
             a.click();
             URL.revokeObjectURL(url);
+            showToast("Backup baixado!");
         }
 
         function importBackup(event) {
@@ -1800,8 +1781,9 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                     state = { ...state, ...imported };
                     await saveState(true);
                     switchTab("hoje");
+                    showToast("Backup importado!");
                 } catch (err) {
-                    alert("Arquivo JSON inválido.");
+                    showToast("Arquivo JSON inválido.");
                 }
             };
             reader.readAsText(file);
@@ -1820,10 +1802,13 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
         // ==========================================
         function switchTab(tabName) {
             activeTab = tabName;
-            document.querySelectorAll(".tab-btn").forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.tab === tabName);
+            document.getElementById("main").className = tabName;
+            document.querySelectorAll("nav button").forEach(btn => {
+                btn.classList.toggle("on", btn.dataset.tab === tabName);
             });
-            ["hoje", "praticar", "reforco", "historico", "dados"].forEach(id => {
+
+            document.getElementById("tab-hoje").style.display = tabName === "hoje" ? "contents" : "none";
+            ["praticar", "reforco", "historico", "dados"].forEach(id => {
                 document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabName);
             });
 
@@ -1835,6 +1820,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             if (tabName === "reforco") renderReforcoTab();
             if (tabName === "historico") renderHistoryTab();
             if (tabName === "dados") renderDadosTab();
+            scrollTo(0, 0);
         }
 
         window.addEventListener("DOMContentLoaded", async () => {
