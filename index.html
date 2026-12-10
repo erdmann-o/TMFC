@@ -1,1188 +1,761 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#F7F5F0">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="TEMFC">
-    <meta name="color-scheme" content="light">
-    <title>The Bare Minimum: TEMFC Edition</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-    <!-- Carrega o banco gerado pelo seu extrair_questoes.py -->
-    <script src="questoes_mfc.js"></script>
-    <style>
-        :root {
-            --bg: #F7F5F0;
-            --card: #EFECE4;
-            --fg: #1F242B;
-            --mut: #57606A;
-            --acc: #1E5B70;
-            --acc-bg: #DDE5E4;
-            --hint: #B4690E;
-            --hint-t: #8A4F08;
-            --hint-bg: #F1E6D3;
-            --ok: #3E6B5C;
-            --ok-t: #2F5446;
-            --ok-bg: #E0E6DE;
-            --err: #B85443;
-            --err-t: #9C4132;
-            --err-bg: #F1E0D8;
-            --bd: #D9D4C7;
-            --line: #7C8087;
-            box-sizing: border-box;
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-            color-scheme: light;
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        html {
-            scroll-padding-top: env(safe-area-inset-top, 0px);
-            -webkit-text-size-adjust: 100%
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--fg);
-            font: 16px/1.55 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
-            padding: 16px 16px 96px;
-            overflow-wrap: anywhere;
-            -webkit-font-smoothing: antialiased
-        }
-
-        main {
-            width: 100%;
-            max-width: 640px;
-            margin: 0 auto;
-            display: grid;
-            gap: 14px
-        }
-
-        main>* {
-            min-width: 0
-        }
-
-        /* Cabeçalho */
-        .hd {
-            width: 100%;
-            max-width: 640px;
-            margin: 0 auto 14px;
-            padding: 4px 2px 12px;
-            border-bottom: 1px solid var(--bd);
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 8px
-        }
-
-        .hd h1 {
-            font: 700 20px/1.25 Roboto, system-ui, sans-serif;
-            margin: 0
-        }
-
-        .hd p {
-            margin: 2px 0 0;
-            font-size: 13px;
-            color: var(--mut)
-        }
-
-        .sync-pill {
-            display: inline-block;
-            margin-top: 6px;
-            font-size: 12px;
-            color: var(--mut)
-        }
-
-        /* Cards e Streak */
-        .card {
-            background: var(--card);
-            border: 1px solid var(--bd);
-            border-radius: 14px;
-            padding: 18px
-        }
-
-        .streak .top {
-            display: flex;
-            align-items: center;
-            gap: 14px
-        }
-
-        .streak .n {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 46px;
-            font-weight: 700;
-            line-height: 1;
-            color: var(--hint-t)
-        }
-
-        .streak .n svg {
-            width: 40px;
-            height: 40px;
-            flex: none;
-            color: var(--hint)
-        }
-
-        .fi {
-            fill: var(--card)
-        }
-
-        .streak .l {
-            color: var(--mut);
-            font-size: 14px;
-            line-height: 1.45
-        }
-
-        /* Estatísticas */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 8px;
-            margin-top: 14px
-        }
-
-        .stat {
-            background: var(--bg);
-            border: 1px solid var(--bd);
-            border-radius: 10px;
-            padding: 8px 10px;
-            min-width: 0
-        }
-
-        .stat small {
-            display: block;
-            color: var(--mut);
-            font-size: 12px;
-            line-height: 1.3
-        }
-
-        .stat b {
-            display: block;
-            font-size: 14px;
-            font-weight: 500;
-            margin: 2px 0;
-            line-height: 1.3
-        }
-
-        /* Faixa do Tópico */
-        .topic {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            color: var(--mut);
-            font-size: 14px
-        }
-
-        .topic b {
-            color: var(--fg);
-            font-size: 17px
-        }
-
-        .tag {
-            background: var(--acc-bg);
-            color: var(--acc);
-            border-radius: 99px;
-            padding: 1px 10px;
-            font-size: 12px;
-            font-weight: 600
-        }
-
-        .tag.neutral {
-            background: #E3DFD3;
-            color: #474D54
-        }
-
-        /* Questão & Alternativas */
-        .q-meta {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 10px
-        }
-
-        .q {
-            font: 400 17px/1.6 Roboto, system-ui, sans-serif;
-            margin: 0 0 16px;
-            color: var(--fg)
-        }
-
-        .opts {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 14px
-        }
-
-        button,
-        input,
-        textarea,
-        select {
-            font: inherit;
-            color: inherit
-        }
-
-        button {
-            cursor: pointer
-        }
-
-        .opt {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            width: 100%;
-            text-align: left;
-            min-height: 48px;
-            padding: 11px 13px;
-            border: 1px solid var(--line);
-            background: var(--bg);
-            border-radius: 10px;
-            font-size: 15px;
-            line-height: 1.5;
-            transition: background .15s, border-color .15s
-        }
-
-        .opt:hover:not(:disabled) {
-            border-color: var(--acc);
-            background: #FCFBF8
-        }
-
-        .opt:disabled {
-            cursor: default
-        }
-
-        .opt-let {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 25px;
-            height: 25px;
-            border-radius: 7px;
-            background: var(--card);
-            border: 1px solid var(--bd);
-            font-weight: 700;
-            font-size: 12.5px;
-            color: var(--fg);
-            flex: none;
-            margin-top: 1px
-        }
-
-        .opt.ok {
-            background: var(--ok-bg);
-            border-color: var(--ok);
-            color: var(--ok-t);
-            font-weight: 500
-        }
-
-        .opt.ok .opt-let {
-            background: var(--ok);
-            border-color: var(--ok);
-            color: #fff
-        }
-
-        .opt.no {
-            background: var(--err-bg);
-            border-color: var(--err);
-            color: var(--err-t);
-            font-weight: 500
-        }
-
-        .opt.no .opt-let {
-            background: var(--err);
-            border-color: var(--err);
-            color: #fff
-        }
-
-        /* Inputs, Botões, Feedback & Explicação */
-        input[type=text],
-        input[type=password],
-        input[type=number],
-        textarea,
-        select {
-            width: 100%;
-            min-height: 44px;
-            padding: 10px 12px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: var(--bg);
-            margin-bottom: 12px
-        }
-
-        input[type=file] {
-            width: 100%;
-            max-width: 100%;
-            font-size: 14px
-        }
-
-        textarea {
-            min-height: 110px;
-            resize: vertical;
-            font: 13px/1.4 ui-monospace, Menlo, monospace
-        }
-
-        .row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center
-        }
-
-        .pri {
-            background: var(--acc);
-            color: #fff;
-            border: 0;
-            border-radius: 10px;
-            padding: 11px 18px;
-            min-height: 44px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px
-        }
-
-        .ghost {
-            background: transparent;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 10px 14px;
-            min-height: 44px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px
-        }
-
-        .danger {
-            background: transparent;
-            border: 1px solid var(--err);
-            color: var(--err-t);
-            border-radius: 10px;
-            padding: 10px 14px;
-            min-height: 44px
-        }
-
-        .fb {
-            padding: 10px 12px;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            font-size: 15px
-        }
-
-        .fb.ok {
-            background: var(--ok-bg);
-            border-left: 4px solid var(--ok)
-        }
-
-        .fb.ok .lb {
-            color: var(--ok-t)
-        }
-
-        .fb.no {
-            background: var(--err-bg);
-            border-left: 4px solid var(--err)
-        }
-
-        .fb.no .lb {
-            color: var(--err-t)
-        }
-
-        .fb.info {
-            background: var(--acc-bg);
-            border-left: 4px solid var(--acc);
-            color: var(--acc)
-        }
-
-        .exp {
-            margin-top: 12px;
-            padding: 12px;
-            border-left: 4px solid var(--hint);
-            background: var(--hint-bg);
-            border-radius: 0 10px 10px 0;
-            font-size: 15px;
-            line-height: 1.6
-        }
-
-        .exp::before {
-            content: "Coment\00e1rio cl\00edn\0069co \00b7 ";
-            font-weight: 700;
-            color: var(--hint-t)
-        }
-
-        /* Listas, Histórico & Vazios */
-        .empty {
-            text-align: center;
-            color: var(--mut);
-            padding: 28px 12px
-        }
-
-        .empty b {
-            display: block;
-            color: var(--fg);
-            font-size: 17px;
-            margin-bottom: 6px
-        }
-
-        .empty button {
-            margin-top: 14px
-        }
-
-        .hi {
-            display: grid;
-            grid-template-columns: 52px 1fr;
-            gap: 4px 10px;
-            padding: 10px 0;
-            border-top: 1px solid var(--bd)
-        }
-
-        .hi:first-of-type {
-            border-top: 0
-        }
-
-        .hi .d {
-            color: var(--mut);
-            font-size: 14px
-        }
-
-        .sm {
-            font-size: 14px;
-            color: var(--mut);
-            grid-column: 2
-        }
-
-        h2 {
-            font: 500 18px Roboto, system-ui, sans-serif;
-            margin: 0 0 6px
-        }
-
-        p.h {
-            margin: 0 0 10px;
-            color: var(--mut);
-            font-size: 14px
-        }
-
-        .lbl {
-            display: block;
-            font-size: 13px;
-            color: var(--mut);
-            margin: 0 0 4px
-        }
-
-        input.xn {
-            width: 90px;
-            margin: 0 10px 0 0;
-            text-align: center;
-            font-weight: 600
-        }
-
-        .hidden {
-            display: none !important
-        }
-
-        .spinner {
-            display: inline-block;
-            width: 14px;
-            height: 14px;
-            border: 2px solid var(--line);
-            border-top-color: var(--acc);
-            border-radius: 50%;
-            animation: spin .7s linear infinite
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg)
-            }
-        }
-
-        /* Navegação Inferior (Mobile) e Superior (Desktop) */
-        nav {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            display: flex;
-            justify-content: center;
-            gap: 4px;
-            background: var(--card);
-            border-top: 1px solid var(--bd);
-            padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
-            z-index: 10
-        }
-
-        nav button {
-            flex: 1 1 0;
-            min-width: 0;
-            max-width: 130px;
-            background: none;
-            border: 0;
-            border-radius: 10px;
-            padding: 8px 2px;
-            min-height: 44px;
-            font-size: 12.5px;
-            line-height: 1.2;
-            color: var(--mut)
-        }
-
-        nav button.on {
-            background: var(--acc-bg);
-            color: var(--acc);
-            font-weight: 700
-        }
-
-        #toast {
-            position: fixed;
-            left: 50%;
-            bottom: 90px;
-            transform: translateX(-50%);
-            max-width: 90vw;
-            background: var(--fg);
-            color: var(--bg);
-            padding: 8px 16px;
-            border-radius: 99px;
-            font-size: 14px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity .2s;
-            z-index: 20
-        }
-
-        #toast.show {
-            opacity: 1
-        }
-
-        @media (max-width:420px) {
-            .stats {
-                grid-template-columns: 1fr
-            }
-
-            .stat {
-                display: grid;
-                grid-template-columns: 96px 1fr;
-                column-gap: 10px;
-                align-items: baseline
-            }
-
-            .stat small:first-child {
-                grid-row: 1/span 2
-            }
-
-            .stat b,
-            .stat small:last-child {
-                grid-column: 2
-            }
-        }
-
-        @media (min-width:768px) {
-            body {
-                font-size: 17px;
-                padding: 24px 24px 40px
-            }
-
-            main,
-            .hd {
-                max-width: 760px
-            }
-
-            .hd h1 {
-                font-size: 24px
-            }
-
-            .hd p {
-                font-size: 14px
-            }
-
-            .q {
-                font-size: 18px
-            }
-
-            nav button {
-                font-size: 14px
-            }
-
-            #toast {
-                bottom: 24px
-            }
-        }
-
-        @media (min-width:820px) {
-            body {
-                display: flex;
-                flex-direction: column
-            }
-
-            .hd {
-                order: -2
-            }
-
-            nav {
-                order: -1;
-                position: sticky;
-                top: 8px;
-                left: auto;
-                right: auto;
-                bottom: auto;
-                width: 100%;
-                max-width: 760px;
-                margin: 0 auto 18px;
-                border: 1px solid var(--bd);
-                border-radius: 14px;
-                z-index: 5;
-                padding: 6px
-            }
-        }
-
-        @media (min-width:1040px) {
-
-            .hd,
-            nav {
-                max-width: 1040px
-            }
-
-            main.hoje {
-                max-width: 1040px;
-                grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-                align-items: start
-            }
-
-            main.hoje .streak,
-            main.hoje .topic {
-                grid-column: 1
-            }
-
-            main.hoje .ex {
-                grid-column: 2;
-                grid-row: 1/span 3
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TMFC">
+<meta name="color-scheme" content="light">
+<title>The Bare Minimum: TMFC Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<!-- Carrega o banco gerado pelo seu extrair_questoes.py -->
+<script src="questoes_mfc.js"></script>
+<style>
+:root{
+  --bg:#F7F5F0;
+  --card:#EFECE4;
+  --fg:#1F242B;
+  --mut:#57606A;
+  --acc:#1E5B70;
+  --acc-bg:#DDE5E4;
+  --hint:#B4690E;
+  --hint-t:#8A4F08;
+  --hint-bg:#F1E6D3;
+  --ok:#3E6B5C;
+  --ok-t:#2F5446;
+  --ok-bg:#E0E6DE;
+  --err:#B85443;
+  --err-t:#9C4132;
+  --err-bg:#F1E0D8;
+  --bd:#D9D4C7;
+  --line:#7C8087;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px 16px 96px;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
+main{width:100%;max-width:640px;margin:0 auto;display:grid;gap:14px}
+main>*{min-width:0}
+
+/* Indicador Pull-to-Refresh (iPhone / PWA) */
+#ptrBar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translate(-50%,-70px);background:var(--fg);color:var(--bg);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:500;z-index:30;pointer-events:none;transition:transform .18s ease,opacity .18s ease;opacity:0;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+#ptrBar.vis{opacity:1}
+
+/* Cabeçalho */
+.hd{width:100%;max-width:640px;margin:0 auto 14px;padding:4px 2px 12px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+.hd h1{font:700 20px/1.25 Roboto,system-ui,sans-serif;margin:0}
+.hd p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.hd-right{display:flex;align-items:center;gap:8px;margin-top:6px}
+.sync-pill{display:inline-block;font-size:12px;color:var(--mut)}
+.refresh-btn{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:500;color:var(--acc);min-height:28px;transition:background .15s}
+.refresh-btn:active{background:var(--acc-bg)}
+.refresh-btn.spinning svg{animation:spin .7s linear infinite}
+
+/* Cards e Streak */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.streak .top{display:flex;align-items:center;gap:14px}
+.streak .n{display:flex;align-items:center;gap:8px;font-size:46px;font-weight:700;line-height:1;color:var(--hint-t)}
+.streak .n svg{width:40px;height:40px;flex:none;color:var(--hint)}
+.fi{fill:var(--card)}
+.streak .l{color:var(--mut);font-size:14px;line-height:1.45}
+
+/* Estatísticas */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;min-width:0}
+.stat small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.stat b{display:block;font-size:14px;font-weight:500;margin:2px 0;line-height:1.3}
+
+/* Faixa do Tópico */
+.topic{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.topic b{color:var(--fg);font-size:17px}
+.tag{background:var(--acc-bg);color:var(--acc);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600}
+.tag.neutral{background:#E3DFD3;color:#474D54}
+
+/* Questão & Alternativas */
+.q-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.q{font:400 17px/1.6 Roboto,system-ui,sans-serif;margin:0 0 16px;color:var(--fg)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:48px;padding:11px 13px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-size:15px;line-height:1.5;transition:background .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc);background:#FCFBF8}
+.opt:disabled{cursor:default}
+.opt-let{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:var(--card);border:1px solid var(--bd);font-weight:700;font-size:12.5px;color:var(--fg);flex:none;margin-top:1px}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-t);font-weight:500}
+.opt.ok .opt-let{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--err-bg);border-color:var(--err);color:var(--err-t);font-weight:500}
+.opt.no .opt-let{background:var(--err);border-color:var(--err);color:#fff}
+
+/* Inputs, Botões, Feedback & Explicação */
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:12px}
+input[type=file]{width:100%;max-width:100%;font-size:14px}
+textarea{min-height:110px;resize:vertical;font:13px/1.4 ui-monospace,Menlo,monospace}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pri{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.danger{background:transparent;border:1px solid var(--err);color:var(--err-t);border-radius:10px;padding:10px 14px;min-height:44px}
+.fb{padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:15px}
+.fb.ok{background:var(--ok-bg);border-left:4px solid var(--ok)}.fb.ok .lb{color:var(--ok-t)}
+.fb.no{background:var(--err-bg);border-left:4px solid var(--err)}.fb.no .lb{color:var(--err-t)}
+.fb.info{background:var(--acc-bg);border-left:4px solid var(--acc);color:var(--acc)}
+.exp{margin-top:12px;padding:12px;border-left:4px solid var(--hint);background:var(--hint-bg);border-radius:0 10px 10px 0;font-size:15px;line-height:1.6}
+.exp::before{content:"Coment\00e1rio cl\00edn\0069co \00b7 ";font-weight:700;color:var(--hint-t)}
+
+/* Listas, Histórico & Vazios */
+.empty{text-align:center;color:var(--mut);padding:28px 12px}
+.empty b{display:block;color:var(--fg);font-size:17px;margin-bottom:6px}
+.empty button{margin-top:14px}
+.hi{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--bd)}
+.hi:first-of-type{border-top:0}
+.hi .d{color:var(--mut);font-size:14px}.sm{font-size:14px;color:var(--mut);grid-column:2}
+h2{font:500 18px Roboto,system-ui,sans-serif;margin:0 0 6px}
+p.h{margin:0 0 10px;color:var(--mut);font-size:14px}
+.lbl{display:block;font-size:13px;color:var(--mut);margin:0 0 4px}
+input.xn{width:90px;margin:0 10px 0 0;text-align:center;font-weight:600}
+.hidden{display:none!important}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Navegação Inferior (Mobile) e Superior (Desktop) */
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;background:var(--card);border-top:1px solid var(--bd);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
+nav button{flex:1 1 0;min-width:0;max-width:130px;background:none;border:0;border-radius:10px;padding:8px 2px;min-height:44px;font-size:12.5px;line-height:1.2;color:var(--mut)}
+nav button.on{background:var(--acc-bg);color:var(--acc);font-weight:700}
+
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:90vw;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.show{opacity:1}
+
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .stat{display:grid;grid-template-columns:96px 1fr;column-gap:10px;align-items:baseline}
+  .stat small:first-child{grid-row:1/span 2}
+  .stat b,.stat small:last-child{grid-column:2}
+}
+@media (min-width:768px){
+  body{font-size:17px;padding:24px 24px 40px}
+  main,.hd{max-width:760px}
+  .hd h1{font-size:24px}
+  .hd p{font-size:14px}
+  .q{font-size:18px}
+  nav button{font-size:14px}
+  #toast{bottom:24px}
+}
+@media (min-width:820px){
+  body{display:flex;flex-direction:column}
+  .hd{order:-2}
+  nav{order:-1;position:sticky;top:8px;left:auto;right:auto;bottom:auto;width:100%;max-width:760px;margin:0 auto 18px;border:1px solid var(--bd);border-radius:14px;z-index:5;padding:6px}
+}
+@media (min-width:1040px){
+  .hd,nav{max-width:1040px}
+  main.hoje{max-width:1040px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+  main.hoje .streak,main.hoje .topic{grid-column:1}
+  main.hoje .ex{grid-column:2;grid-row:1/span 3}
+}
+</style>
 </head>
-
 <body>
 
-    <header class="hd">
-        <div>
-            <h1>The Bare Minimum: TEMFC Edition</h1>
-            <p>by Oona S. Erdmann</p>
+<div id="ptrBar">↓ Puxe para atualizar</div>
+
+<header class="hd">
+  <div>
+    <h1>The Bare Minimum: TMFC Edition</h1>
+    <p>by Oona S. Erdmann</p>
+  </div>
+  <div class="hd-right">
+    <span class="sync-pill" id="cloudSyncStatus">Salvo localmente</span>
+    <button class="refresh-btn" id="forceRefreshBtn" onclick="forceAppUpdate()" title="Atualizar app e sincronizar">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+      <span>Atualizar</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="hoje">
+  <!-- ABA 1: HOJE -->
+  <div id="tab-hoje" style="display:contents">
+    <div class="card streak">
+      <div class="top">
+        <div class="n">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2.5c.6 3.2 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.8 2.2-5 .3 1.8 1.1 2.8 2.3 3 .2-3.4-.6-6 1-9z"/>
+            <path class="fi" d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.4-2.4 2-3.8.8 1.2 3.6 2.2 3.6 3.8A2.8 2.8 0 0 1 12 21z"/>
+          </svg>
+          <span id="streakNumber">0</span>
         </div>
-        <span class="sync-pill" id="cloudSyncStatus">Salvo localmente</span>
-    </header>
-
-    <main id="main" class="hoje">
-        <!-- ABA 1: HOJE -->
-        <div id="tab-hoje" style="display:contents">
-            <div class="card streak">
-                <div class="top">
-                    <div class="n">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="currentColor"
-                                d="M12 2.5c.6 3.2 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.8 2.2-5 .3 1.8 1.1 2.8 2.3 3 .2-3.4-.6-6 1-9z" />
-                            <path class="fi"
-                                d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.4-2.4 2-3.8.8 1.2 3.6 2.2 3.6 3.8A2.8 2.8 0 0 1 12 21z" />
-                        </svg>
-                        <span id="streakNumber">0</span>
-                    </div>
-                    <div class="l" id="streakTextBlock">
-                        Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.
-                    </div>
-                </div>
-                <div class="stats">
-                    <div class="stat">
-                        <small>Mais forte</small>
-                        <b id="bestTopicName">—</b>
-                        <small id="bestTopicAcc">Sem acertos ainda</small>
-                    </div>
-                    <div class="stat">
-                        <small>A melhorar</small>
-                        <b id="worstTopicName">—</b>
-                        <small id="worstTopicAcc">Sem pontos fracos ainda</small>
-                    </div>
-                    <div class="stat">
-                        <small>Exercícios</small>
-                        <b id="totalSolvedCount">0</b>
-                        <small id="overallAccuracySub">resolvidos · 0% acerto</small>
-                    </div>
-                </div>
-            </div>
-
-            <div class="topic">
-                <span>Tópico de hoje</span>
-                <b id="todayTopicLabel">—</b>
-                <span class="tag neutral" id="todayExamBadge">TEMFC</span>
-                <span class="tag" id="todayKindBadge">Tópico novo</span>
-            </div>
-
-            <div class="card ex" id="todayQuestionCard"></div>
+        <div class="l" id="streakTextBlock">
+          Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.
         </div>
-
-        <!-- ABA 2: PRATICAR -->
-        <div id="tab-praticar" class="hidden">
-            <div id="practiceSetupPanel" class="card">
-                <h2>Praticar mais</h2>
-                <p class="h">Escolha um tema da MFC, uma edição da prova ou deixe em Misto. No modo Misto, os temas são
-                    sorteados pelo seu histórico: o que você mais erra aparece com mais frequência e vai espaçando
-                    conforme você acerta.</p>
-
-                <label class="lbl" for="topicSelect">Tema ou Prova</label>
-                <select id="topicSelect"></select>
-
-                <label class="lbl" for="practiceCountInput">Número de questões</label>
-                <div class="row">
-                    <input class="xn" type="number" id="practiceCountInput" min="1" max="20" value="5">
-                    <button class="pri" onclick="startPracticeSession()">Começar</button>
-                </div>
-
-                <p class="h" style="margin:12px 0 0">De 1 a 20 questões. Elas não afetam o seu streak, mas alimentam a
-                    revisão espaçada.</p>
-
-                <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)">
-                    <h2 style="font-size:15px">Em foco na revisão</h2>
-                    <div id="reviewFocusContainer"></div>
-                </div>
-            </div>
-
-            <div id="practiceSessionPanel" class="hidden" style="display:grid;gap:14px">
-                <div class="card">
-                    <div class="row" style="justify-content:space-between">
-                        <div>
-                            <h2 id="practiceSessionTitle">Sessão extra</h2>
-                            <p class="h" style="margin:0" id="practiceProgressBadge">Questão 1 de 5</p>
-                        </div>
-                        <button class="ghost" onclick="exitPracticeSession()">Encerrar sessão</button>
-                    </div>
-                </div>
-                <div class="card" id="practiceQuestionCard"></div>
-            </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <small>Mais forte</small>
+          <b id="bestTopicName">—</b>
+          <small id="bestTopicAcc">Sem acertos ainda</small>
         </div>
-
-        <!-- ABA 3: REFORÇO -->
-        <div id="tab-reforco" class="hidden">
-            <div id="reforcoEmptyPanel" class="card empty">
-                <b>Nenhuma lista de reforço</b>
-                Se você errar o exercício do dia, 5 exercícios do mesmo tema aparecem aqui.<br>
-                <button class="ghost" onclick="switchTab('hoje')">Ir para o exercício de hoje</button>
-            </div>
-
-            <div id="reforcoActivePanel" class="hidden" style="display:grid;gap:14px">
-                <div class="card">
-                    <div class="row" style="justify-content:space-between">
-                        <div>
-                            <h2 id="reforcoTopicBadge">Reforço</h2>
-                            <p class="h" style="margin:0" id="reforcoCounterText">Exercício 1 de 5</p>
-                        </div>
-                        <button class="ghost" onclick="clearReforco()">Descartar lista</button>
-                    </div>
-                </div>
-                <div class="card" id="reforcoQuestionCard"></div>
-            </div>
+        <div class="stat">
+          <small>A melhorar</small>
+          <b id="worstTopicName">—</b>
+          <small id="worstTopicAcc">Sem pontos fracos ainda</small>
         </div>
-
-        <!-- ABA 4: HISTÓRICO -->
-        <div id="tab-historico" class="hidden">
-            <div class="card">
-                <h2>Histórico</h2>
-                <p class="h" id="historyCountPill">0 exercícios</p>
-                <div id="historyListContainer"></div>
-            </div>
+        <div class="stat">
+          <small>Exercícios</small>
+          <b id="totalSolvedCount">0</b>
+          <small id="overallAccuracySub">resolvidos · 0% acerto</small>
         </div>
+      </div>
+    </div>
 
-        <!-- ABA 5: DADOS -->
-        <div id="tab-dados" class="hidden" style="display:grid;gap:14px">
-            <div class="card">
-                <h2>Sincronização na Nuvem (GitHub Gist)</h2>
-                <p class="h" id="ghSyncStatusDetail">Cole seu Personal Access Token do GitHub (permissão "gist") para
-                    sincronizar automaticamente entre o Mac e o iPhone.</p>
-                <label class="lbl" for="ghTokenInput">GitHub Personal Access Token (permissão "gist")</label>
-                <input type="password" id="ghTokenInput" placeholder="ghp_... ou github_pat_...">
-                <div class="row">
-                    <button class="pri" onclick="connectGitHubSync()">Conectar & Sincronizar</button>
-                    <button class="ghost hidden" id="ghDisconnectBtn" onclick="disconnectGitHubSync()">Desconectar
-                        nuvem</button>
-                </div>
-            </div>
+    <div class="topic">
+      <span>Tópico de hoje</span>
+      <b id="todayTopicLabel">—</b>
+      <span class="tag neutral" id="todayExamBadge">TMFC</span>
+      <span class="tag" id="todayKindBadge">Tópico novo</span>
+    </div>
 
-            <div class="card">
-                <h2>Inteligência Artificial (Gemini)</h2>
-                <p class="h" id="apiKeyStatusText">Chave salva apenas localmente neste aparelho para comentar questões e
-                    corrigir provas sem gabarito oficial (ex: TEMFC 33).</p>
-                <label class="lbl" for="apiKeyInput">Chave da API Google Gemini (gemini-3.5-flash-lite)</label>
-                <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
-                <div class="row">
-                    <button class="pri" onclick="saveApiKey()">Salvar chave IA</button>
-                </div>
-            </div>
+    <div class="card ex" id="todayQuestionCard"></div>
+  </div>
 
-            <div class="card">
-                <h2>Backup & Zerar</h2>
-                <p class="h">Exporte ou importe seu progresso manualmente em JSON.</p>
-                <div class="row">
-                    <button class="pri" onclick="exportBackup()">Baixar arquivo (.json)</button>
-                    <label class="ghost" style="cursor:pointer">
-                        Importar backup (.json)
-                        <input type="file" accept=".json,application/json" class="hidden"
-                            onchange="importBackup(event)">
-                    </label>
-                    <button class="danger" onclick="resetAllData()">Apagar tudo</button>
-                </div>
-            </div>
+  <!-- ABA 2: PRATICAR -->
+  <div id="tab-praticar" class="hidden">
+    <div id="practiceSetupPanel" class="card">
+      <h2>Praticar mais</h2>
+      <p class="h">Escolha um tema da MFC, uma edição da prova ou deixe em Misto. No modo Misto, os temas são sorteados pelo seu histórico: o que você mais erra aparece com mais frequência e vai espaçando conforme você acerta.</p>
+
+      <label class="lbl" for="topicSelect">Tema ou Prova</label>
+      <select id="topicSelect"></select>
+
+      <label class="lbl" for="practiceCountInput">Número de questões</label>
+      <div class="row">
+        <input class="xn" type="number" id="practiceCountInput" min="1" max="20" value="5">
+        <button class="pri" onclick="startPracticeSession()">Começar</button>
+      </div>
+
+      <p class="h" style="margin:12px 0 0">De 1 a 20 questões. Elas não afetam o seu streak, mas alimentam a revisão espaçada.</p>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)">
+        <h2 style="font-size:15px">Em foco na revisão</h2>
+        <div id="reviewFocusContainer"></div>
+      </div>
+    </div>
+
+    <div id="practiceSessionPanel" class="hidden" style="display:grid;gap:14px">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h2 id="practiceSessionTitle">Sessão extra</h2>
+            <p class="h" style="margin:0" id="practiceProgressBadge">Questão 1 de 5</p>
+          </div>
+          <button class="ghost" onclick="exitPracticeSession()">Encerrar sessão</button>
         </div>
-    </main>
+      </div>
+      <div class="card" id="practiceQuestionCard"></div>
+    </div>
+  </div>
 
-    <nav role="tablist">
-        <button class="on" data-tab="hoje" onclick="switchTab('hoje')">Hoje</button>
-        <button data-tab="praticar" onclick="switchTab('praticar')">Praticar</button>
-        <button data-tab="reforco" id="navReforcoBtn" onclick="switchTab('reforco')">Reforço</button>
-        <button data-tab="historico" onclick="switchTab('historico')">Histórico</button>
-        <button data-tab="dados" onclick="switchTab('dados')">Dados</button>
-    </nav>
+  <!-- ABA 3: REFORÇO -->
+  <div id="tab-reforco" class="hidden">
+    <div id="reforcoEmptyPanel" class="card empty">
+      <b>Nenhuma lista de reforço</b>
+      Se você errar o exercício do dia, 5 exercícios do mesmo tema aparecem aqui.<br>
+      <button class="ghost" onclick="switchTab('hoje')">Ir para o exercício de hoje</button>
+    </div>
 
-    <div id="toast"></div>
+    <div id="reforcoActivePanel" class="hidden" style="display:grid;gap:14px">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h2 id="reforcoTopicBadge">Reforço</h2>
+            <p class="h" style="margin:0" id="reforcoCounterText">Exercício 1 de 5</p>
+          </div>
+          <button class="ghost" onclick="clearReforco()">Descartar lista</button>
+        </div>
+      </div>
+      <div class="card" id="reforcoQuestionCard"></div>
+    </div>
+  </div>
 
-    <script>
-        // ==========================================
-        // 1. BANCO DE QUESTÕES & CLASSIFICAÇÃO POR TEMA
-        // ==========================================
-        const RAW_QUESTIONS = Array.isArray(window.BANCO_QUESTOES) ? window.BANCO_QUESTOES : [];
+  <!-- ABA 4: HISTÓRICO -->
+  <div id="tab-historico" class="hidden">
+    <div class="card">
+      <h2>Histórico</h2>
+      <p class="h" id="historyCountPill">0 exercícios</p>
+      <div id="historyListContainer"></div>
+    </div>
+  </div>
 
-        const TOPIC_RULES = [
-            { topic: "Saúde da Mulher & Pré-natal", regex: /gestant|pré-natal|parto|puerpério|amamenta|mama|mamografia|colo do útero|citopatológic|hpv|anticoncep|contracep|climatério|menopausa|sangramento uterino|vulvovaginit|eclâmpsia|pré-eclâmpsia/i },
-            { topic: "Saúde da Criança & Puericultura", regex: /criança|lactente|recém-nascido|neonato|pediatr|puericultura|crescimento|desenvolvimento infantil|vacina|imuniza|bronquiolite|asma infantil|otite|amigdalite|aleitamento/i },
-            { topic: "Cardiologia, HAS & Diabetes", regex: /hipertens|pressão arterial|diabetes|glicemia|hemoglobina glicada|insulina|metformina|dislipidemia|estatina|insuficiência cardíaca|infarto|angina|fibrilação atrial|risco cardiovascular/i },
-            { topic: "Saúde Mental & Dependências", regex: /depress|ansiedade|pânico|suicídio|esquizofrenia|bipolar|álcool|tabagismo|cigarro|benzodiazepínic|antidepressivo|insônia|demência|alzheimer/i },
-            { topic: "Abordagem Familiar, Comunitária & MFC", regex: /família|genograma|ecomapa|firo|practice|ciclo de vida|abordagem comunitária|território|visita domiciliar|método clínico centrado|pessoa|prevenção quaternária|rastreamento|sobre diagnóstico|sobrediagnóstico/i },
-            { topic: "SUS, Gestão & Políticas Públicas", regex: /sus|atenção primária|esf|estratégia saúde da família|pnab|financiamento|controle social|conselho de saúde|territorialização|acolhimento|regulação|epidemiologia|incidência|prevalência|sensibilidade|especificidade/i },
-            { topic: "Infectologia & Dermatologia", regex: /tuberculose|hanseníase|dengue|arbovirose|sífilis|hiv|aids|hepatite|infecção urinária|itu|pneumonia|celulite|erisipela|escabiose|micose|dermatite|psoríase/i },
-            { topic: "Locomotor, Dor & Cuidados Paliativos", regex: /lombalgia|osteoartrite|artrose|fibromialgia|gota|osteoporose|fratura|paliativo|dor crônica|opioide|terminalidade/i }
-        ];
+  <!-- ABA 5: DADOS -->
+  <div id="tab-dados" class="hidden" style="display:grid;gap:14px">
+    <div class="card">
+      <h2>Sincronização na Nuvem (GitHub Gist)</h2>
+      <p class="h" id="ghSyncStatusDetail">Cole seu Personal Access Token do GitHub (permissão "gist") para sincronizar automaticamente entre o Mac e o iPhone.</p>
+      <label class="lbl" for="ghTokenInput">GitHub Personal Access Token (permissão "gist")</label>
+      <input type="password" id="ghTokenInput" placeholder="ghp_... ou github_pat_...">
+      <div class="row">
+        <button class="pri" onclick="connectGitHubSync()">Conectar & Sincronizar</button>
+        <button class="ghost hidden" id="ghDisconnectBtn" onclick="disconnectGitHubSync()">Desconectar nuvem</button>
+      </div>
+    </div>
 
-        function classifyTopic(q) {
-            if (q.tema) return q.tema;
-            const text = `${q.enunciado || ""} ${Object.values(q.opcoes || {}).join(" ")}`;
-            for (const rule of TOPIC_RULES) {
-                if (rule.regex.test(text)) return rule.topic;
-            }
-            return "Clínica Geral & Urgências na APS";
+    <div class="card">
+      <h2>Inteligência Artificial (Gemini)</h2>
+      <p class="h" id="apiKeyStatusText">Chave salva apenas localmente neste aparelho para comentar questões e corrigir provas sem gabarito oficial (ex: TMFC 33).</p>
+      <label class="lbl" for="apiKeyInput">Chave da API Google Gemini (gemini-3.5-flash-lite)</label>
+      <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
+      <div class="row">
+        <button class="pri" onclick="saveApiKey()">Salvar chave IA</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Backup & Zerar</h2>
+      <p class="h">Exporte ou importe seu progresso manualmente em JSON.</p>
+      <div class="row">
+        <button class="pri" onclick="exportBackup()">Baixar arquivo (.json)</button>
+        <label class="ghost" style="cursor:pointer">
+          Importar backup (.json)
+          <input type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+        </label>
+        <button class="danger" onclick="resetAllData()">Apagar tudo</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<nav role="tablist">
+  <button class="on" data-tab="hoje" onclick="switchTab('hoje')">Hoje</button>
+  <button data-tab="praticar" onclick="switchTab('praticar')">Praticar</button>
+  <button data-tab="reforco" id="navReforcoBtn" onclick="switchTab('reforco')">Reforço</button>
+  <button data-tab="historico" onclick="switchTab('historico')">Histórico</button>
+  <button data-tab="dados" onclick="switchTab('dados')">Dados</button>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+// ==========================================
+// 1. BANCO DE QUESTÕES & CLASSIFICAÇÃO POR TEMA
+// ==========================================
+const RAW_QUESTIONS = Array.isArray(window.BANCO_QUESTOES) ? window.BANCO_QUESTOES : [];
+
+const TOPIC_RULES = [
+  { topic: "Saúde da Mulher & Pré-natal", regex: /gestant|pré-natal|parto|puerpério|amamenta|mama|mamografia|colo do útero|citopatológic|hpv|anticoncep|contracep|climatério|menopausa|sangramento uterino|vulvovaginit|eclâmpsia|pré-eclâmpsia/i },
+  { topic: "Saúde da Criança & Puericultura", regex: /criança|lactente|recém-nascido|neonato|pediatr|puericultura|crescimento|desenvolvimento infantil|vacina|imuniza|bronquiolite|asma infantil|otite|amigdalite|aleitamento/i },
+  { topic: "Cardiologia, HAS & Diabetes", regex: /hipertens|pressão arterial|diabetes|glicemia|hemoglobina glicada|insulina|metformina|dislipidemia|estatina|insuficiência cardíaca|infarto|angina|fibrilação atrial|risco cardiovascular/i },
+  { topic: "Saúde Mental & Dependências", regex: /depress|ansiedade|pânico|suicídio|esquizofrenia|bipolar|álcool|tabagismo|cigarro|benzodiazepínic|antidepressivo|insônia|demência|alzheimer/i },
+  { topic: "Abordagem Familiar, Comunitária & MFC", regex: /família|genograma|ecomapa|firo|practice|ciclo de vida|abordagem comunitária|território|visita domiciliar|método clínico centrado|pessoa|prevenção quaternária|rastreamento|sobre diagnóstico|sobrediagnóstico/i },
+  { topic: "SUS, Gestão & Políticas Públicas", regex: /sus|atenção primária|esf|estratégia saúde da família|pnab|financiamento|controle social|conselho de saúde|territorialização|acolhimento|regulação|epidemiologia|incidência|prevalência|sensibilidade|especificidade/i },
+  { topic: "Infectologia & Dermatologia", regex: /tuberculose|hanseníase|dengue|arbovirose|sífilis|hiv|aids|hepatite|infecção urinária|itu|pneumonia|celulite|erisipela|escabiose|micose|dermatite|psoríase/i },
+  { topic: "Locomotor, Dor & Cuidados Paliativos", regex: /lombalgia|osteoartrite|artrose|fibromialgia|gota|osteoporose|fratura|paliativo|dor crônica|opioide|terminalidade/i }
+];
+
+function classifyTopic(q) {
+  if (q.tema) return q.tema;
+  const text = `${q.enunciado || ""} ${Object.values(q.opcoes || {}).join(" ")}`;
+  for (const rule of TOPIC_RULES) {
+    if (rule.regex.test(text)) return rule.topic;
+  }
+  return "Clínica Geral & Urgências na APS";
+}
+
+function normalizeExamLabel(label) {
+  return String(label || "TMFC").replace(/TEMFC/gi, "TMFC");
+}
+
+const QUESTIONS = RAW_QUESTIONS.map(q => ({
+  ...q,
+  prova: normalizeExamLabel(q.prova),
+  tema: classifyTopic(q)
+}));
+
+// ==========================================
+// 2. ESTADO PERSISTENTE BLINDADO + GITHUB GIST SYNC
+// ==========================================
+const STORAGE_KEY = "tmfc_bare_minimum_v2";
+const LEGACY_KEYS = ["temfc_bare_minimum_v2", "temfc_bare_minimum_v1"];
+const GIST_FILENAME = "temfc_progress_sync.json";
+
+let state = {
+  updatedAt: 0,
+  apiKey: "",
+  ghToken: "",
+  gistId: "",
+  streak: 0,
+  lastCompletedDate: null,
+  todayDate: null,
+  todayQuestionId: null,
+  todayAnsweredOption: null,
+  todayIsCorrect: null,
+  todayExplanation: "",
+  reforcoTopic: null,
+  reforcoQueueIds: [],
+  reforcoIndex: 0,
+  reforcoAnswers: {},
+  history: [],
+  topicStats: {},
+  explanationsCache: {}
+};
+
+let activeTab = "hoje";
+let practiceSession = null;
+let toastTimer = null;
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+// ==========================================
+// 3. ATUALIZAÇÃO RÁPIDA NO IPHONE (BOTÃO + PULL-TO-REFRESH)
+// ==========================================
+async function forceAppUpdate() {
+  const btn = document.getElementById("forceRefreshBtn");
+  if (btn) btn.classList.add("spinning");
+  showToast("Atualizando app...");
+  try {
+    if (state.ghToken) {
+      await pullFromGitHubGist();
+    }
+    if ("caches" in window) {
+      const names = await caches.keys();
+      await Promise.all(names.map(n => caches.delete(n)));
+    }
+    if (location.protocol.startsWith("http")) {
+      await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" });
+      const url = new URL(location.href);
+      url.searchParams.set("u", Date.now());
+      location.replace(url.toString());
+    } else {
+      location.reload();
+    }
+  } catch (e) {
+    location.reload();
+  }
+}
+
+(function initPullToRefresh() {
+  let startY = 0;
+  let pulling = false;
+  const bar = document.getElementById("ptrBar");
+
+  window.addEventListener("touchstart", e => {
+    if (window.scrollY <= 0 && e.touches.length === 1) {
+      startY = e.touches[0].clientY;
+      pulling = true;
+    } else {
+      pulling = false;
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchmove", e => {
+    if (!pulling) return;
+    const dy = e.touches[0].clientY - startY;
+    if (dy > 15 && window.scrollY <= 0) {
+      const clamped = Math.min(dy * 0.45, 72);
+      bar.classList.add("vis");
+      bar.style.transform = `translate(-50%, ${clamped - 56}px)`;
+      bar.textContent = dy > 95 ? "↻ Solte para atualizar" : "↓ Puxe para atualizar";
+    } else {
+      bar.classList.remove("vis");
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchend", e => {
+    if (!pulling) return;
+    pulling = false;
+    const endY = e.changedTouches[0]?.clientY || startY;
+    const dy = endY - startY;
+    bar.style.transform = "translate(-50%, -70px)";
+    bar.classList.remove("vis");
+    if (dy > 95 && window.scrollY <= 0) {
+      forceAppUpdate();
+    }
+  }, { passive: true });
+})();
+
+function getTodayStr() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
+function addDaysStr(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function persistLocalOnly() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  try { window.name = JSON.stringify({ __tmfc_state: state }); } catch (e) {}
+}
+
+function loadLocalOnly() {
+  let loaded = null;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) loaded = JSON.parse(raw);
+    if (!loaded) {
+      for (const oldKey of LEGACY_KEYS) {
+        const oldRaw = localStorage.getItem(oldKey);
+        if (oldRaw) {
+          loaded = JSON.parse(oldRaw);
+          break;
         }
+      }
+    }
+  } catch (e) {}
+  try {
+    if (window.name && window.name.startsWith("{")) {
+      const winParsed = JSON.parse(window.name);
+      const wState = winParsed.__tmfc_state || winParsed.__temfc_state;
+      if (wState && (!loaded || (wState.updatedAt || 0) > (loaded.updatedAt || 0))) {
+        loaded = wState;
+      }
+    }
+  } catch (e) {}
+  if (loaded) {
+    state = { ...state, ...loaded };
+    persistLocalOnly();
+  }
+}
 
-        const QUESTIONS = RAW_QUESTIONS.map(q => ({
-            ...q,
-            tema: classifyTopic(q)
-        }));
+async function saveState(syncCloud = true) {
+  state.updatedAt = Date.now();
+  persistLocalOnly();
+  if (syncCloud && state.ghToken) {
+    await pushToGitHubGist();
+  }
+}
 
-        // ==========================================
-        // 2. ESTADO PERSISTENTE BLINDADO + GITHUB GIST SYNC
-        // ==========================================
-        const STORAGE_KEY = "temfc_bare_minimum_v2";
-        const GIST_FILENAME = "temfc_progress_sync.json";
+function setSyncBadge(text) {
+  const el = document.getElementById("cloudSyncStatus");
+  if (el) el.textContent = text;
+}
 
-        let state = {
-            updatedAt: 0,
-            apiKey: "",
-            ghToken: "",
-            gistId: "",
-            streak: 0,
-            lastCompletedDate: null,
-            todayDate: null,
-            todayQuestionId: null,
-            todayAnsweredOption: null,
-            todayIsCorrect: null,
-            todayExplanation: "",
-            reforcoTopic: null,
-            reforcoQueueIds: [],
-            reforcoIndex: 0,
-            reforcoAnswers: {},
-            history: [],
-            topicStats: {},
-            explanationsCache: {}
+function getSyncablePayload() {
+  const copy = { ...state };
+  delete copy.ghToken;
+  delete copy.apiKey;
+  return copy;
+}
+
+async function findOrCreateGist(token) {
+  const listResp = await fetch("https://api.github.com/gists", {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  if (!listResp.ok) throw new Error("Token do GitHub inválido ou sem permissão 'gist'.");
+  const gists = await listResp.json();
+  const existing = gists.find(g => g.files && g.files[GIST_FILENAME]);
+  if (existing) return existing.id;
+
+  const createResp = await fetch("https://api.github.com/gists", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      description: "The Bare Minimum: TMFC Edition — Progresso Sincronizado",
+      public: false,
+      files: {
+        [GIST_FILENAME]: { content: JSON.stringify(getSyncablePayload(), null, 2) }
+      }
+    })
+  });
+  if (!createResp.ok) throw new Error("Não foi possível criar o Gist.");
+  const created = await createResp.json();
+  return created.id;
+}
+
+async function pullFromGitHubGist() {
+  if (!state.ghToken) return;
+  setSyncBadge("Sincronizando...");
+  try {
+    if (!state.gistId) {
+      state.gistId = await findOrCreateGist(state.ghToken);
+      persistLocalOnly();
+    }
+    const resp = await fetch(`https://api.github.com/gists/${state.gistId}`, {
+      headers: { Authorization: `Bearer ${state.ghToken}` }
+    });
+    if (!resp.ok) throw new Error("Falha ao ler Gist.");
+    const gistData = await resp.json();
+    const fileObj = gistData.files?.[GIST_FILENAME];
+    if (fileObj && fileObj.content) {
+      const remoteState = JSON.parse(fileObj.content);
+      if ((remoteState.updatedAt || 0) > (state.updatedAt || 0)) {
+        const savedToken = state.ghToken;
+        const savedGistId = state.gistId;
+        const savedApiKey = state.apiKey;
+        state = {
+          ...state,
+          ...remoteState,
+          ghToken: savedToken,
+          gistId: savedGistId,
+          apiKey: savedApiKey
         };
+        persistLocalOnly();
+      } else if ((state.updatedAt || 0) > (remoteState.updatedAt || 0)) {
+        await pushToGitHubGist();
+      }
+    }
+    setSyncBadge("Nuvem sincronizada ✓");
+  } catch (err) {
+    console.error(err);
+    setSyncBadge("Erro na sincronização");
+  }
+}
 
-        let activeTab = "hoje";
-        let practiceSession = null;
-        let toastTimer = null;
-
-        function showToast(msg) {
-            const t = document.getElementById("toast");
-            t.textContent = msg;
-            t.classList.add("show");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+async function pushToGitHubGist() {
+  if (!state.ghToken) return;
+  setSyncBadge("Salvando na nuvem...");
+  try {
+    if (!state.gistId) state.gistId = await findOrCreateGist(state.ghToken);
+    const resp = await fetch(`https://api.github.com/gists/${state.gistId}`, {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${state.ghToken}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        files: {
+          [GIST_FILENAME]: { content: JSON.stringify(getSyncablePayload(), null, 2) }
         }
+      })
+    });
+    if (!resp.ok) throw new Error("Falha ao salvar no Gist.");
+    setSyncBadge("Nuvem sincronizada ✓");
+  } catch (err) {
+    console.error(err);
+    setSyncBadge("Salvo localmente (offline)");
+  }
+}
 
-        function getTodayStr() {
-            const now = new Date();
-            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-        }
+// ==========================================
+// 4. SELEÇÃO INTELIGENTE DA QUESTÃO DO DIA
+// ==========================================
+function pickSmartQuestion(filterFn = null) {
+  if (QUESTIONS.length === 0) return null;
+  const answeredIds = new Set(state.history.map(h => h.id));
+  let pool = filterFn ? QUESTIONS.filter(filterFn) : [...QUESTIONS];
+  if (pool.length === 0) pool = [...QUESTIONS];
 
-        function addDaysStr(days) {
-            const d = new Date();
-            d.setDate(d.getDate() + days);
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-        }
+  const unseen = pool.filter(q => !answeredIds.has(q.id));
+  const candidates = unseen.length > 0 ? unseen : pool;
 
-        function persistLocalOnly() {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
-            try { window.name = JSON.stringify({ __temfc_state: state }); } catch (e) { }
-        }
+  const today = getTodayStr();
+  const weighted = [];
+  for (const q of candidates) {
+    const st = state.topicStats[q.tema];
+    let weight = 1;
+    if (st) {
+      const errRate = st.total > 0 ? (st.errors / st.total) : 0;
+      if (errRate >= 0.4) weight += 3;
+      if (st.nextReviewDate && st.nextReviewDate <= today) weight += 2;
+    }
+    for (let i = 0; i < weight; i++) weighted.push(q);
+  }
+  return weighted[Math.floor(Math.random() * weighted.length)];
+}
 
-        function loadLocalOnly() {
-            let loaded = null;
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) loaded = JSON.parse(raw);
-            } catch (e) { }
-            try {
-                if (window.name && window.name.startsWith("{")) {
-                    const winParsed = JSON.parse(window.name);
-                    if (winParsed.__temfc_state) {
-                        if (!loaded || (winParsed.__temfc_state.updatedAt || 0) > (loaded.updatedAt || 0)) {
-                            loaded = winParsed.__temfc_state;
-                        }
-                    }
-                }
-            } catch (e) { }
-            if (loaded) state = { ...state, ...loaded };
-        }
+async function ensureDailyQuestion() {
+  const today = getTodayStr();
+  if (state.lastCompletedDate && state.lastCompletedDate !== today) {
+    const last = new Date(state.lastCompletedDate + "T00:00:00");
+    const curr = new Date(today + "T00:00:00");
+    const diff = Math.round((curr - last) / (1000 * 60 * 60 * 24));
+    if (diff > 1) state.streak = 0;
+  }
 
-        async function saveState(syncCloud = true) {
-            state.updatedAt = Date.now();
-            persistLocalOnly();
-            if (syncCloud && state.ghToken) {
-                await pushToGitHubGist();
-            }
-        }
+  if (state.todayDate !== today || !state.todayQuestionId || !QUESTIONS.some(q => q.id === state.todayQuestionId)) {
+    const chosen = pickSmartQuestion();
+    state.todayDate = today;
+    state.todayQuestionId = chosen ? chosen.id : null;
+    state.todayAnsweredOption = null;
+    state.todayIsCorrect = null;
+    state.todayExplanation = "";
+    await saveState(true);
+  }
+}
 
-        function setSyncBadge(text) {
-            const el = document.getElementById("cloudSyncStatus");
-            if (el) el.textContent = text;
-        }
+// ==========================================
+// 5. REGISTRO DE RESPOSTA & REVISÃO ESPAÇADA
+// ==========================================
+async function recordAnswer(question, selectedLetter, isCorrect, isDaily = false) {
+  const today = getTodayStr();
+  if (!state.topicStats[question.tema]) {
+    state.topicStats[question.tema] = {
+      total: 0, correct: 0, errors: 0, intervalDays: 1, nextReviewDate: today
+    };
+  }
+  const ts = state.topicStats[question.tema];
+  ts.total += 1;
+  if (isCorrect) {
+    ts.correct += 1;
+    ts.intervalDays = Math.min(14, (ts.intervalDays || 1) * 2);
+    ts.nextReviewDate = addDaysStr(ts.intervalDays);
+  } else {
+    ts.errors += 1;
+    ts.intervalDays = 1;
+    ts.nextReviewDate = addDaysStr(1);
+  }
 
-        function getSyncablePayload() {
-            const copy = { ...state };
-            delete copy.ghToken;
-            delete copy.apiKey;
-            return copy;
-        }
+  state.history.unshift({
+    id: question.id,
+    prova: normalizeExamLabel(question.prova),
+    numero: question.numero,
+    tema: question.tema,
+    enunciado: question.enunciado,
+    selected: selectedLetter,
+    correctOption: question.correta,
+    isCorrect,
+    date: today
+  });
+  if (state.history.length > 300) state.history.pop();
 
-        async function findOrCreateGist(token) {
-            const listResp = await fetch("https://api.github.com/gists", {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            if (!listResp.ok) throw new Error("Token do GitHub inválido ou sem permissão 'gist'.");
-            const gists = await listResp.json();
-            const existing = gists.find(g => g.files && g.files[GIST_FILENAME]);
-            if (existing) return existing.id;
+  if (isDaily) {
+    state.todayAnsweredOption = selectedLetter;
+    state.todayIsCorrect = isCorrect;
+    if (state.lastCompletedDate !== today) {
+      state.streak = (state.streak || 0) + 1;
+      state.lastCompletedDate = today;
+    }
+    if (!isCorrect) {
+      const sameTopic = QUESTIONS.filter(q => q.tema === question.tema && q.id !== question.id);
+      const pool = sameTopic.length >= 5 ? sameTopic : QUESTIONS.filter(q => q.id !== question.id);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+      state.reforcoTopic = question.tema;
+      state.reforcoQueueIds = shuffled.map(q => q.id);
+      state.reforcoIndex = 0;
+      state.reforcoAnswers = {};
+    }
+  }
 
-            const createResp = await fetch("https://api.github.com/gists", {
-                method: "POST",
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    description: "The Bare Minimum: TEMFC Edition — Progresso Sincronizado",
-                    public: false,
-                    files: {
-                        [GIST_FILENAME]: { content: JSON.stringify(getSyncablePayload(), null, 2) }
-                    }
-                })
-            });
-            if (!createResp.ok) throw new Error("Não foi possível criar o Gist.");
-            const created = await createResp.json();
-            return created.id;
-        }
+  await saveState(true);
+  updateReforcoBadge();
+}
 
-        async function pullFromGitHubGist() {
-            if (!state.ghToken) return;
-            setSyncBadge("Sincronizando...");
-            try {
-                if (!state.gistId) {
-                    state.gistId = await findOrCreateGist(state.ghToken);
-                    persistLocalOnly();
-                }
-                const resp = await fetch(`https://api.github.com/gists/${state.gistId}`, {
-                    headers: { Authorization: `Bearer ${state.ghToken}` }
-                });
-                if (!resp.ok) throw new Error("Falha ao ler Gist.");
-                const gistData = await resp.json();
-                const fileObj = gistData.files?.[GIST_FILENAME];
-                if (fileObj && fileObj.content) {
-                    const remoteState = JSON.parse(fileObj.content);
-                    if ((remoteState.updatedAt || 0) > (state.updatedAt || 0)) {
-                        const savedToken = state.ghToken;
-                        const savedGistId = state.gistId;
-                        const savedApiKey = state.apiKey;
-                        state = {
-                            ...state,
-                            ...remoteState,
-                            ghToken: savedToken,
-                            gistId: savedGistId,
-                            apiKey: savedApiKey
-                        };
-                        persistLocalOnly();
-                    } else if ((state.updatedAt || 0) > (remoteState.updatedAt || 0)) {
-                        await pushToGitHubGist();
-                    }
-                }
-                setSyncBadge("Nuvem sincronizada ✓");
-            } catch (err) {
-                console.error(err);
-                setSyncBadge("Erro na sincronização");
-            }
-        }
+// ==========================================
+// 6. INTEGRAÇÃO COM IA (gemini-3.5-flash-lite)
+// ==========================================
+async function evaluateWithAI(question, selectedLetter) {
+  if (!state.apiKey) {
+    return {
+      correctLetter: null,
+      explanation: "Esta questão (como as do TMFC 33) não possui gabarito oficial no PDF. Adicione sua chave da API do Gemini na aba 'Dados' para corrigir e comentar automaticamente."
+    };
+  }
 
-        async function pushToGitHubGist() {
-            if (!state.ghToken) return;
-            setSyncBadge("Salvando na nuvem...");
-            try {
-                if (!state.gistId) state.gistId = await findOrCreateGist(state.ghToken);
-                const resp = await fetch(`https://api.github.com/gists/${state.gistId}`, {
-                    method: "PATCH",
-                    headers: {
-                        Authorization: `Bearer ${state.ghToken}`,
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        files: {
-                            [GIST_FILENAME]: { content: JSON.stringify(getSyncablePayload(), null, 2) }
-                        }
-                    })
-                });
-                if (!resp.ok) throw new Error("Falha ao salvar no Gist.");
-                setSyncBadge("Nuvem sincronizada ✓");
-            } catch (err) {
-                console.error(err);
-                setSyncBadge("Salvo localmente (offline)");
-            }
-        }
-
-        // ==========================================
-        // 3. SELEÇÃO INTELIGENTE DA QUESTÃO DO DIA
-        // ==========================================
-        function pickSmartQuestion(filterFn = null) {
-            if (QUESTIONS.length === 0) return null;
-            const answeredIds = new Set(state.history.map(h => h.id));
-            let pool = filterFn ? QUESTIONS.filter(filterFn) : [...QUESTIONS];
-            if (pool.length === 0) pool = [...QUESTIONS];
-
-            const unseen = pool.filter(q => !answeredIds.has(q.id));
-            const candidates = unseen.length > 0 ? unseen : pool;
-
-            const today = getTodayStr();
-            const weighted = [];
-            for (const q of candidates) {
-                const st = state.topicStats[q.tema];
-                let weight = 1;
-                if (st) {
-                    const errRate = st.total > 0 ? (st.errors / st.total) : 0;
-                    if (errRate >= 0.4) weight += 3;
-                    if (st.nextReviewDate && st.nextReviewDate <= today) weight += 2;
-                }
-                for (let i = 0; i < weight; i++) weighted.push(q);
-            }
-            return weighted[Math.floor(Math.random() * weighted.length)];
-        }
-
-        async function ensureDailyQuestion() {
-            const today = getTodayStr();
-            if (state.lastCompletedDate && state.lastCompletedDate !== today) {
-                const last = new Date(state.lastCompletedDate + "T00:00:00");
-                const curr = new Date(today + "T00:00:00");
-                const diff = Math.round((curr - last) / (1000 * 60 * 60 * 24));
-                if (diff > 1) state.streak = 0;
-            }
-
-            if (state.todayDate !== today || !state.todayQuestionId || !QUESTIONS.some(q => q.id === state.todayQuestionId)) {
-                const chosen = pickSmartQuestion();
-                state.todayDate = today;
-                state.todayQuestionId = chosen ? chosen.id : null;
-                state.todayAnsweredOption = null;
-                state.todayIsCorrect = null;
-                state.todayExplanation = "";
-                await saveState(true);
-            }
-        }
-
-        // ==========================================
-        // 4. REGISTRO DE RESPOSTA & REVISÃO ESPAÇADA
-        // ==========================================
-        async function recordAnswer(question, selectedLetter, isCorrect, isDaily = false) {
-            const today = getTodayStr();
-            if (!state.topicStats[question.tema]) {
-                state.topicStats[question.tema] = {
-                    total: 0, correct: 0, errors: 0, intervalDays: 1, nextReviewDate: today
-                };
-            }
-            const ts = state.topicStats[question.tema];
-            ts.total += 1;
-            if (isCorrect) {
-                ts.correct += 1;
-                ts.intervalDays = Math.min(14, (ts.intervalDays || 1) * 2);
-                ts.nextReviewDate = addDaysStr(ts.intervalDays);
-            } else {
-                ts.errors += 1;
-                ts.intervalDays = 1;
-                ts.nextReviewDate = addDaysStr(1);
-            }
-
-            state.history.unshift({
-                id: question.id,
-                prova: question.prova,
-                numero: question.numero,
-                tema: question.tema,
-                enunciado: question.enunciado,
-                selected: selectedLetter,
-                correctOption: question.correta,
-                isCorrect,
-                date: today
-            });
-            if (state.history.length > 300) state.history.pop();
-
-            if (isDaily) {
-                state.todayAnsweredOption = selectedLetter;
-                state.todayIsCorrect = isCorrect;
-                if (state.lastCompletedDate !== today) {
-                    state.streak = (state.streak || 0) + 1;
-                    state.lastCompletedDate = today;
-                }
-                if (!isCorrect) {
-                    const sameTopic = QUESTIONS.filter(q => q.tema === question.tema && q.id !== question.id);
-                    const pool = sameTopic.length >= 5 ? sameTopic : QUESTIONS.filter(q => q.id !== question.id);
-                    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
-                    state.reforcoTopic = question.tema;
-                    state.reforcoQueueIds = shuffled.map(q => q.id);
-                    state.reforcoIndex = 0;
-                    state.reforcoAnswers = {};
-                }
-            }
-
-            await saveState(true);
-            updateReforcoBadge();
-        }
-
-        // ==========================================
-        // 5. INTEGRAÇÃO COM IA (gemini-3.5-flash-lite)
-        // ==========================================
-        async function evaluateWithAI(question, selectedLetter) {
-            if (!state.apiKey) {
-                return {
-                    correctLetter: null,
-                    explanation: "Esta questão (como as do TEMFC 33) não possui gabarito oficial no PDF. Adicione sua chave da API do Gemini na aba 'Dados' para corrigir e comentar automaticamente."
-                };
-            }
-
-            const prompt = `Você é um preceptor especialista em Medicina de Família e Comunidade (SBMFC / TEMFC).
+  const prompt = `Você é um preceptor especialista em Medicina de Família e Comunidade (SBMFC / TMFC).
 Analise a questão abaixo da prova ${question.prova}:
 
 Enunciado: ${question.enunciado}
@@ -1198,91 +771,91 @@ O residente marcou a letra: ${selectedLetter}.
 Responda EXATAMENTE neste formato JSON puro (sem markdown):
 {"gabarito": "A", "explicacao": "Explicação clínica objetiva e didática em 1 parágrafo curto sobre por que a alternativa correta é a melhor conduta na APS e por que as demais estão incorretas."}`;
 
-            try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${state.apiKey}`;
-                const resp = await fetch(url, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-                });
-                const data = await resp.json();
-                if (data.error) throw new Error(data.error.message || "Erro na API Gemini");
-                const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-                if (jsonMatch) {
-                    const parsed = JSON.parse(jsonMatch[0]);
-                    const letter = (parsed.gabarito || "").trim().toUpperCase().charAt(0);
-                    return {
-                        correctLetter: ["A", "B", "C", "D"].includes(letter) ? letter : question.correta,
-                        explanation: parsed.explicacao || rawText
-                    };
-                }
-                return { correctLetter: question.correta, explanation: rawText };
-            } catch (err) {
-                return {
-                    correctLetter: question.correta,
-                    explanation: `Não foi possível consultar a IA agora (${err.message}).`
-                };
-            }
-        }
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${state.apiKey}`;
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    const data = await resp.json();
+    if (data.error) throw new Error(data.error.message || "Erro na API Gemini");
+    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      const parsed = JSON.parse(jsonMatch[0]);
+      const letter = (parsed.gabarito || "").trim().toUpperCase().charAt(0);
+      return {
+        correctLetter: ["A", "B", "C", "D"].includes(letter) ? letter : question.correta,
+        explanation: parsed.explicacao || rawText
+      };
+    }
+    return { correctLetter: question.correta, explanation: rawText };
+  } catch (err) {
+    return {
+      correctLetter: question.correta,
+      explanation: `Não foi possível consultar a IA agora (${err.message}).`
+    };
+  }
+}
 
-        // ==========================================
-        // 6. RENDERIZAÇÃO DE COMPONENTES DE QUESTÃO
-        // ==========================================
-        function escapeHTML(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
+// ==========================================
+// 7. RENDERIZAÇÃO DE COMPONENTES DE QUESTÃO
+// ==========================================
+function escapeHTML(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
-        function renderQuestionHTML(question, config) {
-            if (!question) {
-                return `<p class="h">Nenhuma questão carregada. Verifique se o arquivo <code>questoes_mfc.js</code> está na mesma pasta do <code>index.html</code>.</p>`;
-            }
+function renderQuestionHTML(question, config) {
+  if (!question) {
+    return `<p class="h">Nenhuma questão carregada. Verifique se o arquivo <code>questoes_mfc.js</code> está na mesma pasta do <code>index.html</code>.</p>`;
+  }
 
-            const {
-                answeredOption, isCorrect, explanation, showExplanation,
-                isLoadingAI, onSelectFnName, onToggleExpFnName, nextActionHTML, footerNoteHTML
-            } = config;
+  const {
+    answeredOption, isCorrect, explanation, showExplanation,
+    isLoadingAI, onSelectFnName, onToggleExpFnName, nextActionHTML, footerNoteHTML
+  } = config;
 
-            const isAnswered = Boolean(answeredOption);
-            const letters = ["A", "B", "C", "D"];
+  const isAnswered = Boolean(answeredOption);
+  const letters = ["A", "B", "C", "D"];
 
-            const optionsHTML = letters.map(letter => {
-                const text = question.opcoes?.[letter] || "";
-                let cls = "opt";
-                if (isAnswered) {
-                    if (question.correta === letter) cls += " ok";
-                    else if (answeredOption === letter && isCorrect === false) cls += " no";
-                }
-                return `
+  const optionsHTML = letters.map(letter => {
+    const text = question.opcoes?.[letter] || "";
+    let cls = "opt";
+    if (isAnswered) {
+      if (question.correta === letter) cls += " ok";
+      else if (answeredOption === letter && isCorrect === false) cls += " no";
+    }
+    return `
       <button class="${cls}" ${isAnswered || isLoadingAI ? "disabled" : ""} onclick="${onSelectFnName}('${letter}')">
         <span class="opt-let">${letter}</span>
         <span>${escapeHTML(text)}</span>
       </button>
     `;
-            }).join("");
+  }).join("");
 
-            let feedbackHTML = "";
-            if (isLoadingAI) {
-                feedbackHTML = `<div class="fb info"><span class="spinner" style="margin-right:8px;vertical-align:middle"></span>Analisando questão com IA...</div>`;
-            } else if (isAnswered) {
-                if (isCorrect === true) {
-                    feedbackHTML = `<div class="fb ok"><strong class="lb">✓ Correto!</strong> Sua resposta: <b>${answeredOption}</b> · próxima revisão em ${state.topicStats[question.tema]?.intervalDays || 2} dia(s)</div>`;
-                } else if (isCorrect === false) {
-                    feedbackHTML = `<div class="fb no"><strong class="lb">✗ Não foi dessa vez.</strong> Sua resposta: <b>${answeredOption}</b> · Correta: <b>${question.correta}</b></div>`;
-                } else {
-                    feedbackHTML = `<div class="fb info">Resposta registrada: <b>${answeredOption}</b> · Questão sem gabarito oficial</div>`;
-                }
-            }
+  let feedbackHTML = "";
+  if (isLoadingAI) {
+    feedbackHTML = `<div class="fb info"><span class="spinner" style="margin-right:8px;vertical-align:middle"></span>Analisando questão com IA...</div>`;
+  } else if (isAnswered) {
+    if (isCorrect === true) {
+      feedbackHTML = `<div class="fb ok"><strong class="lb">✓ Correto!</strong> Sua resposta: <b>${answeredOption}</b> · próxima revisão em ${state.topicStats[question.tema]?.intervalDays || 2} dia(s)</div>`;
+    } else if (isCorrect === false) {
+      feedbackHTML = `<div class="fb no"><strong class="lb">✗ Não foi dessa vez.</strong> Sua resposta: <b>${answeredOption}</b> · Correta: <b>${question.correta}</b></div>`;
+    } else {
+      feedbackHTML = `<div class="fb info">Resposta registrada: <b>${answeredOption}</b> · Questão sem gabarito oficial</div>`;
+    }
+  }
 
-            const expBox = (isAnswered && showExplanation)
-                ? `<div class="exp">${explanation ? escapeHTML(explanation) : '<span class="spinner"></span> Gerando explicação clínica...'}</div>`
-                : "";
+  const expBox = (isAnswered && showExplanation)
+    ? `<div class="exp">${explanation ? escapeHTML(explanation) : '<span class="spinner"></span> Gerando explicação clínica...'}</div>`
+    : "";
 
-            const actionsHTML = isAnswered ? `
+  const actionsHTML = isAnswered ? `
     <div class="row">
       <button class="ghost" onclick="${onToggleExpFnName}()">${showExplanation ? "Ocultar explicação" : "Mostrar explicação"}</button>
       ${nextActionHTML || ""}
@@ -1291,9 +864,9 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
     ${footerNoteHTML || ""}
   ` : "";
 
-            return `
+  return `
     <div class="q-meta">
-      <span class="tag">${escapeHTML(question.prova)} · Questão ${question.numero}</span>
+      <span class="tag">${escapeHTML(normalizeExamLabel(question.prova))} · Questão ${question.numero}</span>
       <span class="tag neutral">${escapeHTML(question.tema)}</span>
     </div>
     <p class="q">${escapeHTML(question.enunciado)}</p>
@@ -1301,538 +874,538 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
     ${feedbackHTML}
     ${actionsHTML}
   `;
-        }
+}
 
-        // ==========================================
-        // 7. CONTROLADORES DA ABA HOJE
-        // ==========================================
-        let todayShowExplanation = false;
-        let todayLoadingAI = false;
+// ==========================================
+// 8. CONTROLADORES DA ABA HOJE
+// ==========================================
+let todayShowExplanation = false;
+let todayLoadingAI = false;
 
-        function renderTodayTab() {
-            const streak = state.streak || 0;
-            const doneToday = Boolean(state.todayAnsweredOption);
-            document.getElementById("streakNumber").textContent = streak;
+function renderTodayTab() {
+  const streak = state.streak || 0;
+  const doneToday = Boolean(state.todayAnsweredOption);
+  document.getElementById("streakNumber").textContent = streak;
 
-            const block = document.getElementById("streakTextBlock");
-            if (streak === 0) {
-                block.innerHTML = "Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.";
-            } else {
-                const unit = streak === 1 ? "dia seguido" : "dias seguidos";
-                const sub = doneToday ? "Hoje está feito. Parabéns!" : "Resolva hoje para manter a sequência.";
-                block.innerHTML = `${unit}<br>${sub}`;
-            }
+  const block = document.getElementById("streakTextBlock");
+  if (streak === 0) {
+    block.innerHTML = "Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.";
+  } else {
+    const unit = streak === 1 ? "dia seguido" : "dias seguidos";
+    const sub = doneToday ? "Hoje está feito. Parabéns!" : "Resolva hoje para manter a sequência.";
+    block.innerHTML = `${unit}<br>${sub}`;
+  }
 
-            const entries = Object.entries(state.topicStats).filter(([, v]) => v.total > 0);
-            if (entries.length > 0) {
-                const sortedByAcc = [...entries].sort((a, b) => (b[1].correct / b[1].total) - (a[1].correct / a[1].total));
-                const best = sortedByAcc[0];
-                const worst = sortedByAcc[sortedByAcc.length - 1];
+  const entries = Object.entries(state.topicStats).filter(([, v]) => v.total > 0);
+  if (entries.length > 0) {
+    const sortedByAcc = [...entries].sort((a, b) => (b[1].correct / b[1].total) - (a[1].correct / a[1].total));
+    const best = sortedByAcc[0];
+    const worst = sortedByAcc[sortedByAcc.length - 1];
 
-                document.getElementById("bestTopicName").textContent = best[0];
-                document.getElementById("bestTopicAcc").textContent = `${Math.round((best[1].correct / best[1].total) * 100)}% de acerto`;
+    document.getElementById("bestTopicName").textContent = best[0];
+    document.getElementById("bestTopicAcc").textContent = `${Math.round((best[1].correct / best[1].total) * 100)}% de acerto`;
 
-                document.getElementById("worstTopicName").textContent = worst[0];
-                document.getElementById("worstTopicAcc").textContent = `${Math.round((worst[1].correct / worst[1].total) * 100)}% de acerto`;
-            } else {
-                document.getElementById("bestTopicName").textContent = "—";
-                document.getElementById("bestTopicAcc").textContent = "Sem acertos ainda";
-                document.getElementById("worstTopicName").textContent = "—";
-                document.getElementById("worstTopicAcc").textContent = "Sem pontos fracos ainda";
-            }
+    document.getElementById("worstTopicName").textContent = worst[0];
+    document.getElementById("worstTopicAcc").textContent = `${Math.round((worst[1].correct / worst[1].total) * 100)}% de acerto`;
+  } else {
+    document.getElementById("bestTopicName").textContent = "—";
+    document.getElementById("bestTopicAcc").textContent = "Sem acertos ainda";
+    document.getElementById("worstTopicName").textContent = "—";
+    document.getElementById("worstTopicAcc").textContent = "Sem pontos fracos ainda";
+  }
 
-            const totalSolved = state.history.length;
-            const totalCorrect = state.history.filter(h => h.isCorrect === true).length;
-            const globalAcc = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
-            document.getElementById("totalSolvedCount").textContent = totalSolved;
-            document.getElementById("overallAccuracySub").textContent = `${totalSolved === 1 ? "resolvido" : "resolvidos"} · ${globalAcc}% acerto`;
+  const totalSolved = state.history.length;
+  const totalCorrect = state.history.filter(h => h.isCorrect === true).length;
+  const globalAcc = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
+  document.getElementById("totalSolvedCount").textContent = totalSolved;
+  document.getElementById("overallAccuracySub").textContent = `${totalSolved === 1 ? "resolvido" : "resolvidos"} · ${globalAcc}% acerto`;
 
-            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
-            if (q) {
-                document.getElementById("todayTopicLabel").textContent = q.tema;
-                document.getElementById("todayExamBadge").textContent = q.prova;
-                document.getElementById("todayKindBadge").textContent = (state.topicStats[q.tema]?.total > 0) ? "Revisão" : "Tópico novo";
-            }
+  const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
+  if (q) {
+    document.getElementById("todayTopicLabel").textContent = q.tema;
+    document.getElementById("todayExamBadge").textContent = normalizeExamLabel(q.prova);
+    document.getElementById("todayKindBadge").textContent = (state.topicStats[q.tema]?.total > 0) ? "Revisão" : "Tópico novo";
+  }
 
-            const nextBtnHTML = state.todayIsCorrect === false
-                ? `<button class="pri" onclick="switchTab('reforco')">Fazer reforço agora →</button>`
-                : `<button class="pri" onclick="switchTab('praticar')">Praticar mais →</button>`;
+  const nextBtnHTML = state.todayIsCorrect === false
+    ? `<button class="pri" onclick="switchTab('reforco')">Fazer reforço agora →</button>`
+    : `<button class="pri" onclick="switchTab('praticar')">Praticar mais →</button>`;
 
-            const extraNote = state.todayIsCorrect === false
-                ? `<p class="h" style="margin:12px 0 0">Vamos reforçar este tema com 5 exercícios.</p>`
-                : `<p class="h" style="margin:12px 0 0">Volte amanhã: o app escolhe entre revisão e tópico novo.</p>`;
+  const extraNote = state.todayIsCorrect === false
+    ? `<p class="h" style="margin:12px 0 0">Vamos reforçar este tema com 5 exercícios.</p>`
+    : `<p class="h" style="margin:12px 0 0">Volte amanhã: o app escolhe entre revisão e tópico novo.</p>`;
 
-            document.getElementById("todayQuestionCard").innerHTML = renderQuestionHTML(q, {
-                answeredOption: state.todayAnsweredOption,
-                isCorrect: state.todayIsCorrect,
-                explanation: state.todayExplanation || state.explanationsCache[q?.id],
-                showExplanation: todayShowExplanation,
-                isLoadingAI: todayLoadingAI,
-                onSelectFnName: "answerTodayQuestion",
-                onToggleExpFnName: "toggleTodayExplanation",
-                nextActionHTML: nextBtnHTML,
-                footerNoteHTML: extraNote
-            });
-        }
+  document.getElementById("todayQuestionCard").innerHTML = renderQuestionHTML(q, {
+    answeredOption: state.todayAnsweredOption,
+    isCorrect: state.todayIsCorrect,
+    explanation: state.todayExplanation || state.explanationsCache[q?.id],
+    showExplanation: todayShowExplanation,
+    isLoadingAI: todayLoadingAI,
+    onSelectFnName: "answerTodayQuestion",
+    onToggleExpFnName: "toggleTodayExplanation",
+    nextActionHTML: nextBtnHTML,
+    footerNoteHTML: extraNote
+  });
+}
 
-        async function answerTodayQuestion(letter) {
-            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
-            if (!q || state.todayAnsweredOption) return;
+async function answerTodayQuestion(letter) {
+  const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
+  if (!q || state.todayAnsweredOption) return;
 
-            if (q.correta) {
-                const isCorrect = letter === q.correta;
-                await recordAnswer(q, letter, isCorrect, true);
-                renderTodayTab();
-            } else {
-                todayLoadingAI = true;
-                renderTodayTab();
-                const aiRes = await evaluateWithAI(q, letter);
-                todayLoadingAI = false;
-                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
-                state.todayExplanation = aiRes.explanation;
-                state.explanationsCache[q.id] = aiRes.explanation;
-                const isCorrect = q.correta ? (letter === q.correta) : null;
-                await recordAnswer(q, letter, isCorrect, true);
-                renderTodayTab();
-            }
-        }
+  if (q.correta) {
+    const isCorrect = letter === q.correta;
+    await recordAnswer(q, letter, isCorrect, true);
+    renderTodayTab();
+  } else {
+    todayLoadingAI = true;
+    renderTodayTab();
+    const aiRes = await evaluateWithAI(q, letter);
+    todayLoadingAI = false;
+    if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
+    state.todayExplanation = aiRes.explanation;
+    state.explanationsCache[q.id] = aiRes.explanation;
+    const isCorrect = q.correta ? (letter === q.correta) : null;
+    await recordAnswer(q, letter, isCorrect, true);
+    renderTodayTab();
+  }
+}
 
-        async function toggleTodayExplanation() {
-            todayShowExplanation = !todayShowExplanation;
-            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
-            if (todayShowExplanation && q && !state.todayExplanation && !state.explanationsCache[q.id]) {
-                renderTodayTab();
-                const aiRes = await evaluateWithAI(q, state.todayAnsweredOption);
-                state.todayExplanation = aiRes.explanation;
-                state.explanationsCache[q.id] = aiRes.explanation;
-                await saveState(true);
-            }
-            renderTodayTab();
-        }
+async function toggleTodayExplanation() {
+  todayShowExplanation = !todayShowExplanation;
+  const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
+  if (todayShowExplanation && q && !state.todayExplanation && !state.explanationsCache[q.id]) {
+    renderTodayTab();
+    const aiRes = await evaluateWithAI(q, state.todayAnsweredOption);
+    state.todayExplanation = aiRes.explanation;
+    state.explanationsCache[q.id] = aiRes.explanation;
+    await saveState(true);
+  }
+  renderTodayTab();
+}
 
-        // ==========================================
-        // 8. CONTROLADORES DA ABA PRATICAR
-        // ==========================================
-        function populateTopicDropdown() {
-            const select = document.getElementById("topicSelect");
-            const topicsSet = new Set(QUESTIONS.map(q => q.tema));
-            const examsSet = new Set(QUESTIONS.map(q => q.prova));
+// ==========================================
+// 9. CONTROLADORES DA ABA PRATICAR
+// ==========================================
+function populateTopicDropdown() {
+  const select = document.getElementById("topicSelect");
+  const topicsSet = new Set(QUESTIONS.map(q => q.tema));
+  const examsSet = new Set(QUESTIONS.map(q => normalizeExamLabel(q.prova)));
 
-            let html = `<option value="MISTO">Misto (revisão inteligente)</option>`;
-            html += `<optgroup label="Por Tema da Medicina de Família">`;
-            Array.from(topicsSet).sort().forEach(t => {
-                const count = QUESTIONS.filter(q => q.tema === t).length;
-                html += `<option value="TEMA:${escapeHTML(t)}">${escapeHTML(t)} (${count})</option>`;
-            });
-            html += `</optgroup><optgroup label="Por Edição da Prova">`;
-            Array.from(examsSet).sort().forEach(p => {
-                const count = QUESTIONS.filter(q => q.prova === p).length;
-                html += `<option value="PROVA:${escapeHTML(p)}">${escapeHTML(p)} (${count})</option>`;
-            });
-            html += `</optgroup>`;
-            select.innerHTML = html;
-        }
+  let html = `<option value="MISTO">Misto (revisão inteligente)</option>`;
+  html += `<optgroup label="Por Tema da Medicina de Família">`;
+  Array.from(topicsSet).sort().forEach(t => {
+    const count = QUESTIONS.filter(q => q.tema === t).length;
+    html += `<option value="TEMA:${escapeHTML(t)}">${escapeHTML(t)} (${count})</option>`;
+  });
+  html += `</optgroup><optgroup label="Por Edição da Prova">`;
+  Array.from(examsSet).sort().forEach(p => {
+    const count = QUESTIONS.filter(q => normalizeExamLabel(q.prova) === p).length;
+    html += `<option value="PROVA:${escapeHTML(p)}">${escapeHTML(p)} (${count})</option>`;
+  });
+  html += `</optgroup>`;
+  select.innerHTML = html;
+}
 
-        function renderReviewFocusList() {
-            const container = document.getElementById("reviewFocusContainer");
-            const today = getTodayStr();
-            const entries = Object.entries(state.topicStats);
+function renderReviewFocusList() {
+  const container = document.getElementById("reviewFocusContainer");
+  const today = getTodayStr();
+  const entries = Object.entries(state.topicStats);
 
-            if (entries.length === 0) {
-                container.innerHTML = `<p class="h">Ainda sem dados. Resolva exercícios para o app aprender onde você erra.</p>`;
-                return;
-            }
+  if (entries.length === 0) {
+    container.innerHTML = `<p class="h">Ainda sem dados. Resolva exercícios para o app aprender onde você erra.</p>`;
+    return;
+  }
 
-            const sorted = entries.sort((a, b) => (b[1].errors / Math.max(1, b[1].total)) - (a[1].errors / Math.max(1, a[1].total))).slice(0, 5);
-            container.innerHTML = sorted.map(([tema, st]) => {
-                const errPct = Math.round((st.errors / Math.max(1, st.total)) * 100);
-                let dueLabel = "revisar agora";
-                if (st.nextReviewDate && st.nextReviewDate > today) {
-                    const diff = Math.round((new Date(st.nextReviewDate + "T00:00:00") - new Date(today + "T00:00:00")) / (1000 * 60 * 60 * 24));
-                    dueLabel = diff === 1 ? "próxima em 1 dia" : `próxima em ${diff} dias`;
-                }
-                return `<div class="sm" style="margin:4px 0">${escapeHTML(tema)} · ${errPct}% de erros · ${dueLabel}</div>`;
-            }).join("");
-        }
+  const sorted = entries.sort((a, b) => (b[1].errors / Math.max(1, b[1].total)) - (a[1].errors / Math.max(1, a[1].total))).slice(0, 5);
+  container.innerHTML = sorted.map(([tema, st]) => {
+    const errPct = Math.round((st.errors / Math.max(1, st.total)) * 100);
+    let dueLabel = "revisar agora";
+    if (st.nextReviewDate && st.nextReviewDate > today) {
+      const diff = Math.round((new Date(st.nextReviewDate + "T00:00:00") - new Date(today + "T00:00:00")) / (1000 * 60 * 60 * 24));
+      dueLabel = diff === 1 ? "próxima em 1 dia" : `próxima em ${diff} dias`;
+    }
+    return `<div class="sm" style="margin:4px 0">${escapeHTML(tema)} · ${errPct}% de erros · ${dueLabel}</div>`;
+  }).join("");
+}
 
-        function startPracticeSession() {
-            const choice = document.getElementById("topicSelect").value;
-            let count = parseInt(document.getElementById("practiceCountInput").value, 10) || 5;
-            count = Math.max(1, Math.min(20, count));
+function startPracticeSession() {
+  const choice = document.getElementById("topicSelect").value;
+  let count = parseInt(document.getElementById("practiceCountInput").value, 10) || 5;
+  count = Math.max(1, Math.min(20, count));
 
-            let filterFn = null;
-            let label = "Sessão extra";
-            if (choice.startsWith("TEMA:")) {
-                const t = choice.replace("TEMA:", "");
-                filterFn = q => q.tema === t;
-                label = `Sessão extra: ${t}`;
-            } else if (choice.startsWith("PROVA:")) {
-                const p = choice.replace("PROVA:", "");
-                filterFn = q => q.prova === p;
-                label = `Sessão extra: ${p}`;
-            }
+  let filterFn = null;
+  let label = "Sessão extra";
+  if (choice.startsWith("TEMA:")) {
+    const t = choice.replace("TEMA:", "");
+    filterFn = q => q.tema === t;
+    label = `Sessão extra: ${t}`;
+  } else if (choice.startsWith("PROVA:")) {
+    const p = choice.replace("PROVA:", "");
+    filterFn = q => normalizeExamLabel(q.prova) === p;
+    label = `Sessão extra: ${p}`;
+  }
 
-            const selectedQueue = [];
-            const usedIds = new Set();
-            for (let i = 0; i < count; i++) {
-                const q = pickSmartQuestion(item => (!filterFn || filterFn(item)) && !usedIds.has(item.id));
-                if (q) {
-                    usedIds.add(q.id);
-                    selectedQueue.push(q);
-                }
-            }
-            if (selectedQueue.length === 0) return showToast("Nenhuma questão encontrada.");
+  const selectedQueue = [];
+  const usedIds = new Set();
+  for (let i = 0; i < count; i++) {
+    const q = pickSmartQuestion(item => (!filterFn || filterFn(item)) && !usedIds.has(item.id));
+    if (q) {
+      usedIds.add(q.id);
+      selectedQueue.push(q);
+    }
+  }
+  if (selectedQueue.length === 0) return showToast("Nenhuma questão encontrada.");
 
-            practiceSession = { label, queue: selectedQueue, index: 0, answers: {}, showExp: false, loadingAI: false };
-            document.getElementById("practiceSetupPanel").classList.add("hidden");
-            document.getElementById("practiceSessionPanel").classList.remove("hidden");
-            renderPracticeQuestion();
-        }
+  practiceSession = { label, queue: selectedQueue, index: 0, answers: {}, showExp: false, loadingAI: false };
+  document.getElementById("practiceSetupPanel").classList.add("hidden");
+  document.getElementById("practiceSessionPanel").classList.remove("hidden");
+  renderPracticeQuestion();
+}
 
-        function exitPracticeSession() {
-            practiceSession = null;
-            document.getElementById("practiceSessionPanel").classList.add("hidden");
-            document.getElementById("practiceSetupPanel").classList.remove("hidden");
-            renderReviewFocusList();
-        }
+function exitPracticeSession() {
+  practiceSession = null;
+  document.getElementById("practiceSessionPanel").classList.add("hidden");
+  document.getElementById("practiceSetupPanel").classList.remove("hidden");
+  renderReviewFocusList();
+}
 
-        function renderPracticeQuestion() {
-            if (!practiceSession) return;
-            const { label, queue, index, answers, showExp, loadingAI } = practiceSession;
-            const q = queue[index];
-            const ans = answers[q.id];
-            const hits = Object.values(answers).filter(a => a.isCorrect).length;
+function renderPracticeQuestion() {
+  if (!practiceSession) return;
+  const { label, queue, index, answers, showExp, loadingAI } = practiceSession;
+  const q = queue[index];
+  const ans = answers[q.id];
+  const hits = Object.values(answers).filter(a => a.isCorrect).length;
 
-            document.getElementById("practiceSessionTitle").textContent = label;
-            document.getElementById("practiceProgressBadge").textContent = `Questão ${index + 1} de ${queue.length} · ${hits} acertos`;
+  document.getElementById("practiceSessionTitle").textContent = label;
+  document.getElementById("practiceProgressBadge").textContent = `Questão ${index + 1} de ${queue.length} · ${hits} acertos`;
 
-            const isLast = index >= queue.length - 1;
-            const nextBtnHTML = isLast
-                ? `<button class="pri" onclick="exitPracticeSession()">Concluir sessão ✓</button>`
-                : `<button class="pri" onclick="nextPracticeQuestion()">Próxima questão →</button>`;
+  const isLast = index >= queue.length - 1;
+  const nextBtnHTML = isLast
+    ? `<button class="pri" onclick="exitPracticeSession()">Concluir sessão ✓</button>`
+    : `<button class="pri" onclick="nextPracticeQuestion()">Próxima questão →</button>`;
 
-            document.getElementById("practiceQuestionCard").innerHTML = renderQuestionHTML(q, {
-                answeredOption: ans?.selected || null,
-                isCorrect: ans ? ans.isCorrect : null,
-                explanation: ans?.explanation || state.explanationsCache[q.id],
-                showExplanation: showExp,
-                isLoadingAI: loadingAI,
-                onSelectFnName: "answerPracticeQuestion",
-                onToggleExpFnName: "togglePracticeExplanation",
-                nextActionHTML: nextBtnHTML
-            });
-        }
+  document.getElementById("practiceQuestionCard").innerHTML = renderQuestionHTML(q, {
+    answeredOption: ans?.selected || null,
+    isCorrect: ans ? ans.isCorrect : null,
+    explanation: ans?.explanation || state.explanationsCache[q.id],
+    showExplanation: showExp,
+    isLoadingAI: loadingAI,
+    onSelectFnName: "answerPracticeQuestion",
+    onToggleExpFnName: "togglePracticeExplanation",
+    nextActionHTML: nextBtnHTML
+  });
+}
 
-        async function answerPracticeQuestion(letter) {
-            if (!practiceSession) return;
-            const q = practiceSession.queue[practiceSession.index];
-            if (practiceSession.answers[q.id]) return;
+async function answerPracticeQuestion(letter) {
+  if (!practiceSession) return;
+  const q = practiceSession.queue[practiceSession.index];
+  if (practiceSession.answers[q.id]) return;
 
-            if (q.correta) {
-                const isCorrect = letter === q.correta;
-                practiceSession.answers[q.id] = { selected: letter, isCorrect };
-                await recordAnswer(q, letter, isCorrect, false);
-                renderPracticeQuestion();
-            } else {
-                practiceSession.loadingAI = true;
-                renderPracticeQuestion();
-                const aiRes = await evaluateWithAI(q, letter);
-                practiceSession.loadingAI = false;
-                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
-                state.explanationsCache[q.id] = aiRes.explanation;
-                const isCorrect = q.correta ? (letter === q.correta) : null;
-                practiceSession.answers[q.id] = { selected: letter, isCorrect, explanation: aiRes.explanation };
-                await recordAnswer(q, letter, isCorrect, false);
-                renderPracticeQuestion();
-            }
-        }
+  if (q.correta) {
+    const isCorrect = letter === q.correta;
+    practiceSession.answers[q.id] = { selected: letter, isCorrect };
+    await recordAnswer(q, letter, isCorrect, false);
+    renderPracticeQuestion();
+  } else {
+    practiceSession.loadingAI = true;
+    renderPracticeQuestion();
+    const aiRes = await evaluateWithAI(q, letter);
+    practiceSession.loadingAI = false;
+    if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
+    state.explanationsCache[q.id] = aiRes.explanation;
+    const isCorrect = q.correta ? (letter === q.correta) : null;
+    practiceSession.answers[q.id] = { selected: letter, isCorrect, explanation: aiRes.explanation };
+    await recordAnswer(q, letter, isCorrect, false);
+    renderPracticeQuestion();
+  }
+}
 
-        async function togglePracticeExplanation() {
-            if (!practiceSession) return;
-            practiceSession.showExp = !practiceSession.showExp;
-            const q = practiceSession.queue[practiceSession.index];
-            const ans = practiceSession.answers[q.id];
-            if (practiceSession.showExp && !state.explanationsCache[q.id]) {
-                renderPracticeQuestion();
-                const aiRes = await evaluateWithAI(q, ans?.selected);
-                state.explanationsCache[q.id] = aiRes.explanation;
-                await saveState(true);
-            }
-            renderPracticeQuestion();
-        }
+async function togglePracticeExplanation() {
+  if (!practiceSession) return;
+  practiceSession.showExp = !practiceSession.showExp;
+  const q = practiceSession.queue[practiceSession.index];
+  const ans = practiceSession.answers[q.id];
+  if (practiceSession.showExp && !state.explanationsCache[q.id]) {
+    renderPracticeQuestion();
+    const aiRes = await evaluateWithAI(q, ans?.selected);
+    state.explanationsCache[q.id] = aiRes.explanation;
+    await saveState(true);
+  }
+  renderPracticeQuestion();
+}
 
-        function nextPracticeQuestion() {
-            if (!practiceSession) return;
-            if (practiceSession.index < practiceSession.queue.length - 1) {
-                practiceSession.index += 1;
-                practiceSession.showExp = false;
-                renderPracticeQuestion();
-                scrollTo(0, 0);
-            }
-        }
+function nextPracticeQuestion() {
+  if (!practiceSession) return;
+  if (practiceSession.index < practiceSession.queue.length - 1) {
+    practiceSession.index += 1;
+    practiceSession.showExp = false;
+    renderPracticeQuestion();
+    scrollTo(0, 0);
+  }
+}
 
-        // ==========================================
-        // 9. CONTROLADORES DA ABA REFORÇO
-        // ==========================================
-        let reforcoShowExp = false;
-        let reforcoLoadingAI = false;
+// ==========================================
+// 10. CONTROLADORES DA ABA REFORÇO
+// ==========================================
+let reforcoShowExp = false;
+let reforcoLoadingAI = false;
 
-        function updateReforcoBadge() {
-            const btn = document.getElementById("navReforcoBtn");
-            const remaining = (state.reforcoQueueIds || []).filter(id => !state.reforcoAnswers[id]).length;
-            btn.textContent = remaining > 0 ? `Reforço · ${remaining}` : "Reforço";
-        }
+function updateReforcoBadge() {
+  const btn = document.getElementById("navReforcoBtn");
+  const remaining = (state.reforcoQueueIds || []).filter(id => !state.reforcoAnswers[id]).length;
+  btn.textContent = remaining > 0 ? `Reforço · ${remaining}` : "Reforço";
+}
 
-        function renderReforcoTab() {
-            updateReforcoBadge();
-            const hasQueue = Array.isArray(state.reforcoQueueIds) && state.reforcoQueueIds.length > 0;
-            if (!hasQueue) {
-                document.getElementById("reforcoEmptyPanel").classList.remove("hidden");
-                document.getElementById("reforcoActivePanel").classList.add("hidden");
-                return;
-            }
+function renderReforcoTab() {
+  updateReforcoBadge();
+  const hasQueue = Array.isArray(state.reforcoQueueIds) && state.reforcoQueueIds.length > 0;
+  if (!hasQueue) {
+    document.getElementById("reforcoEmptyPanel").classList.remove("hidden");
+    document.getElementById("reforcoActivePanel").classList.add("hidden");
+    return;
+  }
 
-            document.getElementById("reforcoEmptyPanel").classList.add("hidden");
-            document.getElementById("reforcoActivePanel").classList.remove("hidden");
+  document.getElementById("reforcoEmptyPanel").classList.add("hidden");
+  document.getElementById("reforcoActivePanel").classList.remove("hidden");
 
-            const idx = Math.min(state.reforcoIndex || 0, state.reforcoQueueIds.length - 1);
-            const qId = state.reforcoQueueIds[idx];
-            const q = QUESTIONS.find(item => item.id === qId);
-            const ans = state.reforcoAnswers[qId];
-            const doneCount = Object.keys(state.reforcoAnswers).length;
-            const hits = Object.values(state.reforcoAnswers).filter(a => a.isCorrect).length;
+  const idx = Math.min(state.reforcoIndex || 0, state.reforcoQueueIds.length - 1);
+  const qId = state.reforcoQueueIds[idx];
+  const q = QUESTIONS.find(item => item.id === qId);
+  const ans = state.reforcoAnswers[qId];
+  const doneCount = Object.keys(state.reforcoAnswers).length;
+  const hits = Object.values(state.reforcoAnswers).filter(a => a.isCorrect).length;
 
-            document.getElementById("reforcoTopicBadge").textContent = `Reforço: ${state.reforcoTopic || "Tema"}`;
-            document.getElementById("reforcoCounterText").textContent = `Exercício ${idx + 1} de ${state.reforcoQueueIds.length} · ${doneCount}/5 feitos · ${hits} acertos`;
+  document.getElementById("reforcoTopicBadge").textContent = `Reforço: ${state.reforcoTopic || "Tema"}`;
+  document.getElementById("reforcoCounterText").textContent = `Exercício ${idx + 1} de ${state.reforcoQueueIds.length} · ${doneCount}/5 feitos · ${hits} acertos`;
 
-            const isLast = idx >= state.reforcoQueueIds.length - 1;
-            const nextBtnHTML = isLast
-                ? `<button class="pri" onclick="clearReforco()">Concluir reforço ✓</button>`
-                : `<button class="pri" onclick="nextReforcoQuestion()">Próximo exercício →</button>`;
+  const isLast = idx >= state.reforcoQueueIds.length - 1;
+  const nextBtnHTML = isLast
+    ? `<button class="pri" onclick="clearReforco()">Concluir reforço ✓</button>`
+    : `<button class="pri" onclick="nextReforcoQuestion()">Próximo exercício →</button>`;
 
-            document.getElementById("reforcoQuestionCard").innerHTML = renderQuestionHTML(q, {
-                answeredOption: ans?.selected || null,
-                isCorrect: ans ? ans.isCorrect : null,
-                explanation: ans?.explanation || state.explanationsCache[q?.id],
-                showExplanation: reforcoShowExp,
-                isLoadingAI: reforcoLoadingAI,
-                onSelectFnName: "answerReforcoQuestion",
-                onToggleExpFnName: "toggleReforcoExplanation",
-                nextActionHTML: nextBtnHTML
-            });
-        }
+  document.getElementById("reforcoQuestionCard").innerHTML = renderQuestionHTML(q, {
+    answeredOption: ans?.selected || null,
+    isCorrect: ans ? ans.isCorrect : null,
+    explanation: ans?.explanation || state.explanationsCache[q?.id],
+    showExplanation: reforcoShowExp,
+    isLoadingAI: reforcoLoadingAI,
+    onSelectFnName: "answerReforcoQuestion",
+    onToggleExpFnName: "toggleReforcoExplanation",
+    nextActionHTML: nextBtnHTML
+  });
+}
 
-        async function answerReforcoQuestion(letter) {
-            const qId = state.reforcoQueueIds[state.reforcoIndex];
-            const q = QUESTIONS.find(item => item.id === qId);
-            if (!q || state.reforcoAnswers[qId]) return;
+async function answerReforcoQuestion(letter) {
+  const qId = state.reforcoQueueIds[state.reforcoIndex];
+  const q = QUESTIONS.find(item => item.id === qId);
+  if (!q || state.reforcoAnswers[qId]) return;
 
-            if (q.correta) {
-                const isCorrect = letter === q.correta;
-                state.reforcoAnswers[qId] = { selected: letter, isCorrect };
-                await recordAnswer(q, letter, isCorrect, false);
-                renderReforcoTab();
-            } else {
-                reforcoLoadingAI = true;
-                renderReforcoTab();
-                const aiRes = await evaluateWithAI(q, letter);
-                reforcoLoadingAI = false;
-                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
-                state.explanationsCache[q.id] = aiRes.explanation;
-                const isCorrect = q.correta ? (letter === q.correta) : null;
-                state.reforcoAnswers[qId] = { selected: letter, isCorrect, explanation: aiRes.explanation };
-                await recordAnswer(q, letter, isCorrect, false);
-                renderReforcoTab();
-            }
-        }
+  if (q.correta) {
+    const isCorrect = letter === q.correta;
+    state.reforcoAnswers[qId] = { selected: letter, isCorrect };
+    await recordAnswer(q, letter, isCorrect, false);
+    renderReforcoTab();
+  } else {
+    reforcoLoadingAI = true;
+    renderReforcoTab();
+    const aiRes = await evaluateWithAI(q, letter);
+    reforcoLoadingAI = false;
+    if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
+    state.explanationsCache[q.id] = aiRes.explanation;
+    const isCorrect = q.correta ? (letter === q.correta) : null;
+    state.reforcoAnswers[qId] = { selected: letter, isCorrect, explanation: aiRes.explanation };
+    await recordAnswer(q, letter, isCorrect, false);
+    renderReforcoTab();
+  }
+}
 
-        async function toggleReforcoExplanation() {
-            reforcoShowExp = !reforcoShowExp;
-            const qId = state.reforcoQueueIds[state.reforcoIndex];
-            const q = QUESTIONS.find(item => item.id === qId);
-            const ans = state.reforcoAnswers[qId];
-            if (reforcoShowExp && q && !state.explanationsCache[q.id]) {
-                renderReforcoTab();
-                const aiRes = await evaluateWithAI(q, ans?.selected);
-                state.explanationsCache[q.id] = aiRes.explanation;
-                await saveState(true);
-            }
-            renderReforcoTab();
-        }
+async function toggleReforcoExplanation() {
+  reforcoShowExp = !reforcoShowExp;
+  const qId = state.reforcoQueueIds[state.reforcoIndex];
+  const q = QUESTIONS.find(item => item.id === qId);
+  const ans = state.reforcoAnswers[qId];
+  if (reforcoShowExp && q && !state.explanationsCache[q.id]) {
+    renderReforcoTab();
+    const aiRes = await evaluateWithAI(q, ans?.selected);
+    state.explanationsCache[q.id] = aiRes.explanation;
+    await saveState(true);
+  }
+  renderReforcoTab();
+}
 
-        async function nextReforcoQuestion() {
-            if (state.reforcoIndex < state.reforcoQueueIds.length - 1) {
-                state.reforcoIndex += 1;
-                reforcoShowExp = false;
-                await saveState(true);
-                renderReforcoTab();
-                scrollTo(0, 0);
-            }
-        }
+async function nextReforcoQuestion() {
+  if (state.reforcoIndex < state.reforcoQueueIds.length - 1) {
+    state.reforcoIndex += 1;
+    reforcoShowExp = false;
+    await saveState(true);
+    renderReforcoTab();
+    scrollTo(0, 0);
+  }
+}
 
-        async function clearReforco() {
-            state.reforcoTopic = null;
-            state.reforcoQueueIds = [];
-            state.reforcoIndex = 0;
-            state.reforcoAnswers = {};
-            reforcoShowExp = false;
-            await saveState(true);
-            renderReforcoTab();
-        }
+async function clearReforco() {
+  state.reforcoTopic = null;
+  state.reforcoQueueIds = [];
+  state.reforcoIndex = 0;
+  state.reforcoAnswers = {};
+  reforcoShowExp = false;
+  await saveState(true);
+  renderReforcoTab();
+}
 
-        // ==========================================
-        // 10. HISTÓRICO & DADOS
-        // ==========================================
-        function renderHistoryTab() {
-            const container = document.getElementById("historyListContainer");
-            const hits = state.history.filter(h => h.isCorrect === true).length;
-            const pct = state.history.length ? Math.round((hits / state.history.length) * 100) : 0;
-            document.getElementById("historyCountPill").textContent = `${state.history.length} exercícios · ${hits} acertos (${pct}%)`;
+// ==========================================
+// 11. HISTÓRICO & DADOS
+// ==========================================
+function renderHistoryTab() {
+  const container = document.getElementById("historyListContainer");
+  const hits = state.history.filter(h => h.isCorrect === true).length;
+  const pct = state.history.length ? Math.round((hits / state.history.length) * 100) : 0;
+  document.getElementById("historyCountPill").textContent = `${state.history.length} exercícios · ${hits} acertos (${pct}%)`;
 
-            if (state.history.length === 0) {
-                container.innerHTML = `<p class="h">Nenhum registro ainda. Seus exercícios resolvidos aparecem aqui.</p>`;
-                return;
-            }
+  if (state.history.length === 0) {
+    container.innerHTML = `<p class="h">Nenhum registro ainda. Seus exercícios resolvidos aparecem aqui.</p>`;
+    return;
+  }
 
-            container.innerHTML = state.history.slice(0, 60).map(item => {
-                const dt = item.date ? `${item.date.slice(8)}/${item.date.slice(5, 7)}` : "";
-                const mark = item.isCorrect === true ? "✓" : item.isCorrect === false ? "✗" : "•";
-                const gab = item.isCorrect === false && item.correctOption ? ` · Correta: ${item.correctOption}` : "";
-                return `
+  container.innerHTML = state.history.slice(0, 60).map(item => {
+    const dt = item.date ? `${item.date.slice(8)}/${item.date.slice(5, 7)}` : "";
+    const mark = item.isCorrect === true ? "✓" : item.isCorrect === false ? "✗" : "•";
+    const gab = item.isCorrect === false && item.correctOption ? ` · Correta: ${item.correctOption}` : "";
+    return `
       <div class="hi">
         <span class="d">${dt}</span>
-        <span><b>${escapeHTML(item.tema)}</b> ${mark} <span class="tag neutral" style="margin-left:4px">${escapeHTML(item.prova)} Q${item.numero}</span></span>
+        <span><b>${escapeHTML(item.tema)}</b> ${mark} <span class="tag neutral" style="margin-left:4px">${escapeHTML(normalizeExamLabel(item.prova))} Q${item.numero}</span></span>
         <span class="sm">${escapeHTML((item.enunciado || "").slice(0, 140))}...</span>
         <span class="sm">Sua resposta: ${item.selected}${gab}</span>
       </div>
     `;
-            }).join("");
-        }
+  }).join("");
+}
 
-        function renderDadosTab() {
-            const apiInput = document.getElementById("apiKeyInput");
-            const apiStatus = document.getElementById("apiKeyStatusText");
-            if (state.apiKey) {
-                apiInput.value = state.apiKey;
-                apiStatus.textContent = "✓ Chave da API configurada neste aparelho (modelo gemini-3.5-flash-lite).";
-            }
+function renderDadosTab() {
+  const apiInput = document.getElementById("apiKeyInput");
+  const apiStatus = document.getElementById("apiKeyStatusText");
+  if (state.apiKey) {
+    apiInput.value = state.apiKey;
+    apiStatus.textContent = "✓ Chave da API configurada neste aparelho (modelo gemini-3.5-flash-lite).";
+  }
 
-            const ghInput = document.getElementById("ghTokenInput");
-            const ghStatus = document.getElementById("ghSyncStatusDetail");
-            const discBtn = document.getElementById("ghDisconnectBtn");
-            if (state.ghToken) {
-                ghInput.value = state.ghToken;
-                ghStatus.textContent = `✓ Conectado ao GitHub Gist (${state.gistId || "sincronizando"}). Seu streak e histórico sincronizam automaticamente entre Mac e iPhone.`;
-                discBtn.classList.remove("hidden");
-            } else {
-                ghInput.value = "";
-                ghStatus.textContent = 'Cole seu Personal Access Token do GitHub (permissão "gist") para sincronizar automaticamente entre o Mac e o iPhone.';
-                discBtn.classList.add("hidden");
-            }
-        }
+  const ghInput = document.getElementById("ghTokenInput");
+  const ghStatus = document.getElementById("ghSyncStatusDetail");
+  const discBtn = document.getElementById("ghDisconnectBtn");
+  if (state.ghToken) {
+    ghInput.value = state.ghToken;
+    ghStatus.textContent = `✓ Conectado ao GitHub Gist (${state.gistId || "sincronizando"}). Seu streak e histórico sincronizam automaticamente entre Mac e iPhone.`;
+    discBtn.classList.remove("hidden");
+  } else {
+    ghInput.value = "";
+    ghStatus.textContent = 'Cole seu Personal Access Token do GitHub (permissão "gist") para sincronizar automaticamente entre o Mac e o iPhone.';
+    discBtn.classList.add("hidden");
+  }
+}
 
-        async function connectGitHubSync() {
-            const token = document.getElementById("ghTokenInput").value.trim();
-            if (!token) return showToast("Cole seu token do GitHub.");
-            state.ghToken = token;
-            state.gistId = "";
-            persistLocalOnly();
-            await pullFromGitHubGist();
-            await pushToGitHubGist();
-            renderDadosTab();
-            renderTodayTab();
-            showToast("Nuvem sincronizada ✓");
-        }
+async function connectGitHubSync() {
+  const token = document.getElementById("ghTokenInput").value.trim();
+  if (!token) return showToast("Cole seu token do GitHub.");
+  state.ghToken = token;
+  state.gistId = "";
+  persistLocalOnly();
+  await pullFromGitHubGist();
+  await pushToGitHubGist();
+  renderDadosTab();
+  renderTodayTab();
+  showToast("Nuvem sincronizada ✓");
+}
 
-        function disconnectGitHubSync() {
-            state.ghToken = "";
-            state.gistId = "";
-            persistLocalOnly();
-            setSyncBadge("Salvo localmente");
-            renderDadosTab();
-            showToast("Nuvem desconectada.");
-        }
+function disconnectGitHubSync() {
+  state.ghToken = "";
+  state.gistId = "";
+  persistLocalOnly();
+  setSyncBadge("Salvo localmente");
+  renderDadosTab();
+  showToast("Nuvem desconectada.");
+}
 
-        async function saveApiKey() {
-            state.apiKey = document.getElementById("apiKeyInput").value.trim();
-            persistLocalOnly();
-            renderDadosTab();
-            showToast("Chave da IA salva!");
-        }
+async function saveApiKey() {
+  state.apiKey = document.getElementById("apiKeyInput").value.trim();
+  persistLocalOnly();
+  renderDadosTab();
+  showToast("Chave da IA salva!");
+}
 
-        function exportBackup() {
-            const blob = new Blob([JSON.stringify(getSyncablePayload(), null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `temfc-backup-${getTodayStr()}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast("Backup baixado!");
-        }
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(getSyncablePayload(), null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `tmfc-backup-${getTodayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Backup baixado!");
+}
 
-        function importBackup(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = async e => {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    state = { ...state, ...imported };
-                    await saveState(true);
-                    switchTab("hoje");
-                    showToast("Backup importado!");
-                } catch (err) {
-                    showToast("Arquivo JSON inválido.");
-                }
-            };
-            reader.readAsText(file);
-        }
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async e => {
+    try {
+      const imported = JSON.parse(e.target.result);
+      state = { ...state, ...imported };
+      await saveState(true);
+      switchTab("hoje");
+      showToast("Backup importado!");
+    } catch (err) {
+      showToast("Arquivo JSON inválido.");
+    }
+  };
+  reader.readAsText(file);
+}
 
-        async function resetAllData() {
-            if (confirm("Deseja realmente apagar todo o histórico e reiniciar seu streak?")) {
-                localStorage.removeItem(STORAGE_KEY);
-                window.name = "";
-                location.reload();
-            }
-        }
+async function resetAllData() {
+  if (confirm("Deseja realmente apagar todo o histórico e reiniciar seu streak?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+    window.name = "";
+    location.reload();
+  }
+}
 
-        // ==========================================
-        // 11. NAVEGAÇÃO ENTRE ABAS & INICIALIZAÇÃO
-        // ==========================================
-        function switchTab(tabName) {
-            activeTab = tabName;
-            document.getElementById("main").className = tabName;
-            document.querySelectorAll("nav button").forEach(btn => {
-                btn.classList.toggle("on", btn.dataset.tab === tabName);
-            });
+// ==========================================
+// 12. NAVEGAÇÃO ENTRE ABAS & INICIALIZAÇÃO
+// ==========================================
+function switchTab(tabName) {
+  activeTab = tabName;
+  document.getElementById("main").className = tabName;
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.toggle("on", btn.dataset.tab === tabName);
+  });
 
-            document.getElementById("tab-hoje").style.display = tabName === "hoje" ? "contents" : "none";
-            ["praticar", "reforco", "historico", "dados"].forEach(id => {
-                document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabName);
-            });
+  document.getElementById("tab-hoje").style.display = tabName === "hoje" ? "contents" : "none";
+  ["praticar", "reforco", "historico", "dados"].forEach(id => {
+    document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabName);
+  });
 
-            if (tabName === "hoje") renderTodayTab();
-            if (tabName === "praticar") {
-                populateTopicDropdown();
-                renderReviewFocusList();
-            }
-            if (tabName === "reforco") renderReforcoTab();
-            if (tabName === "historico") renderHistoryTab();
-            if (tabName === "dados") renderDadosTab();
-            scrollTo(0, 0);
-        }
+  if (tabName === "hoje") renderTodayTab();
+  if (tabName === "praticar") {
+    populateTopicDropdown();
+    renderReviewFocusList();
+  }
+  if (tabName === "reforco") renderReforcoTab();
+  if (tabName === "historico") renderHistoryTab();
+  if (tabName === "dados") renderDadosTab();
+  scrollTo(0, 0);
+}
 
-        window.addEventListener("DOMContentLoaded", async () => {
-            loadLocalOnly();
-            if (state.ghToken) {
-                await pullFromGitHubGist();
-            }
-            await ensureDailyQuestion();
-            updateReforcoBadge();
-            switchTab("hoje");
-        });
-    </script>
+window.addEventListener("DOMContentLoaded", async () => {
+  loadLocalOnly();
+  if (state.ghToken) {
+    await pullFromGitHubGist();
+  }
+  await ensureDailyQuestion();
+  updateReforcoBadge();
+  switchTab("hoje");
+});
+</script>
 </body>
-
 </html>
