@@ -380,9 +380,9 @@
         }
 
         textarea {
-            min-height: 110px;
+            min-height: 84px;
             resize: vertical;
-            font: 13px/1.4 ui-monospace, Menlo, monospace
+            font: 14px/1.45 Roboto, system-ui, sans-serif
         }
 
         .row {
@@ -416,6 +416,12 @@
             align-items: center;
             justify-content: center;
             gap: 6px
+        }
+
+        .ghost:disabled,
+        .pri:disabled {
+            opacity: .6;
+            cursor: default
         }
 
         .danger {
@@ -472,6 +478,66 @@
             content: "Coment\00e1rio cl\00edn\0069co \00b7 ";
             font-weight: 700;
             color: var(--hint-t)
+        }
+
+        /* Bloco de Preview / Lista Anki */
+        .anki-box {
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 10px
+        }
+
+        .anki-box-hd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--acc)
+        }
+
+        .anki-item {
+            padding: 12px;
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            margin-bottom: 10px
+        }
+
+        .anki-item:last-child {
+            margin-bottom: 0
+        }
+
+        .anki-field-lbl {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--mut);
+            margin: 6px 0 3px
+        }
+
+        .anki-cloze-hl {
+            color: var(--acc);
+            font-weight: 700
+        }
+
+        .anki-mini-text {
+            font-size: 14.5px;
+            line-height: 1.5;
+            margin: 0 0 6px
+        }
+
+        .anki-mini-sub {
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: var(--mut);
+            margin: 0 0 4px
         }
 
         /* Listas, Histórico & Vazios */
@@ -568,10 +634,10 @@
             bottom: 0;
             display: flex;
             justify-content: center;
-            gap: 4px;
+            gap: 2px;
             background: var(--card);
             border-top: 1px solid var(--bd);
-            padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+            padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
             z-index: 10
         }
 
@@ -584,7 +650,7 @@
             border-radius: 10px;
             padding: 8px 2px;
             min-height: 44px;
-            font-size: 12.5px;
+            font-size: 12px;
             line-height: 1.2;
             color: var(--mut)
         }
@@ -675,7 +741,7 @@
 
             nav button {
                 font-size: 14.5px;
-                max-width: 180px
+                max-width: 160px
             }
 
             #toast {
@@ -867,7 +933,28 @@
             </div>
         </div>
 
-        <!-- ABA 4: HISTÓRICO -->
+        <!-- ABA 4: ANKI -->
+        <div id="tab-anki" class="hidden" style="display:grid;gap:14px">
+            <div class="card">
+                <div class="row" style="justify-content:space-between;align-items:flex-start">
+                    <div>
+                        <h2>Baralho Anki (Cloze-AnKingMaster-v2)</h2>
+                        <p class="h" id="ankiCountPill">0 flashcards prontos para exportar</p>
+                    </div>
+                </div>
+                <p class="h">Gere flashcards clicando em <b>+ Gerar Anki</b> após responder qualquer questão. O arquivo
+                    <code>.txt</code> já sai formatado com os campos <b>Text</b>, <b>Extra</b> e <b>Lecture Notes</b>.
+                </p>
+                <div class="row">
+                    <button class="pri" id="exportAnkiBtn" onclick="exportAnkiTxt()">Baixar .txt para Anki</button>
+                    <button class="danger" id="clearAnkiBtn" onclick="clearAnkiCards()">Limpar fila</button>
+                </div>
+            </div>
+
+            <div id="ankiListContainer"></div>
+        </div>
+
+        <!-- ABA 5: HISTÓRICO -->
         <div id="tab-historico" class="hidden">
             <div class="card">
                 <h2>Histórico</h2>
@@ -876,7 +963,7 @@
             </div>
         </div>
 
-        <!-- ABA 5: DADOS -->
+        <!-- ABA 6: DADOS -->
         <div id="tab-dados" class="hidden" style="display:grid;gap:14px">
             <div class="card">
                 <h2>Sincronização na Nuvem (GitHub Gist)</h2>
@@ -893,9 +980,9 @@
 
             <div class="card">
                 <h2>Inteligência Artificial (Gemini)</h2>
-                <p class="h" id="apiKeyStatusText">Chave salva apenas localmente neste aparelho para comentar questões e
-                    corrigir provas sem gabarito oficial (ex: TMFC 33).</p>
-                <label class="lbl" for="apiKeyInput">Chave da API Google Gemini (gemini-3.5-flash-lite)</label>
+                <p class="h" id="apiKeyStatusText">Chave salva apenas localmente neste aparelho para comentar questões,
+                    gerar cards do Anki e corrigir provas sem gabarito oficial (ex: TMFC 33).</p>
+                <label class="lbl" for="apiKeyInput">Chave da API Google Gemini (gemini-3.5-flash)</label>
                 <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
                 <div class="row">
                     <button class="pri" onclick="saveApiKey()">Salvar chave IA</button>
@@ -922,6 +1009,7 @@
         <button class="on" data-tab="hoje" onclick="switchTab('hoje')">Hoje</button>
         <button data-tab="praticar" onclick="switchTab('praticar')">Praticar</button>
         <button data-tab="reforco" id="navReforcoBtn" onclick="switchTab('reforco')">Reforço</button>
+        <button data-tab="anki" id="navAnkiBtn" onclick="switchTab('anki')">Anki</button>
         <button data-tab="historico" onclick="switchTab('historico')">Histórico</button>
         <button data-tab="dados" onclick="switchTab('dados')">Dados</button>
     </nav>
@@ -970,6 +1058,7 @@
         const STORAGE_KEY = "tmfc_bare_minimum_v2";
         const LEGACY_KEYS = ["temfc_bare_minimum_v2", "temfc_bare_minimum_v1"];
         const GIST_FILENAME = "temfc_progress_sync.json";
+        const GEMINI_MODEL = "gemini-3.5-flash";
 
         let state = {
             updatedAt: 0,
@@ -989,19 +1078,21 @@
             reforcoAnswers: {},
             history: [],
             topicStats: {},
-            explanationsCache: {}
+            explanationsCache: {},
+            ankiCards: []
         };
 
         let activeTab = "hoje";
         let practiceSession = null;
         let toastTimer = null;
+        let ankiGeneratingIds = new Set();
 
         function showToast(msg) {
             const t = document.getElementById("toast");
             t.textContent = msg;
             t.classList.add("show");
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+            toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
         }
 
         // ==========================================
@@ -1114,6 +1205,7 @@
             } catch (e) { }
             if (loaded) {
                 state = { ...state, ...loaded };
+                if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
                 persistLocalOnly();
             }
         }
@@ -1193,6 +1285,7 @@
                             gistId: savedGistId,
                             apiKey: savedApiKey
                         };
+                        if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
                         persistLocalOnly();
                     } else if ((state.updatedAt || 0) > (remoteState.updatedAt || 0)) {
                         await pushToGitHubGist();
@@ -1335,7 +1428,7 @@
         }
 
         // ==========================================
-        // 6. INTEGRAÇÃO COM IA (gemini-3.5-flash-lite)
+        // 6. INTEGRAÇÃO COM IA (gemini-3.5-flash) & ANKI
         // ==========================================
         async function evaluateWithAI(question, selectedLetter) {
             if (!state.apiKey) {
@@ -1362,7 +1455,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
 {"gabarito": "A", "explicacao": "Explicação clínica objetiva e didática em 1 parágrafo curto sobre por que a alternativa correta é a melhor conduta na APS e por que as demais estão incorretas."}`;
 
             try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${state.apiKey}`;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
                 const resp = await fetch(url, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -1387,6 +1480,210 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                     explanation: `Não foi possível consultar a IA agora (${err.message}).`
                 };
             }
+        }
+
+        function reRenderCurrentView() {
+            if (activeTab === "hoje") renderTodayTab();
+            else if (activeTab === "praticar") renderPracticeQuestion();
+            else if (activeTab === "reforco") renderReforcoTab();
+            else if (activeTab === "anki") renderAnkiTab();
+        }
+
+        async function generateAnkiForQuestion(questionId) {
+            const q = QUESTIONS.find(item => item.id === questionId);
+            if (!q) return;
+
+            if (!state.apiKey) {
+                showToast("Configure sua chave Gemini na aba 'Dados' primeiro.");
+                return;
+            }
+            if (ankiGeneratingIds.has(questionId)) return;
+
+            ankiGeneratingIds.add(questionId);
+            reRenderCurrentView();
+
+            const expContext = state.explanationsCache[q.id] || state.todayExplanation || "";
+            const prompt = `Você é um especialista em Medicina de Família e Comunidade (SBMFC / TMFC) e criação de flashcards de repetição espaçada no estilo AnKing (nota tipo Cloze-AnKingMaster-v2).
+
+Com base na questão abaixo da prova ${q.prova}, crie de 1 a 3 flashcards focados EXCLUSIVAMENTE nos conceitos-chave clínicos, critérios diagnósticos, rastreamento, abordagem familiar/comunitária ou condutas na APS cobrados na questão (NÃO copie o caso clínico inteiro; transforme o princípio médico em afirmações diretas e atômicas).
+
+Questão:
+${q.enunciado}
+Alternativas:
+A) ${q.opcoes.A}
+B) ${q.opcoes.B}
+C) ${q.opcoes.C}
+D) ${q.opcoes.D}
+Gabarito: ${q.correta || "Não informado"}
+${expContext ? `Comentário clínico: ${expContext}` : ""}
+
+Regras obrigatórias para os 3 campos do tipo de nota Cloze-AnKingMaster-v2:
+1. "text": Frase curta, direta e de alto rendimento com omissão Cloze no formato {{c1::termo-chave}} (pode usar {{c1::...}} e {{c2::...}} se fizer sentido). Use <b>...</b> para destacar palavras-chave de contexto.
+2. "extra": Pérola clínica complementar, justificativa fisiopatológica/epidemiológica, critérios ou diagnóstico diferencial que aparece no verso após responder (use <br> para quebras de linha se necessário).
+3. "lecture_notes": Referência curta do tema e prova (ex: "${q.tema} · ${q.prova} Q${q.numero}").
+
+Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
+{"cards": [{"text": "...", "extra": "...", "lecture_notes": "..."}]}`;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
+                const resp = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                const data = await resp.json();
+                if (data.error) throw new Error(data.error.message || "Erro na API Gemini");
+                const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+                if (!jsonMatch) throw new Error("Resposta da IA fora do formato esperado.");
+
+                const parsed = JSON.parse(jsonMatch[0]);
+                const cardsList = Array.isArray(parsed.cards) ? parsed.cards : [];
+                if (cardsList.length === 0) throw new Error("Nenhum card gerado.");
+
+                const cleanTag = `TMFC::${q.tema.replace(/[^a-zA-Z0-9À-ÿ]+/g, "_")}`;
+                cardsList.forEach((c, idx) => {
+                    state.ankiCards.unshift({
+                        uid: `${q.id}_${Date.now()}_${idx}`,
+                        questionId: q.id,
+                        prova: q.prova,
+                        numero: q.numero,
+                        tema: q.tema,
+                        tag: cleanTag,
+                        text: String(c.text || "").trim(),
+                        extra: String(c.extra || "").trim(),
+                        lectureNotes: String(c.lecture_notes || `${q.tema} · ${q.prova} Q${q.numero}`).trim(),
+                        createdAt: getTodayStr()
+                    });
+                });
+
+                await saveState(true);
+                updateAnkiBadge();
+                showToast(`${cardsList.length} card(s) Anki criado(s) ✓`);
+            } catch (err) {
+                console.error(err);
+                showToast(`Erro ao gerar Anki: ${err.message}`);
+            } finally {
+                ankiGeneratingIds.delete(questionId);
+                reRenderCurrentView();
+            }
+        }
+
+        function updateAnkiBadge() {
+            const btn = document.getElementById("navAnkiBtn");
+            if (!btn) return;
+            const count = (state.ankiCards || []).length;
+            btn.textContent = count > 0 ? `Anki · ${count}` : "Anki";
+        }
+
+        function sanitizeTsvField(val) {
+            return String(val || "")
+                .replace(/\t/g, " ")
+                .replace(/\r?\n/g, "<br>")
+                .trim();
+        }
+
+        function exportAnkiTxt() {
+            const cards = state.ankiCards || [];
+            if (cards.length === 0) {
+                showToast("Nenhum card na fila para exportar.");
+                return;
+            }
+
+            const header = [
+                "#separator:tab",
+                "#html:true",
+                "#notetype:Cloze-AnKingMaster-v2",
+                "#columns:Text\tExtra\tLecture Notes\tTags"
+            ];
+
+            const rows = cards.map(c => [
+                sanitizeTsvField(c.text),
+                sanitizeTsvField(c.extra),
+                sanitizeTsvField(c.lectureNotes),
+                sanitizeTsvField(c.tag || "TMFC")
+            ].join("\t"));
+
+            const content = "\uFEFF" + [...header, ...rows].join("\n");
+            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `tmfc-anki-${getTodayStr()}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`${cards.length} card(s) exportado(s) para .txt ✓`);
+        }
+
+        async function updateAnkiCardField(uid, field, value) {
+            const card = (state.ankiCards || []).find(c => c.uid === uid);
+            if (!card) return;
+            card[field] = value;
+            await saveState(true);
+        }
+
+        async function deleteAnkiCard(uid) {
+            state.ankiCards = (state.ankiCards || []).filter(c => c.uid !== uid);
+            await saveState(true);
+            updateAnkiBadge();
+            reRenderCurrentView();
+            showToast("Card removido.");
+        }
+
+        async function clearAnkiCards() {
+            if (!state.ankiCards || state.ankiCards.length === 0) return;
+            if (confirm("Remover todos os flashcards da fila do Anki?")) {
+                state.ankiCards = [];
+                await saveState(true);
+                updateAnkiBadge();
+                renderAnkiTab();
+                showToast("Fila do Anki limpa.");
+            }
+        }
+
+        function formatClozePreview(text) {
+            return escapeHTML(text).replace(/\{\{c\d+::(.*?)(?:::(.*?))?\}\}/g, (_, ans) => {
+                return `<span class="anki-cloze-hl">[${ans}]</span>`;
+            });
+        }
+
+        function renderAnkiTab() {
+            updateAnkiBadge();
+            const cards = state.ankiCards || [];
+            document.getElementById("ankiCountPill").textContent = `${cards.length} ${cards.length === 1 ? "flashcard pronto" : "flashcards prontos"} para exportar`;
+
+            const container = document.getElementById("ankiListContainer");
+            if (cards.length === 0) {
+                container.innerHTML = `
+                    <div class="card empty">
+                        <b>Nenhum flashcard criado ainda</b>
+                        Resolva uma questão na aba Hoje ou Praticar e clique em <b>+ Gerar Anki</b> para transformar os conceitos-chave em cards Cloze.<br>
+                        <button class="ghost" onclick="switchTab('hoje')">Ir para Hoje</button>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = cards.map(c => `
+                <div class="card" style="margin-bottom:12px">
+                    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+                        <div class="row" style="gap:6px">
+                            <span class="tag">${escapeHTML(c.prova)} Q${c.numero}</span>
+                            <span class="tag neutral">${escapeHTML(c.tema)}</span>
+                        </div>
+                        <button class="danger" style="min-height:32px;padding:4px 10px;font-size:13px" onclick="deleteAnkiCard('${escapeHTML(c.uid)}')">Excluir</button>
+                    </div>
+
+                    <label class="anki-field-lbl">Text (Cloze)</label>
+                    <textarea onchange="updateAnkiCardField('${escapeHTML(c.uid)}', 'text', this.value)">${escapeHTML(c.text)}</textarea>
+
+                    <label class="anki-field-lbl">Extra</label>
+                    <textarea style="min-height:64px" onchange="updateAnkiCardField('${escapeHTML(c.uid)}', 'extra', this.value)">${escapeHTML(c.extra)}</textarea>
+
+                    <label class="anki-field-lbl">Lecture Notes</label>
+                    <input type="text" style="margin-bottom:0" value="${escapeHTML(c.lectureNotes)}" onchange="updateAnkiCardField('${escapeHTML(c.uid)}', 'lectureNotes', this.value)">
+                </div>
+            `).join("");
         }
 
         // ==========================================
@@ -1445,12 +1742,37 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                 ? `<div class="exp">${explanation ? escapeHTML(explanation) : '<span class="spinner"></span> Gerando explicação clínica...'}</div>`
                 : "";
 
+            const isGeneratingAnki = ankiGeneratingIds.has(question.id);
+            const qAnkiCards = (state.ankiCards || []).filter(c => c.questionId === question.id);
+
+            const ankiBtnHTML = isGeneratingAnki
+                ? `<button class="ghost" disabled><span class="spinner"></span> Criando cards...</button>`
+                : `<button class="ghost" onclick="generateAnkiForQuestion('${escapeHTML(question.id)}')">${qAnkiCards.length > 0 ? "+ Mais cards Anki" : "+ Gerar Anki"}</button>`;
+
+            const ankiPreviewHTML = qAnkiCards.length > 0 ? `
+                <div class="anki-box">
+                    <div class="anki-box-hd">
+                        <span>Cards Anki desta questão (${qAnkiCards.length})</span>
+                        <button class="refresh-btn" onclick="switchTab('anki')">Ver todos (${state.ankiCards.length}) →</button>
+                    </div>
+                    ${qAnkiCards.map(c => `
+                        <div class="anki-item">
+                            <p class="anki-mini-text">${formatClozePreview(c.text)}</p>
+                            ${c.extra ? `<p class="anki-mini-sub"><b>Extra:</b> ${escapeHTML(c.extra)}</p>` : ""}
+                            <p class="anki-mini-sub" style="font-size:12px"><b>Lecture Notes:</b> ${escapeHTML(c.lectureNotes)}</p>
+                        </div>
+                    `).join("")}
+                </div>
+            ` : "";
+
             const actionsHTML = isAnswered ? `
     <div class="row">
       <button class="ghost" onclick="${onToggleExpFnName}()">${showExplanation ? "Ocultar explicação" : "Mostrar explicação"}</button>
+      ${ankiBtnHTML}
       ${nextActionHTML || ""}
     </div>
     ${expBox}
+    ${ankiPreviewHTML}
     ${footerNoteHTML || ""}
   ` : "";
 
@@ -1877,7 +2199,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             const apiStatus = document.getElementById("apiKeyStatusText");
             if (state.apiKey) {
                 apiInput.value = state.apiKey;
-                apiStatus.textContent = "✓ Chave da API configurada neste aparelho (modelo gemini-3.5-flash-lite).";
+                apiStatus.textContent = `✓ Chave da API configurada neste aparelho (modelo ${GEMINI_MODEL}).`;
             }
 
             const ghInput = document.getElementById("ghTokenInput");
@@ -1942,7 +2264,9 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                 try {
                     const imported = JSON.parse(e.target.result);
                     state = { ...state, ...imported };
+                    if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
                     await saveState(true);
+                    updateAnkiBadge();
                     switchTab("hoje");
                     showToast("Backup importado!");
                 } catch (err) {
@@ -1972,7 +2296,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             });
 
             document.getElementById("tab-hoje").style.display = tabName === "hoje" ? "contents" : "none";
-            ["praticar", "reforco", "historico", "dados"].forEach(id => {
+            ["praticar", "reforco", "anki", "historico", "dados"].forEach(id => {
                 document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabName);
             });
 
@@ -1982,6 +2306,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                 renderReviewFocusList();
             }
             if (tabName === "reforco") renderReforcoTab();
+            if (tabName === "anki") renderAnkiTab();
             if (tabName === "historico") renderHistoryTab();
             if (tabName === "dados") renderDadosTab();
             scrollTo(0, 0);
@@ -1994,6 +2319,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             }
             await ensureDailyQuestion();
             updateReforcoBadge();
+            updateAnkiBadge();
             switchTab("hoje");
         });
     </script>
