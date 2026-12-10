@@ -2,626 +2,570 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TEMFC Diário — Caderno de Estudos</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
-        rel="stylesheet" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bare Minimum: TEMFC Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Carrega o banco gerado pelo seu extrair_questoes.py -->
+    <script src="questoes_mfc.js"></script>
     <style>
         :root {
-            --bg: #f6f4ef;
-            --surface: #ffffff;
-            --surface-soft: #fbfaf7;
+            --bg-page: #faf9f5;
+            --bg-card: #f4f1ea;
+            --bg-white: #ffffff;
             --border: #e5e0d5;
-            --border-strong: #d2cbbd;
-            --text: #1f2421;
-            --text-muted: #666c68;
-            --accent: #2c5e4f;
-            --accent-soft: #e7f0ed;
-            --accent-hover: #21483c;
-            --warn: #b45309;
-            --warn-soft: #fef3c7;
-            --danger: #b91c1c;
-            --danger-soft: #fee2e2;
-            --success: #15803d;
-            --success-soft: #dcfce7;
-            --radius: 16px;
-            --shadow: 0 8px 24px -12px rgba(24, 32, 28, 0.14);
-            --font-sans: "Open Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
-                Roboto, sans-serif;
-            --font-display: "Plus Jakarta Sans", "Open Sans", -apple-system, BlinkMacSystemFont,
-                sans-serif;
+            --border-strong: #d4cec0;
+            --text-main: #1f2421;
+            --text-muted: #66645e;
+            --accent: #224b5c;
+            --accent-hover: #193947;
+            --accent-soft: #e3ecef;
+            --success-bg: #e7f3ec;
+            --success-border: #3a835b;
+            --success-text: #1e5638;
+            --error-bg: #fbeaea;
+            --error-border: #c44545;
+            --error-text: #8c2626;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
         }
 
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
-            font-family: var(--font-sans);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 36px 20px 64px;
         }
 
         .container {
-            max-width: 820px;
+            max-width: 980px;
             margin: 0 auto;
-            padding: 28px 20px 64px;
         }
 
-        header.topbar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 20px;
+        /* Cabeçalho */
+        header {
+            margin-bottom: 24px;
         }
 
-        .brand-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
         }
 
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 13px;
-            border-radius: 999px;
-            font-family: var(--font-display);
-            font-size: 0.85rem;
-            font-weight: 600;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text);
+        header p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
-        .pill.accent {
-            background: var(--accent-soft);
-            border-color: #cde0da;
-            color: var(--accent);
-        }
-
-        .pill.streak {
-            background: var(--warn-soft);
-            border-color: #fde68a;
-            color: var(--warn);
-        }
-
-        .header-actions {
+        /* Barra de Abas */
+        .nav-tabs {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-        }
-
-        button {
-            font-family: var(--font-display);
-            cursor: pointer;
+            background-color: var(--bg-card);
             border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text);
-            border-radius: 12px;
-            padding: 8px 14px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            transition: all 0.15s ease;
-        }
-
-        button:hover:not(:disabled) {
-            border-color: var(--border-strong);
-            background: var(--surface-soft);
-        }
-
-        button:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-
-        button.primary {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
-        }
-
-        button.primary:hover:not(:disabled) {
-            background: var(--accent-hover);
-        }
-
-        .tabs {
-            display: inline-flex;
+            border-radius: var(--radius-lg);
+            padding: 8px;
+            margin-bottom: 24px;
             flex-wrap: wrap;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 4px;
-            border-radius: 14px;
-            gap: 4px;
-            margin-bottom: 18px;
         }
 
         .tab-btn {
+            appearance: none;
             border: none;
             background: transparent;
-            padding: 8px 16px;
-            border-radius: 10px;
+            font-family: inherit;
             font-size: 0.9rem;
+            font-weight: 500;
             color: var(--text-muted);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            padding: 9px 24px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.55);
         }
 
         .tab-btn.active {
-            background: var(--accent-soft);
+            background-color: var(--accent-soft);
             color: var(--accent);
             font-weight: 700;
         }
 
-        .badge {
-            background: var(--warn-soft);
-            color: var(--warn);
-            padding: 1px 7px;
+        .tab-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #c44545;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
             border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
+            padding: 1px 6px;
+            margin-left: 6px;
         }
 
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 26px;
-            box-shadow: var(--shadow);
-        }
-
-        .meta-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .meta-tag {
-            display: inline-block;
-            font-family: var(--font-display);
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 4px 10px;
-            border-radius: 8px;
-        }
-
-        .meta-sub {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        }
-
-        .enunciado {
-            font-family: var(--font-sans);
-            font-size: 1.03rem;
-            font-weight: 400;
-            line-height: 1.68;
-            color: var(--text);
-            margin: 0 0 22px;
-        }
-
-        .opcoes-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .opcao-btn {
-            width: 100%;
-            text-align: left;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 14px 16px;
-            border-radius: 13px;
-            border: 1.5px solid var(--border);
-            background: var(--surface-soft);
-            font-family: var(--font-sans);
-            font-weight: 400;
-            font-size: 0.95rem;
-            line-height: 1.55;
-        }
-
-        .opcao-btn:hover:not(:disabled) {
-            border-color: var(--accent);
-            background: #f3f8f6;
-        }
-
-        .opcao-letra {
-            flex-shrink: 0;
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: var(--surface);
-            border: 1px solid var(--border-strong);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 0.85rem;
-            color: var(--text);
-        }
-
-        .opcao-btn.correta {
-            border-color: var(--success);
-            background: var(--success-soft);
-        }
-
-        .opcao-btn.correta .opcao-letra {
-            background: var(--success);
-            border-color: var(--success);
-            color: #fff;
-        }
-
-        .opcao-btn.errada {
-            border-color: var(--danger);
-            background: var(--danger-soft);
-        }
-
-        .opcao-btn.errada .opcao-letra {
-            background: var(--danger);
-            border-color: var(--danger);
-            color: #fff;
-        }
-
-        .feedback-box {
-            margin-top: 20px;
-            padding: 18px;
-            border-radius: 14px;
-            border: 1px solid var(--border);
-            background: var(--surface-soft);
-            display: none;
-        }
-
-        .feedback-box.visible {
-            display: block;
-        }
-
-        .feedback-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .status-title {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 0.98rem;
-        }
-
-        .status-title.ok {
-            color: var(--success);
-        }
-
-        .status-title.fail {
-            color: var(--danger);
-        }
-
-        .status-title.info {
-            color: var(--accent);
-        }
-
-        .ia-texto {
-            font-family: var(--font-sans);
-            font-size: 0.94rem;
-            line-height: 1.65;
-            color: var(--text);
-            white-space: pre-wrap;
-            margin-top: 8px;
-        }
-
-        .anki-box {
-            margin-top: 12px;
-            padding: 12px;
-            border-radius: 10px;
-            background: #fff;
-            border: 1px dashed var(--border-strong);
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.84rem;
-            display: none;
-        }
-
-        .anki-box.visible {
-            display: block;
-        }
-
-        .footer-actions {
-            margin-top: 22px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .stats-mini {
-            font-size: 0.84rem;
-            color: var(--text-muted);
-        }
-
-        select,
-        input[type="number"],
-        input[type="text"],
-        input[type="password"] {
-            padding: 8px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border-strong);
-            background: var(--surface);
-            font-family: var(--font-sans);
-            font-size: 0.9rem;
-            color: var(--text);
-        }
-
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(20, 24, 22, 0.45);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 50;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .modal {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            max-width: 480px;
-            width: 100%;
-            padding: 24px;
-            box-shadow: var(--shadow);
-        }
-
-        .modal h3 {
-            font-family: var(--font-display);
-            margin: 0 0 8px;
-            font-size: 1.1rem;
-        }
-
-        .modal p {
-            margin: 0 0 14px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-
-        .field label {
-            font-size: 0.84rem;
-            font-weight: 600;
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-            margin-top: 16px;
-        }
-
-        .reforco-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .reforco-item {
-            padding: 14px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--surface-soft);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .reforco-info {
-            font-size: 0.9rem;
-        }
-
-        .reforco-info strong {
-            font-family: var(--font-display);
-            color: var(--accent);
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        /* Formulário e Prévia do Simulado */
-        .simulado-grid {
+        /* Layout 2 Colunas da Aba Hoje */
+        .today-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: 330px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .today-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cartões Base */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+
+        .card-white {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+        }
+
+        /* Painel Esquerdo: Streak e Métricas */
+        .streak-header {
+            display: flex;
+            align-items: center;
             gap: 14px;
             margin-bottom: 16px;
         }
 
-        .checkbox-row {
+        .streak-number {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            margin-bottom: 14px;
-            cursor: pointer;
+            gap: 6px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1;
         }
 
-        .simulado-toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 14px 16px;
-            background: var(--accent-soft);
-            border: 1px solid #cde0da;
-            border-radius: 12px;
-            margin-bottom: 22px;
+        .streak-text strong {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
         }
 
-        .folha-prova {
-            font-family: var(--font-sans);
-            border: 1px solid var(--border-strong);
-            border-radius: 12px;
-            padding: 28px;
-            background: #ffffff;
-        }
-
-        .folha-cabecalho {
-            border-bottom: 2px solid #1f2421;
-            padding-bottom: 12px;
-            margin-bottom: 22px;
-        }
-
-        .folha-cabecalho h2 {
-            font-family: var(--font-display);
-            margin: 0 0 4px;
-            font-size: 1.15rem;
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
-        }
-
-        .folha-cabecalho p {
-            margin: 0;
+        .streak-text span {
             font-size: 0.85rem;
             color: var(--text-muted);
         }
 
-        .sim-questao {
-            margin-bottom: 22px;
-            page-break-inside: avoid;
-            break-inside: avoid;
+        .stats-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
         }
 
-        .sim-questao-titulo {
-            font-family: var(--font-display);
+        .stat-box {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px;
+        }
+
+        .stat-box .label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .stat-box .value {
+            font-size: 0.85rem;
             font-weight: 700;
-            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .stat-box .sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .today-topic-footer {
+            margin-top: 14px;
+            padding: 0 4px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .today-topic-footer strong {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        /* Pills / Badges */
+        .pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background-color: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .pill-neutral {
+            background-color: #eae6dc;
+            color: #4f4d47;
+        }
+
+        /* Área da Questão */
+        .question-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .question-stem {
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 13px 15px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            background-color: #fcfcfa;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .option-btn.selected-correct {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+        }
+
+        .option-btn.selected-correct .option-letter {
+            background-color: var(--success-border);
+            border-color: var(--success-border);
+            color: #fff;
+        }
+
+        .option-btn.selected-wrong {
+            background-color: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        .option-btn.selected-wrong .option-letter {
+            background-color: var(--error-border);
+            border-color: var(--error-border);
+            color: #fff;
+        }
+
+        /* Banner de Feedback (Igual ao screenshot) */
+        .feedback-banner {
+            border-radius: var(--radius-md);
+            padding: 13px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 14px;
+            border-left: 4px solid;
+        }
+
+        .feedback-banner.correct {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+        }
+
+        .feedback-banner.wrong {
+            background-color: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        /* Botões */
+        .btn {
+            appearance: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border-strong);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background-color: #f7f5ef;
+            border-color: var(--text-muted);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            border: 1.5px solid var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-danger {
+            background-color: #fff;
+            border: 1.5px solid #d99b9b;
+            color: #9e2a2b;
+        }
+
+        .btn-danger:hover {
+            background-color: #fbeaea;
+        }
+
+        .actions-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .helper-note {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 14px;
+        }
+
+        /* Caixa de Explicação */
+        .explanation-box {
+            margin-top: 12px;
+            margin-bottom: 14px;
+            background-color: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .explanation-box h4 {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent);
             margin-bottom: 6px;
         }
 
-        .sim-questao-enunciado {
-            font-family: var(--font-sans);
-            font-size: 0.96rem;
-            line-height: 1.6;
-            margin: 0 0 10px;
+        /* Aba Praticar (Centralizada igual ao print) */
+        .centered-panel {
+            max-width: 680px;
+            margin: 0 auto;
         }
 
-        .sim-alternativas {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            font-family: var(--font-sans);
-            font-size: 0.92rem;
-            line-height: 1.5;
+        .form-group {
+            margin-top: 16px;
         }
 
-        .sim-alternativas li {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-        }
-
-        .bolinha-marcacao {
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
             font-weight: 600;
-            white-space: nowrap;
+            color: var(--text-muted);
+            margin-bottom: 6px;
         }
 
-        .folha-gabarito {
-            margin-top: 32px;
-            padding-top: 20px;
-            border-top: 2px dashed #999;
-            page-break-before: always;
-            break-before: page;
+        select,
+        input[type="number"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            outline: none;
         }
 
-        .gabarito-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-            gap: 8px;
-            margin-top: 12px;
+        select:focus,
+        input:focus {
+            border-color: var(--accent);
+        }
+
+        .inline-start-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .inline-start-row input[type="number"] {
+            width: 90px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .focus-list {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .focus-list h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .focus-item {
             font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 4px 0;
         }
 
-        .gabarito-celula {
-            padding: 6px 10px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
+        .focus-item strong {
+            color: var(--text-main);
+            font-weight: 600;
         }
 
-        /* Regras exclusivas para Impressão / Salvar como PDF */
-        @media print {
-            @page {
-                size: A4;
-                margin: 18mm 16mm;
-            }
+        /* Aba Reforço Vazia (Igual ao print) */
+        .empty-state {
+            text-align: center;
+            padding: 36px 24px;
+        }
 
-            body {
-                font-family: var(--font-sans) !important;
-                background: #ffffff !important;
-                color: #000000 !important;
-            }
+        .empty-state h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
 
-            .container {
-                max-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
+        .empty-state p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
 
-            header.topbar,
-            .tabs,
-            #viewPratica,
-            #viewReforco,
-            #simuladoConfigPanel,
-            .simulado-toolbar,
-            .modal-backdrop {
-                display: none !important;
-            }
+        /* Histórico */
+        .history-item {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
 
-            #viewSimulado {
-                display: block !important;
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-            }
+        .hidden {
+            display: none !important;
+        }
 
-            .folha-prova {
-                border: none !important;
-                padding: 0 !important;
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--border-strong);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
             }
         }
     </style>
@@ -629,573 +573,1080 @@
 
 <body>
     <div class="container">
-        <header class="topbar">
-            <div class="brand-group">
-                <span class="pill accent">📅 Questão do Dia</span>
-                <span class="pill streak" id="streakPill">☀️ 0 dias seguidos</span>
-            </div>
-            <div class="header-actions">
-                <span class="pill" id="statsPill">Carregando...</span>
-                <button id="btnConfigApi" title="Configurar chave da API Gemini">🔑 API IA</button>
-            </div>
+        <!-- Cabeçalho -->
+        <header>
+            <h1>The Bare Minimum: TEMFC Edition</h1>
+            <p>by Oona S. Erdmann · Caderno de Estudo & Revisão Espaçada</p>
         </header>
 
-        <div class="tabs">
-            <button class="tab-btn active" id="tabPratica">🌿 Questão do Dia</button>
-            <button class="tab-btn" id="tabReforco">
-                📒 Reforço <span class="badge" id="reforcoBadge">0</span>
+        <!-- Barra de Navegação -->
+        <nav class="nav-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="hoje" onclick="switchTab('hoje')">Hoje</button>
+            <button class="tab-btn" data-tab="praticar" onclick="switchTab('praticar')">Praticar</button>
+            <button class="tab-btn" data-tab="reforco" onclick="switchTab('reforco')">
+                Reforço<span id="reforcoBadge" class="tab-badge hidden">5</span>
             </button>
-            <button class="tab-btn" id="tabSimulado">🖨️ Criar Simulado</button>
-        </div>
+            <button class="tab-btn" data-tab="historico" onclick="switchTab('historico')">Histórico</button>
+            <button class="tab-btn" data-tab="dados" onclick="switchTab('dados')">Dados</button>
+        </nav>
 
-        <!-- ABA 1: QUESTÃO DO DIA -->
-        <main class="card" id="viewPratica">
-            <div class="meta-row">
-                <span class="meta-tag" id="qMeta">CARREGANDO BANCO DE QUESTÕES...</span>
-                <span class="meta-sub" id="qFiltroInfo"></span>
-            </div>
+        <!-- ==========================================
+             ABA 1: HOJE (Questão do Dia fixa na página)
+             ========================================== -->
+        <section id="tab-hoje">
+            <div class="today-grid">
+                <!-- Coluna Esquerda: Streak & Métricas -->
+                <div>
+                    <div class="card">
+                        <div class="streak-header">
+                            <div class="streak-number">
+                                <span>🔥</span>
+                                <span id="streakNumber">0</span>
+                            </div>
+                            <div class="streak-text">
+                                <strong id="streakLabel">dias seguidos</strong>
+                                <span id="streakSub">Resolva a questão de hoje!</span>
+                            </div>
+                        </div>
 
-            <p class="enunciado" id="qEnunciado"></p>
+                        <div class="stats-mini-grid">
+                            <div class="stat-box">
+                                <div class="label">Mais forte</div>
+                                <div class="value" id="bestTopicName">—</div>
+                                <div class="sub" id="bestTopicAcc">sem dados</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="label">A melhorar</div>
+                                <div class="value" id="worstTopicName">—</div>
+                                <div class="sub" id="worstTopicAcc">sem dados</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="label">Exercícios</div>
+                                <div class="value" id="totalSolvedCount">0</div>
+                                <div class="sub" id="overallAccuracySub">0% de acerto</div>
+                            </div>
+                        </div>
+                    </div>
 
-            <div class="opcoes-list" id="qOpcoes"></div>
-
-            <div class="feedback-box" id="feedbackBox">
-                <div class="feedback-header">
-                    <span class="status-title" id="statusTitle"></span>
-                    <div style="display: flex; gap: 6px; flex-wrap: wrap">
-                        <button id="btnExplicarIa">✨ Explicar com IA</button>
-                        <button id="btnGerarAnki">🗂️ Card Anki (Cloze)</button>
+                    <div class="today-topic-footer">
+                        <span>Tema de hoje</span>
+                        <strong id="todayTopicLabel">—</strong>
+                        <span class="pill pill-neutral" id="todayExamBadge">TEMFC</span>
+                        <span class="pill" id="todayKindBadge">Questão do dia</span>
                     </div>
                 </div>
-                <div class="ia-texto" id="iaTexto"></div>
-                <div class="anki-box" id="ankiBox"></div>
-            </div>
 
-            <div class="footer-actions">
-                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
-                    <select id="filtroProva" aria-label="Filtrar prova">
-                        <option value="TODAS">Todas as provas</option>
+                <!-- Coluna Direita: Questão do Dia -->
+                <div class="card" id="todayQuestionCard">
+                    <!-- Renderizado via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ABA 2: PRATICAR (Escolher Tema & Revisão)
+             ========================================== -->
+        <section id="tab-praticar" class="hidden">
+            <!-- Tela de Seleção de Tema -->
+            <div id="practiceSetupPanel" class="card centered-panel">
+                <h2 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 6px;">Praticar mais</h2>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">
+                    Escolha um tema da MFC, uma edição específica da prova ou deixe em Misto. No modo Misto, os temas
+                    com maior taxa de erro aparecem com mais frequência e vão espaçando conforme você acerta.
+                </p>
+
+                <div class="form-group">
+                    <label for="topicSelect">Tema ou Prova</label>
+                    <select id="topicSelect">
+                        <!-- Preenchido via JS -->
                     </select>
-                    <span class="stats-mini" id="rodapeInfo"></span>
                 </div>
-                <button id="btnProxima">✨ Praticar questão extra</button>
-            </div>
-        </main>
 
-        <!-- ABA 2: REFORÇO ESPAÇADO -->
-        <section class="card" id="viewReforco" style="display: none">
-            <div class="meta-row">
-                <span class="meta-tag">CADERNO DE REVISÃO ESPAÇADA</span>
-                <span class="meta-sub">Questões erradas voltam em 1, 3 e 7 dias</span>
+                <div class="form-group">
+                    <label for="practiceCountInput">Número de questões</label>
+                    <div class="inline-start-row">
+                        <input type="number" id="practiceCountInput" min="1" max="20" value="5">
+                        <button class="btn btn-primary" onclick="startPracticeSession()">Começar</button>
+                    </div>
+                </div>
+
+                <p class="helper-note">De 1 a 20 questões. Elas não afetam o seu streak diário, mas alimentam a revisão
+                    espaçada.</p>
+
+                <div class="focus-list">
+                    <h4>Em foco na revisão</h4>
+                    <div id="reviewFocusContainer">
+                        <!-- Lista dinâmica de temas e taxa de erros -->
+                    </div>
+                </div>
             </div>
-            <div class="reforco-list" id="reforcoList"></div>
+
+            <!-- Sessão Ativa de Prática -->
+            <div id="practiceSessionPanel" class="centered-panel hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span class="pill" id="practiceProgressBadge">Questão 1 de 5</span>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;"
+                        onclick="exitPracticeSession()">
+                        ← Trocar tema
+                    </button>
+                </div>
+                <div class="card" id="practiceQuestionCard"></div>
+            </div>
         </section>
 
-        <!-- ABA 3: CRIAR SIMULADO PARA IMPRESSÃO / PDF -->
-        <section class="card" id="viewSimulado" style="display: none">
-            <div id="simuladoConfigPanel">
-                <div class="meta-row">
-                    <span class="meta-tag">GERADOR DE SIMULADO IMPRESSO (A4)</span>
-                    <span class="meta-sub">Folha limpa sem marcações + gabarito na última página</span>
-                </div>
-
-                <div class="simulado-grid">
-                    <div class="field">
-                        <label for="simTitulo">Título do simulado</label>
-                        <input type="text" id="simTitulo" value="Simulado TEMFC — Treino Prático" />
-                    </div>
-                    <div class="field">
-                        <label for="simQtd">Quantidade de questões</label>
-                        <input type="number" id="simQtd" min="1" max="200" value="20" />
-                    </div>
-                    <div class="field">
-                        <label for="simProva">Origem das questões</label>
-                        <select id="simProva">
-                            <option value="TODAS">Todas as provas misturadas</option>
-                        </select>
-                    </div>
-                </div>
-
-                <label class="checkbox-row">
-                    <input type="checkbox" id="simApenasIneditas" />
-                    <span>Priorizar apenas questões que eu ainda não respondi no painel</span>
-                </label>
-
-                <label class="checkbox-row">
-                    <input type="checkbox" id="simIncluirGabarito" checked />
-                    <span>Incluir folha de gabarito oficial destacada na última página do PDF</span>
-                </label>
-
-                <div style="display: flex; gap: 10px; flex-wrap: wrap">
-                    <button class="primary" id="btnGerarSimulado">📄 Montar Simulado Limpo</button>
-                </div>
+        <!-- ==========================================
+             ABA 3: REFORÇO (5 questões quando erra)
+             ========================================== -->
+        <section id="tab-reforco" class="hidden">
+            <div id="reforcoEmptyPanel" class="card centered-panel empty-state">
+                <h3>Nenhuma lista de reforço</h3>
+                <p>Se você errar o exercício do dia, 5 exercícios do mesmo tema aparecem aqui.</p>
+                <button class="btn btn-outline" onclick="switchTab('hoje')">Ir para o exercício de hoje</button>
             </div>
 
-            <div id="simuladoResultadoWrapper" style="display: none; margin-top: 22px">
-                <div class="simulado-toolbar">
-                    <span style="font-size: 0.9rem; font-weight: 600; color: var(--accent)" id="simResumoTexto"></span>
-                    <div style="display: flex; gap: 8px; flex-wrap: wrap">
-                        <button id="btnNovoSorteio">🔀 Sortear novamente</button>
-                        <button class="primary" id="btnImprimirPdf">🖨️ Salvar PDF / Imprimir</button>
+            <div id="reforcoActivePanel" class="centered-panel hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div>
+                        <span class="pill" id="reforcoTopicBadge">Reforço</span>
+                        <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 8px;"
+                            id="reforcoCounterText">1 de 5</span>
                     </div>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;"
+                        onclick="clearReforco()">
+                        Concluir reforço
+                    </button>
                 </div>
-
-                <div class="folha-prova" id="folhaProvaArea"></div>
+                <div class="card" id="reforcoQuestionCard"></div>
             </div>
         </section>
-    </div>
 
-    <!-- Modal de Configuração da API -->
-    <div class="modal-backdrop" id="modalApi">
-        <div class="modal">
-            <h3>Configurar API do Gemini</h3>
-            <p>
-                Cole sua chave gratuita do Google AI Studio para comentar questões, corrigir provas sem
-                gabarito oficial (como o TEMFC 33) e gerar cards Cloze para o Anki. A chave fica salva apenas
-                no navegador do seu Mac.
-            </p>
-            <div class="field">
-                <label for="inputApiKey">Gemini API Key</label>
-                <input type="password" id="inputApiKey" placeholder="AIzaSy..." />
+        <!-- ==========================================
+             ABA 4: HISTÓRICO
+             ========================================== -->
+        <section id="tab-historico" class="hidden">
+            <div class="card centered-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                    <div>
+                        <h2 style="font-size: 1.15rem; font-weight: 700;">Histórico de respostas</h2>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Últimas questões resolvidas no seu
+                            caderno</p>
+                    </div>
+                    <span class="pill" id="historyCountPill">0 resolvidas</span>
+                </div>
+                <div id="historyListContainer"></div>
             </div>
-            <div class="modal-actions">
-                <button id="btnFecharModal">Cancelar</button>
-                <button class="primary" id="btnSalvarApi">Salvar chave</button>
+        </section>
+
+        <!-- ==========================================
+             ABA 5: DADOS & CONFIGURAÇÕES (IA + Backup)
+             ========================================== -->
+        <section id="tab-dados" class="hidden">
+            <div class="card centered-panel">
+                <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">Dados & Inteligência Artificial
+                </h2>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">
+                    Seu progresso fica salvo localmente neste navegador. Configure sua chave do Gemini para corrigir
+                    automaticamente questões sem gabarito (como o TEMFC 33) e gerar explicações clínicas.
+                </p>
+
+                <div class="form-group">
+                    <label for="apiKeyInput">Chave da API Google Gemini (modelo gemini-3.5-flash-lite)</label>
+                    <div class="inline-start-row">
+                        <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
+                        <button class="btn btn-primary" onclick="saveApiKey()">Salvar chave</button>
+                    </div>
+                    <p class="helper-note" id="apiKeyStatusText">Nenhuma chave salva ainda.</p>
+                </div>
+
+                <div
+                    style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button class="btn btn-outline" onclick="exportBackup()">Exportar progresso (.json)</button>
+                    <label class="btn btn-outline" style="cursor: pointer;">
+                        Importar backup (.json)
+                        <input type="file" accept=".json" class="hidden" onchange="importBackup(event)">
+                    </label>
+                    <button class="btn btn-danger" onclick="resetAllData()">Resetar progresso</button>
+                </div>
             </div>
-        </div>
+        </section>
     </div>
 
     <script>
-        const STORAGE_KEY = "temfc_diario_progresso_v1";
-        const API_KEY_STORAGE = "temfc_gemini_api_key";
+        // ==========================================
+        // 1. BANCO DE QUESTÕES & CLASSIFICAÇÃO POR TEMA
+        // ==========================================
+        const RAW_QUESTIONS = Array.isArray(window.BANCO_QUESTOES) ? window.BANCO_QUESTOES : [];
 
-        let banco = [];
-        let questaoAtual = null;
-        let respondeuAtual = false;
+        const TOPIC_RULES = [
+            { topic: "Saúde da Mulher & Pré-natal", regex: /gestant|pré-natal|parto|puerpério|amamenta|mama|mamografia|colo do útero|citopatológic|hpv|anticoncep|contracep|climatério|menopausa|sangramento uterino|vulvovaginit|eclâmpsia|pré-eclâmpsia/i },
+            { topic: "Saúde da Criança & Puericultura", regex: /criança|lactente|recém-nascido|neonato|pediatr|puericultura|crescimento|desenvolvimento infantil|vacina|imuniza|bronquiolite|asma infantil|otite|amigdalite|aleitamento/i },
+            { topic: "Cardiologia, HAS & Diabetes", regex: /hipertens|pressão arterial|diabetes|glicemia|hemoglobina glicada|insulina|metformina|dislipidemia|estatina|insuficiência cardíaca|infarto|angina|fibrilação atrial|risco cardiovascular/i },
+            { topic: "Saúde Mental & Dependências", regex: /depress|ansiedade|pânico|suicídio|esquizofrenia|bipolar|álcool|tabagismo|cigarro|benzodiazepínic|antidepressivo|insônia|demência|alzheimer/i },
+            { topic: "Abordagem Familiar, Comunitária & MFC", regex: /família|genograma|ecomapa|firo|practice|ciclo de vida|abordagem comunitária|território|visita domiciliar|método clínico centrado|pessoa|prevenção quaternária|rastreamento|sobre diagnóstico|sobrediagnóstico/i },
+            { topic: "SUS, Gestão & Políticas Públicas", regex: /sus|atenção primária|esf|estratégia saúde da família|pnAB|financiamento|controle social|conselho de saúde|territorialização|acolhimento|regulação|epidemiologia|incidência|prevalência|sensibilidade|especificidade/i },
+            { topic: "Infectologia & Dermatologia", regex: /tuberculose|hanseníase|dengue|arbovirose|sífilis|hiv|aids|hepatite|infecção urinária|itu|pneumonia|celulite|erisipela|escabiose|micose|dermatite|psoríase/i },
+            { topic: "Locomotor, Dor & Cuidados Paliativos", regex: /lombalgia|osteoartrite|artrose|fibromialgia|gota|osteoporose|fratura|paliativo|dor crônica|opioide|terminalidade/i }
+        ];
 
-        function carregarEstado() {
+        function classifyTopic(q) {
+            if (q.tema) return q.tema;
+            const text = `${q.enunciado || ""} ${Object.values(q.opcoes || {}).join(" ")}`;
+            for (const rule of TOPIC_RULES) {
+                if (rule.regex.test(text)) return rule.topic;
+            }
+            return "Clínica Geral & Urgências na APS";
+        }
+
+        const QUESTIONS = RAW_QUESTIONS.map(q => ({
+            ...q,
+            tema: classifyTopic(q)
+        }));
+
+        // ==========================================
+        // 2. ESTADO PERSISTENTE (LOCALSTORAGE)
+        // ==========================================
+        const STORAGE_KEY = "temfc_bare_minimum_v1";
+
+        let state = {
+            apiKey: "",
+            streak: 0,
+            lastCompletedDate: null,
+            todayDate: null,
+            todayQuestionId: null,
+            todayAnsweredOption: null,
+            todayIsCorrect: null,
+            todayExplanation: "",
+            reforcoTopic: null,
+            reforcoQueueIds: [],
+            reforcoIndex: 0,
+            reforcoAnswers: {}, // { qId: { selected, correct, explanation } }
+            history: [],        // [{ id, prova, numero, tema, enunciado, selected, correctOption, isCorrect, date }]
+            topicStats: {},     // { [tema]: { total, correct, errors, nextReviewDate, intervalDays } }
+            explanationsCache: {} // { [qId]: text }
+        };
+
+        let activeTab = "hoje";
+        let practiceSession = null; // { queue: [], index: 0, answers: {} }
+
+        function getTodayStr() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, "0");
+            const d = String(now.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function addDaysStr(days) {
+            const d = new Date();
+            d.setDate(d.getDate() + days);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        }
+
+        function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) return JSON.parse(raw);
-            } catch (e) { }
-            return {
-                respondidas: {},
-                reforco: {},
-                streak: 0,
-                ultimoDia: null,
-            };
-        }
-
-        let estado = carregarEstado();
-
-        function salvarEstado() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
-            atualizarStats();
-        }
-
-        function hojeISO() {
-            const d = new Date();
-            const yyyy = d.getFullYear();
-            const mm = String(d.getMonth() + 1).padStart(2, "0");
-            const dd = String(d.getDate()).padStart(2, "0");
-            return `${yyyy}-${mm}-${dd}`;
-        }
-
-        function adicionarDiasISO(dias) {
-            const d = new Date();
-            d.setDate(d.getDate() + dias);
-            const yyyy = d.getFullYear();
-            const mm = String(d.getMonth() + 1).padStart(2, "0");
-            const dd = String(d.getDate()).padStart(2, "0");
-            return `${yyyy}-${mm}-${dd}`;
-        }
-
-        function registrarStreakHoje() {
-            const hoje = hojeISO();
-            if (estado.ultimoDia === hoje) return;
-            const ontem = adicionarDiasISO(-1);
-            if (estado.ultimoDia === ontem) {
-                estado.streak = (estado.streak || 0) + 1;
-            } else {
-                estado.streak = 1;
-            }
-            estado.ultimoDia = hoje;
-        }
-
-        function contarReforcosPendentes() {
-            const hoje = hojeISO();
-            return Object.values(estado.reforco).filter((item) => item.proximaData <= hoje).length;
-        }
-
-        function atualizarStats() {
-            const total = banco.length;
-            const feitas = Object.keys(estado.respondidas).length;
-            const acertos = Object.values(estado.respondidas).filter((r) => r.acertou === true).length;
-            const pendentes = contarReforcosPendentes();
-
-            document.getElementById("streakPill").textContent = `☀️ ${estado.streak || 0} dias seguidos`;
-            document.getElementById("statsPill").textContent = `${feitas}/${total} feitas • ${acertos} acertos`;
-            document.getElementById("reforcoBadge").textContent = String(pendentes);
-        }
-
-        function popularFiltroProvas() {
-            const provas = [...new Set(banco.map((q) => q.prova))].sort();
-            ["filtroProva", "simProva"].forEach((selectId) => {
-                const select = document.getElementById(selectId);
-                select.innerHTML = `<option value="TODAS">Todas as provas (${banco.length})</option>`;
-                provas.forEach((p) => {
-                    const qtd = banco.filter((q) => q.prova === p).length;
-                    const opt = document.createElement("option");
-                    opt.value = p;
-                    opt.textContent = `${p} (${qtd})`;
-                    select.appendChild(opt);
-                });
-            });
-        }
-
-        function escolherQuestaoDoDia() {
-            const hoje = hojeISO();
-            const vencidas = Object.entries(estado.reforco)
-                .filter(([, item]) => item.proximaData <= hoje)
-                .map(([id]) => banco.find((q) => q.id === id))
-                .filter(Boolean);
-            if (vencidas.length > 0) {
-                return vencidas[0];
-            }
-
-            const filtro = document.getElementById("filtroProva").value;
-            const pool = filtro === "TODAS" ? banco : banco.filter((q) => q.prova === filtro);
-            const ineditas = pool.filter((q) => !estado.respondidas[q.id]);
-            const candidatas = ineditas.length > 0 ? ineditas : pool;
-            return candidatas[Math.floor(Math.random() * candidatas.length)];
-        }
-
-        function renderQuestao(q) {
-            if (!q) return;
-            questaoAtual = q;
-            respondeuAtual = false;
-
-            const isRevisao = Boolean(estado.reforco[q.id]);
-            const semGabarito = !q.correta;
-            document.getElementById("qMeta").textContent = `${q.prova} • QUESTÃO ${q.numero}`;
-            document.getElementById("qFiltroInfo").textContent = isRevisao
-                ? "🔁 Revisão agendada"
-                : semGabarito
-                    ? "🤖 Correção via IA (prova sem gabarito oficial)"
-                    : "";
-            document.getElementById("qEnunciado").textContent = q.enunciado;
-
-            const feedbackBox = document.getElementById("feedbackBox");
-            feedbackBox.classList.remove("visible");
-            document.getElementById("iaTexto").textContent = "";
-            const ankiBox = document.getElementById("ankiBox");
-            ankiBox.classList.remove("visible");
-            ankiBox.textContent = "";
-
-            const opcoesDiv = document.getElementById("qOpcoes");
-            opcoesDiv.innerHTML = "";
-
-            ["A", "B", "C", "D"].forEach((letra) => {
-                if (!q.opcoes[letra]) return;
-                const btn = document.createElement("button");
-                btn.className = "opcao-btn";
-                btn.dataset.letra = letra;
-                btn.innerHTML = `<span class="opcao-letra">${letra}</span><span>${q.opcoes[letra]}</span>`;
-                btn.addEventListener("click", () => selecionarOpcao(letra));
-                opcoesDiv.appendChild(btn);
-            });
-        }
-
-        async function selecionarOpcao(letraEscolhida) {
-            if (respondeuAtual || !questaoAtual) return;
-            respondeuAtual = true;
-
-            const botoes = document.querySelectorAll(".opcao-btn");
-            botoes.forEach((b) => (b.disabled = true));
-
-            const feedbackBox = document.getElementById("feedbackBox");
-            const statusTitle = document.getElementById("statusTitle");
-            feedbackBox.classList.add("visible");
-
-            registrarStreakHoje();
-
-            if (questaoAtual.correta) {
-                const acertou = letraEscolhida === questaoAtual.correta;
-                botoes.forEach((b) => {
-                    if (b.dataset.letra === questaoAtual.correta) b.classList.add("correta");
-                    else if (b.dataset.letra === letraEscolhida && !acertou) b.classList.add("errada");
-                });
-
-                estado.respondidas[questaoAtual.id] = {
-                    acertou,
-                    escolha: letraEscolhida,
-                    data: hojeISO(),
-                };
-
-                if (acertou) {
-                    statusTitle.className = "status-title ok";
-                    statusTitle.textContent = `✅ Resposta correta! (${questaoAtual.correta})`;
-                    if (estado.reforco[questaoAtual.id]) {
-                        const etapa = (estado.reforco[questaoAtual.id].etapa || 1) + 1;
-                        if (etapa > 3) {
-                            delete estado.reforco[questaoAtual.id];
-                        } else {
-                            const dias = etapa === 2 ? 3 : 7;
-                            estado.reforco[questaoAtual.id] = { etapa, proximaData: adicionarDiasISO(dias) };
-                        }
-                    }
-                } else {
-                    statusTitle.className = "status-title fail";
-                    statusTitle.textContent = `❌ Incorreta — Gabarito: ${questaoAtual.correta} (agendada para revisão amanhã)`;
-                    estado.reforco[questaoAtual.id] = { etapa: 1, proximaData: adicionarDiasISO(1) };
+                if (raw) {
+                    state = { ...state, ...JSON.parse(raw) };
                 }
-                salvarEstado();
-                renderListaReforco();
-            } else {
-                statusTitle.className = "status-title info";
-                statusTitle.textContent = `⏳ Você marcou ${letraEscolhida}. Consultando IA para gabarito comentado...`;
-                estado.respondidas[questaoAtual.id] = {
-                    acertou: null,
-                    escolha: letraEscolhida,
-                    data: hojeISO(),
-                };
-                salvarEstado();
-                await chamarGemini(
-                    `Você é preceptor de Medicina de Família e Comunidade (SBMFC/TEMFC). Analise a questão abaixo, indique claramente na primeira linha qual é a alternativa correta (A, B, C ou D), explique por que ela é a correta segundo protocolos brasileiros do SUS/SBMFC e comente brevemente por que a alternativa ${letraEscolhida} marcada pelo aluno está certa ou errada.\n\nEnunciado: ${questaoAtual.enunciado}\nA) ${questaoAtual.opcoes.A}\nB) ${questaoAtual.opcoes.B}\nC) ${questaoAtual.opcoes.C}\nD) ${questaoAtual.opcoes.D}`,
-                    "iaTexto"
-                );
-                statusTitle.textContent = `🤖 Correção comentada pela IA (você marcou ${letraEscolhida})`;
+            } catch (e) {
+                console.error("Erro ao carregar localStorage:", e);
+            }
+            ensureDailyQuestion();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error("Erro ao salvar localStorage:", e);
             }
         }
 
-        async function chamarGemini(prompt, destinoId) {
-            const apiKey = localStorage.getItem(API_KEY_STORAGE);
-            const el = document.getElementById(destinoId);
-            if (!apiKey) {
-                el.textContent = "⚠️ Configure sua chave da API Gemini clicando em '🔑 API IA' no topo.";
-                return;
+        // ==========================================
+        // 3. SELEÇÃO INTELIGENTE DA QUESTÃO DO DIA
+        // ==========================================
+        function pickSmartQuestion(filterFn = null) {
+            if (QUESTIONS.length === 0) return null;
+            const answeredIds = new Set(state.history.map(h => h.id));
+            let pool = filterFn ? QUESTIONS.filter(filterFn) : [...QUESTIONS];
+            if (pool.length === 0) pool = [...QUESTIONS];
+
+            // Prioriza não respondidas ainda
+            const unseen = pool.filter(q => !answeredIds.has(q.id));
+            const candidates = unseen.length > 0 ? unseen : pool;
+
+            // Pondera por temas que vencem hoje ou têm mais erros
+            const today = getTodayStr();
+            const weighted = [];
+            for (const q of candidates) {
+                const st = state.topicStats[q.tema];
+                let weight = 1;
+                if (st) {
+                    const errRate = st.total > 0 ? (st.errors / st.total) : 0;
+                    if (errRate >= 0.4) weight += 3;
+                    if (st.nextReviewDate && st.nextReviewDate <= today) weight += 2;
+                }
+                for (let i = 0; i < weight; i++) weighted.push(q);
             }
-            el.textContent = "Pensando...";
+            return weighted[Math.floor(Math.random() * weighted.length)];
+        }
+
+        function ensureDailyQuestion() {
+            const today = getTodayStr();
+            // Verifica quebra de streak se pulou mais de 1 dia
+            if (state.lastCompletedDate && state.lastCompletedDate !== today) {
+                const last = new Date(state.lastCompletedDate + "T00:00:00");
+                const curr = new Date(today + "T00:00:00");
+                const diff = Math.round((curr - last) / (1000 * 60 * 60 * 24));
+                if (diff > 1) {
+                    state.streak = 0;
+                }
+            }
+
+            if (state.todayDate !== today || !state.todayQuestionId || !QUESTIONS.some(q => q.id === state.todayQuestionId)) {
+                const chosen = pickSmartQuestion();
+                state.todayDate = today;
+                state.todayQuestionId = chosen ? chosen.id : null;
+                state.todayAnsweredOption = null;
+                state.todayIsCorrect = null;
+                state.todayExplanation = "";
+                saveState();
+            }
+        }
+
+        // ==========================================
+        // 4. REGISTRO DE RESPOSTA & REVISÃO ESPAÇADA
+        // ==========================================
+        function recordAnswer(question, selectedLetter, isCorrect, isDaily = false) {
+            const today = getTodayStr();
+
+            // Atualiza estatísticas do tema
+            if (!state.topicStats[question.tema]) {
+                state.topicStats[question.tema] = {
+                    total: 0,
+                    correct: 0,
+                    errors: 0,
+                    intervalDays: 1,
+                    nextReviewDate: today
+                };
+            }
+            const ts = state.topicStats[question.tema];
+            ts.total += 1;
+            if (isCorrect) {
+                ts.correct += 1;
+                ts.intervalDays = Math.min(14, (ts.intervalDays || 1) * 2);
+                ts.nextReviewDate = addDaysStr(ts.intervalDays);
+            } else {
+                ts.errors += 1;
+                ts.intervalDays = 1;
+                ts.nextReviewDate = addDaysStr(1);
+            }
+
+            // Adiciona ao histórico
+            state.history.unshift({
+                id: question.id,
+                prova: question.prova,
+                numero: question.numero,
+                tema: question.tema,
+                enunciado: question.enunciado,
+                selected: selectedLetter,
+                correctOption: question.correta,
+                isCorrect,
+                date: today
+            });
+            if (state.history.length > 300) state.history.pop();
+
+            // Se for a questão do dia, atualiza streak e eventual lista de reforço
+            if (isDaily) {
+                state.todayAnsweredOption = selectedLetter;
+                state.todayIsCorrect = isCorrect;
+
+                if (state.lastCompletedDate !== today) {
+                    state.streak = (state.streak || 0) + 1;
+                    state.lastCompletedDate = today;
+                }
+
+                // Se errou o exercício do dia -> cria lista de 5 exercícios do mesmo tema!
+                if (!isCorrect) {
+                    const sameTopic = QUESTIONS.filter(q => q.tema === question.tema && q.id !== question.id);
+                    const pool = sameTopic.length >= 5 ? sameTopic : QUESTIONS.filter(q => q.id !== question.id);
+                    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+                    state.reforcoTopic = question.tema;
+                    state.reforcoQueueIds = shuffled.map(q => q.id);
+                    state.reforcoIndex = 0;
+                    state.reforcoAnswers = {};
+                }
+            }
+
+            saveState();
+            updateReforcoBadge();
+        }
+
+        // ==========================================
+        // 5. INTEGRAÇÃO COM IA (gemini-3.5-flash-lite)
+        // ==========================================
+        async function evaluateWithAI(question, selectedLetter) {
+            if (!state.apiKey) {
+                return {
+                    correctLetter: null,
+                    explanation: "Esta questão (como as do TEMFC 33) não possui gabarito oficial no PDF. Adicione sua chave da API do Gemini na aba 'Dados' para corrigir e comentar automaticamente."
+                };
+            }
+
+            const prompt = `Você é um preceptor especialista em Medicina de Família e Comunidade (SBMFC / TEMFC).
+Analise a questão abaixo da prova ${question.prova}:
+
+Enunciado: ${question.enunciado}
+Alternativas:
+A) ${question.opcoes.A}
+B) ${question.opcoes.B}
+C) ${question.opcoes.C}
+D) ${question.opcoes.D}
+
+${question.correta ? `Gabarito oficial: ${question.correta}.` : "Esta prova não possui gabarito oficial publicado."}
+O residente marcou a letra: ${selectedLetter}.
+
+Responda EXATAMENTE neste formato JSON puro (sem markdown):
+{"gabarito": "A", "explicacao": "Explicação clínica objetiva e didática em 1 parágrafo curto sobre por que a alternativa correta é a melhor conduta na APS e por que as demais estão incorretas."}`;
+
             try {
-                const resp = await fetch(
-                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(
-                        apiKey
-                    )}`,
-                    {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            contents: [{ parts: [{ text: prompt }] }],
-                        }),
-                    }
-                );
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${state.apiKey}`;
+                const resp = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
                 const data = await resp.json();
                 if (data.error) {
-                    el.textContent = `Erro na API: ${data.error.message}`;
-                    return;
+                    throw new Error(data.error.message || "Erro na API Gemini");
                 }
-                const texto =
-                    data.candidates?.[0]?.content?.parts?.[0]?.text || "Sem resposta retornada pelo modelo.";
-                el.textContent = texto.trim();
+                const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+                if (jsonMatch) {
+                    const parsed = JSON.parse(jsonMatch[0]);
+                    const letter = (parsed.gabarito || "").trim().toUpperCase().charAt(0);
+                    return {
+                        correctLetter: ["A", "B", "C", "D"].includes(letter) ? letter : question.correta,
+                        explanation: parsed.explicacao || rawText
+                    };
+                }
+                return { correctLetter: question.correta, explanation: rawText };
             } catch (err) {
-                el.textContent = `Falha de conexão: ${err.message}`;
+                return {
+                    correctLetter: question.correta,
+                    explanation: `Não foi possível consultar a IA agora (${err.message}).`
+                };
             }
         }
 
-        function renderListaReforco() {
-            const container = document.getElementById("reforcoList");
-            const entradas = Object.entries(estado.reforco);
-            if (entradas.length === 0) {
-                container.innerHTML =
-                    "<p style='color:var(--text-muted);margin:0'>Nenhuma questão pendente no caderno de reforço. Continue praticando!</p>";
-                return;
-            }
-            container.innerHTML = "";
-            entradas.forEach(([id, info]) => {
-                const q = banco.find((item) => item.id === id);
-                if (!q) return;
-                const div = document.createElement("div");
-                div.className = "reforco-item";
-                div.innerHTML = `
-            <div class="reforco-info">
-              <strong>${q.prova} — Questão ${q.numero} (Etapa ${info.etapa}/3)</strong>
-              <span>Próxima revisão: ${info.proximaData} • ${q.enunciado.slice(0, 95)}...</span>
-            </div>
-            <button>Praticar agora</button>
-          `;
-                div.querySelector("button").addEventListener("click", () => {
-                    ativarAba("pratica");
-                    renderQuestao(q);
-                });
-                container.appendChild(div);
-            });
-        }
-
-        // Gerador de Simulado Limpo para Impressão / PDF
-        function embaralhar(lista) {
-            const copia = [...lista];
-            for (let i = copia.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copia[i], copia[j]] = [copia[j], copia[i]];
-            }
-            return copia;
-        }
-
-        function escaparHTML(str) {
-            return String(str)
+        // ==========================================
+        // 6. RENDERIZAÇÃO DE COMPONENTES DE QUESTÃO
+        // ==========================================
+        function escapeHTML(str) {
+            return String(str || "")
                 .replace(/&/g, "&amp;")
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;");
         }
 
-        function gerarSimulado() {
-            const titulo = document.getElementById("simTitulo").value.trim() || "Simulado TEMFC";
-            const qtdDesejada = Math.max(1, parseInt(document.getElementById("simQtd").value, 10) || 20);
-            const provaFiltro = document.getElementById("simProva").value;
-            const apenasIneditas = document.getElementById("simApenasIneditas").checked;
-            const incluirGabarito = document.getElementById("simIncluirGabarito").checked;
-
-            let pool = provaFiltro === "TODAS" ? [...banco] : banco.filter((q) => q.prova === provaFiltro);
-            if (apenasIneditas) {
-                const ineditas = pool.filter((q) => !estado.respondidas[q.id]);
-                if (ineditas.length > 0) pool = ineditas;
+        function renderQuestionHTML(question, config) {
+            if (!question) {
+                return `<p style="color: var(--text-muted);">Nenhuma questão carregada. Verifique se o arquivo <code>questoes_mfc.js</code> está na mesma pasta do <code>index.html</code>.</p>`;
             }
 
-            const selecionadas = embaralhar(pool).slice(0, qtdDesejada);
-            const dataFormatada = new Date().toLocaleDateString("pt-BR");
+            const {
+                answeredOption,
+                isCorrect,
+                explanation,
+                showExplanation,
+                isLoadingAI,
+                onSelectFnName,
+                onToggleExpFnName,
+                nextActionHTML,
+                footerNoteHTML
+            } = config;
 
-            let html = `
-          <div class="folha-cabecalho">
-            <h2>${escaparHTML(titulo)}</h2>
-            <p>Data: ${dataFormatada} &nbsp;•&nbsp; Total: ${selecionadas.length} questões &nbsp;•&nbsp; Nome: ________________________________________</p>
-          </div>
-        `;
+            const isAnswered = Boolean(answeredOption);
+            const letters = ["A", "B", "C", "D"];
 
-            selecionadas.forEach((q, idx) => {
-                const numSimulado = idx + 1;
-                html += `
-            <div class="sim-questao">
-              <div class="sim-questao-titulo">Questão ${numSimulado} <span style="font-weight:400;color:#666;font-size:0.82rem">(${escaparHTML(q.prova)} — Q.${q.numero})</span></div>
-              <p class="sim-questao-enunciado">${escaparHTML(q.enunciado)}</p>
-              <ul class="sim-alternativas">
-                ${["A", "B", "C", "D"]
-                        .filter((letra) => q.opcoes[letra])
-                        .map(
-                            (letra) =>
-                                `<li><span class="bolinha-marcacao">( &nbsp; ) ${letra})</span><span>${escaparHTML(
-                                    q.opcoes[letra]
-                                )}</span></li>`
-                        )
-                        .join("")}
-              </ul>
-            </div>
-          `;
+            const optionsHTML = letters.map(letter => {
+                const text = question.opcoes?.[letter] || "";
+                let cls = "option-btn";
+                if (isAnswered) {
+                    if (question.correta === letter) {
+                        cls += " selected-correct";
+                    } else if (answeredOption === letter && isCorrect === false) {
+                        cls += " selected-wrong";
+                    }
+                }
+                return `
+                    <button class="${cls}" ${isAnswered || isLoadingAI ? "disabled" : ""} onclick="${onSelectFnName}('${letter}')">
+                        <span class="option-letter">${letter}</span>
+                        <span>${escapeHTML(text)}</span>
+                    </button>
+                `;
+            }).join("");
+
+            let feedbackHTML = "";
+            if (isLoadingAI) {
+                feedbackHTML = `
+                    <div class="feedback-banner correct" style="background: var(--accent-soft); border-color: var(--accent); color: var(--accent);">
+                        <span class="spinner" style="margin-right: 8px; vertical-align: middle;"></span>
+                        Analisando questão com IA (gemini-3.5-flash-lite)...
+                    </div>
+                `;
+            } else if (isAnswered) {
+                if (isCorrect === true) {
+                    feedbackHTML = `
+                        <div class="feedback-banner correct">
+                            ✓ Correto! Sua resposta: <strong>${answeredOption}</strong> · revisão agendada para ${state.topicStats[question.tema]?.intervalDays || 2} dia(s)
+                        </div>
+                    `;
+                } else if (isCorrect === false) {
+                    feedbackHTML = `
+                        <div class="feedback-banner wrong">
+                            ✕ Incorreto. Você marcou <strong>${answeredOption}</strong> · Gabarito: <strong>${question.correta}</strong> (5 questões de reforço liberadas)
+                        </div>
+                    `;
+                } else {
+                    feedbackHTML = `
+                        <div class="feedback-banner correct" style="background: var(--accent-soft); border-color: var(--accent); color: var(--accent);">
+                            Resposta registrada: <strong>${answeredOption}</strong> · Questão sem gabarito oficial
+                        </div>
+                    `;
+                }
+            }
+
+            const explanationSection = (isAnswered && showExplanation) ? `
+                <div class="explanation-box">
+                    <h4>Comentário & Raciocínio Clínico</h4>
+                    <div>${explanation ? escapeHTML(explanation) : '<span class="spinner"></span> Gerando explicação clínica...'}</div>
+                </div>
+            ` : "";
+
+            const actionsSection = isAnswered ? `
+                <div class="actions-stack">
+                    <button class="btn btn-outline" onclick="${onToggleExpFnName}()">
+                        ${showExplanation ? "Ocultar explicação" : "Mostrar explicação"}
+                    </button>
+                    ${explanationSection}
+                    ${nextActionHTML || ""}
+                </div>
+                ${footerNoteHTML || ""}
+            ` : "";
+
+            return `
+                <div class="question-meta">
+                    <span class="pill">${escapeHTML(question.prova)} · Questão ${question.numero}</span>
+                    <span class="pill pill-neutral">${escapeHTML(question.tema)}</span>
+                </div>
+                <div class="question-stem">${escapeHTML(question.enunciado)}</div>
+                <div class="options-list">${optionsHTML}</div>
+                ${feedbackHTML}
+                ${actionsSection}
+            `;
+        }
+
+        // ==========================================
+        // 7. CONTROLADORES DA ABA HOJE
+        // ==========================================
+        let todayShowExplanation = false;
+        let todayLoadingAI = false;
+
+        function renderTodayTab() {
+            // Atualizar Streak
+            const streak = state.streak || 0;
+            const doneToday = Boolean(state.todayAnsweredOption);
+            document.getElementById("streakNumber").textContent = streak;
+            document.getElementById("streakLabel").textContent = streak === 1 ? "dia seguido" : "dias seguidos";
+            document.getElementById("streakSub").textContent = doneToday
+                ? "Hoje está feito. Parabéns!"
+                : "Resolva a questão de hoje para manter!";
+
+            // Calcular Mais Forte e A Melhorar
+            const entries = Object.entries(state.topicStats).filter(([, v]) => v.total > 0);
+            if (entries.length > 0) {
+                const sortedByAcc = [...entries].sort((a, b) => (b[1].correct / b[1].total) - (a[1].correct / a[1].total));
+                const best = sortedByAcc[0];
+                const worst = sortedByAcc[sortedByAcc.length - 1];
+
+                document.getElementById("bestTopicName").textContent = best[0];
+                document.getElementById("bestTopicAcc").textContent = `${Math.round((best[1].correct / best[1].total) * 100)}% de acerto`;
+
+                document.getElementById("worstTopicName").textContent = worst[0];
+                document.getElementById("worstTopicAcc").textContent = `${Math.round((worst[1].correct / worst[1].total) * 100)}% de acerto`;
+            } else {
+                document.getElementById("bestTopicName").textContent = "—";
+                document.getElementById("bestTopicAcc").textContent = "sem dados";
+                document.getElementById("worstTopicName").textContent = "—";
+                document.getElementById("worstTopicAcc").textContent = "sem dados";
+            }
+
+            const totalSolved = state.history.length;
+            const totalCorrect = state.history.filter(h => h.isCorrect === true).length;
+            const globalAcc = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
+            document.getElementById("totalSolvedCount").textContent = totalSolved;
+            document.getElementById("overallAccuracySub").textContent = `resolvidos · ${globalAcc}% acerto`;
+
+            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
+            if (q) {
+                document.getElementById("todayTopicLabel").textContent = q.tema;
+                document.getElementById("todayExamBadge").textContent = q.prova;
+                document.getElementById("todayKindBadge").textContent = (state.topicStats[q.tema]?.total > 0) ? "Revisão" : "Tópico novo";
+            }
+
+            const nextBtnHTML = state.todayIsCorrect === false
+                ? `<button class="btn btn-primary" onclick="switchTab('reforco')">Ir para reforço (5 questões) →</button>`
+                : `<button class="btn btn-primary" onclick="switchTab('praticar')">Praticar mais →</button>`;
+
+            document.getElementById("todayQuestionCard").innerHTML = renderQuestionHTML(q, {
+                answeredOption: state.todayAnsweredOption,
+                isCorrect: state.todayIsCorrect,
+                explanation: state.todayExplanation || state.explanationsCache[q?.id],
+                showExplanation: todayShowExplanation,
+                isLoadingAI: todayLoadingAI,
+                onSelectFnName: "answerTodayQuestion",
+                onToggleExpFnName: "toggleTodayExplanation",
+                nextActionHTML: nextBtnHTML,
+                footerNoteHTML: `<p class="helper-note">Volte amanhã: o app escolhe entre revisão e tópico novo.</p>`
+            });
+        }
+
+        async function answerTodayQuestion(letter) {
+            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
+            if (!q || state.todayAnsweredOption) return;
+
+            if (q.correta) {
+                const isCorrect = letter === q.correta;
+                recordAnswer(q, letter, isCorrect, true);
+                renderTodayTab();
+            } else {
+                todayLoadingAI = true;
+                renderTodayTab();
+                const aiRes = await evaluateWithAI(q, letter);
+                todayLoadingAI = false;
+                if (aiRes.correctLetter) {
+                    q.correta = aiRes.correctLetter;
+                }
+                state.todayExplanation = aiRes.explanation;
+                state.explanationsCache[q.id] = aiRes.explanation;
+                const isCorrect = q.correta ? (letter === q.correta) : null;
+                recordAnswer(q, letter, isCorrect, true);
+                renderTodayTab();
+            }
+        }
+
+        async function toggleTodayExplanation() {
+            todayShowExplanation = !todayShowExplanation;
+            const q = QUESTIONS.find(item => item.id === state.todayQuestionId);
+            if (todayShowExplanation && q && !state.todayExplanation && !state.explanationsCache[q.id]) {
+                renderTodayTab();
+                const aiRes = await evaluateWithAI(q, state.todayAnsweredOption);
+                state.todayExplanation = aiRes.explanation;
+                state.explanationsCache[q.id] = aiRes.explanation;
+                saveState();
+            }
+            renderTodayTab();
+        }
+
+        // ==========================================
+        // 8. CONTROLADORES DA ABA PRATICAR (ESCOLHER TEMA)
+        // ==========================================
+        function populateTopicDropdown() {
+            const select = document.getElementById("topicSelect");
+            const topicsSet = new Set(QUESTIONS.map(q => q.tema));
+            const examsSet = new Set(QUESTIONS.map(q => q.prova));
+
+            let html = `<option value="MISTO">Misto (revisão inteligente)</option>`;
+            html += `<optgroup label="Por Tema da Medicina de Família">`;
+            Array.from(topicsSet).sort().forEach(t => {
+                const count = QUESTIONS.filter(q => q.tema === t).length;
+                html += `<option value="TEMA:${escapeHTML(t)}">${escapeHTML(t)} (${count} questões)</option>`;
+            });
+            html += `</optgroup>`;
+
+            html += `<optgroup label="Por Edição da Prova">`;
+            Array.from(examsSet).sort().forEach(p => {
+                const count = QUESTIONS.filter(q => q.prova === p).length;
+                html += `<option value="PROVA:${escapeHTML(p)}">${escapeHTML(p)} (${count} questões)</option>`;
+            });
+            html += `</optgroup>`;
+
+            select.innerHTML = html;
+        }
+
+        function renderReviewFocusList() {
+            const container = document.getElementById("reviewFocusContainer");
+            const today = getTodayStr();
+            const entries = Object.entries(state.topicStats);
+
+            if (entries.length === 0) {
+                container.innerHTML = `<p class="focus-item">Resolva algumas questões para o algoritmo calcular os temas prioritários de revisão.</p>`;
+                return;
+            }
+
+            const sorted = entries.sort((a, b) => {
+                const errA = a[1].errors / Math.max(1, a[1].total);
+                const errB = b[1].errors / Math.max(1, b[1].total);
+                return errB - errA;
+            }).slice(0, 6);
+
+            container.innerHTML = sorted.map(([tema, st]) => {
+                const errPct = Math.round((st.errors / Math.max(1, st.total)) * 100);
+                let dueLabel = "próxima hoje";
+                if (st.nextReviewDate && st.nextReviewDate > today) {
+                    const diff = Math.round((new Date(st.nextReviewDate + "T00:00:00") - new Date(today + "T00:00:00")) / (1000 * 60 * 60 * 24));
+                    dueLabel = diff === 1 ? "próxima em 1 dia" : `próxima em ${diff} dias`;
+                }
+                return `<div class="focus-item"><strong>${escapeHTML(tema)}</strong> · ${errPct}% de erros · ${dueLabel}</div>`;
+            }).join("");
+        }
+
+        function startPracticeSession() {
+            const choice = document.getElementById("topicSelect").value;
+            let count = parseInt(document.getElementById("practiceCountInput").value, 10) || 5;
+            count = Math.max(1, Math.min(20, count));
+
+            let filterFn = null;
+            if (choice.startsWith("TEMA:")) {
+                const t = choice.replace("TEMA:", "");
+                filterFn = q => q.tema === t;
+            } else if (choice.startsWith("PROVA:")) {
+                const p = choice.replace("PROVA:", "");
+                filterFn = q => q.prova === p;
+            }
+
+            const selectedQueue = [];
+            const usedIds = new Set();
+            for (let i = 0; i < count; i++) {
+                const q = pickSmartQuestion(item => (!filterFn || filterFn(item)) && !usedIds.has(item.id));
+                if (q) {
+                    usedIds.add(q.id);
+                    selectedQueue.push(q);
+                }
+            }
+
+            if (selectedQueue.length === 0) return;
+
+            practiceSession = {
+                queue: selectedQueue,
+                index: 0,
+                answers: {},
+                showExp: false,
+                loadingAI: false
+            };
+
+            document.getElementById("practiceSetupPanel").classList.add("hidden");
+            document.getElementById("practiceSessionPanel").classList.remove("hidden");
+            renderPracticeQuestion();
+        }
+
+        function exitPracticeSession() {
+            practiceSession = null;
+            document.getElementById("practiceSessionPanel").classList.add("hidden");
+            document.getElementById("practiceSetupPanel").classList.remove("hidden");
+            renderReviewFocusList();
+        }
+
+        function renderPracticeQuestion() {
+            if (!practiceSession) return;
+            const { queue, index, answers, showExp, loadingAI } = practiceSession;
+            const q = queue[index];
+            const ans = answers[q.id];
+
+            document.getElementById("practiceProgressBadge").textContent = `Questão ${index + 1} de ${queue.length}`;
+
+            const isLast = index >= queue.length - 1;
+            const nextBtnHTML = isLast
+                ? `<button class="btn btn-primary" onclick="exitPracticeSession()">Concluir sessão ✓</button>`
+                : `<button class="btn btn-primary" onclick="nextPracticeQuestion()">Próxima questão →</button>`;
+
+            document.getElementById("practiceQuestionCard").innerHTML = renderQuestionHTML(q, {
+                answeredOption: ans?.selected || null,
+                isCorrect: ans ? ans.isCorrect : null,
+                explanation: ans?.explanation || state.explanationsCache[q.id],
+                showExplanation: showExp,
+                isLoadingAI: loadingAI,
+                onSelectFnName: "answerPracticeQuestion",
+                onToggleExpFnName: "togglePracticeExplanation",
+                nextActionHTML: nextBtnHTML
+            });
+        }
+
+        async function answerPracticeQuestion(letter) {
+            if (!practiceSession) return;
+            const q = practiceSession.queue[practiceSession.index];
+            if (practiceSession.answers[q.id]) return;
+
+            if (q.correta) {
+                const isCorrect = letter === q.correta;
+                practiceSession.answers[q.id] = { selected: letter, isCorrect };
+                recordAnswer(q, letter, isCorrect, false);
+                renderPracticeQuestion();
+            } else {
+                practiceSession.loadingAI = true;
+                renderPracticeQuestion();
+                const aiRes = await evaluateWithAI(q, letter);
+                practiceSession.loadingAI = false;
+                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
+                state.explanationsCache[q.id] = aiRes.explanation;
+                const isCorrect = q.correta ? (letter === q.correta) : null;
+                practiceSession.answers[q.id] = { selected: letter, isCorrect, explanation: aiRes.explanation };
+                recordAnswer(q, letter, isCorrect, false);
+                renderPracticeQuestion();
+            }
+        }
+
+        async function togglePracticeExplanation() {
+            if (!practiceSession) return;
+            practiceSession.showExp = !practiceSession.showExp;
+            const q = practiceSession.queue[practiceSession.index];
+            const ans = practiceSession.answers[q.id];
+            if (practiceSession.showExp && !state.explanationsCache[q.id]) {
+                renderPracticeQuestion();
+                const aiRes = await evaluateWithAI(q, ans?.selected);
+                state.explanationsCache[q.id] = aiRes.explanation;
+                saveState();
+            }
+            renderPracticeQuestion();
+        }
+
+        function nextPracticeQuestion() {
+            if (!practiceSession) return;
+            if (practiceSession.index < practiceSession.queue.length - 1) {
+                practiceSession.index += 1;
+                practiceSession.showExp = false;
+                renderPracticeQuestion();
+            }
+        }
+
+        // ==========================================
+        // 9. CONTROLADORES DA ABA REFORÇO
+        // ==========================================
+        let reforcoShowExp = false;
+        let reforcoLoadingAI = false;
+
+        function updateReforcoBadge() {
+            const badge = document.getElementById("reforcoBadge");
+            const remaining = (state.reforcoQueueIds || []).filter(id => !state.reforcoAnswers[id]).length;
+            if (remaining > 0) {
+                badge.textContent = remaining;
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+        }
+
+        function renderReforcoTab() {
+            updateReforcoBadge();
+            const hasQueue = Array.isArray(state.reforcoQueueIds) && state.reforcoQueueIds.length > 0;
+            if (!hasQueue) {
+                document.getElementById("reforcoEmptyPanel").classList.remove("hidden");
+                document.getElementById("reforcoActivePanel").classList.add("hidden");
+                return;
+            }
+
+            document.getElementById("reforcoEmptyPanel").classList.add("hidden");
+            document.getElementById("reforcoActivePanel").classList.remove("hidden");
+
+            const idx = Math.min(state.reforcoIndex || 0, state.reforcoQueueIds.length - 1);
+            const qId = state.reforcoQueueIds[idx];
+            const q = QUESTIONS.find(item => item.id === qId);
+            const ans = state.reforcoAnswers[qId];
+
+            document.getElementById("reforcoTopicBadge").textContent = `Reforço · ${state.reforcoTopic || "Tema"}`;
+            document.getElementById("reforcoCounterText").textContent = `Exercício ${idx + 1} de ${state.reforcoQueueIds.length}`;
+
+            const isLast = idx >= state.reforcoQueueIds.length - 1;
+            const nextBtnHTML = isLast
+                ? `<button class="btn btn-primary" onclick="clearReforco()">Finalizar lista de reforço ✓</button>`
+                : `<button class="btn btn-primary" onclick="nextReforcoQuestion()">Próximo exercício →</button>`;
+
+            document.getElementById("reforcoQuestionCard").innerHTML = renderQuestionHTML(q, {
+                answeredOption: ans?.selected || null,
+                isCorrect: ans ? ans.isCorrect : null,
+                explanation: ans?.explanation || state.explanationsCache[q?.id],
+                showExplanation: reforcoShowExp,
+                isLoadingAI: reforcoLoadingAI,
+                onSelectFnName: "answerReforcoQuestion",
+                onToggleExpFnName: "toggleReforcoExplanation",
+                nextActionHTML: nextBtnHTML
+            });
+        }
+
+        async function answerReforcoQuestion(letter) {
+            const qId = state.reforcoQueueIds[state.reforcoIndex];
+            const q = QUESTIONS.find(item => item.id === qId);
+            if (!q || state.reforcoAnswers[qId]) return;
+
+            if (q.correta) {
+                const isCorrect = letter === q.correta;
+                state.reforcoAnswers[qId] = { selected: letter, isCorrect };
+                recordAnswer(q, letter, isCorrect, false);
+                renderReforcoTab();
+            } else {
+                reforcoLoadingAI = true;
+                renderReforcoTab();
+                const aiRes = await evaluateWithAI(q, letter);
+                reforcoLoadingAI = false;
+                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
+                state.explanationsCache[q.id] = aiRes.explanation;
+                const isCorrect = q.correta ? (letter === q.correta) : null;
+                state.reforcoAnswers[qId] = { selected: letter, isCorrect, explanation: aiRes.explanation };
+                recordAnswer(q, letter, isCorrect, false);
+                renderReforcoTab();
+            }
+        }
+
+        async function toggleReforcoExplanation() {
+            reforcoShowExp = !reforcoShowExp;
+            const qId = state.reforcoQueueIds[state.reforcoIndex];
+            const q = QUESTIONS.find(item => item.id === qId);
+            const ans = state.reforcoAnswers[qId];
+            if (reforcoShowExp && q && !state.explanationsCache[q.id]) {
+                renderReforcoTab();
+                const aiRes = await evaluateWithAI(q, ans?.selected);
+                state.explanationsCache[q.id] = aiRes.explanation;
+                saveState();
+            }
+            renderReforcoTab();
+        }
+
+        function nextReforcoQuestion() {
+            if (state.reforcoIndex < state.reforcoQueueIds.length - 1) {
+                state.reforcoIndex += 1;
+                reforcoShowExp = false;
+                saveState();
+                renderReforcoTab();
+            }
+        }
+
+        function clearReforco() {
+            state.reforcoTopic = null;
+            state.reforcoQueueIds = [];
+            state.reforcoIndex = 0;
+            state.reforcoAnswers = {};
+            reforcoShowExp = false;
+            saveState();
+            renderReforcoTab();
+        }
+
+        // ==========================================
+        // 10. HISTÓRICO & DADOS
+        // ==========================================
+        function renderHistoryTab() {
+            const container = document.getElementById("historyListContainer");
+            document.getElementById("historyCountPill").textContent = `${state.history.length} resolvidas`;
+
+            if (state.history.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Nenhuma questão respondida ainda.</p>`;
+                return;
+            }
+
+            container.innerHTML = state.history.slice(0, 60).map(item => {
+                const statusPill = item.isCorrect === true
+                    ? `<span class="pill" style="background: var(--success-bg); color: var(--success-text);">✓ Acertou (${item.selected})</span>`
+                    : item.isCorrect === false
+                        ? `<span class="pill" style="background: var(--error-bg); color: var(--error-text);">✕ Errou (${item.selected} · Gab: ${item.correctOption})</span>`
+                        : `<span class="pill pill-neutral">Marcou ${item.selected}</span>`;
+
+                return `
+                    <div class="history-item">
+                        <div style="flex: 1; min-width: 0;">
+                            <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">
+                                <strong>${escapeHTML(item.prova)} · Q${item.numero}</strong> · ${escapeHTML(item.tema)} · ${item.date}
+                            </div>
+                            <div style="font-size: 0.88rem; color: var(--text-main);">
+                                ${escapeHTML((item.enunciado || "").slice(0, 150))}...
+                            </div>
+                        </div>
+                        <div style="flex-shrink: 0;">${statusPill}</div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderDadosTab() {
+            const input = document.getElementById("apiKeyInput");
+            const status = document.getElementById("apiKeyStatusText");
+            if (state.apiKey) {
+                input.value = state.apiKey;
+                status.textContent = "✓ Chave da API configurada (modelo gemini-3.5-flash-lite).";
+            } else {
+                status.textContent = "Nenhuma chave salva ainda.";
+            }
+        }
+
+        function saveApiKey() {
+            state.apiKey = document.getElementById("apiKeyInput").value.trim();
+            saveState();
+            renderDadosTab();
+        }
+
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `temfc-backup-${getTodayStr()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    state = { ...state, ...imported };
+                    saveState();
+                    switchTab("hoje");
+                } catch (err) {
+                    alert("Arquivo JSON inválido.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllData() {
+            if (confirm("Deseja realmente apagar todo o histórico e reiniciar seu streak?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                location.reload();
+            }
+        }
+
+        // ==========================================
+        // 11. NAVEGAÇÃO ENTRE ABAS & INICIALIZAÇÃO
+        // ==========================================
+        function switchTab(tabName) {
+            activeTab = tabName;
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.tab === tabName);
+            });
+            ["hoje", "praticar", "reforco", "historico", "dados"].forEach(id => {
+                document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabName);
             });
 
-            if (incluirGabarito) {
-                html += `
-            <div class="folha-gabarito">
-              <h3 style="margin:0 0 4px">Gabarito — ${escaparHTML(titulo)}</h3>
-              <p style="margin:0;font-size:0.84rem;color:#555">Folha destacável para conferência após a resolução</p>
-              <div class="gabarito-grid">
-                ${selecionadas
-                        .map(
-                            (q, idx) =>
-                                `<div class="gabarito-celula"><strong>${idx + 1}.</strong> ${q.correta ? q.correta : "IA (s/ gab.)"
-                                } <span style="color:#666;font-size:0.78rem">(${escaparHTML(q.prova)} Q.${q.numero})</span></div>`
-                        )
-                        .join("")}
-              </div>
-            </div>
-          `;
+            if (tabName === "hoje") renderTodayTab();
+            if (tabName === "praticar") {
+                populateTopicDropdown();
+                renderReviewFocusList();
             }
-
-            document.getElementById("folhaProvaArea").innerHTML = html;
-            document.getElementById("simResumoTexto").textContent = `✅ Simulado montado com ${selecionadas.length} questões limpas prontas para impressão/PDF.`;
-            document.getElementById("simuladoResultadoWrapper").style.display = "block";
+            if (tabName === "reforco") renderReforcoTab();
+            if (tabName === "historico") renderHistoryTab();
+            if (tabName === "dados") renderDadosTab();
         }
 
-        function ativarAba(nome) {
-            document.getElementById("tabPratica").classList.toggle("active", nome === "pratica");
-            document.getElementById("tabReforco").classList.toggle("active", nome === "reforco");
-            document.getElementById("tabSimulado").classList.toggle("active", nome === "simulado");
-
-            document.getElementById("viewPratica").style.display = nome === "pratica" ? "block" : "none";
-            document.getElementById("viewReforco").style.display = nome === "reforco" ? "block" : "none";
-            document.getElementById("viewSimulado").style.display = nome === "simulado" ? "block" : "none";
-
-            if (nome === "reforco") renderListaReforco();
-        }
-
-        // Eventos de UI
-        document.getElementById("tabPratica").addEventListener("click", () => ativarAba("pratica"));
-        document.getElementById("tabReforco").addEventListener("click", () => ativarAba("reforco"));
-        document.getElementById("tabSimulado").addEventListener("click", () => ativarAba("simulado"));
-
-        document.getElementById("btnProxima").addEventListener("click", () => {
-            renderQuestao(escolherQuestaoDoDia());
+        window.addEventListener("DOMContentLoaded", () => {
+            loadState();
+            updateReforcoBadge();
+            switchTab("hoje");
         });
-
-        document.getElementById("filtroProva").addEventListener("change", () => {
-            renderQuestao(escolherQuestaoDoDia());
-        });
-
-        document.getElementById("btnGerarSimulado").addEventListener("click", gerarSimulado);
-        document.getElementById("btnNovoSorteio").addEventListener("click", gerarSimulado);
-        document.getElementById("btnImprimirPdf").addEventListener("click", () => window.print());
-
-        document.getElementById("btnExplicarIa").addEventListener("click", () => {
-            if (!questaoAtual) return;
-            const gab = questaoAtual.correta ? `Gabarito oficial: ${questaoAtual.correta}.` : "";
-            chamarGemini(
-                `Explique de forma objetiva e clínica (foco na prova de título TEMFC/SBMFC) o raciocínio desta questão, justificando a correta e cada alternativa incorreta. ${gab}\n\nEnunciado: ${questaoAtual.enunciado}\nA) ${questaoAtual.opcoes.A}\nB) ${questaoAtual.opcoes.B}\nC) ${questaoAtual.opcoes.C}\nD) ${questaoAtual.opcoes.D}`,
-                "iaTexto"
-            );
-        });
-
-        document.getElementById("btnGerarAnki").addEventListener("click", () => {
-            if (!questaoAtual) return;
-            const ankiBox = document.getElementById("ankiBox");
-            ankiBox.classList.add("visible");
-            const gab = questaoAtual.correta
-                ? `Alternativa correta: ${questaoAtual.correta} - ${questaoAtual.opcoes[questaoAtual.correta]}`
-                : "";
-            chamarGemini(
-                `Crie 1 ou 2 flashcards concisos de alta retenção no formato Cloze do Anki ({{c1::...}}) resumindo o conceito médico-chave cobrado nesta questão do TEMFC. Retorne apenas o texto dos cards pronto para copiar e colar no Anki.\n\nEnunciado: ${questaoAtual.enunciado}\n${gab}\nA) ${questaoAtual.opcoes.A}\nB) ${questaoAtual.opcoes.B}\nC) ${questaoAtual.opcoes.C}\nD) ${questaoAtual.opcoes.D}`,
-                "ankiBox"
-            );
-        });
-
-        // Modal API Key
-        const modal = document.getElementById("modalApi");
-        document.getElementById("btnConfigApi").addEventListener("click", () => {
-            document.getElementById("inputApiKey").value = localStorage.getItem(API_KEY_STORAGE) || "";
-            modal.classList.add("open");
-        });
-        document.getElementById("btnFecharModal").addEventListener("click", () => {
-            modal.classList.remove("open");
-        });
-        document.getElementById("btnSalvarApi").addEventListener("click", () => {
-            const val = document.getElementById("inputApiKey").value.trim();
-            if (val) localStorage.setItem(API_KEY_STORAGE, val);
-            else localStorage.removeItem(API_KEY_STORAGE);
-            modal.classList.remove("open");
-        });
-    </script>
-
-    <script src="questoes_mfc.js"></script>
-    <script>
-        if (window.BANCO_QUESTOES && window.BANCO_QUESTOES.length) {
-            banco = window.BANCO_QUESTOES;
-            popularFiltroProvas();
-            atualizarStats();
-            renderQuestao(escolherQuestaoDoDia());
-        } else {
-            document.getElementById("qMeta").textContent = "Arquivo questoes_mfc.js não encontrado";
-            document.getElementById("qEnunciado").textContent =
-                "Rode o script extrair_questoes.py no VS Code para gerar o arquivo questoes_mfc.js na mesma pasta.";
-        }
     </script>
 </body>
 
