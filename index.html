@@ -1406,6 +1406,18 @@
         .weak-action-btn:hover {
             filter: brightness(0.96);
         }
+    
+        @media (max-width:819px) {
+            .nav-item-label { max-width: 110px; }
+            .sb-streak { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; padding: 0 8px; font-weight: 700; color: var(--hint-t); }
+            .sb-streak-num { display: flex; align-items: center; gap: 3px; }
+            .sb-streak-num svg { width: 16px; height: 16px; }
+            .sb-streak-title, .sb-streak-sub { display: none; }
+        }
+        @media (min-width:820px) {
+            nav { max-height: calc(100vh - 32px); overflow-y: auto; }
+            nav > * { flex-shrink: 0; }
+        }
     </style>
 </head>
 
@@ -1926,6 +1938,12 @@
                 .replace(/"/g, "&quot;");
         }
 
+        function isValidAiQuestion(q) {
+            const keys = Object.keys(q?.opcoes || {});
+            return Boolean(q?.enunciado) && keys.length >= 4 && keys.every(k => /^[A-E]$/.test(k))
+                && keys.includes(String(q.correta || "").trim().toUpperCase().charAt(0));
+        }
+
         function cleanExtractedGibberish(text) {
             return String(text || "")
                 .replace(/\bpcimarkpci\b[\s\S]{0,400}?={1,2}/gi, " ")
@@ -1983,67 +2001,72 @@
         // ==========================================
         async function extractPdfToStructuredMarkdown(file) {
             if (!window.pdfjsLib) throw new Error("Biblioteca PDF.js não carregada.");
-            const buffer = await file.arrayBuffer();
-            const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
-            const mdPages = [];
-
+            const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+            const out = [];
             for (let p = 1; p <= pdf.numPages; p++) {
                 const page = await pdf.getPage(p);
-                const content = await page.getTextContent();
-                const items = content.items
-                    .map(it => ({
-                        str: cleanExtractedGibberish(it.str),
-                        x: it.transform[4],
-                        y: it.transform[5],
-                        fontSize: Math.abs(it.transform[0]) || Math.abs(it.transform[3]) || 11
-                    }))
-                    .filter(it => it.str.length > 0);
+                const { width, height } = page.getViewport({ scale: 1 });
+                const items = (await page.getTextContent()).items
+                    .map(it => ({ str: it.str.replace(/[\uFB00-\uFB04]/g, c => c.normalize("NFKC")), x: it.transform[4], y: it.transform[5], w: it.width || 0, size: Math.hypot(it.transform[0], it.transform[1]) || 11 }))
+                    .filter(it => it.str.trim() && !(/^\s*\d+\s*$/.test(it.str) && (it.y < 50 || it.y > height - 50)));
+                if (!items.length) continue;
 
-                if (items.length === 0) continue;
+                const sizes = items.flatMap(i => Array(Math.ceil(i.str.length / 10)).fill(i.size)).sort((a, b) => a - b);
+                const median = sizes[Math.floor(sizes.length / 2)];
 
-                // Calcula tamanho mediano de fonte da página para detectar títulos automaticamente
-                const sizes = items.map(i => Math.round(i.fontSize * 10) / 10).sort((a, b) => a - b);
-                const medianSize = sizes[Math.floor(sizes.length / 2)] || 11;
+                // duas colunas: poucos trechos atravessam o meio e há texto dos dois lados
+                const mid = width / 2;
+                const crosses = i => i.x < mid - 10 && i.x + i.w > mid + 10;
+                const left = i => i.x + i.w / 2 < mid;
+                const nLeft = items.filter(left).length;
+                const twoCol = items.filter(crosses).length < items.length * 0.1 && nLeft > items.length * 0.25 && nLeft < items.length * 0.75;
+                let blocks = [items];
+                if (twoCol) {
+                    blocks = [];
+                    let rest = items.filter(i => !crosses(i));
+                    for (const f of items.filter(crosses).sort((a, b) => b.y - a.y)) {
+                        const above = rest.filter(i => i.y > f.y + 4);
+                        rest = rest.filter(i => i.y <= f.y + 4);
+                        blocks.push(above.filter(left), above.filter(i => !left(i)), [f]);
+                    }
+                    blocks.push(rest.filter(left), rest.filter(i => !left(i)));
+                }
 
-                // Ordena por linha (Y decrescente) e coluna (X crescente)
-                items.sort((a, b) => {
-                    if (Math.abs(b.y - a.y) > 4.5) return b.y - a.y;
-                    return a.x - b.x;
-                });
-
-                const lines = [];
-                let currentLine = null;
-                for (const it of items) {
-                    if (!currentLine || Math.abs(it.y - currentLine.y) > 4.5) {
-                        if (currentLine) lines.push(currentLine);
-                        currentLine = { y: it.y, text: it.str, maxFont: it.fontSize };
-                    } else {
-                        currentLine.text += " " + it.str;
-                        currentLine.maxFont = Math.max(currentLine.maxFont, it.fontSize);
+                for (const block of blocks) {
+                    const lines = [];
+                    for (const it of block.sort((a, b) => b.y - a.y)) {
+                        const last = lines[lines.length - 1];
+                        if (last && Math.abs(last.y - it.y) <= it.size * 0.4) last.items.push(it);
+                        else lines.push({ y: it.y, items: [it] });
+                    }
+                    let prev = null;
+                    for (const ln of lines) {
+                        let text = "", end = null, size = 0;
+                        for (const it of ln.items.sort((a, b) => a.x - b.x)) {
+                            const gap = end === null ? 0 : it.x - end;
+                            text += (gap > it.size * 2.5 ? " | " : gap > it.size * 0.15 ? " " : "") + it.str;
+                            end = it.x + it.w;
+                            size = Math.max(size, it.size);
+                        }
+                        text = cleanExtractedGibberish(text).replace(/\s+/g, " ");
+                        if (!text) continue;
+                        const heading = text.length <= 120 && size >= median * 1.15 ? (size >= median * 1.35 ? "## " : "### ") : "";
+                        const bullet = /^[•▪◦\-–*]\s+/.test(text);
+                        const plain = !heading && !bullet && !text.includes(" | ");
+                        if (plain && prev && !/[.:;!?]$/.test(out[out.length - 1]) && prev.y - ln.y < size * 1.8) {
+                            let head = out.pop();
+                            if (/\p{L}-$/u.test(head) && /^\p{Ll}/u.test(text)) head = /(pré|pós|bem|auto|não)-$/i.test(head) ? head : head.slice(0, -1);
+                            else head += " ";
+                            out.push(head + text);
+                        } else {
+                            out.push(heading ? `\n${heading}${text}` : bullet ? `- ${text.replace(/^[•▪◦\-–*]\s+/, "")}` : text);
+                        }
+                        prev = heading || text.includes(" | ") ? null : ln;
                     }
                 }
-                if (currentLine) lines.push(currentLine);
-
-                const pageMdLines = [`## Página ${p}`];
-                for (const ln of lines) {
-                    const txt = ln.text.replace(/\s+/g, " ").trim();
-                    if (!txt) continue;
-
-                    if (ln.maxFont >= medianSize * 1.35 && txt.length <= 120) {
-                        pageMdLines.push(`\n# ${txt}`);
-                    } else if (ln.maxFont >= medianSize * 1.15 && txt.length <= 140) {
-                        pageMdLines.push(`\n## ${txt}`);
-                    } else if (/^[•▪◦\-–*]\s+/.test(txt)) {
-                        pageMdLines.push(`- ${txt.replace(/^[•▪◦\-–*]\s+/, "")}`);
-                    } else {
-                        pageMdLines.push(txt);
-                    }
-                }
-                mdPages.push(pageMdLines.join("\n"));
             }
-
-            const docTitle = file.name.replace(/\.pdf$/i, "");
-            return `# Documento: ${docTitle}\n\n${mdPages.join("\n\n")}`.trim();
+            if (out.join("").length < 80) throw new Error("PDF sem texto selecionável (provavelmente digitalizado).");
+            return `# Documento: ${file.name.replace(/\.pdf$/i, "")}\n\n${out.join("\n")}`;
         }
 
         // ==========================================
@@ -2129,6 +2152,7 @@
         let editorMode = "exam"; // "exam" | "custom"
         let editorSelectedDows = [1, 2, 3, 4, 5];
         let customExtractedMarkdown = "";
+        let generatingMarkdown = false;
         let customAttachedFileNames = [];
         let activeSyllabusFilterTopicId = null;
         let generatingSyllabusTopicId = null;
@@ -2235,7 +2259,21 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
         }
 
+        function compactState() {
+            const LIMIT = 28000; // máximo que é enviado à IA
+            for (const p of state.studyPlans || []) {
+                if (p.customMarkdown) p.customMarkdown = p.customMarkdown.slice(0, LIMIT);
+                const sy = p.syllabus;
+                if (sy?.materialBase) {
+                    sy.materialBase = sy.materialBase.slice(0, LIMIT);
+                    if (sy.materialBase === p.customMarkdown) sy.materialBase = "";
+                }
+            }
+            for (const id in state.deleted || {}) delete state.explanationsCache?.[id];
+        }
+
         function persistLocalOnly() {
+            compactState();
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
             catch (e) { showToast("Sem espaço para salvar neste aparelho. Baixe um backup."); }
         }
@@ -2332,7 +2370,9 @@
                         if (!raw.ok) throw new Error("Falha ao ler Gist.");
                         text = await raw.text();
                     }
+                    const prev = new Map((state.studyPlans || []).map(p => [p.id, p]));
                     state = mergeStates(state, JSON.parse(text));
+                    state.studyPlans = (state.studyPlans || []).map(p => prev.has(p.id) ? Object.assign(prev.get(p.id), p) : p);
                     persistLocalOnly();
                     if (!["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) reRenderCurrentView();
                     updateAnkiBadge();
@@ -2365,7 +2405,7 @@
         }
 
         async function findOrCreateGist(token) {
-            const listResp = await fetch("https://api.github.com/gists", {
+            const listResp = await fetch("https://api.github.com/gists?per_page=100", {
                 headers: { Authorization: `Bearer ${token}` }
             });
             if (!listResp.ok) throw new Error("Token do GitHub inválido ou sem permissão 'gist'.");
@@ -2720,7 +2760,7 @@
                     ? `${customExtractedMarkdown}\n\n---\n\n${combinedNew}`
                     : combinedNew;
 
-                badge.textContent = `✓ Markdown pronto (${customAttachedFileNames.join(", ")} · ${customExtractedMarkdown.length} caracteres)`;
+                badge.textContent = `✓ Markdown pronto (${customAttachedFileNames.join(", ")} · ${customExtractedMarkdown.length} caracteres)${customExtractedMarkdown.length > 28000 ? " · a IA usa só os primeiros 28.000" : ""}`;
                 preview.textContent = customExtractedMarkdown.slice(0, 1800) + (customExtractedMarkdown.length > 1800 ? "\n\n... [conteúdo completo pronto para envio à IA]" : "");
 
                 if (!document.getElementById("planTitleInput").value.trim() && files[0]) {
@@ -2755,7 +2795,7 @@
             }
 
             const numQuestions = Math.max(3, Math.min(20, parseInt(document.getElementById("customAiQuestionsCount").value, 10) || 8));
-            const bankName = `Personalizado · ${planTitle || topicSubject}`;
+            const bankName = normalizeExamLabel(`Personalizado · ${planTitle || topicSubject}`);
 
             const btn = document.getElementById("btnGenerateCustomAiBank");
             btn.disabled = true;
@@ -2791,10 +2831,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
 }`;
 
             try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
                 const resp = await fetch(url, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": state.apiKey },
                     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
                 const data = await resp.json();
@@ -2805,7 +2845,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 if (!jsonMatch) throw new Error("Resposta da IA fora do formato esperado.");
 
                 const parsed = JSON.parse(jsonMatch[0]);
-                const list = Array.isArray(parsed.questoes) ? parsed.questoes : [];
+                const list = (Array.isArray(parsed.questoes) ? parsed.questoes : []).filter(isValidAiQuestion);
                 if (list.length === 0) throw new Error("Nenhuma questão gerada pela IA.");
 
                 const existing = getAllQuestions().filter(q => normalizeExamLabel(q.prova) === bankName);
@@ -2875,8 +2915,9 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             const panel = document.getElementById("syllabusPanel");
             const show = forceState !== null ? forceState : panel.classList.contains("hidden");
             panel.classList.toggle("hidden", !show);
-            if (show && plan.syllabus?.materialBase) {
-                document.getElementById("syllabusMaterialInput").value = plan.syllabus.materialBase;
+            if (show) {
+                document.getElementById("syllabusRawInput").value = "";
+                document.getElementById("syllabusMaterialInput").value = plan.syllabus?.materialBase || plan.customMarkdown || "";
             }
         }
 
@@ -2956,7 +2997,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                             <input type="checkbox" class="plan-bank-cb" value="${escapeHTML(name)}" ${checked} onchange="updateLivePlanPreview()">
                             <span><b>${escapeHTML(name)}</b> (${count} questões)</span>
                         </label>
-                        ${isUploaded ? `<button type="button" class="mini-btn" style="color:var(--err-t)" onclick="deleteUploadedExamFromBank('${escapeHTML(name)}')">Remover</button>` : `<span class="tag neutral">Base</span>`}
+                        ${isUploaded ? `<button type="button" class="mini-btn" style="color:var(--err-t)" data-name="${escapeHTML(name)}" onclick="deleteUploadedExamFromBank(this.dataset.name)">Remover</button>` : `<span class="tag neutral">Base</span>`}
                     </div>
                 `;
             }).join("");
@@ -3182,7 +3223,8 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             if (!plan) return;
             if (!state.apiKey) return showToast("Configure sua chave Gemini na aba 'Dados & PDFs' primeiro.");
 
-            const topicFocus = document.getElementById("syllabusRawInput").value.trim() || plan.title;
+            const topicFocus = document.getElementById("syllabusRawInput").value.trim().split("\n")[0].slice(0, 80) || plan.title;
+            if (generatingMarkdown) return;
             const mdContent = document.getElementById("syllabusMaterialInput").value.trim();
 
             if (!topicFocus && !mdContent) {
@@ -3191,8 +3233,9 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
 
             const numToGenerate = 5;
             const preDrawnAnswers = drawBalancedAnswerLetters(numToGenerate);
-            const targetBankName = `IA · ${plan.title}`;
+            const targetBankName = normalizeExamLabel(`IA · ${plan.title}`);
 
+            generatingMarkdown = true;
             showToast("Gerando 5 perguntas e respostas com IA...");
 
             const prompt = `# PAPEL
@@ -3221,10 +3264,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
 }`;
 
             try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
                 const resp = await fetch(url, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": state.apiKey },
                     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
                 const data = await resp.json();
@@ -3234,7 +3277,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 if (!jsonMatch) throw new Error("Resposta da IA fora do formato esperado.");
 
                 const parsed = JSON.parse(jsonMatch[0]);
-                const generatedList = Array.isArray(parsed.questoes) ? parsed.questoes : [];
+                const generatedList = (Array.isArray(parsed.questoes) ? parsed.questoes : []).filter(isValidAiQuestion);
                 if (generatedList.length === 0) throw new Error("Nenhuma questão gerada.");
 
                 if (!plan.selectedExams.includes(targetBankName)) {
@@ -3272,6 +3315,8 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             } catch (err) {
                 console.error(err);
                 showToast(`Erro ao gerar questões: ${err.message}`);
+            } finally {
+                generatingMarkdown = false;
             }
         }
 
@@ -3308,10 +3353,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
 {"topics": [{"title": "Nome claro e conciso do tópico", "matchedQuestionIds": ["id1", "id2"]}]}`;
 
             try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
                 const resp = await fetch(url, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": state.apiKey },
                     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
                 const data = await resp.json();
@@ -3389,9 +3434,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
 
             const numToGenerate = 3;
             const preDrawnAnswers = drawBalancedAnswerLetters(numToGenerate);
-            const targetBankName = `IA · ${plan.title}`;
-            const materialContext = syl.materialBase
-                ? `Material de base (Markdown):\n${syl.materialBase.slice(0, 22000)}`
+            const targetBankName = normalizeExamLabel(`IA · ${plan.title}`);
+            const base = syl.materialBase || plan.customMarkdown || "";
+            const materialContext = base
+                ? `Material de base (Markdown):\n${base.slice(0, 22000)}`
                 : "Use diretrizes brasileiras atuais (Ministério da Saúde, SBMFC, SBC, FEBRASGO, SBP, Lei 8.080/90, PNAB) conforme pertinente ao tema.";
 
             const prompt = `# PAPEL
@@ -3430,10 +3476,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
 }`;
 
             try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
                 const resp = await fetch(url, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": state.apiKey },
                     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
                 const data = await resp.json();
@@ -3443,7 +3489,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 if (!jsonMatch) throw new Error("Resposta da IA fora do formato esperado.");
 
                 const parsed = JSON.parse(jsonMatch[0]);
-                const generatedList = Array.isArray(parsed.questoes) ? parsed.questoes : [];
+                const generatedList = (Array.isArray(parsed.questoes) ? parsed.questoes : []).filter(isValidAiQuestion);
                 if (generatedList.length === 0) throw new Error("Nenhuma questão gerada.");
 
                 if (!plan.selectedExams.includes(targetBankName)) {
@@ -3647,7 +3693,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 activePlan.daysOfWeek,
                 activePlan.hoursPerDay,
                 allPlanQuestions.length,
-                answeredTotal
+                answeredTotal - solvedToday
             );
 
             const effectiveDailyGoal = metrics.dailyTarget > 0
@@ -4031,10 +4077,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código):
 {"gabarito": "A", "explicacao": "Explicação objetiva e didática usando Markdown (**negrito** para pontos-chave) em 1 parágrafo curto sobre por que a alternativa correta está certa e o erro das demais."}`;
 
             try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
                 const resp = await fetch(url, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": state.apiKey },
                     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
                 const data = await resp.json();
@@ -4105,10 +4151,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
 {"cards": [{"text": "...", "extra": "...", "lecture_notes": "..."}]}`;
 
             try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
                 const resp = await fetch(url, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": state.apiKey },
                     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
                 const data = await resp.json();
@@ -4200,7 +4246,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                     p.daysOfWeek,
                     p.hoursPerDay,
                     allQ.length,
-                    answered
+                    answered - solvedToday
                 );
                 const dailyGoal = metrics.dailyTarget > 0
                     ? metrics.dailyTarget
@@ -4355,7 +4401,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             } = config;
 
             const isAnswered = Boolean(answeredOption);
-            const letters = Object.keys(question.opcoes || {}).filter(l => question.opcoes[l]);
+            const letters = Object.keys(question.opcoes || {}).filter(l => /^[A-E]$/.test(l) && question.opcoes[l]);
 
             const optionsHTML = letters.map(letter => {
                 const text = cleanExtractedGibberish(question.opcoes?.[letter] || "");
@@ -4450,11 +4496,14 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         function trainSpecificTopic(topicName) {
             if (!topicName) return;
             switchTab("praticar");
+            exitPracticeSession();
             const sel = document.getElementById("topicSelect");
             const targetVal = `TEMA:${topicName}`;
             if (sel && Array.from(sel.options).some(o => o.value === targetVal)) {
                 sel.value = targetVal;
                 startPracticeSession();
+            } else {
+                showToast("Não há mais questões deste tema no banco.");
             }
         }
 
@@ -4475,7 +4524,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 document.getElementById("bestTopicName").textContent = best[0];
                 document.getElementById("bestTopicAcc").textContent = `${Math.round((best[1].correct / best[1].total) * 100)}% de acerto (${best[1].correct}/${best[1].total})`;
 
-                const hasWeak = worst[1].correct < worst[1].total;
+                const hasWeak = entries.length >= 2 && worst[1].correct < worst[1].total;
                 weakestTopicNameCache = hasWeak ? worst[0] : "";
                 document.getElementById("worstTopicName").textContent = hasWeak ? worst[0] : "—";
                 document.getElementById("worstTopicAcc").textContent = hasWeak
@@ -4496,7 +4545,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                             ? `<span class="tag ok">Ponto forte · ${acc}%</span>`
                             : `<span class="tag warn">A melhorar · ${acc}%</span>`;
                         const trainBtn = !isStrong
-                            ? `<button type="button" class="weak-action-btn" onclick="trainSpecificTopic('${escapeHTML(tema).replace(/'/g, "\\'")}')">Treinar tema →</button>`
+                            ? `<button type="button" class="weak-action-btn" data-t="${escapeHTML(tema)}" onclick="trainSpecificTopic(this.dataset.t)">Treinar tema →</button>`
                             : "";
 
                         return `
@@ -4579,7 +4628,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                     p.daysOfWeek,
                     p.hoursPerDay,
                     allQ.length,
-                    answered
+                    answered - solvedToday
                 );
                 const dailyGoal = metrics.dailyTarget > 0
                     ? metrics.dailyTarget
