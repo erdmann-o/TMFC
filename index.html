@@ -165,7 +165,6 @@
             padding: 16px
         }
 
-        /* Modo leitura otimizada para abas de estudo (sem rolagem excessiva) */
         .card.study-card {
             padding: 14px 18px;
         }
@@ -201,6 +200,55 @@
             font-weight: 600;
             margin: 2px 0;
             line-height: 1.3
+        }
+
+        /* Grade de desempenho por tema no Resumo Geral */
+        .topics-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .topic-perf-card {
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .topic-perf-card.strong {
+            border-left: 3.5px solid var(--ok);
+        }
+
+        .topic-perf-card.weak {
+            border-left: 3.5px solid var(--hint);
+        }
+
+        .topic-perf-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .topic-perf-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--fg);
+            line-height: 1.3;
+        }
+
+        .topic-perf-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--mut);
         }
 
         /* Dashboard cards na página inicial */
@@ -299,7 +347,6 @@
             gap: 6px;
         }
 
-        /* Enunciado com Markdown & leitura confortável */
         .q {
             font: 400 16px/1.52 Roboto, system-ui, sans-serif;
             margin: 0 0 12px;
@@ -597,7 +644,6 @@
             background: var(--ok);
         }
 
-        /* Dias da semana & Checklist de Bancos */
         .dow-group {
             display: flex;
             flex-wrap: wrap;
@@ -621,6 +667,54 @@
             background: var(--acc);
             border-color: var(--acc);
             color: #fff
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .mode-switch button {
+            border: 0;
+            background: transparent;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--mut);
+            min-height: 32px;
+        }
+
+        .mode-switch button.active {
+            background: var(--acc);
+            color: #fff;
+        }
+
+        .custom-study-box {
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .md-preview-box {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 12px;
+            max-height: 130px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            color: var(--fg);
+            margin-top: 6px;
         }
 
         .bank-check-list {
@@ -1110,7 +1204,6 @@
                 margin: 0;
             }
 
-            /* Cabeçalho super enxuto nas abas de estudo para caber tudo sem rolar */
             body.compact-header .hd {
                 padding-bottom: 5px;
                 margin-bottom: 6px;
@@ -1125,7 +1218,7 @@
             }
         }
 
-        /* Streak maior e exclusivo na barra lateral */
+        /* Streak na barra lateral */
         .sb-streak {
             display: none;
         }
@@ -1214,7 +1307,7 @@
             .sb-streak-title {
                 margin-top: 6px;
                 color: var(--fg);
-                font-size: 14px;
+                font-size: 13.5px;
                 font-weight: 700;
             }
 
@@ -1241,19 +1334,6 @@
                 letter-spacing: 0.04em;
                 color: var(--mut);
                 padding: 4px 6px 2px;
-            }
-
-            .sb-add-btn {
-                background: var(--acc-bg);
-                color: var(--acc);
-                border: 0;
-                border-radius: 6px;
-                padding: 2px 7px;
-                font-size: 11px;
-                font-weight: 700;
-                min-height: 22px;
-                width: auto !important;
-                text-align: center !important;
             }
         }
 
@@ -1311,7 +1391,7 @@
 
         .weak-action-btn {
             display: inline-block;
-            margin-top: 4px;
+            margin-top: 2px;
             padding: 2px 8px;
             font-size: 11.5px;
             font-weight: 600;
@@ -1320,6 +1400,7 @@
             border: 0;
             border-radius: 6px;
             min-height: 24px;
+            align-self: flex-start;
         }
 
         .weak-action-btn:hover {
@@ -1360,7 +1441,7 @@
                 <div class="row" style="justify-content:space-between;margin-bottom:10px">
                     <div>
                         <h2 style="margin:0">Resumo Geral dos Estudos</h2>
-                        <p class="h" style="margin:2px 0 0" id="homeDateSubtitle">Acompanhe sua evolução diária em cada frente</p>
+                        <p class="h" style="margin:2px 0 0" id="homeDateSubtitle">Desempenho detalhado por tema estudado</p>
                     </div>
                     <div class="row" style="gap:6px">
                         <button class="pri" style="min-height:36px;padding:6px 12px;font-size:13px" onclick="openModalCreatePlan()">+ Novo Plano</button>
@@ -1370,12 +1451,12 @@
 
                 <div class="stats">
                     <div class="stat">
-                        <small>Mais forte</small>
+                        <small>Destaque mais forte</small>
                         <b id="bestTopicName">—</b>
                         <small id="bestTopicAcc">Sem acertos ainda</small>
                     </div>
                     <div class="stat">
-                        <small>A melhorar</small>
+                        <small>Prioridade de reforço</small>
                         <b id="worstTopicName">—</b>
                         <small id="worstTopicAcc">Sem pontos fracos ainda</small>
                         <button type="button" id="worstTopicTrainBtn" class="weak-action-btn hidden" onclick="trainWeakestTopic()">Treinar tema →</button>
@@ -1385,6 +1466,15 @@
                         <b id="totalSolvedCount">0</b>
                         <small id="overallAccuracySub">exercícios · 0% acerto</small>
                     </div>
+                </div>
+
+                <!-- Pontos mais fortes e mais fracos de cada tema estudado -->
+                <div id="allTopicsPerformanceSection" class="hidden" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)">
+                    <div class="row" style="justify-content:space-between;margin-bottom:4px">
+                        <span style="font-size:13px;font-weight:700;color:var(--fg)">Desempenho por tema estudado</span>
+                        <span style="font-size:12px;color:var(--mut)" id="topicsCountLabel">0 temas</span>
+                    </div>
+                    <div class="topics-summary-grid" id="allTopicsPerformanceGrid"></div>
                 </div>
             </div>
 
@@ -1428,9 +1518,8 @@
             </div>
         </div>
 
-        <!-- ABA 3: CRONOGRAMA INDIVIDUAL (UM POR CONCURSO / PLANO) -->
+        <!-- ABA 3: CRONOGRAMA INDIVIDUAL (UM POR CONCURSO / ESTUDO PERSONALIZADO) -->
         <div id="tab-plano" class="hidden" style="display:grid;gap:10px">
-            <!-- Barra Compacta de Métricas + Ações do Cronograma -->
             <div id="activePlanDashboard" class="card" style="padding:10px 14px">
                 <div class="compact-plan-bar">
                     <div class="row" style="gap:6px">
@@ -1441,7 +1530,7 @@
                     </div>
                     <div class="row" style="gap:5px">
                         <button class="mini-btn" onclick="openModalImportPdf()">+ PDF</button>
-                        <button class="mini-btn" onclick="toggleSyllabusPanel()">📋 Edital</button>
+                        <button class="mini-btn" onclick="toggleSyllabusPanel()">📋 Edital / Material</button>
                         <button class="mini-btn" onclick="resetActivePlanAnswers()">Zerar</button>
                         <div class="more-menu-wrap" id="planMoreMenuWrap">
                             <button type="button" class="mini-btn" style="font-weight:700" onclick="togglePlanMoreMenu(event)" title="Mais opções">•••</button>
@@ -1465,13 +1554,11 @@
 
                 <div class="prog-track" style="margin:6px 0 2px;height:5px"><div class="prog-fill" id="dashPlanProgressBar" style="width:0%"></div></div>
 
-                <!-- Filtro ativo de tópico do edital -->
                 <div id="activeSyllabusFilterBar" class="fb info hidden" style="margin-top:6px;margin-bottom:2px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px">
                     <span id="activeSyllabusFilterLabel">Filtrando tópico...</span>
                     <button class="mini-btn" onclick="clearSyllabusTopicFilter()">Mostrar todas</button>
                 </div>
 
-                <!-- Checklist e Mapa de Incidência do Edital (recolhível) -->
                 <details id="syllabusChecklistBox" class="hidden" style="margin-top:6px">
                     <summary style="cursor:pointer;font-size:12.5px;color:var(--acc);font-weight:600">
                         Edital & Incidência (<span id="syllabusProgressSummary">0 de 0 estudados</span>)
@@ -1485,17 +1572,22 @@
                 </details>
             </div>
 
-            <!-- Painel: Conteúdo Programático do Edital -->
+            <!-- Painel: Conteúdo Programático / Material em PDF via Markdown -->
             <div id="syllabusPanel" class="card hidden" style="padding:14px">
-                <h2 style="font-size:15.5px;margin-bottom:6px">Conteúdo Programático do Edital</h2>
-                <label class="lbl" for="syllabusRawInput">Cole os tópicos do edital (a IA cruzará com as provas deste cronograma)</label>
-                <textarea id="syllabusRawInput" style="min-height:90px" placeholder="Cole aqui os tópicos do edital..."></textarea>
+                <h2 style="font-size:15.5px;margin-bottom:6px">Edital ou Material de Estudo (PDF → Markdown)</h2>
+                <label class="lbl" for="syllabusRawInput">Cole os tópicos do edital ou objetivo de estudo</label>
+                <textarea id="syllabusRawInput" style="min-height:80px" placeholder="Ex.: Manejo avançado de insuficiência cardíaca, cuidados paliativos na APS, diretrizes de diabetes..."></textarea>
 
-                <label class="lbl" for="syllabusMaterialInput">Material de base / Lei / Diretriz (opcional)</label>
-                <textarea id="syllabusMaterialInput" style="min-height:60px" placeholder="Cole trechos de lei ou diretriz se quiser questões baseadas neles."></textarea>
+                <label class="lbl" for="syllabusPdfAttachInput">Anexar PDFs de apoio (convertidos automaticamente em Markdown para leitura pela IA)</label>
+                <input type="file" id="syllabusPdfAttachInput" accept=".pdf,application/pdf" multiple onchange="handleSyllabusPdfToMarkdown(event)">
+                <div id="syllabusMdStatus" class="fb info hidden" style="font-size:12.5px;margin-bottom:8px"></div>
+
+                <label class="lbl" for="syllabusMaterialInput">Conteúdo em Markdown / Lei / Diretriz (preenchido automaticamente ao anexar PDF ou edite aqui)</label>
+                <textarea id="syllabusMaterialInput" style="min-height:90px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px" placeholder="# Título do tema&#10;- Ponto-chave extraído automaticamente do PDF..."></textarea>
 
                 <div class="row">
                     <button class="pri" id="btnAnalyzeSyllabus" onclick="analyzeSyllabusWithAI()">Mapear tópicos & cruzar</button>
+                    <button class="ghost" onclick="generateCustomQuestionsFromMarkdown()">Gerar perguntas e respostas deste Markdown</button>
                     <button class="ghost" onclick="toggleSyllabusPanel(false)">Fechar</button>
                 </div>
             </div>
@@ -1515,7 +1607,7 @@
                 </div>
             </div>
 
-            <!-- Card da Questão do Cronograma (Navegação integrada no topo para leitura sem rolagem) -->
+            <!-- Card da Questão do Cronograma -->
             <div id="activePlanQuestionWrapper">
                 <div class="card study-card" id="activePlanQuestionCard"></div>
             </div>
@@ -1590,17 +1682,22 @@
 
         <!-- ABA 7: DADOS & IMPORTAÇÃO -->
         <div id="tab-dados" class="hidden" style="display:grid;gap:12px">
-            <!-- Editor de Cronograma -->
+            <!-- Editor de Cronograma (Prova/Concurso OU Estudo Personalizado com PDF -> Markdown -> IA) -->
             <div id="scheduleEditorPanel" class="card hidden">
-                <h2 id="scheduleEditorTitle" style="font-size:16px;margin-bottom:10px">Criar Novo Cronograma de Estudos</h2>
+                <h2 id="scheduleEditorTitle" style="font-size:16px;margin-bottom:8px">Criar Novo Cronograma de Estudos</h2>
+
+                <div class="mode-switch" role="tablist">
+                    <button type="button" id="modeBtnExam" class="active" onclick="setPlanEditorMode('exam')">Prova / Concurso</button>
+                    <button type="button" id="modeBtnCustom" onclick="setPlanEditorMode('custom')">Estudo Personalizado (Tema + PDF → Markdown)</button>
+                </div>
 
                 <div class="grid-2">
                     <div>
-                        <label class="lbl" for="planTitleInput">Nome do objetivo / concurso</label>
+                        <label class="lbl" for="planTitleInput" id="planTitleLabel">Nome do objetivo / concurso</label>
                         <input type="text" id="planTitleInput" placeholder="Ex.: Concurso Curitiba 2027">
                     </div>
                     <div>
-                        <label class="lbl" for="planExamDateInput">Data da prova</label>
+                        <label class="lbl" for="planExamDateInput" id="planDateLabel">Data da prova</label>
                         <input type="date" id="planExamDateInput" oninput="updateLivePlanPreview()">
                     </div>
                 </div>
@@ -1624,13 +1721,43 @@
                     </div>
                 </div>
 
+                <!-- Seção específica de Estudo Personalizado (Tema livre + PDF convertido automaticamente para Markdown) -->
+                <div id="customStudySection" class="custom-study-box hidden">
+                    <label class="lbl" for="customTopicFocusInput">O que você quer aprofundar neste estudo?</label>
+                    <input type="text" id="customTopicFocusInput" placeholder="Ex.: Manejo da Insuficiência Cardíaca com Fração de Ejeção Preservada, Protocolo ACLS...">
+
+                    <label class="lbl" for="customPdfFilesInput">Adicionar arquivos em PDF (convertidos automaticamente em Markdown para leitura pela IA)</label>
+                    <input type="file" id="customPdfFilesInput" accept=".pdf,application/pdf" multiple onchange="handleCustomPdfUpload(event)">
+
+                    <div id="customMarkdownContainer" class="hidden" style="margin-bottom:10px">
+                        <div class="row" style="justify-content:space-between">
+                            <span class="lbl" style="margin:0;font-weight:600;color:var(--acc)" id="customMdSummaryBadge">Markdown extraído dos PDFs</span>
+                            <button type="button" class="mini-btn" onclick="clearCustomMarkdown()">Limpar PDFs</button>
+                        </div>
+                        <div id="customMarkdownPreview" class="md-preview-box"></div>
+                    </div>
+
+                    <div class="grid-2" style="margin-top:6px">
+                        <div>
+                            <label class="lbl" for="customAiQuestionsCount">Quantidade de questões para a IA criar</label>
+                            <input type="number" id="customAiQuestionsCount" min="3" max="20" value="8">
+                        </div>
+                        <div style="display:flex;align-items:flex-end;padding-bottom:10px">
+                            <button type="button" class="pri" id="btnGenerateCustomAiBank" style="width:100%" onclick="generateCustomStudyBankWithAI()">
+                                Gerar Perguntas & Respostas com IA
+                            </button>
+                        </div>
+                    </div>
+                    <p class="h" style="margin:0;font-size:12.5px">O texto do PDF é estruturado em Markdown (<code>#</code> títulos, listas e parágrafos limpos) antes de ser enviado à IA, gerando perguntas comentadas exclusivas para este estudo.</p>
+                </div>
+
                 <div class="row" style="justify-content:space-between;margin-bottom:4px">
-                    <label class="lbl" style="margin:0">Selecione as provas / bancos deste cronograma:</label>
-                    <button type="button" class="mini-btn acc" onclick="openModalImportPdf()">+ Subir novo PDF</button>
+                    <label class="lbl" style="margin:0">Bancos de questões vinculados a este estudo:</label>
+                    <button type="button" class="mini-btn acc" onclick="openModalImportPdf()">+ Subir prova em PDF</button>
                 </div>
                 <div id="planBanksChecklist" class="bank-check-list"></div>
 
-                <div class="row" style="margin-bottom:10px">
+                <div class="row" id="planOnlyMedRow" style="margin-bottom:10px">
                     <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer">
                         <input type="checkbox" id="planOnlyMedCheck" style="width:17px;height:17px;accent-color:var(--acc)" onchange="updateLivePlanPreview()">
                         Filtrar apenas Medicina / Conhecimentos Específicos (ignorar Português/Matemática)
@@ -1638,7 +1765,7 @@
                 </div>
 
                 <div id="planLiveCalcBox" class="fb info" style="margin-bottom:10px">
-                    Selecione ao menos uma prova e a data do exame para calcular a meta diária.
+                    Selecione ao menos um banco (ou gere questões pelo estudo personalizado) para calcular a meta diária.
                 </div>
 
                 <div class="row">
@@ -1647,7 +1774,7 @@
                 </div>
             </div>
 
-            <!-- Upload de PDFs -->
+            <!-- Upload de PDFs de Provas -->
             <div id="importPdfPanel" class="card">
                 <h2 style="font-size:16px;margin-bottom:8px">Adicionar Prova em PDF ao Banco</h2>
                 <div class="grid-2">
@@ -1734,8 +1861,8 @@
     </main>
 
     <nav role="tablist">
-        <!-- Streak maior e exclusivo no topo da barra lateral -->
-        <div class="sb-streak" id="sidebarStreakBox" title="Sequência de dias seguidos">
+        <!-- Streak na barra lateral: número ao lado do fogo e "dias seguidos de estudos" abaixo -->
+        <div class="sb-streak" id="sidebarStreakBox" title="Sequência de dias seguidos de estudos">
             <div class="sb-streak-num">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="currentColor" d="M12 2.5c.6 3.2 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.8 2.2-5 .3 1.8 1.1 2.8 2.3 3 .2-3.4-.6-6 1-9z" />
@@ -1743,7 +1870,7 @@
                 </svg>
                 <span id="sbStreakNum">0</span>
             </div>
-            <div class="sb-streak-title" id="sbStreakTitle">0 dias seguidos</div>
+            <div class="sb-streak-title" id="sbStreakTitle">dias seguidos de estudos</div>
             <div class="sb-streak-sub" id="sbStreakSub">Questão TMFC pendente</div>
         </div>
 
@@ -1753,9 +1880,9 @@
             </span>
         </button>
 
+        <!-- Título limpo sem botão "+ Plano" redundante -->
         <div class="sb-section-title">
             <span>Meus Estudos</span>
-            <button type="button" class="sb-add-btn" onclick="openModalCreatePlan()" title="Criar novo cronograma">+ Plano</button>
         </div>
 
         <button data-tab="tmfc" onclick="switchTab('tmfc')">
@@ -1801,12 +1928,9 @@
 
         function cleanExtractedGibberish(text) {
             return String(text || "")
-                // Remove hashes Base64 e assinaturas de download tipo pcimarkpci MmEwMjoy...==
                 .replace(/\bpcimarkpci\b[\s\S]{0,400}?={1,2}/gi, " ")
                 .replace(/\b[A-Za-z0-9+/]{32,}={0,2}\b/g, " ")
-                // Remove caracteres de controle invisíveis ou quebrados (exceto \n e \t)
                 .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\uFFFD]/g, "")
-                // Limpa URLs de rodapé de bancas
                 .replace(/https?:\/\/(?:www\.)?pciconcursos\.com\.br\S*/gi, " ")
                 .replace(/[ \t]{2,}/g, " ")
                 .trim();
@@ -1830,6 +1954,11 @@
                 const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
                 if (lines.length === 0) return "";
 
+                if (lines.length === 1 && /^#{1,3}\s+/.test(lines[0])) {
+                    const headingText = lines[0].replace(/^#{1,3}\s+/, "");
+                    return `<p><strong>${formatInline(headingText)}</strong></p>`;
+                }
+
                 if (lines.every(l => /^[-*•]\s+/.test(l))) {
                     const items = lines.map(l => `<li>${formatInline(l.replace(/^[-*•]\s+/, ""))}</li>`).join("");
                     return `<ul>${items}</ul>`;
@@ -1847,6 +1976,74 @@
 
                 return `<p>${lines.map(formatInline).join("<br>")}</p>`;
             }).join("");
+        }
+
+        // ==========================================
+        // 1B. CONVERSOR AUTOMÁTICO DE PDF PARA MARKDOWN (ESTUDO PERSONALIZADO)
+        // ==========================================
+        async function extractPdfToStructuredMarkdown(file) {
+            if (!window.pdfjsLib) throw new Error("Biblioteca PDF.js não carregada.");
+            const buffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+            const mdPages = [];
+
+            for (let p = 1; p <= pdf.numPages; p++) {
+                const page = await pdf.getPage(p);
+                const content = await page.getTextContent();
+                const items = content.items
+                    .map(it => ({
+                        str: cleanExtractedGibberish(it.str),
+                        x: it.transform[4],
+                        y: it.transform[5],
+                        fontSize: Math.abs(it.transform[0]) || Math.abs(it.transform[3]) || 11
+                    }))
+                    .filter(it => it.str.length > 0);
+
+                if (items.length === 0) continue;
+
+                // Calcula tamanho mediano de fonte da página para detectar títulos automaticamente
+                const sizes = items.map(i => Math.round(i.fontSize * 10) / 10).sort((a, b) => a - b);
+                const medianSize = sizes[Math.floor(sizes.length / 2)] || 11;
+
+                // Ordena por linha (Y decrescente) e coluna (X crescente)
+                items.sort((a, b) => {
+                    if (Math.abs(b.y - a.y) > 4.5) return b.y - a.y;
+                    return a.x - b.x;
+                });
+
+                const lines = [];
+                let currentLine = null;
+                for (const it of items) {
+                    if (!currentLine || Math.abs(it.y - currentLine.y) > 4.5) {
+                        if (currentLine) lines.push(currentLine);
+                        currentLine = { y: it.y, text: it.str, maxFont: it.fontSize };
+                    } else {
+                        currentLine.text += " " + it.str;
+                        currentLine.maxFont = Math.max(currentLine.maxFont, it.fontSize);
+                    }
+                }
+                if (currentLine) lines.push(currentLine);
+
+                const pageMdLines = [`## Página ${p}`];
+                for (const ln of lines) {
+                    const txt = ln.text.replace(/\s+/g, " ").trim();
+                    if (!txt) continue;
+
+                    if (ln.maxFont >= medianSize * 1.35 && txt.length <= 120) {
+                        pageMdLines.push(`\n# ${txt}`);
+                    } else if (ln.maxFont >= medianSize * 1.15 && txt.length <= 140) {
+                        pageMdLines.push(`\n## ${txt}`);
+                    } else if (/^[•▪◦\-–*]\s+/.test(txt)) {
+                        pageMdLines.push(`- ${txt.replace(/^[•▪◦\-–*]\s+/, "")}`);
+                    } else {
+                        pageMdLines.push(txt);
+                    }
+                }
+                mdPages.push(pageMdLines.join("\n"));
+            }
+
+            const docTitle = file.name.replace(/\.pdf$/i, "");
+            return `# Documento: ${docTitle}\n\n${mdPages.join("\n\n")}`.trim();
         }
 
         // ==========================================
@@ -1929,7 +2126,10 @@
         let ankiGeneratingIds = new Set();
 
         let editingPlanId = null;
+        let editorMode = "exam"; // "exam" | "custom"
         let editorSelectedDows = [1, 2, 3, 4, 5];
+        let customExtractedMarkdown = "";
+        let customAttachedFileNames = [];
         let activeSyllabusFilterTopicId = null;
         let generatingSyllabusTopicId = null;
         let planShowExp = false;
@@ -2061,7 +2261,6 @@
                 if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
                 if (!Array.isArray(state.uploadedExamQuestions)) state.uploadedExamQuestions = [];
                 if (!Array.isArray(state.studyPlans)) state.studyPlans = [];
-                // Limpa gibberish existente em questões já salvas no localStorage
                 state.uploadedExamQuestions = state.uploadedExamQuestions.map(q => ({
                     ...q,
                     enunciado: cleanExtractedGibberish(q.enunciado),
@@ -2217,7 +2416,6 @@
                     const str = item.str.trim();
                     if (!str) continue;
 
-                    // Ignora cabeçalhos, rodapés e assinaturas codificadas (gibberish/Base64)
                     if (
                         /^(www\.pciconcursos\.com\.br|PCI\s*Concursos|pcimarkpci|Cargo:\s*MÉDICO.*|MÉDICO\s+CLÍNICO\s+GERAL(?:\s+40H)?|Página\s*-?\s*\d+\s*-?)$/i.test(str) ||
                         /^[A-Za-z0-9+/]{24,}={0,2}$/.test(str) ||
@@ -2346,7 +2544,6 @@
 
         function parseQuestionsFromTwoColumnText(rawText, examName, gabaritoMap = {}, startQuestionNum = 1) {
             let cleaned = cleanExtractedGibberish(rawText).replace(/\(([A-E])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])/g, "($1) ");
-            // Preserva quebras de linha antes de itens romanos (I -, II -) e listas
             cleaned = cleaned.replace(/\n(?!(?:Quest[ãa]o\s*\d{1,2}\b|\([A-E]\)|[A-E]\s*[-.)]|(?:I|II|III|IV|V)\s*[-–.)]))/gi, " ");
 
             const blocks = cleaned.split(/(?=Quest[ãa]o\s*\d{1,2}\b)/i);
@@ -2423,7 +2620,7 @@
         }
 
         // ==========================================
-        // 6. CRONOGRAMAS ADAPTÁVEIS & CÁLCULO DE METAS
+        // 6. CRONOGRAMAS ADAPTÁVEIS & ESTUDO PERSONALIZADO
         // ==========================================
         function getActivePlan() {
             if (!Array.isArray(state.studyPlans) || state.studyPlans.length === 0) return null;
@@ -2476,6 +2673,183 @@
             };
         }
 
+        function setPlanEditorMode(mode) {
+            editorMode = mode;
+            const isCustom = mode === "custom";
+            document.getElementById("modeBtnExam").classList.toggle("active", !isCustom);
+            document.getElementById("modeBtnCustom").classList.toggle("active", isCustom);
+            document.getElementById("customStudySection").classList.toggle("hidden", !isCustom);
+            document.getElementById("planOnlyMedRow").classList.toggle("hidden", isCustom);
+
+            document.getElementById("planTitleLabel").textContent = isCustom
+                ? "Nome do estudo personalizado"
+                : "Nome do objetivo / concurso";
+            document.getElementById("planTitleInput").placeholder = isCustom
+                ? "Ex.: Aprofundamento em Cuidados Paliativos"
+                : "Ex.: Concurso Curitiba 2027";
+            document.getElementById("planDateLabel").textContent = isCustom
+                ? "Data-alvo para concluir o tema"
+                : "Data da prova";
+
+            updateLivePlanPreview();
+        }
+
+        async function handleCustomPdfUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const badge = document.getElementById("customMdSummaryBadge");
+            const container = document.getElementById("customMarkdownContainer");
+            const preview = document.getElementById("customMarkdownPreview");
+
+            container.classList.remove("hidden");
+            badge.textContent = "Convertendo PDF(s) para Markdown...";
+            preview.textContent = "Processando páginas e hierarquia de títulos...";
+
+            try {
+                const mdChunks = [];
+                for (const f of files) {
+                    const md = await extractPdfToStructuredMarkdown(f);
+                    mdChunks.push(md);
+                    if (!customAttachedFileNames.includes(f.name)) {
+                        customAttachedFileNames.push(f.name);
+                    }
+                }
+                const combinedNew = mdChunks.join("\n\n---\n\n");
+                customExtractedMarkdown = customExtractedMarkdown
+                    ? `${customExtractedMarkdown}\n\n---\n\n${combinedNew}`
+                    : combinedNew;
+
+                badge.textContent = `✓ Markdown pronto (${customAttachedFileNames.join(", ")} · ${customExtractedMarkdown.length} caracteres)`;
+                preview.textContent = customExtractedMarkdown.slice(0, 1800) + (customExtractedMarkdown.length > 1800 ? "\n\n... [conteúdo completo pronto para envio à IA]" : "");
+
+                if (!document.getElementById("planTitleInput").value.trim() && files[0]) {
+                    document.getElementById("planTitleInput").value = files[0].name.replace(/\.pdf$/i, "");
+                }
+                showToast("PDF convertido para Markdown com sucesso ✓");
+            } catch (err) {
+                console.error(err);
+                badge.textContent = "Erro ao converter PDF";
+                preview.textContent = err.message;
+                showToast(err.message || "Falha ao ler PDF.");
+            }
+        }
+
+        function clearCustomMarkdown() {
+            customExtractedMarkdown = "";
+            customAttachedFileNames = [];
+            document.getElementById("customPdfFilesInput").value = "";
+            document.getElementById("customMarkdownContainer").classList.add("hidden");
+            document.getElementById("customMarkdownPreview").textContent = "";
+        }
+
+        async function generateCustomStudyBankWithAI() {
+            if (!state.apiKey) return showToast("Configure sua chave Gemini na aba 'Dados & PDFs' primeiro.");
+
+            const planTitle = document.getElementById("planTitleInput").value.trim();
+            const customTopic = document.getElementById("customTopicFocusInput").value.trim();
+            const topicSubject = customTopic || planTitle;
+
+            if (!topicSubject && !customExtractedMarkdown) {
+                return showToast("Informe um tema de interesse ou anexe um arquivo PDF.");
+            }
+
+            const numQuestions = Math.max(3, Math.min(20, parseInt(document.getElementById("customAiQuestionsCount").value, 10) || 8));
+            const bankName = `Personalizado · ${planTitle || topicSubject}`;
+
+            const btn = document.getElementById("btnGenerateCustomAiBank");
+            btn.disabled = true;
+            btn.textContent = "IA criando perguntas e respostas...";
+
+            const preDrawnAnswers = drawBalancedAnswerLetters(numQuestions);
+            const mdSlice = customExtractedMarkdown ? customExtractedMarkdown.slice(0, 28000) : "";
+
+            const prompt = `# PAPEL
+Você é um professor especialista elaborando um banco de perguntas e respostas de alto rendimento para estudo ativo.
+
+# TEMA DE INTERESSE
+${topicSubject || "Conteúdo do documento em Markdown anexo"}
+
+${mdSlice ? `# CONTEÚDO DO DOCUMENTO (CONVERTIDO AUTOMATICAMENTE DE PDF PARA MARKDOWN)\n${mdSlice}\n` : "# REFERÊNCIA\nUse as diretrizes e evidências científicas mais atuais sobre o tema."}
+
+# TAREFA
+Crie exatamente ${numQuestions} questões de múltipla escolha que testem compreensão profunda, raciocínio aplicado e pontos-chave do tema/documento acima.
+- Cada questão deve ter 4 alternativas (A, B, C, D) plausíveis, sem "todas as anteriores" ou "nenhuma das anteriores".
+- Siga esta sequência exata de gabaritos sorteados: ${preDrawnAnswers.map((l, i) => `Q${i + 1}=${l}`).join(", ")}.
+- Em "explicacao_completa", forneça uma resposta didática em Markdown explicando o porquê da alternativa correta e comentando os distratores.
+
+Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
+{
+  "questoes": [
+    {
+      "enunciado": "Enunciado claro ou caso aplicado",
+      "opcoes": {"A": "...", "B": "...", "C": "...", "D": "..."},
+      "correta": "${preDrawnAnswers[0]}",
+      "explicacao_completa": "**Resposta correta:** X.\\n**Justificativa:** ...\\n**Análise das demais:** ..."
+    }
+  ]
+}`;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
+                const resp = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                const data = await resp.json();
+                if (data.error) throw new Error(data.error.message || "Erro na API Gemini");
+
+                const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+                if (!jsonMatch) throw new Error("Resposta da IA fora do formato esperado.");
+
+                const parsed = JSON.parse(jsonMatch[0]);
+                const list = Array.isArray(parsed.questoes) ? parsed.questoes : [];
+                if (list.length === 0) throw new Error("Nenhuma questão gerada pela IA.");
+
+                const existing = getAllQuestions().filter(q => normalizeExamLabel(q.prova) === bankName);
+                let nextNum = existing.reduce((max, q) => Math.max(max, q.numero || 0), 0) + 1;
+
+                list.forEach((item, idx) => {
+                    const qId = `custom_ai_${Date.now()}_${idx}`;
+                    const correta = (item.correta || preDrawnAnswers[idx] || "A").trim().toUpperCase().charAt(0);
+                    state.uploadedExamQuestions.push({
+                        id: qId,
+                        categoria: "PERSONALIZADO",
+                        prova: bankName,
+                        tema: topicSubject || planTitle,
+                        numero: nextNum++,
+                        enunciado: String(item.enunciado || "").trim(),
+                        opcoes: item.opcoes || {},
+                        correta,
+                        aviso: customExtractedMarkdown ? "Gerada por IA a partir de PDF (Markdown)" : "Estudo personalizado gerado por IA"
+                    });
+                    if (item.explicacao_completa) {
+                        state.explanationsCache[qId] = String(item.explicacao_completa).trim();
+                    }
+                });
+
+                if (!document.getElementById("planTitleInput").value.trim()) {
+                    document.getElementById("planTitleInput").value = topicSubject;
+                }
+
+                const checked = getEditorCheckedBanks();
+                if (!checked.includes(bankName)) checked.push(bankName);
+
+                await saveState(true);
+                renderPlanBanksChecklist(checked);
+                updateLivePlanPreview();
+                showToast(`${list.length} perguntas e respostas criadas sobre "${topicSubject}" ✓`);
+            } catch (err) {
+                console.error(err);
+                showToast(`Erro ao gerar estudo personalizado: ${err.message}`);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Gerar Perguntas & Respostas com IA";
+            }
+        }
+
         function openModalCreatePlan() {
             switchTab("dados");
             openScheduleEditor(true);
@@ -2521,6 +2895,17 @@
             document.getElementById("planExamDateInput").value = existingPlan ? existingPlan.examDate : addDaysStr(30);
             document.getElementById("planHoursPerDayInput").value = existingPlan ? existingPlan.hoursPerDay : 2;
             document.getElementById("planOnlyMedCheck").checked = existingPlan ? Boolean(existingPlan.onlyMed) : false;
+            document.getElementById("customTopicFocusInput").value = existingPlan?.customTopic || "";
+
+            clearCustomMarkdown();
+            if (existingPlan?.customMarkdown) {
+                customExtractedMarkdown = existingPlan.customMarkdown;
+                document.getElementById("customMarkdownContainer").classList.remove("hidden");
+                document.getElementById("customMdSummaryBadge").textContent = "Markdown salvo neste plano";
+                document.getElementById("customMarkdownPreview").textContent = customExtractedMarkdown.slice(0, 1800);
+            }
+
+            setPlanEditorMode(existingPlan?.isCustom ? "custom" : "exam");
 
             editorSelectedDows = existingPlan ? [...existingPlan.daysOfWeek] : [1, 2, 3, 4, 5];
             document.querySelectorAll("#planDowButtons .dow-btn").forEach(btn => {
@@ -2557,7 +2942,7 @@
             const preSet = new Set(preselectedList);
 
             if (examNames.length === 0) {
-                container.innerHTML = `<p class="h" style="margin:0">Nenhuma prova no banco ainda. Adicione um PDF abaixo.</p>`;
+                container.innerHTML = `<p class="h" style="margin:0">Nenhum banco disponível ainda. Adicione um PDF abaixo ou gere um estudo personalizado acima.</p>`;
                 return;
             }
 
@@ -2571,7 +2956,7 @@
                             <input type="checkbox" class="plan-bank-cb" value="${escapeHTML(name)}" ${checked} onchange="updateLivePlanPreview()">
                             <span><b>${escapeHTML(name)}</b> (${count} questões)</span>
                         </label>
-                        ${isUploaded ? `<button type="button" class="mini-btn" style="color:var(--err-t)" onclick="deleteUploadedExamFromBank('${escapeHTML(name)}')">Remover PDF</button>` : `<span class="tag neutral">Base</span>`}
+                        ${isUploaded ? `<button type="button" class="mini-btn" style="color:var(--err-t)" onclick="deleteUploadedExamFromBank('${escapeHTML(name)}')">Remover</button>` : `<span class="tag neutral">Base</span>`}
                     </div>
                 `;
             }).join("");
@@ -2586,10 +2971,12 @@
             const selectedExams = getEditorCheckedBanks();
             const examDate = document.getElementById("planExamDateInput").value;
             const hoursPerDay = parseFloat(document.getElementById("planHoursPerDayInput").value) || 1;
-            const onlyMed = document.getElementById("planOnlyMedCheck").checked;
+            const onlyMed = editorMode === "exam" && document.getElementById("planOnlyMedCheck").checked;
 
             if (selectedExams.length === 0) {
-                box.innerHTML = "Marque ao menos uma prova no checklist acima para montar o banco de dados deste cronograma.";
+                box.innerHTML = editorMode === "custom"
+                    ? "Clique em <b>Gerar Perguntas & Respostas com IA</b> acima (com ou sem PDF) ou marque um banco existente abaixo."
+                    : "Marque ao menos uma prova no checklist acima para montar o banco de dados deste cronograma.";
                 return;
             }
 
@@ -2597,8 +2984,8 @@
             const metrics = calculateScheduleMetrics(examDate, editorSelectedDows, hoursPerDay, questions.length, 0);
 
             box.innerHTML = `
-                <b>Resumo do Cálculo:</b> ${questions.length} questões selecionadas em ${selectedExams.length} prova(s) · 
-                <b>${metrics.studyDays} dia(s) de estudo</b> disponíveis até a prova (${metrics.totalHours}h totais) → 
+                <b>Resumo do Cálculo:</b> ${questions.length} questões selecionadas em ${selectedExams.length} banco(s) · 
+                <b>${metrics.studyDays} dia(s) de estudo</b> disponíveis (${metrics.totalHours}h totais) → 
                 Meta de <b>${metrics.dailyTarget} questões/dia</b> (${metrics.pacePerHour} questões/hora).
             `;
         }
@@ -2608,12 +2995,14 @@
             const examDate = document.getElementById("planExamDateInput").value;
             const hoursPerDay = parseFloat(document.getElementById("planHoursPerDayInput").value) || 2;
             const selectedExams = getEditorCheckedBanks();
-            const onlyMed = document.getElementById("planOnlyMedCheck").checked;
+            const isCustom = editorMode === "custom";
+            const onlyMed = !isCustom && document.getElementById("planOnlyMedCheck").checked;
+            const customTopic = document.getElementById("customTopicFocusInput").value.trim();
 
             if (!title) return showToast("Dê um nome ao cronograma.");
-            if (!examDate) return showToast("Informe a data da prova.");
+            if (!examDate) return showToast("Informe a data-alvo.");
             if (editorSelectedDows.length === 0) return showToast("Selecione pelo menos 1 dia da semana para estudar.");
-            if (selectedExams.length === 0) return showToast("Selecione pelo menos uma prova para o banco.");
+            if (selectedExams.length === 0) return showToast("Selecione ou gere pelo menos um banco de questões.");
 
             let targetPlanId = editingPlanId;
             if (editingPlanId) {
@@ -2627,6 +3016,9 @@
                         hoursPerDay,
                         selectedExams,
                         onlyMed,
+                        isCustom,
+                        customTopic,
+                        customMarkdown: customExtractedMarkdown || state.studyPlans[idx].customMarkdown || "",
                         currentIndex: 0
                     };
                 }
@@ -2640,9 +3032,12 @@
                     hoursPerDay,
                     selectedExams,
                     onlyMed,
+                    isCustom,
+                    customTopic,
+                    customMarkdown: customExtractedMarkdown || "",
                     currentIndex: 0,
                     answers: {},
-                    syllabus: null
+                    syllabus: customExtractedMarkdown ? { materialBase: customExtractedMarkdown, topics: [] } : null
                 });
             }
 
@@ -2739,7 +3134,7 @@
         }
 
         async function deleteUploadedExamFromBank(examName) {
-            if (!confirm(`Remover definitivamente o PDF importado "${examName}" do banco?`)) return;
+            if (!confirm(`Remover definitivamente o banco importado "${examName}"?`)) return;
             const currentChecked = getEditorCheckedBanks().filter(n => n !== examName);
             bury(state.uploadedExamQuestions.filter(q => q.prova === examName).map(q => q.id));
             state.uploadedExamQuestions = (state.uploadedExamQuestions || []).filter(q => q.prova !== examName);
@@ -2750,12 +3145,136 @@
             renderPlanBanksChecklist(currentChecked);
             updateLivePlanPreview();
             renderSidebarWidgets();
-            showToast("PDF removido do banco.");
+            showToast("Banco removido.");
         }
 
         // ==========================================
-        // 6B. CONTEÚDO PROGRAMÁTICO & GERADOR DE QUESTÕES
+        // 6B. CONTEÚDO PROGRAMÁTICO / MARKDOWN & GERADOR DE QUESTÕES
         // ==========================================
+        async function handleSyllabusPdfToMarkdown(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const statusEl = document.getElementById("syllabusMdStatus");
+            const matInput = document.getElementById("syllabusMaterialInput");
+            statusEl.classList.remove("hidden");
+            statusEl.textContent = "Convertendo PDF(s) em Markdown estruturado...";
+
+            try {
+                const mdParts = [];
+                for (const f of files) {
+                    mdParts.push(await extractPdfToStructuredMarkdown(f));
+                }
+                const combined = mdParts.join("\n\n---\n\n");
+                matInput.value = matInput.value.trim()
+                    ? `${matInput.value.trim()}\n\n---\n\n${combined}`
+                    : combined;
+                statusEl.textContent = `✓ ${files.length} PDF(s) convertido(s) em Markdown e inserido(s) abaixo.`;
+                showToast("PDF convertido para Markdown ✓");
+            } catch (err) {
+                statusEl.textContent = `Erro: ${err.message}`;
+                showToast(err.message || "Erro ao converter PDF.");
+            }
+        }
+
+        async function generateCustomQuestionsFromMarkdown() {
+            const plan = getActivePlan();
+            if (!plan) return;
+            if (!state.apiKey) return showToast("Configure sua chave Gemini na aba 'Dados & PDFs' primeiro.");
+
+            const topicFocus = document.getElementById("syllabusRawInput").value.trim() || plan.title;
+            const mdContent = document.getElementById("syllabusMaterialInput").value.trim();
+
+            if (!topicFocus && !mdContent) {
+                return showToast("Informe um tema ou anexe um PDF em Markdown acima.");
+            }
+
+            const numToGenerate = 5;
+            const preDrawnAnswers = drawBalancedAnswerLetters(numToGenerate);
+            const targetBankName = `IA · ${plan.title}`;
+
+            showToast("Gerando 5 perguntas e respostas com IA...");
+
+            const prompt = `# PAPEL
+Você é um especialista criando perguntas e respostas de múltipla escolha de alto rendimento com base em material estruturado em Markdown.
+
+# TEMA
+${topicFocus}
+
+# MATERIAL DE BASE (MARKDOWN)
+${mdContent ? mdContent.slice(0, 28000) : "Use diretrizes atuais sobre o tema."}
+
+# REGRAS
+- Crie exatamente ${numToGenerate} questões objetivas de múltipla escolha (A, B, C, D) cobrindo os pontos essenciais do material.
+- Siga esta sequência obrigatória de gabaritos: ${preDrawnAnswers.map((l, i) => `Q${i + 1}=${l}`).join(", ")}.
+
+Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
+{
+  "questoes": [
+    {
+      "enunciado": "Pergunta ou caso aplicado",
+      "opcoes": {"A": "...", "B": "...", "C": "...", "D": "..."},
+      "correta": "${preDrawnAnswers[0]}",
+      "explicacao_completa": "**Gabarito:** X.\\n**Explicação:** ..."
+    }
+  ]
+}`;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
+                const resp = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                const data = await resp.json();
+                if (data.error) throw new Error(data.error.message || "Erro na API Gemini");
+                const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+                if (!jsonMatch) throw new Error("Resposta da IA fora do formato esperado.");
+
+                const parsed = JSON.parse(jsonMatch[0]);
+                const generatedList = Array.isArray(parsed.questoes) ? parsed.questoes : [];
+                if (generatedList.length === 0) throw new Error("Nenhuma questão gerada.");
+
+                if (!plan.selectedExams.includes(targetBankName)) {
+                    plan.selectedExams.push(targetBankName);
+                }
+
+                const existingForBank = getAllQuestions().filter(q => normalizeExamLabel(q.prova) === targetBankName);
+                let nextNum = existingForBank.reduce((max, q) => Math.max(max, q.numero || 0), 0) + 1;
+
+                generatedList.forEach((item, idx) => {
+                    const qId = `ia_md_${plan.id}_${Date.now()}_${idx}`;
+                    const correta = (item.correta || preDrawnAnswers[idx] || "A").trim().toUpperCase().charAt(0);
+                    state.uploadedExamQuestions.push({
+                        id: qId,
+                        categoria: "CONCURSO",
+                        prova: targetBankName,
+                        tema: topicFocus,
+                        numero: nextNum++,
+                        enunciado: String(item.enunciado || "").trim(),
+                        opcoes: item.opcoes || {},
+                        correta,
+                        aviso: "Questão criada por IA a partir de documento Markdown"
+                    });
+                    if (item.explicacao_completa) {
+                        state.explanationsCache[qId] = String(item.explicacao_completa).trim();
+                    }
+                });
+
+                plan.currentIndex = Math.max(0, getQuestionsForBanks(plan.selectedExams, plan.onlyMed).length - generatedList.length);
+                planShowExp = false;
+                toggleSyllabusPanel(false);
+                await saveState(true);
+                renderPlanoTab();
+                showToast(`${generatedList.length} perguntas e respostas adicionadas ao estudo ✓`);
+            } catch (err) {
+                console.error(err);
+                showToast(`Erro ao gerar questões: ${err.message}`);
+            }
+        }
+
         async function analyzeSyllabusWithAI() {
             const plan = getActivePlan();
             if (!plan) return showToast("Selecione um cronograma primeiro.");
@@ -2763,21 +3282,24 @@
 
             const rawSyllabus = document.getElementById("syllabusRawInput").value.trim();
             const materialBase = document.getElementById("syllabusMaterialInput").value.trim();
-            if (!rawSyllabus) return showToast("Cole o conteúdo programático do edital.");
+            if (!rawSyllabus && !materialBase) return showToast("Cole os tópicos do edital ou anexe um PDF.");
 
             const btn = document.getElementById("btnAnalyzeSyllabus");
             btn.disabled = true;
-            btn.textContent = "Analisando edital...";
+            btn.textContent = "Analisando...";
 
             const planQuestions = getQuestionsForBanks(plan.selectedExams, plan.onlyMed);
             const qSummary = planQuestions.map(q => `ID:${q.id} | ${q.prova} Q${q.numero} (${q.tema}): ${q.enunciado.slice(0, 170)}`).join("\n");
 
-            const prompt = `Você é um analista de editais médicos e de concursos públicos.
-Receba o texto bruto do conteúdo programático abaixo e organize-o em uma lista limpa de tópicos objetivos de estudo (máximo 20 tópicos principais).
-Em seguida, cruze esses tópicos com as questões selecionadas para o cronograma "${plan.title}" listadas abaixo, indicando quais IDs de questões cobram cada tópico.
+            const prompt = `Você é um analista de editais médicos e de estudos personalizados.
+Receba o conteúdo abaixo (edital ou documento em Markdown) e organize-o em uma lista limpa de tópicos objetivos de estudo (máximo 20 tópicos principais).
+Em seguida, cruze esses tópicos com as questões selecionadas para o estudo "${plan.title}" listadas abaixo, indicando quais IDs de questões cobram cada tópico.
 
-Conteúdo programático colado:
-${rawSyllabus}
+Conteúdo programático / tema:
+${rawSyllabus || "(Extrair tópicos principais a partir do material em Markdown abaixo)"}
+
+Material de base (Markdown):
+${materialBase.slice(0, 18000)}
 
 Questões disponíveis no banco selecionado:
 ${qSummary || "Nenhuma questão importada ainda neste banco."}
@@ -2796,7 +3318,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 if (data.error) throw new Error(data.error.message || "Erro na API Gemini");
                 const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
                 const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-                if (!jsonMatch) throw new Error("Não foi possível estruturar os tópicos do edital.");
+                if (!jsonMatch) throw new Error("Não foi possível estruturar os tópicos.");
 
                 const parsed = JSON.parse(jsonMatch[0]);
                 const validIdsSet = new Set(planQuestions.map(q => q.id));
@@ -2807,7 +3329,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                     matchedQuestionIds: (Array.isArray(t.matchedQuestionIds) ? t.matchedQuestionIds : []).filter(id => validIdsSet.has(id))
                 })).filter(t => t.title);
 
-                if (topicsList.length === 0) throw new Error("Nenhum tópico identificado no texto colado.");
+                if (topicsList.length === 0) throw new Error("Nenhum tópico identificado.");
 
                 plan.syllabus = {
                     materialBase,
@@ -2818,10 +3340,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 toggleSyllabusPanel(false);
                 document.getElementById("syllabusRawInput").value = "";
                 renderPlanoTab();
-                showToast(`${topicsList.length} tópicos do edital mapeados ✓`);
+                showToast(`${topicsList.length} tópicos mapeados ✓`);
             } catch (err) {
                 console.error(err);
-                showToast(err.message || "Erro ao analisar conteúdo programático.");
+                showToast(err.message || "Erro ao analisar conteúdo.");
             } finally {
                 btn.disabled = false;
                 btn.textContent = "Mapear tópicos & cruzar";
@@ -2869,7 +3391,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             const preDrawnAnswers = drawBalancedAnswerLetters(numToGenerate);
             const targetBankName = `IA · ${plan.title}`;
             const materialContext = syl.materialBase
-                ? `Material de base fornecido pelo usuário:\n${syl.materialBase}`
+                ? `Material de base (Markdown):\n${syl.materialBase.slice(0, 22000)}`
                 : "Use diretrizes brasileiras atuais (Ministério da Saúde, SBMFC, SBC, FEBRASGO, SBP, Lei 8.080/90, PNAB) conforme pertinente ao tema.";
 
             const prompt = `# PAPEL
@@ -2944,7 +3466,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                         enunciado: String(item.enunciado || "").trim(),
                         opcoes: item.opcoes || {},
                         correta,
-                        aviso: "Questão inédita gerada por IA com base no edital"
+                        aviso: "Questão inédita gerada por IA"
                     });
                     if (item.explicacao_completa) {
                         state.explanationsCache[qId] = String(item.explicacao_completa).trim();
@@ -3134,7 +3656,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
 
             document.getElementById("planHeaderTitle").textContent = activePlan.title;
             document.getElementById("dashDaysLeftBadge").textContent = metrics.calendarDays > 0
-                ? `${metrics.calendarDays}d até a prova`
+                ? (activePlan.isCustom ? `${metrics.calendarDays}d restantes` : `${metrics.calendarDays}d até a prova`)
                 : "Data atingida";
 
             const pctAcc = answeredTotal > 0 ? Math.round((hitsTotal / answeredTotal) * 100) : 0;
@@ -3148,7 +3670,6 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             document.getElementById("dashPaceSummary").textContent = `${metrics.pacePerHour} q/h · ${metrics.studyDays} dias úteis (${activePlan.hoursPerDay}h/dia)`;
             document.getElementById("dashPlanProgressBar").style.width = `${pctDone}%`;
 
-            // Reforço do Concurso ao atingir a meta diária (N)
             const reforcoCard = document.getElementById("planDailyGoalReforcoCard");
             const wrongToday = getPlanTodayWrongQuestions(activePlan, allPlanQuestions);
             const isInPlanReforco = Array.isArray(planReforcoQueueIds) && planReforcoQueueIds.length > 0;
@@ -3172,7 +3693,6 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 reforcoCard.classList.add("hidden");
             }
 
-            // Renderiza Edital vinculado ao cronograma
             const syl = activePlan.syllabus;
             const sylBox = document.getElementById("syllabusChecklistBox");
             const filterBar = document.getElementById("activeSyllabusFilterBar");
@@ -3222,7 +3742,6 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 filterBar.classList.add("hidden");
             }
 
-            // Questões exibidas atualmente
             const displayQuestions = getActivePlanQuestionsList();
             const qWrapper = document.getElementById("activePlanQuestionWrapper");
             if (displayQuestions.length === 0) {
@@ -3262,7 +3781,6 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 ? `<div class="fb info" style="margin-bottom:8px;padding:6px 10px;font-size:13px">⚠️ ${escapeHTML(currQ.aviso)}</div>`
                 : "";
 
-            // Navegação compacta integrada no cabeçalho da questão
             const navControlsHTML = `
                 <div class="row" style="gap:5px">
                     <span class="kbd-hint" style="margin-right:4px">A–E · ←/→ · X</span>
@@ -3641,10 +4159,9 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 10. BARRA LATERAL (STREAK GRANDE + ABAS INDIVIDUAIS)
+        // 10. BARRA LATERAL (STREAK + ABAS INDIVIDUAIS)
         // ==========================================
         function renderSidebarWidgets() {
-            // 1. Streak maior e exclusivo na barra lateral
             const streak = state.streak || 0;
             const doneToday = Boolean(state.todayAnsweredOption);
             const numEl = document.getElementById("sbStreakNum");
@@ -3653,14 +4170,13 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             const dotEl = document.getElementById("navTmfcDot");
 
             if (numEl) numEl.textContent = String(streak);
-            if (titleEl) titleEl.textContent = streak === 1 ? "1 dia seguido" : `${streak} dias seguidos`;
+            if (titleEl) titleEl.textContent = "dias seguidos de estudos";
             if (subEl) subEl.textContent = doneToday ? "TMFC de hoje concluído ✓" : "Questão TMFC pendente";
             if (dotEl) {
                 dotEl.classList.toggle("done", doneToday);
                 dotEl.title = doneToday ? "Questão TMFC de hoje concluída" : "Questão TMFC pendente";
             }
 
-            // 2. Abas separadas na barra lateral para cada cronograma
             const plans = state.studyPlans || [];
             const container = document.getElementById("sidebarStudyTabsContainer");
             const todayStr = getTodayStr();
@@ -3926,39 +4442,77 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 12. DASHBOARD INICIAL + ABA TMFC
+        // 12. DASHBOARD INICIAL (PONTOS FORTES/FRACOS POR TEMA) + ABA TMFC
         // ==========================================
         let todayShowExplanation = false;
         let todayLoadingAI = false;
 
-        function trainWeakestTopic() {
-            if (!weakestTopicNameCache) return;
+        function trainSpecificTopic(topicName) {
+            if (!topicName) return;
             switchTab("praticar");
             const sel = document.getElementById("topicSelect");
-            const targetVal = `TEMA:${weakestTopicNameCache}`;
+            const targetVal = `TEMA:${topicName}`;
             if (sel && Array.from(sel.options).some(o => o.value === targetVal)) {
                 sel.value = targetVal;
                 startPracticeSession();
             }
         }
 
+        function trainWeakestTopic() {
+            trainSpecificTopic(weakestTopicNameCache);
+        }
+
         function renderInicioTab() {
-            // Métricas gerais
             const entries = Object.entries(state.topicStats).filter(([, v]) => v.total > 0);
+            const allTopicsSec = document.getElementById("allTopicsPerformanceSection");
+            const allTopicsGrid = document.getElementById("allTopicsPerformanceGrid");
+
             if (entries.length > 0) {
                 const sortedByAcc = [...entries].sort((a, b) => (b[1].correct / b[1].total) - (a[1].correct / a[1].total));
                 const best = sortedByAcc[0];
                 const worst = sortedByAcc[sortedByAcc.length - 1];
 
                 document.getElementById("bestTopicName").textContent = best[0];
-                document.getElementById("bestTopicAcc").textContent = `${Math.round((best[1].correct / best[1].total) * 100)}% de acerto`;
+                document.getElementById("bestTopicAcc").textContent = `${Math.round((best[1].correct / best[1].total) * 100)}% de acerto (${best[1].correct}/${best[1].total})`;
 
-                const hasWeak = entries.length >= 2 && worst[1].correct < worst[1].total;
+                const hasWeak = worst[1].correct < worst[1].total;
                 weakestTopicNameCache = hasWeak ? worst[0] : "";
                 document.getElementById("worstTopicName").textContent = hasWeak ? worst[0] : "—";
-                document.getElementById("worstTopicAcc").textContent = hasWeak ? `${Math.round((worst[1].correct / worst[1].total) * 100)}% de acerto` : "Sem pontos fracos ainda";
+                document.getElementById("worstTopicAcc").textContent = hasWeak
+                    ? `${Math.round((worst[1].correct / worst[1].total) * 100)}% de acerto (${worst[1].correct}/${worst[1].total})`
+                    : "Sem pontos fracos ainda";
                 const weakBtn = document.getElementById("worstTopicTrainBtn");
                 if (weakBtn) weakBtn.classList.toggle("hidden", !hasWeak);
+
+                // Lista detalhada de pontos mais fortes e mais fracos de cada tema estudado
+                if (allTopicsSec && allTopicsGrid) {
+                    allTopicsSec.classList.remove("hidden");
+                    document.getElementById("topicsCountLabel").textContent = `${sortedByAcc.length} ${sortedByAcc.length === 1 ? "tema estudado" : "temas estudados"}`;
+
+                    allTopicsGrid.innerHTML = sortedByAcc.map(([tema, st]) => {
+                        const acc = Math.round((st.correct / st.total) * 100);
+                        const isStrong = acc >= 70;
+                        const statusTag = isStrong
+                            ? `<span class="tag ok">Ponto forte · ${acc}%</span>`
+                            : `<span class="tag warn">A melhorar · ${acc}%</span>`;
+                        const trainBtn = !isStrong
+                            ? `<button type="button" class="weak-action-btn" onclick="trainSpecificTopic('${escapeHTML(tema).replace(/'/g, "\\'")}')">Treinar tema →</button>`
+                            : "";
+
+                        return `
+                            <div class="topic-perf-card ${isStrong ? "strong" : "weak"}">
+                                <div class="topic-perf-top">
+                                    <span class="topic-perf-name">${escapeHTML(tema)}</span>
+                                    ${statusTag}
+                                </div>
+                                <div class="topic-perf-meta">
+                                    <span>${st.correct} acerto(s) · ${st.errors} erro(s)</span>
+                                    ${trainBtn}
+                                </div>
+                            </div>
+                        `;
+                    }).join("");
+                }
             } else {
                 weakestTopicNameCache = "";
                 document.getElementById("bestTopicName").textContent = "—";
@@ -3967,6 +4521,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 document.getElementById("worstTopicAcc").textContent = "Sem pontos fracos ainda";
                 const weakBtn = document.getElementById("worstTopicTrainBtn");
                 if (weakBtn) weakBtn.classList.add("hidden");
+                if (allTopicsSec) allTopicsSec.classList.add("hidden");
             }
 
             const totalSolved = state.history.length;
@@ -3979,7 +4534,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             const todayStr = getTodayStr();
             const tmfcQ = getAllQuestions().find(item => item.id === state.todayQuestionId);
             const tmfcDone = Boolean(state.todayAnsweredOption);
-            const tmfcHistory = state.history.filter(h => !String(h.id).startsWith("imp_") && !String(h.id).startsWith("ia_"));
+            const tmfcHistory = state.history.filter(h => !String(h.id).startsWith("imp_") && !String(h.id).startsWith("ia_") && !String(h.id).startsWith("custom_ai_"));
             const tmfcHits = tmfcHistory.filter(h => h.isCorrect === true).length;
             const tmfcAcc = tmfcHistory.length > 0 ? Math.round((tmfcHits / tmfcHistory.length) * 100) : 0;
 
