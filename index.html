@@ -18,98 +18,6 @@
             var u = new URLSearchParams(location.search).get("u");
             document.write('<script src="questoes_mfc.js' + (u ? "?u=" + encodeURIComponent(u) : "") + '"><\/script>');
         })();
-
-        function togglePlanMoreMenu(ev) {
-            if (ev) ev.stopPropagation();
-            const pop = document.getElementById("planMoreMenuPop");
-            if (pop) pop.classList.toggle("hidden");
-        }
-
-        function closePlanMoreMenu() {
-            const pop = document.getElementById("planMoreMenuPop");
-            if (pop) pop.classList.add("hidden");
-        }
-
-        document.addEventListener("click", (e) => {
-            const wrap = document.getElementById("planMoreMenuWrap");
-            if (wrap && !wrap.contains(e.target)) {
-                closePlanMoreMenu();
-            }
-        });
-
-        function dismissPlanGoalReforco() {
-            const plan = getActivePlan();
-            if (!plan) return;
-            dismissedPlanReforcoDate = `${plan.id}|${getTodayStr()}`;
-            renderProvaTab();
-        }
-
-        function trainWeakestTopic() {
-            if (!weakestTopicNameCache) return;
-            switchTab("praticar");
-            const sel = document.getElementById("topicSelect");
-            const targetVal = `TEMA:${weakestTopicNameCache}`;
-            if (sel && Array.from(sel.options).some(o => o.value === targetVal)) {
-                sel.value = targetVal;
-                startPracticeSession();
-            }
-        }
-
-        // Atalhos de teclado no desktop (A-E / 1-5 responder, Setas navegar, X explicar)
-        document.addEventListener("keydown", (e) => {
-            if (e.metaKey || e.ctrlKey || e.altKey) return;
-            const tag = document.activeElement?.tagName;
-            if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
-
-            const key = e.key.toUpperCase();
-            const numMap = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
-            const letter = numMap[key] || (["A", "B", "C", "D", "E"].includes(key) ? key : null);
-
-            if (activeTab === "prova") {
-                const plan = getActivePlan();
-                const questions = getActivePlanQuestionsList();
-                const currQ = questions[plan?.currentIndex || 0];
-                if (!plan || !currQ) return;
-
-                if (letter && currQ.opcoes && currQ.opcoes[letter] && !plan.answers?.[currQ.id]) {
-                    e.preventDefault();
-                    answerPlanQuestion(letter);
-                } else if (e.key === "ArrowRight") {
-                    e.preventDefault();
-                    navigatePlanQuestion(1);
-                } else if (e.key === "ArrowLeft") {
-                    e.preventDefault();
-                    navigatePlanQuestion(-1);
-                } else if (key === "X" && plan.answers?.[currQ.id]) {
-                    e.preventDefault();
-                    togglePlanExplanation();
-                }
-            } else if (activeTab === "hoje") {
-                const q = getAllQuestions().find(item => item.id === state.todayQuestionId);
-                if (!q) return;
-                if (letter && q.opcoes && q.opcoes[letter] && !state.todayAnsweredOption) {
-                    e.preventDefault();
-                    answerTodayQuestion(letter);
-                } else if (key === "X" && state.todayAnsweredOption) {
-                    e.preventDefault();
-                    toggleTodayExplanation();
-                }
-            } else if (activeTab === "praticar" && practiceSession) {
-                const q = practiceSession.queue[practiceSession.index];
-                if (!q) return;
-                if (letter && q.opcoes && q.opcoes[letter] && !practiceSession.answers[q.id]) {
-                    e.preventDefault();
-                    answerPracticeQuestion(letter);
-                } else if (e.key === "ArrowRight" && practiceSession.answers[q.id]) {
-                    e.preventDefault();
-                    nextPracticeQuestion();
-                } else if (key === "X" && practiceSession.answers[q.id]) {
-                    e.preventDefault();
-                    togglePracticeExplanation();
-                }
-            }
-        });
-
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
@@ -150,8 +58,8 @@
             margin: 0;
             background: var(--bg);
             color: var(--fg);
-            font: 16px/1.55 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
-            padding: 16px 16px 96px;
+            font: 15.5px/1.5 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+            padding: 14px 14px 92px;
             overflow-wrap: anywhere;
             -webkit-font-smoothing: antialiased;
             overscroll-behavior-y: contain
@@ -159,10 +67,10 @@
 
         main {
             width: 100%;
-            max-width: 640px;
+            max-width: 720px;
             margin: 0 auto;
             display: grid;
-            gap: 14px
+            gap: 12px
         }
 
         main>* {
@@ -193,33 +101,32 @@
 
         .hd {
             width: 100%;
-            max-width: 640px;
-            margin: 0 auto 14px;
-            padding: 4px 2px 12px;
+            max-width: 720px;
+            margin: 0 auto 10px;
+            padding: 2px 2px 8px;
             border-bottom: 1px solid var(--bd);
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
+            align-items: center;
             flex-wrap: wrap;
             gap: 8px
         }
 
         .hd h1 {
-            font: 700 20px/1.25 Roboto, system-ui, sans-serif;
+            font: 700 18px/1.2 Roboto, system-ui, sans-serif;
             margin: 0
         }
 
         .hd p {
-            margin: 2px 0 0;
-            font-size: 13px;
+            margin: 1px 0 0;
+            font-size: 12.5px;
             color: var(--mut)
         }
 
         .hd-right {
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-top: 6px
+            gap: 8px
         }
 
         .sync-pill {
@@ -255,54 +162,29 @@
             background: var(--card);
             border: 1px solid var(--bd);
             border-radius: 14px;
-            padding: 18px
+            padding: 16px
         }
 
-        .streak .top {
-            display: flex;
-            align-items: center;
-            gap: 14px
-        }
-
-        .streak .n {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 46px;
-            font-weight: 700;
-            line-height: 1;
-            color: var(--hint-t)
-        }
-
-        .streak .n svg {
-            width: 40px;
-            height: 40px;
-            flex: none;
-            color: var(--hint)
+        /* Modo leitura otimizada para abas de estudo (sem rolagem excessiva) */
+        .card.study-card {
+            padding: 14px 18px;
         }
 
         .fi {
             fill: var(--card)
         }
 
-        .streak .l {
-            color: var(--mut);
-            font-size: 14px;
-            line-height: 1.45
-        }
-
         .stats {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 8px;
-            margin-top: 14px
+            gap: 10px;
         }
 
         .stat {
             background: var(--bg);
             border: 1px solid var(--bd);
             border-radius: 10px;
-            padding: 8px 10px;
+            padding: 10px 12px;
             min-width: 0
         }
 
@@ -315,32 +197,74 @@
 
         .stat b {
             display: block;
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 15px;
+            font-weight: 600;
             margin: 2px 0;
             line-height: 1.3
         }
 
-        .topic {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            color: var(--mut);
-            font-size: 14px
+        /* Dashboard cards na página inicial */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
         }
 
-        .topic b {
+        .dash-study-card {
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            text-align: left;
+            transition: border-color .15s, transform .1s;
+            cursor: pointer;
+        }
+
+        .dash-study-card:hover {
+            border-color: var(--acc);
+        }
+
+        .dash-study-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .dash-study-title {
+            font-size: 15.5px;
+            font-weight: 700;
             color: var(--fg);
-            font-size: 17px
+            margin: 0;
+        }
+
+        .dash-study-sub {
+            font-size: 12.5px;
+            color: var(--mut);
+            margin: 3px 0 0;
+        }
+
+        .dash-study-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            color: var(--mut);
+            padding-top: 8px;
+            border-top: 1px solid var(--bd);
         }
 
         .tag {
             background: var(--acc-bg);
             color: var(--acc);
             border-radius: 99px;
-            padding: 1px 10px;
-            font-size: 12px;
+            padding: 2px 9px;
+            font-size: 11.5px;
             font-weight: 600
         }
 
@@ -363,22 +287,64 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
+            justify-content: space-between;
             gap: 6px;
-            margin-bottom: 10px
+            margin-bottom: 8px
         }
 
+        .q-meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Enunciado com Markdown & leitura confortável */
         .q {
-            font: 400 17px/1.6 Roboto, system-ui, sans-serif;
-            margin: 0 0 16px;
+            font: 400 16px/1.52 Roboto, system-ui, sans-serif;
+            margin: 0 0 12px;
             color: var(--fg);
-            white-space: pre-line
+        }
+
+        .q p {
+            margin: 0 0 8px;
+        }
+
+        .q p:last-child {
+            margin-bottom: 0;
+        }
+
+        .q ul,
+        .q ol {
+            margin: 4px 0 8px 20px;
+            padding: 0;
+        }
+
+        .q li {
+            margin-bottom: 3px;
+        }
+
+        .q blockquote {
+            margin: 6px 0;
+            padding: 6px 10px;
+            border-left: 3px solid var(--acc);
+            background: var(--bg);
+            border-radius: 0 8px 8px 0;
+            font-size: 14.5px;
+        }
+
+        .q code {
+            background: var(--bg);
+            padding: 1px 5px;
+            border-radius: 5px;
+            font-size: 13.5px;
         }
 
         .opts {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            margin-bottom: 14px
+            gap: 6px;
+            margin-bottom: 10px
         }
 
         button,
@@ -396,16 +362,16 @@
         .opt {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
+            gap: 10px;
             width: 100%;
             text-align: left;
-            min-height: 48px;
-            padding: 11px 13px;
+            min-height: 40px;
+            padding: 8px 12px;
             border: 1px solid var(--line);
             background: var(--bg);
-            border-radius: 10px;
-            font-size: 15px;
-            line-height: 1.5;
+            border-radius: 9px;
+            font-size: 14.5px;
+            line-height: 1.42;
             transition: background .15s, border-color .15s
         }
 
@@ -422,13 +388,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 25px;
-            height: 25px;
-            border-radius: 7px;
+            width: 23px;
+            height: 23px;
+            border-radius: 6px;
             background: var(--card);
             border: 1px solid var(--bd);
             font-weight: 700;
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--fg);
             flex: none;
             margin-top: 1px
@@ -467,12 +433,12 @@
         textarea,
         select {
             width: 100%;
-            min-height: 44px;
-            padding: 10px 12px;
+            min-height: 42px;
+            padding: 9px 12px;
             border: 1px solid var(--line);
             border-radius: 10px;
             background: var(--bg);
-            margin-bottom: 12px
+            margin-bottom: 10px
         }
 
         input[type=file] {
@@ -483,11 +449,11 @@
             border: 1px dashed var(--line);
             border-radius: 10px;
             background: var(--bg);
-            margin-bottom: 12px
+            margin-bottom: 10px
         }
 
         textarea {
-            min-height: 84px;
+            min-height: 80px;
             resize: vertical;
             font: 14px/1.45 Roboto, system-ui, sans-serif
         }
@@ -515,10 +481,11 @@
             background: var(--acc);
             color: #fff;
             border: 0;
-            border-radius: 10px;
-            padding: 11px 18px;
-            min-height: 44px;
+            border-radius: 9px;
+            padding: 9px 16px;
+            min-height: 40px;
             font-weight: 600;
+            font-size: 14px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -528,9 +495,10 @@
         .ghost {
             background: transparent;
             border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 10px 14px;
-            min-height: 44px;
+            border-radius: 9px;
+            padding: 8px 13px;
+            min-height: 40px;
+            font-size: 14px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -547,16 +515,17 @@
             background: transparent;
             border: 1px solid var(--err);
             color: var(--err-t);
-            border-radius: 10px;
-            padding: 10px 14px;
-            min-height: 44px
+            border-radius: 9px;
+            padding: 8px 13px;
+            min-height: 40px;
+            font-size: 14px;
         }
 
         .fb {
-            padding: 10px 12px;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            font-size: 15px
+            padding: 8px 12px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+            font-size: 14px
         }
 
         .fb.ok {
@@ -584,29 +553,37 @@
         }
 
         .exp {
-            margin-top: 12px;
-            padding: 12px;
+            margin-top: 10px;
+            padding: 10px 12px;
             border-left: 4px solid var(--hint);
             background: var(--hint-bg);
-            border-radius: 0 10px 10px 0;
-            font-size: 14.5px;
-            line-height: 1.6;
-            white-space: pre-line
+            border-radius: 0 9px 9px 0;
+            font-size: 14px;
+            line-height: 1.55;
         }
 
-        .exp::before {
-            content: "Coment\00e1rio cl\00edn\0069co / gabarito \00b7 ";
+        .exp-hd {
             font-weight: 700;
-            color: var(--hint-t)
+            color: var(--hint-t);
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .exp p {
+            margin: 0 0 6px;
+        }
+
+        .exp p:last-child {
+            margin-bottom: 0;
         }
 
         .prog-track {
             width: 100%;
-            height: 8px;
+            height: 7px;
             background: #E2DDD1;
             border-radius: 99px;
             overflow: hidden;
-            margin: 8px 0
+            margin: 6px 0
         }
 
         .prog-fill {
@@ -616,22 +593,26 @@
             transition: width .25s ease
         }
 
+        .prog-fill.done {
+            background: var(--ok);
+        }
+
         /* Dias da semana & Checklist de Bancos */
         .dow-group {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 12px
+            margin-bottom: 10px
         }
 
         .dow-btn {
-            min-width: 44px;
-            height: 38px;
-            padding: 0 10px;
-            border-radius: 10px;
+            min-width: 42px;
+            height: 36px;
+            padding: 0 9px;
+            border-radius: 9px;
             border: 1px solid var(--line);
             background: var(--bg);
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--mut)
         }
@@ -645,8 +626,8 @@
         .bank-check-list {
             display: grid;
             gap: 6px;
-            margin-bottom: 12px;
-            max-height: 220px;
+            margin-bottom: 10px;
+            max-height: 210px;
             overflow-y: auto;
             padding-right: 4px
         }
@@ -658,9 +639,9 @@
             gap: 8px;
             background: var(--bg);
             border: 1px solid var(--bd);
-            border-radius: 10px;
-            padding: 8px 12px;
-            font-size: 14px
+            border-radius: 9px;
+            padding: 7px 11px;
+            font-size: 13.5px
         }
 
         .bank-check-row label {
@@ -672,8 +653,8 @@
         }
 
         .bank-check-row input[type=checkbox] {
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             accent-color: var(--acc);
             flex: none
         }
@@ -681,12 +662,12 @@
         .syllabus-item {
             background: var(--bg);
             border: 1px solid var(--bd);
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-bottom: 8px;
+            border-radius: 9px;
+            padding: 9px 11px;
+            margin-bottom: 7px;
             display: flex;
             flex-direction: column;
-            gap: 8px
+            gap: 6px
         }
 
         .syllabus-item.checked {
@@ -706,14 +687,14 @@
             align-items: flex-start;
             gap: 8px;
             cursor: pointer;
-            font-size: 14.5px;
-            line-height: 1.4;
+            font-size: 14px;
+            line-height: 1.38;
             flex: 1
         }
 
         .syllabus-check-lbl input[type=checkbox] {
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             margin-top: 2px;
             accent-color: var(--acc);
             flex: none
@@ -723,17 +704,17 @@
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            padding-left: 26px
+            padding-left: 25px
         }
 
         .mini-btn {
             background: var(--card);
             border: 1px solid var(--bd);
-            border-radius: 8px;
-            padding: 4px 10px;
-            font-size: 12.5px;
+            border-radius: 7px;
+            padding: 3px 9px;
+            font-size: 12px;
             font-weight: 500;
-            min-height: 30px;
+            min-height: 28px;
             color: var(--fg)
         }
 
@@ -745,11 +726,11 @@
         }
 
         .anki-box {
-            margin-top: 12px;
-            padding: 12px;
+            margin-top: 10px;
+            padding: 10px;
             background: var(--bg);
             border: 1px solid var(--bd);
-            border-radius: 10px
+            border-radius: 9px
         }
 
         .anki-box-hd {
@@ -757,18 +738,18 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            margin-bottom: 8px;
-            font-size: 13px;
+            margin-bottom: 6px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--acc)
         }
 
         .anki-item {
-            padding: 12px;
+            padding: 10px;
             background: var(--bg);
             border: 1px solid var(--bd);
-            border-radius: 10px;
-            margin-bottom: 10px
+            border-radius: 9px;
+            margin-bottom: 8px
         }
 
         .anki-item:last-child {
@@ -777,12 +758,12 @@
 
         .anki-field-lbl {
             display: block;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .04em;
             color: var(--mut);
-            margin: 6px 0 3px
+            margin: 5px 0 3px
         }
 
         .anki-cloze-hl {
@@ -791,33 +772,33 @@
         }
 
         .anki-mini-text {
-            font-size: 14.5px;
-            line-height: 1.5;
-            margin: 0 0 6px
+            font-size: 14px;
+            line-height: 1.45;
+            margin: 0 0 5px
         }
 
         .anki-mini-sub {
-            font-size: 13.5px;
-            line-height: 1.45;
+            font-size: 13px;
+            line-height: 1.4;
             color: var(--mut);
-            margin: 0 0 4px
+            margin: 0 0 3px
         }
 
         .empty {
             text-align: center;
             color: var(--mut);
-            padding: 28px 12px
+            padding: 24px 12px
         }
 
         .empty b {
             display: block;
             color: var(--fg);
-            font-size: 17px;
+            font-size: 16.5px;
             margin-bottom: 6px
         }
 
         .empty button {
-            margin-top: 14px
+            margin-top: 12px
         }
 
         .hi {
@@ -834,35 +815,35 @@
 
         .hi .d {
             color: var(--mut);
-            font-size: 14px
+            font-size: 13.5px
         }
 
         .sm {
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--mut);
             grid-column: 2
         }
 
         h2 {
-            font: 500 18px Roboto, system-ui, sans-serif;
+            font: 600 17px Roboto, system-ui, sans-serif;
             margin: 0 0 6px
         }
 
         p.h {
             margin: 0 0 10px;
             color: var(--mut);
-            font-size: 14px
+            font-size: 13.5px
         }
 
         .lbl {
             display: block;
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--mut);
             margin: 0 0 4px
         }
 
         input.xn {
-            width: 90px;
+            width: 86px;
             margin: 0 10px 0 0;
             text-align: center;
             font-weight: 600
@@ -894,24 +875,24 @@
             right: 0;
             bottom: 0;
             display: flex;
-            justify-content: center;
-            gap: 2px;
+            justify-content: flex-start;
+            overflow-x: auto;
+            gap: 4px;
             background: var(--card);
             border-top: 1px solid var(--bd);
-            padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+            padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px));
             z-index: 10
         }
 
         nav button {
-            flex: 1 1 0;
-            min-width: 0;
-            max-width: 125px;
+            flex: 0 0 auto;
+            min-width: 72px;
             background: none;
             border: 0;
-            border-radius: 10px;
-            padding: 8px 2px;
-            min-height: 44px;
-            font-size: 11px;
+            border-radius: 9px;
+            padding: 7px 8px;
+            min-height: 40px;
+            font-size: 11.5px;
             line-height: 1.2;
             color: var(--mut)
         }
@@ -925,14 +906,14 @@
         #toast {
             position: fixed;
             left: 50%;
-            bottom: 90px;
+            bottom: 84px;
             transform: translateX(-50%);
             max-width: 90vw;
             background: var(--fg);
             color: var(--bg);
             padding: 8px 16px;
             border-radius: 99px;
-            font-size: 14px;
+            font-size: 13.5px;
             opacity: 0;
             pointer-events: none;
             transition: opacity .2s;
@@ -947,17 +928,17 @@
             display: flex;
             flex-wrap: wrap;
             gap: 5px;
-            margin-top: 12px
+            margin-top: 10px
         }
 
         .q-pill {
-            min-width: 34px;
-            height: 32px;
-            padding: 0 6px;
-            border-radius: 8px;
+            min-width: 32px;
+            height: 30px;
+            padding: 0 5px;
+            border-radius: 7px;
             border: 1px solid var(--bd);
             background: var(--bg);
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 500;
             color: var(--fg)
         }
@@ -1004,42 +985,17 @@
 
         @media (min-width:768px) {
             body {
-                font-size: 17px;
-                padding: 24px 24px 48px
+                font-size: 16px;
+                padding: 18px 20px 40px
             }
 
             main,
             .hd {
-                max-width: 920px
-            }
-
-            .hd h1 {
-                font-size: 24px
-            }
-
-            .hd p {
-                font-size: 14px
+                max-width: 960px
             }
 
             .q {
-                font-size: 18.5px
-            }
-
-            .card {
-                padding: 22px 24px
-            }
-
-            .stats {
-                gap: 12px
-            }
-
-            .stat {
-                padding: 10px 14px
-            }
-
-            nav button {
-                font-size: 13.5px;
-                max-width: 155px
+                font-size: 16.5px
             }
 
             #toast {
@@ -1050,29 +1006,28 @@
         .support-text-box {
             background: var(--bg);
             border: 1px solid var(--bd);
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-bottom: 14px;
+            border-radius: 9px;
+            padding: 8px 12px;
+            margin-bottom: 10px;
         }
 
         .support-text-box summary {
             cursor: pointer;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--acc);
             user-select: none;
         }
 
         .support-text-content {
-            margin-top: 10px;
-            padding-top: 10px;
+            margin-top: 8px;
+            padding-top: 8px;
             border-top: 1px solid var(--bd);
-            font-size: 14.5px;
-            line-height: 1.65;
+            font-size: 14px;
+            line-height: 1.55;
             color: var(--fg);
-            max-height: 250px;
+            max-height: 170px;
             overflow-y: auto;
-            white-space: pre-line;
         }
 
         .compact-plan-bar {
@@ -1088,9 +1043,9 @@
             flex-wrap: wrap;
             align-items: center;
             gap: 6px 12px;
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--mut);
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         .compact-metrics-strip b {
@@ -1101,50 +1056,52 @@
         @media (min-width:820px) {
             body {
                 display: grid;
-                grid-template-columns: 204px minmax(0, 1fr);
+                grid-template-columns: 236px minmax(0, 1fr);
                 grid-template-rows: auto 1fr;
                 grid-template-areas:
                     "sidebar header"
                     "sidebar main";
-                gap: 0 22px;
-                max-width: 1120px;
+                gap: 0 20px;
+                max-width: 1180px;
                 margin: 0 auto;
-                padding: 20px 24px 48px;
+                padding: 16px 22px 36px;
                 align-items: start;
             }
 
             .hd {
                 grid-area: header;
                 max-width: 100%;
-                margin: 0 0 12px;
-                padding: 0 2px 10px;
+                margin: 0 0 10px;
+                padding: 0 2px 8px;
             }
 
             nav {
                 grid-area: sidebar;
                 position: sticky;
-                top: 20px;
+                top: 16px;
                 left: auto;
                 right: auto;
                 bottom: auto;
-                width: 100%;
+                width: 236px;
+                overflow-x: visible;
                 flex-direction: column;
                 align-items: stretch;
-                gap: 4px;
+                gap: 3px;
                 border: 1px solid var(--bd);
                 border-radius: 14px;
                 z-index: 5;
-                padding: 10px 8px;
+                padding: 12px 10px;
             }
 
             nav button {
                 flex: none;
                 max-width: none;
+                min-width: 0;
                 width: 100%;
                 text-align: left;
-                padding: 10px 12px;
-                min-height: 40px;
-                font-size: 14px;
+                padding: 8px 11px;
+                min-height: 36px;
+                font-size: 13.5px;
             }
 
             main {
@@ -1153,35 +1110,14 @@
                 margin: 0;
             }
 
-            main.hoje {
-                grid-template-columns: 1fr
-            }
-
-            main.hoje .streak {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 20px;
-                padding: 14px 18px;
-            }
-
-            main.hoje .streak .top {
-                flex: 0 0 auto
-            }
-
-            main.hoje .streak .stats {
-                margin-top: 0;
-                flex: 1 1 auto;
-                max-width: 540px
-            }
-
+            /* Cabeçalho super enxuto nas abas de estudo para caber tudo sem rolar */
             body.compact-header .hd {
-                padding-bottom: 6px;
-                margin-bottom: 8px;
+                padding-bottom: 5px;
+                margin-bottom: 6px;
             }
 
             body.compact-header .hd h1 {
-                font-size: 17px;
+                font-size: 15.5px;
             }
 
             body.compact-header .hd p {
@@ -1189,12 +1125,12 @@
             }
         }
 
-        /* Widgets da Barra Lateral (Streak no topo + Evolução de cada meta) */
+        /* Streak maior e exclusivo na barra lateral */
         .sb-streak {
             display: none;
         }
 
-        .sb-plans {
+        .sb-section-title {
             display: none;
         }
 
@@ -1210,10 +1146,16 @@
             gap: 6px;
         }
 
+        .nav-item-label {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         .nav-dot {
             display: inline-block;
-            width: 7px;
-            height: 7px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: var(--hint);
             flex: none;
@@ -1231,58 +1173,55 @@
             background: var(--bd);
             color: var(--fg);
             line-height: 1.3;
+            flex: none;
+        }
+
+        .nav-badge.done {
+            background: var(--ok-bg);
+            color: var(--ok-t);
         }
 
         @media (min-width:820px) {
-            nav {
-                width: 224px;
-                padding: 12px 10px;
-            }
-
-            body {
-                grid-template-columns: 224px minmax(0, 1fr);
-            }
-
             .sb-streak {
                 display: flex;
+                flex-direction: column;
                 align-items: center;
-                gap: 10px;
+                text-align: center;
                 background: var(--bg);
                 border: 1px solid var(--bd);
-                border-radius: 11px;
-                padding: 9px 11px;
-                margin-bottom: 8px;
+                border-radius: 12px;
+                padding: 14px 12px;
+                margin-bottom: 10px;
             }
 
             .sb-streak-num {
                 display: flex;
                 align-items: center;
-                gap: 4px;
-                font-size: 22px;
+                justify-content: center;
+                gap: 6px;
+                font-size: 38px;
                 font-weight: 700;
                 color: var(--hint-t);
                 line-height: 1;
-                flex: none;
             }
 
             .sb-streak-num svg {
-                width: 20px;
-                height: 20px;
+                width: 32px;
+                height: 32px;
                 color: var(--hint);
             }
 
-            .sb-streak-info {
-                min-width: 0;
-                font-size: 11.5px;
-                line-height: 1.3;
-                color: var(--mut);
+            .sb-streak-title {
+                margin-top: 6px;
+                color: var(--fg);
+                font-size: 14px;
+                font-weight: 700;
             }
 
-            .sb-streak-info b {
-                display: block;
-                color: var(--fg);
-                font-size: 12.5px;
-                font-weight: 600;
+            .sb-streak-sub {
+                margin-top: 2px;
+                font-size: 12px;
+                color: var(--mut);
             }
 
             .nav-divider {
@@ -1292,95 +1231,32 @@
                 margin: 6px 4px;
             }
 
-            .sb-plans {
+            .sb-section-title {
                 display: flex;
-                flex-direction: column;
-                gap: 6px;
-                margin-top: 4px;
-            }
-
-            .sb-plans-title {
+                align-items: center;
+                justify-content: space-between;
                 font-size: 11px;
                 font-weight: 700;
                 text-transform: uppercase;
                 letter-spacing: 0.04em;
                 color: var(--mut);
-                padding: 2px 6px 0;
+                padding: 4px 6px 2px;
             }
 
-            .sb-plan-card {
-                background: var(--bg);
-                border: 1px solid var(--bd);
-                border-radius: 10px;
-                padding: 8px 10px;
-                text-align: left;
-                transition: border-color .15s, background .15s;
-                width: 100%;
-                min-height: auto;
-            }
-
-            .sb-plan-card:hover {
-                border-color: var(--acc);
-            }
-
-            .sb-plan-card.active {
-                border-color: var(--acc);
-                background: #FCFBF8;
-            }
-
-            .sb-plan-head {
-                display: flex;
-                justify-content: space-between;
-                align-items: baseline;
-                gap: 6px;
-                margin-bottom: 4px;
-            }
-
-            .sb-plan-name {
-                font-size: 12.5px;
-                font-weight: 600;
-                color: var(--fg);
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            .sb-plan-pct {
+            .sb-add-btn {
+                background: var(--acc-bg);
+                color: var(--acc);
+                border: 0;
+                border-radius: 6px;
+                padding: 2px 7px;
                 font-size: 11px;
                 font-weight: 700;
-                color: var(--acc);
-                flex: none;
-            }
-
-            .sb-plan-bar {
-                width: 100%;
-                height: 5px;
-                background: #E2DDD1;
-                border-radius: 99px;
-                overflow: hidden;
-                margin-bottom: 5px;
-            }
-
-            .sb-plan-fill {
-                height: 100%;
-                background: var(--acc);
-                border-radius: 99px;
-                transition: width .25s ease;
-            }
-
-            .sb-plan-fill.done {
-                background: var(--ok);
-            }
-
-            .sb-plan-meta {
-                display: flex;
-                justify-content: space-between;
-                font-size: 11px;
-                color: var(--mut);
+                min-height: 22px;
+                width: auto !important;
+                text-align: center !important;
             }
         }
 
-        /* Menu dropdown ••• do Plano */
         .more-menu-wrap {
             position: relative;
             display: inline-block;
@@ -1394,7 +1270,7 @@
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 4px;
-            min-width: 140px;
+            min-width: 150px;
             box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
             z-index: 25;
             display: flex;
@@ -1409,8 +1285,8 @@
             border: 0;
             border-radius: 7px;
             padding: 8px 10px;
-            font-size: 13.5px;
-            min-height: 36px;
+            font-size: 13px;
+            min-height: 34px;
         }
 
         .more-menu-pop button:hover {
@@ -1477,24 +1353,21 @@
         </div>
     </header>
 
-    <main id="main" class="hoje">
-        <!-- ABA 1: HOJE (FOCO DIÁRIO GERAL) -->
-        <div id="tab-hoje" style="display:contents">
-            <div class="card streak">
-                <div class="top">
-                    <div class="n">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="currentColor"
-                                d="M12 2.5c.6 3.2 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.8 2.2-5 .3 1.8 1.1 2.8 2.3 3 .2-3.4-.6-6 1-9z" />
-                            <path class="fi"
-                                d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.4-2.4 2-3.8.8 1.2 3.6 2.2 3.6 3.8A2.8 2.8 0 0 1 12 21z" />
-                        </svg>
-                        <span id="streakNumber">0</span>
+    <main id="main" class="inicio">
+        <!-- ABA 1: INÍCIO (DASHBOARD GERAL DE TODOS OS ESTUDOS) -->
+        <div id="tab-inicio" style="display:grid;gap:12px">
+            <div class="card">
+                <div class="row" style="justify-content:space-between;margin-bottom:10px">
+                    <div>
+                        <h2 style="margin:0">Resumo Geral dos Estudos</h2>
+                        <p class="h" style="margin:2px 0 0" id="homeDateSubtitle">Acompanhe sua evolução diária em cada frente</p>
                     </div>
-                    <div class="l" id="streakTextBlock">
-                        Nenhum dia seguido ainda.<br>Resolva a questão de hoje para começar.
+                    <div class="row" style="gap:6px">
+                        <button class="pri" style="min-height:36px;padding:6px 12px;font-size:13px" onclick="openModalCreatePlan()">+ Novo Plano</button>
+                        <button class="ghost" style="min-height:36px;padding:6px 11px;font-size:13px" onclick="openModalImportPdf()">+ PDF</button>
                     </div>
                 </div>
+
                 <div class="stats">
                     <div class="stat">
                         <small>Mais forte</small>
@@ -1508,269 +1381,147 @@
                         <button type="button" id="worstTopicTrainBtn" class="weak-action-btn hidden" onclick="trainWeakestTopic()">Treinar tema →</button>
                     </div>
                     <div class="stat">
-                        <small>Exercícios</small>
+                        <small>Total resolvido</small>
                         <b id="totalSolvedCount">0</b>
-                        <small id="overallAccuracySub">resolvidos · 0% acerto</small>
+                        <small id="overallAccuracySub">exercícios · 0% acerto</small>
                     </div>
                 </div>
             </div>
 
-            <div class="topic">
-                <span>Tema de hoje</span>
-                <b id="todayTopicLabel">—</b>
-                <span class="tag neutral" id="todayExamBadge">TMFC</span>
-                <span class="tag" id="todayKindBadge">Tópico novo</span>
-            </div>
-
-            <div class="card ex" id="todayQuestionCard"></div>
-
-            <!-- Reforço embutido na aba Hoje: aparece SOMENTE se errar a questão do dia -->
-            <div id="todayReforcoWrapper" class="hidden" style="display:grid;gap:12px">
-                <div class="card" style="border-left:4px solid var(--hint)">
-                    <div class="row" style="justify-content:space-between;align-items:center">
-                        <div>
-                            <h2 id="reforcoTopicBadge" style="font-size:16px;margin:0">Reforço do Dia</h2>
-                            <p class="h" style="margin:2px 0 0" id="reforcoCounterText">Exercício 1 de 5</p>
-                        </div>
-                        <button class="ghost" style="min-height:34px;padding:4px 12px;font-size:13px" onclick="clearReforco()">Dispensar</button>
-                    </div>
-                </div>
-                <div class="card" id="reforcoQuestionCard"></div>
+            <div class="card">
+                <h2 style="font-size:16px;margin-bottom:4px">Frentes de Estudo Ativas</h2>
+                <p class="h" style="margin-bottom:8px">Clique em qualquer cartão para abrir a aba exclusiva de estudo</p>
+                <div class="dash-grid" id="homeDashboardCards"></div>
             </div>
         </div>
 
-        <!-- ABA 2: ESTUDO FOCADO (CRONOGRAMAS ADAPTÁVEIS + MÚLTIPLOS PDFS + EDITAL) -->
-        <div id="tab-prova" class="hidden" style="display:grid;gap:12px">
-            <!-- Cabeçalho Compacto & Seletor de Cronograma -->
-            <div class="card" style="padding:14px 16px">
+        <!-- ABA 2: TMFC (QUESTÃO DO DIA + REFORÇO EXCLUSIVO) -->
+        <div id="tab-tmfc" class="hidden" style="display:grid;gap:10px">
+            <div class="card" style="padding:10px 14px">
                 <div class="compact-plan-bar">
-                    <div id="activePlanSelectorRow" class="hidden" style="flex:1 1 240px;min-width:0">
-                        <select id="studyPlanSelect" style="margin-bottom:0;min-height:38px;padding:6px 10px;font-weight:600" onchange="onSelectStudyPlan()" aria-label="Cronograma ativo"></select>
-                    </div>
-                    <div id="emptyPlanHeaderTitle" class="hidden">
-                        <h2 style="font-size:17px;margin:0">Estudo Focado</h2>
-                    </div>
                     <div class="row" style="gap:6px">
-                        <button class="pri" style="min-height:36px;padding:6px 12px;font-size:13.5px" onclick="openScheduleEditor(true)">+ Plano</button>
-                        <button class="ghost" style="min-height:36px;padding:6px 10px;font-size:13.5px" onclick="toggleImportPdfPanel()">+ PDF</button>
-                        <button class="ghost plan-only-btn hidden" style="min-height:36px;padding:6px 10px;font-size:13.5px" onclick="toggleSyllabusPanel()">📋 Edital</button>
-                        <div class="more-menu-wrap plan-only-btn hidden" id="planMoreMenuWrap">
-                            <button type="button" class="ghost" style="min-height:36px;padding:6px 10px;font-size:14px;font-weight:700" onclick="togglePlanMoreMenu(event)" title="Mais opções do plano">•••</button>
+                        <span class="tag" id="todayExamBadge">TMFC</span>
+                        <b id="todayTopicLabel" style="font-size:15px">—</b>
+                        <span class="tag neutral" id="todayKindBadge">Tópico novo</span>
+                    </div>
+                    <div class="row" style="gap:8px">
+                        <span class="kbd-hint">Teclas: A–E responder · X explicar</span>
+                        <span class="tag ok" id="tmfcTodayStatusPill">Pendente hoje</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card study-card ex" id="todayQuestionCard"></div>
+
+            <!-- Reforço embutido na aba TMFC: aparece SOMENTE se errar a questão do dia -->
+            <div id="todayReforcoWrapper" class="hidden" style="display:grid;gap:10px">
+                <div class="card" style="border-left:4px solid var(--hint);padding:10px 14px">
+                    <div class="row" style="justify-content:space-between;align-items:center">
+                        <div>
+                            <h2 id="reforcoTopicBadge" style="font-size:15px;margin:0">Reforço do Dia</h2>
+                            <p class="h" style="margin:2px 0 0;font-size:13px" id="reforcoCounterText">Exercício 1 de 5</p>
+                        </div>
+                        <button class="ghost" style="min-height:32px;padding:4px 10px;font-size:12.5px" onclick="clearReforco()">Dispensar</button>
+                    </div>
+                </div>
+                <div class="card study-card" id="reforcoQuestionCard"></div>
+            </div>
+        </div>
+
+        <!-- ABA 3: CRONOGRAMA INDIVIDUAL (UM POR CONCURSO / PLANO) -->
+        <div id="tab-plano" class="hidden" style="display:grid;gap:10px">
+            <!-- Barra Compacta de Métricas + Ações do Cronograma -->
+            <div id="activePlanDashboard" class="card" style="padding:10px 14px">
+                <div class="compact-plan-bar">
+                    <div class="row" style="gap:6px">
+                        <b id="planHeaderTitle" style="font-size:15.5px">Cronograma</b>
+                        <span class="tag" id="dashDaysLeftBadge">0d até a prova</span>
+                        <span class="tag ok" id="dashTodayPill">Hoje: 0 / 0</span>
+                        <span class="tag neutral" id="dashTotalPill">Banco: 0/0 (0%)</span>
+                    </div>
+                    <div class="row" style="gap:5px">
+                        <button class="mini-btn" onclick="openModalImportPdf()">+ PDF</button>
+                        <button class="mini-btn" onclick="toggleSyllabusPanel()">📋 Edital</button>
+                        <button class="mini-btn" onclick="resetActivePlanAnswers()">Zerar</button>
+                        <div class="more-menu-wrap" id="planMoreMenuWrap">
+                            <button type="button" class="mini-btn" style="font-weight:700" onclick="togglePlanMoreMenu(event)" title="Mais opções">•••</button>
                             <div class="more-menu-pop hidden" id="planMoreMenuPop">
-                                <button type="button" onclick="closePlanMoreMenu(); openScheduleEditor(false)">✏️ Editar plano</button>
+                                <button type="button" onclick="closePlanMoreMenu(); openModalEditPlan()">✏️ Editar plano</button>
                                 <button type="button" class="danger-item" onclick="closePlanMoreMenu(); deleteSelectedStudyPlan()">🗑️ Excluir plano</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 1. Painel: Criar / Editar Cronograma de Estudos -->
-                <div id="scheduleEditorPanel" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)">
-                    <h2 id="scheduleEditorTitle" style="font-size:16px;margin-bottom:10px">Criar Novo Cronograma de Estudos</h2>
-
-                    <div class="grid-2">
-                        <div>
-                            <label class="lbl" for="planTitleInput">Nome do objetivo / concurso</label>
-                            <input type="text" id="planTitleInput" placeholder="Ex.: Concurso Curitiba 2027 ou TMFC">
-                        </div>
-                        <div>
-                            <label class="lbl" for="planExamDateInput">Data da prova</label>
-                            <input type="date" id="planExamDateInput" oninput="updateLivePlanPreview()">
-                        </div>
-                    </div>
-
-                    <div class="grid-2">
-                        <div>
-                            <label class="lbl">Dias da semana disponíveis para estudar</label>
-                            <div class="dow-group" id="planDowButtons">
-                                <button type="button" class="dow-btn active" data-dow="1" onclick="togglePlanDow(1)">Seg</button>
-                                <button type="button" class="dow-btn active" data-dow="2" onclick="togglePlanDow(2)">Ter</button>
-                                <button type="button" class="dow-btn active" data-dow="3" onclick="togglePlanDow(3)">Qua</button>
-                                <button type="button" class="dow-btn active" data-dow="4" onclick="togglePlanDow(4)">Qui</button>
-                                <button type="button" class="dow-btn active" data-dow="5" onclick="togglePlanDow(5)">Sex</button>
-                                <button type="button" class="dow-btn" data-dow="6" onclick="togglePlanDow(6)">Sáb</button>
-                                <button type="button" class="dow-btn" data-dow="0" onclick="togglePlanDow(0)">Dom</button>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="lbl" for="planHoursPerDayInput">Horas disponíveis por dia de estudo</label>
-                            <input type="number" id="planHoursPerDayInput" min="0.5" max="16" step="0.5" value="2" oninput="updateLivePlanPreview()">
-                        </div>
-                    </div>
-
-                    <div class="row" style="justify-content:space-between;margin-bottom:4px">
-                        <label class="lbl" style="margin:0">Selecione as provas / bancos que farão parte deste cronograma:</label>
-                        <button type="button" class="mini-btn acc" onclick="toggleImportPdfPanel(true)">+ Adicionar prova (PDF)</button>
-                    </div>
-                    <div id="planBanksChecklist" class="bank-check-list"></div>
-
-                    <div class="row" style="margin-bottom:10px">
-                        <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
-                            <input type="checkbox" id="planOnlyMedCheck" style="width:17px;height:17px;accent-color:var(--acc)" onchange="updateLivePlanPreview()">
-                            Filtrar apenas Medicina / Conhecimentos Específicos (ignorar Português/Matemática)
-                        </label>
-                    </div>
-
-                    <!-- Preview dinâmico do cálculo -->
-                    <div id="planLiveCalcBox" class="fb info" style="margin-bottom:12px">
-                        Selecione ao menos uma prova e a data do exame para calcular a meta diária.
-                    </div>
-
-                    <div class="row">
-                        <button class="pri" onclick="saveStudyPlan()">Salvar Cronograma</button>
-                        <button class="ghost" onclick="closeScheduleEditor()">Cancelar</button>
-                    </div>
-                </div>
-
-                <!-- 2. Painel: Upload de PDFs (Múltiplas provas) -->
-                <div id="importPdfPanel" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)">
-                    <h2 style="font-size:16px;margin-bottom:8px">Adicionar Prova em PDF ao Banco</h2>
-                    <div class="grid-2">
-                        <div>
-                            <label class="lbl" for="importExamNameInput">Nome desta prova</label>
-                            <input type="text" id="importExamNameInput" placeholder="Ex.: FAFIPA - Campo Magro 2016">
-                        </div>
-                        <div>
-                            <label class="lbl" for="importCargoInput">Cargo no gabarito (opcional / recomendado)</label>
-                            <input type="text" id="importCargoInput" placeholder="Ex.: MÉDICO DA FAMÍLIA ou 4415 - MÉDICO">
-                        </div>
-                    </div>
-
-                    <div class="grid-2">
-                        <div>
-                            <label class="lbl" for="importProvaPdfInput">1. Arquivo PDF da Prova</label>
-                            <input type="file" id="importProvaPdfInput" accept=".pdf,application/pdf">
-                        </div>
-                        <div>
-                            <label class="lbl" for="importGabPdfInput">2. Arquivo PDF do Gabarito (se separado)</label>
-                            <input type="file" id="importGabPdfInput" accept=".pdf,application/pdf">
-                        </div>
-                    </div>
-
-                    <div class="grid-2">
-                        <div>
-                            <label class="lbl" for="importStartQInput">Extrair a partir da questão nº</label>
-                            <input type="number" id="importStartQInput" min="1" max="100" value="1">
-                        </div>
-                        <div>
-                            <label class="lbl" for="importStartPageInput">Página inicial das questões no PDF</label>
-                            <input type="number" id="importStartPageInput" min="1" max="50" value="3">
-                        </div>
-                    </div>
-
-                    <label style="display:flex;gap:8px;align-items:center;margin:8px 0">
-                        <input type="checkbox" id="importIsMfcCheck">
-                        <span>É prova de MFC: entra também na questão do dia (precisa de gabarito)</span>
-                    </label>
-
-                    <p class="h" style="font-size:13px">Você pode subir várias provas seguidas. Depois, basta marcá-las no checklist do seu cronograma.</p>
-
-                    <div class="row">
-                        <button class="pri" id="btnRunPdfImport" onclick="handleImportSpecificExam()">Ler PDF e Adicionar ao Banco</button>
-                        <button class="ghost" onclick="toggleImportPdfPanel(false)">Fechar</button>
-                    </div>
-                </div>
-
-                <!-- 3. Painel: Conteúdo Programático do Edital vinculado ao Cronograma -->
-                <div id="syllabusPanel" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)">
-                    <h2 style="font-size:16px;margin-bottom:6px">Conteúdo Programático do Edital</h2>
-                    <label class="lbl" for="syllabusRawInput">Cole os tópicos do edital (a IA cruzará com todas as provas selecionadas neste cronograma)</label>
-                    <textarea id="syllabusRawInput" style="min-height:110px" placeholder="Cole aqui os tópicos do edital (ex.: Política Nacional de Atenção Básica, Controle Social no SUS, Hipertensão Arterial Sistêmica...)"></textarea>
-
-                    <label class="lbl" for="syllabusMaterialInput">Material de base / Lei / Diretriz (opcional — usado pela IA ao gerar questões inéditas)</label>
-                    <textarea id="syllabusMaterialInput" style="min-height:72px" placeholder="Cole trechos de lei municipal, portaria ou protocolo clínico se quiser que a IA baseie as questões nele."></textarea>
-
-                    <div class="row">
-                        <button class="pri" id="btnAnalyzeSyllabus" onclick="analyzeSyllabusWithAI()">Mapear tópicos & cruzar com o banco</button>
-                        <button class="ghost" onclick="toggleSyllabusPanel(false)">Fechar</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Estado Vazio (Quando ainda não criou nenhum cronograma) -->
-            <div id="noPlansEmptyCard" class="card empty">
-                <b>Nenhum cronograma criado ainda</b>
-                Crie um cronograma escolhendo quais provas quer combinar, seus dias disponíveis e a data do exame para calcular automaticamente sua meta diária.<br>
-                <button class="pri" onclick="openScheduleEditor(true)">+ Criar meu primeiro cronograma</button>
-            </div>
-
-            <!-- Painel Compacto de Métricas e Meta do Cronograma Ativo -->
-            <div id="activePlanDashboard" class="card hidden" style="padding:12px 16px">
-                <div class="compact-plan-bar">
-                    <div class="row" style="gap:6px">
-                        <span class="tag" id="dashDaysLeftBadge">0 dias restantes</span>
-                        <span class="tag ok" id="dashTodayPill">Hoje: 0 / 0</span>
-                        <span class="tag neutral" id="dashTotalPill">Banco: 0/0 (0%)</span>
-                    </div>
-                    <div class="row" style="gap:6px">
-                        <button class="mini-btn" onclick="resetActivePlanAnswers()">Zerar</button>
-                    </div>
-                </div>
                 <div class="compact-metrics-strip">
                     <span id="dashPlanMetaSummary">Calculando...</span>
                     <span>·</span>
                     <span id="dashPaceSummary">0 q/h · 0 dias úteis</span>
+                    <details style="margin-left:auto">
+                        <summary style="cursor:pointer;color:var(--acc);font-weight:600">Mapa de questões</summary>
+                        <div class="q-jump-grid" id="planJumpGrid"></div>
+                    </details>
                 </div>
-                <div class="prog-track" style="margin:8px 0 4px;height:6px"><div class="prog-fill" id="dashPlanProgressBar" style="width:0%"></div></div>
+
+                <div class="prog-track" style="margin:6px 0 2px;height:5px"><div class="prog-fill" id="dashPlanProgressBar" style="width:0%"></div></div>
 
                 <!-- Filtro ativo de tópico do edital -->
-                <div id="activeSyllabusFilterBar" class="fb info hidden" style="margin-top:8px;margin-bottom:4px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <div id="activeSyllabusFilterBar" class="fb info hidden" style="margin-top:6px;margin-bottom:2px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px">
                     <span id="activeSyllabusFilterLabel">Filtrando tópico...</span>
                     <button class="mini-btn" onclick="clearSyllabusTopicFilter()">Mostrar todas</button>
                 </div>
 
                 <!-- Checklist e Mapa de Incidência do Edital (recolhível) -->
-                <details id="syllabusChecklistBox" class="hidden" style="margin-top:8px">
-                    <summary style="cursor:pointer;font-size:13px;color:var(--acc);font-weight:600">
+                <details id="syllabusChecklistBox" class="hidden" style="margin-top:6px">
+                    <summary style="cursor:pointer;font-size:12.5px;color:var(--acc);font-weight:600">
                         Edital & Incidência (<span id="syllabusProgressSummary">0 de 0 estudados</span>)
                     </summary>
-                    <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)">
-                        <div class="row" style="justify-content:flex-end;margin-bottom:8px">
-                            <button class="danger" style="min-height:30px;padding:3px 10px;font-size:12px" onclick="clearSyllabusForActivePlan()">Limpar edital</button>
+                    <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)">
+                        <div class="row" style="justify-content:flex-end;margin-bottom:6px">
+                            <button class="danger" style="min-height:28px;padding:2px 9px;font-size:12px" onclick="clearSyllabusForActivePlan()">Limpar edital</button>
                         </div>
                         <div id="syllabusTopicsList"></div>
                     </div>
                 </details>
+            </div>
 
-                <!-- Grade rápida de questões do banco selecionado -->
-                <details style="margin-top:6px">
-                    <summary style="cursor:pointer;font-size:13px;color:var(--acc);font-weight:600">Mapa de questões do banco selecionado</summary>
-                    <div class="q-jump-grid" id="planJumpGrid"></div>
-                </details>
+            <!-- Painel: Conteúdo Programático do Edital -->
+            <div id="syllabusPanel" class="card hidden" style="padding:14px">
+                <h2 style="font-size:15.5px;margin-bottom:6px">Conteúdo Programático do Edital</h2>
+                <label class="lbl" for="syllabusRawInput">Cole os tópicos do edital (a IA cruzará com as provas deste cronograma)</label>
+                <textarea id="syllabusRawInput" style="min-height:90px" placeholder="Cole aqui os tópicos do edital..."></textarea>
+
+                <label class="lbl" for="syllabusMaterialInput">Material de base / Lei / Diretriz (opcional)</label>
+                <textarea id="syllabusMaterialInput" style="min-height:60px" placeholder="Cole trechos de lei ou diretriz se quiser questões baseadas neles."></textarea>
+
+                <div class="row">
+                    <button class="pri" id="btnAnalyzeSyllabus" onclick="analyzeSyllabusWithAI()">Mapear tópicos & cruzar</button>
+                    <button class="ghost" onclick="toggleSyllabusPanel(false)">Fechar</button>
+                </div>
             </div>
 
             <!-- Card de Reforço ao atingir a Meta Diária (N) do Cronograma -->
-            <div id="planDailyGoalReforcoCard" class="card hidden" style="border-left:4px solid var(--hint);padding:12px 14px">
+            <div id="planDailyGoalReforcoCard" class="card hidden" style="border-left:4px solid var(--hint);padding:10px 14px">
                 <div class="row" style="justify-content:space-between;align-items:center;gap:10px">
                     <div style="flex:1 1 220px">
-                        <h2 id="planReforcoHeading" style="font-size:15px;margin:0">Meta diária atingida! Reforço do Concurso</h2>
-                        <p class="h" id="planReforcoDesc" style="margin:2px 0 0;font-size:13px">Você errou questões hoje. Revise os temas com dificuldade.</p>
+                        <h2 id="planReforcoHeading" style="font-size:14.5px;margin:0">Meta diária atingida! Reforço disponível</h2>
+                        <p class="h" id="planReforcoDesc" style="margin:2px 0 0;font-size:12.5px">Revise os temas com erro hoje.</p>
                     </div>
                     <div class="row" style="gap:6px">
-                        <button class="pri" id="btnStartPlanReforco" style="min-height:34px;padding:5px 12px;font-size:13px" onclick="startPlanGoalReforco()">Fazer reforço</button>
-                        <button class="ghost hidden" id="btnExitPlanReforco" style="min-height:34px;padding:5px 12px;font-size:13px" onclick="exitPlanGoalReforco()">Voltar ao banco</button>
-                        <button class="ghost" id="btnDismissPlanReforco" style="min-height:34px;padding:4px 9px;font-size:13px" onclick="dismissPlanGoalReforco()" title="Dispensar aviso">×</button>
+                        <button class="pri" id="btnStartPlanReforco" style="min-height:32px;padding:4px 11px;font-size:12.5px" onclick="startPlanGoalReforco()">Fazer reforço</button>
+                        <button class="ghost hidden" id="btnExitPlanReforco" style="min-height:32px;padding:4px 11px;font-size:12.5px" onclick="exitPlanGoalReforco()">Voltar ao banco</button>
+                        <button class="ghost" id="btnDismissPlanReforco" style="min-height:32px;padding:4px 8px;font-size:12.5px" onclick="dismissPlanGoalReforco()" title="Dispensar aviso">×</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Card da Questão do Cronograma -->
-            <div id="activePlanQuestionWrapper" class="hidden" style="display:grid;gap:10px">
-                <div class="card" style="padding:10px 14px">
-                    <div class="row" style="justify-content:space-between">
-                        <button class="ghost" style="min-height:36px;padding:6px 12px" onclick="navigatePlanQuestion(-1)">← Anterior</button>
-                        <div style="text-align:center">
-                            <span id="planCounterBadge" style="font-weight:600;font-size:14px;display:block">Questão 1 de 50</span>
-                            <span class="kbd-hint">Teclas: A–E responder · ←/→ navegar · X explicar</span>
-                        </div>
-                        <button class="pri" style="min-height:36px;padding:6px 12px" onclick="navigatePlanQuestion(1)">Próxima →</button>
-                    </div>
-                </div>
-                <div class="card" id="activePlanQuestionCard"></div>
+            <!-- Card da Questão do Cronograma (Navegação integrada no topo para leitura sem rolagem) -->
+            <div id="activePlanQuestionWrapper">
+                <div class="card study-card" id="activePlanQuestionCard"></div>
             </div>
         </div>
 
-        <!-- ABA 3: PRATICAR -->
+        <!-- ABA 4: PRATICAR -->
         <div id="tab-praticar" class="hidden">
             <div id="practiceSetupPanel" class="card">
                 <h2>Praticar mais</h2>
@@ -1793,24 +1544,22 @@
                 </div>
             </div>
 
-            <div id="practiceSessionPanel" class="hidden" style="display:grid;gap:14px">
-                <div class="card">
+            <div id="practiceSessionPanel" class="hidden" style="display:grid;gap:10px">
+                <div class="card" style="padding:10px 14px">
                     <div class="row" style="justify-content:space-between">
                         <div>
-                            <h2 id="practiceSessionTitle">Sessão extra</h2>
-                            <p class="h" style="margin:0" id="practiceProgressBadge">Questão 1 de 5</p>
+                            <h2 id="practiceSessionTitle" style="font-size:15.5px;margin:0">Sessão extra</h2>
+                            <p class="h" style="margin:0;font-size:12.5px" id="practiceProgressBadge">Questão 1 de 5</p>
                         </div>
-                        <button class="ghost" onclick="exitPracticeSession()">Encerrar sessão</button>
+                        <button class="ghost" style="min-height:34px;padding:4px 12px;font-size:13px" onclick="exitPracticeSession()">Encerrar sessão</button>
                     </div>
                 </div>
-                <div class="card" id="practiceQuestionCard"></div>
+                <div class="card study-card" id="practiceQuestionCard"></div>
             </div>
         </div>
 
-
-
         <!-- ABA 5: ANKI -->
-        <div id="tab-anki" class="hidden" style="display:grid;gap:14px">
+        <div id="tab-anki" class="hidden" style="display:grid;gap:12px">
             <div class="card">
                 <div class="row" style="justify-content:space-between;align-items:flex-start">
                     <div>
@@ -1839,8 +1588,111 @@
             </div>
         </div>
 
-        <!-- ABA 7: DADOS -->
-        <div id="tab-dados" class="hidden" style="display:grid;gap:14px">
+        <!-- ABA 7: DADOS & IMPORTAÇÃO -->
+        <div id="tab-dados" class="hidden" style="display:grid;gap:12px">
+            <!-- Editor de Cronograma -->
+            <div id="scheduleEditorPanel" class="card hidden">
+                <h2 id="scheduleEditorTitle" style="font-size:16px;margin-bottom:10px">Criar Novo Cronograma de Estudos</h2>
+
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl" for="planTitleInput">Nome do objetivo / concurso</label>
+                        <input type="text" id="planTitleInput" placeholder="Ex.: Concurso Curitiba 2027">
+                    </div>
+                    <div>
+                        <label class="lbl" for="planExamDateInput">Data da prova</label>
+                        <input type="date" id="planExamDateInput" oninput="updateLivePlanPreview()">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl">Dias da semana disponíveis</label>
+                        <div class="dow-group" id="planDowButtons">
+                            <button type="button" class="dow-btn active" data-dow="1" onclick="togglePlanDow(1)">Seg</button>
+                            <button type="button" class="dow-btn active" data-dow="2" onclick="togglePlanDow(2)">Ter</button>
+                            <button type="button" class="dow-btn active" data-dow="3" onclick="togglePlanDow(3)">Qua</button>
+                            <button type="button" class="dow-btn active" data-dow="4" onclick="togglePlanDow(4)">Qui</button>
+                            <button type="button" class="dow-btn active" data-dow="5" onclick="togglePlanDow(5)">Sex</button>
+                            <button type="button" class="dow-btn" data-dow="6" onclick="togglePlanDow(6)">Sáb</button>
+                            <button type="button" class="dow-btn" data-dow="0" onclick="togglePlanDow(0)">Dom</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="lbl" for="planHoursPerDayInput">Horas por dia de estudo</label>
+                        <input type="number" id="planHoursPerDayInput" min="0.5" max="16" step="0.5" value="2" oninput="updateLivePlanPreview()">
+                    </div>
+                </div>
+
+                <div class="row" style="justify-content:space-between;margin-bottom:4px">
+                    <label class="lbl" style="margin:0">Selecione as provas / bancos deste cronograma:</label>
+                    <button type="button" class="mini-btn acc" onclick="openModalImportPdf()">+ Subir novo PDF</button>
+                </div>
+                <div id="planBanksChecklist" class="bank-check-list"></div>
+
+                <div class="row" style="margin-bottom:10px">
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer">
+                        <input type="checkbox" id="planOnlyMedCheck" style="width:17px;height:17px;accent-color:var(--acc)" onchange="updateLivePlanPreview()">
+                        Filtrar apenas Medicina / Conhecimentos Específicos (ignorar Português/Matemática)
+                    </label>
+                </div>
+
+                <div id="planLiveCalcBox" class="fb info" style="margin-bottom:10px">
+                    Selecione ao menos uma prova e a data do exame para calcular a meta diária.
+                </div>
+
+                <div class="row">
+                    <button class="pri" onclick="saveStudyPlan()">Salvar Cronograma</button>
+                    <button class="ghost" onclick="closeScheduleEditor()">Cancelar</button>
+                </div>
+            </div>
+
+            <!-- Upload de PDFs -->
+            <div id="importPdfPanel" class="card">
+                <h2 style="font-size:16px;margin-bottom:8px">Adicionar Prova em PDF ao Banco</h2>
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl" for="importExamNameInput">Nome desta prova</label>
+                        <input type="text" id="importExamNameInput" placeholder="Ex.: FAFIPA - Campo Magro 2016">
+                    </div>
+                    <div>
+                        <label class="lbl" for="importCargoInput">Cargo no gabarito (opcional / recomendado)</label>
+                        <input type="text" id="importCargoInput" placeholder="Ex.: MÉDICO DA FAMÍLIA ou 4415 - MÉDICO">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl" for="importProvaPdfInput">1. Arquivo PDF da Prova</label>
+                        <input type="file" id="importProvaPdfInput" accept=".pdf,application/pdf">
+                    </div>
+                    <div>
+                        <label class="lbl" for="importGabPdfInput">2. Arquivo PDF do Gabarito (se separado)</label>
+                        <input type="file" id="importGabPdfInput" accept=".pdf,application/pdf">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl" for="importStartQInput">Extrair a partir da questão nº</label>
+                        <input type="number" id="importStartQInput" min="1" max="100" value="1">
+                    </div>
+                    <div>
+                        <label class="lbl" for="importStartPageInput">Página inicial das questões no PDF</label>
+                        <input type="number" id="importStartPageInput" min="1" max="50" value="3">
+                    </div>
+                </div>
+
+                <label style="display:flex;gap:8px;align-items:center;margin:6px 0 10px;font-size:14px">
+                    <input type="checkbox" id="importIsMfcCheck">
+                    <span>É prova de MFC: entra também na questão do dia (precisa de gabarito)</span>
+                </label>
+
+                <div class="row">
+                    <button class="pri" id="btnRunPdfImport" onclick="handleImportSpecificExam()">Ler PDF e Adicionar ao Banco</button>
+                </div>
+            </div>
+
             <div class="card">
                 <h2>Sincronização na Nuvem (GitHub Gist)</h2>
                 <p class="h" id="ghSyncStatusDetail">Cole seu Personal Access Token do GitHub (permissão "gist") para
@@ -1882,7 +1734,7 @@
     </main>
 
     <nav role="tablist">
-        <!-- Streak fixo no topo da barra lateral (desktop) -->
+        <!-- Streak maior e exclusivo no topo da barra lateral -->
         <div class="sb-streak" id="sidebarStreakBox" title="Sequência de dias seguidos">
             <div class="sb-streak-num">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1891,39 +1743,42 @@
                 </svg>
                 <span id="sbStreakNum">0</span>
             </div>
-            <div class="sb-streak-info">
-                <b id="sbStreakTitle">0 dias seguidos</b>
-                <span id="sbStreakSub">Meta diária pendente</span>
-            </div>
+            <div class="sb-streak-title" id="sbStreakTitle">0 dias seguidos</div>
+            <div class="sb-streak-sub" id="sbStreakSub">Questão TMFC pendente</div>
         </div>
 
-        <button class="on" data-tab="hoje" onclick="switchTab('hoje')">
+        <button class="on" data-tab="inicio" onclick="switchTab('inicio')">
             <span class="nav-item-inner">
-                <span>Hoje</span>
-                <span class="nav-dot" id="navHojeDot" title="Status da questão do dia"></span>
+                <span class="nav-item-label">Início</span>
             </span>
         </button>
-        <button data-tab="prova" id="navProvaBtn" onclick="switchTab('prova')">
+
+        <div class="sb-section-title">
+            <span>Meus Estudos</span>
+            <button type="button" class="sb-add-btn" onclick="openModalCreatePlan()" title="Criar novo cronograma">+ Plano</button>
+        </div>
+
+        <button data-tab="tmfc" onclick="switchTab('tmfc')">
             <span class="nav-item-inner">
-                <span>Estudo Focado</span>
-                <span class="nav-badge hidden" id="navProvaBadge">0/0</span>
+                <span class="nav-item-label">TMFC</span>
+                <span class="nav-dot" id="navTmfcDot" title="Status da questão do dia"></span>
             </span>
         </button>
-        <button data-tab="praticar" onclick="switchTab('praticar')">Praticar</button>
-        <button data-tab="anki" id="navAnkiBtn" onclick="switchTab('anki')">
-            <span class="nav-item-inner">
-                <span>Anki</span>
-                <span class="nav-badge hidden" id="navAnkiBadge">0</span>
-            </span>
-        </button>
+
+        <!-- Abas individuais dinâmicas para cada cronograma -->
+        <div id="sidebarStudyTabsContainer" style="display:contents"></div>
 
         <div class="nav-divider"></div>
 
+        <button data-tab="praticar" onclick="switchTab('praticar')">Praticar</button>
+        <button data-tab="anki" id="navAnkiBtn" onclick="switchTab('anki')">
+            <span class="nav-item-inner">
+                <span class="nav-item-label">Anki</span>
+                <span class="nav-badge hidden" id="navAnkiBadge">0</span>
+            </span>
+        </button>
         <button data-tab="historico" onclick="switchTab('historico')">Histórico</button>
-        <button data-tab="dados" onclick="switchTab('dados')">Dados</button>
-
-        <!-- Evolução de cada meta de estudo / concurso -->
-        <div class="sb-plans hidden" id="sidebarPlansContainer"></div>
+        <button data-tab="dados" onclick="switchTab('dados')">Dados & PDFs</button>
     </nav>
 
     <div id="toast"></div>
@@ -1934,7 +1789,68 @@
         }
 
         // ==========================================
-        // 1. BANCO DE QUESTÕES & CLASSIFICAÇÃO POR TEMA
+        // 1. RENDERIZADOR MARKDOWN SEGURO & LIMPEZA DE GIBBERISH
+        // ==========================================
+        function escapeHTML(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function cleanExtractedGibberish(text) {
+            return String(text || "")
+                // Remove hashes Base64 e assinaturas de download tipo pcimarkpci MmEwMjoy...==
+                .replace(/\bpcimarkpci\b[\s\S]{0,400}?={1,2}/gi, " ")
+                .replace(/\b[A-Za-z0-9+/]{32,}={0,2}\b/g, " ")
+                // Remove caracteres de controle invisíveis ou quebrados (exceto \n e \t)
+                .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\uFFFD]/g, "")
+                // Limpa URLs de rodapé de bancas
+                .replace(/https?:\/\/(?:www\.)?pciconcursos\.com\.br\S*/gi, " ")
+                .replace(/[ \t]{2,}/g, " ")
+                .trim();
+        }
+
+        function renderMarkdown(rawText) {
+            const cleaned = cleanExtractedGibberish(rawText);
+            if (!cleaned) return "";
+
+            const escaped = escapeHTML(cleaned);
+            const blocks = escaped.split(/\n{2,}/);
+
+            const formatInline = (line) => {
+                return line
+                    .replace(/`([^`]+)`/g, "<code>$1</code>")
+                    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+                    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+            };
+
+            return blocks.map(block => {
+                const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
+                if (lines.length === 0) return "";
+
+                if (lines.every(l => /^[-*•]\s+/.test(l))) {
+                    const items = lines.map(l => `<li>${formatInline(l.replace(/^[-*•]\s+/, ""))}</li>`).join("");
+                    return `<ul>${items}</ul>`;
+                }
+
+                if (lines.every(l => /^\d+[.)]\s+/.test(l))) {
+                    const items = lines.map(l => `<li>${formatInline(l.replace(/^\d+[.)]\s+/, ""))}</li>`).join("");
+                    return `<ol>${items}</ol>`;
+                }
+
+                if (lines.every(l => /^&gt;\s?/.test(l))) {
+                    const quote = lines.map(l => formatInline(l.replace(/^&gt;\s?/, ""))).join("<br>");
+                    return `<blockquote>${quote}</blockquote>`;
+                }
+
+                return `<p>${lines.map(formatInline).join("<br>")}</p>`;
+            }).join("");
+        }
+
+        // ==========================================
+        // 2. BANCO DE QUESTÕES & CLASSIFICAÇÃO POR TEMA
         // ==========================================
         const RAW_QUESTIONS = Array.isArray(window.BANCO_QUESTOES) ? window.BANCO_QUESTOES : [];
 
@@ -1966,11 +1882,12 @@
             ...q,
             categoria: q.categoria || "TMFC",
             prova: normalizeExamLabel(q.prova),
-            tema: classifyTopic(q)
+            tema: classifyTopic(q),
+            enunciado: cleanExtractedGibberish(q.enunciado)
         }));
 
         // ==========================================
-        // 2. ESTADO PERSISTENTE BLINDADO + GITHUB GIST SYNC
+        // 3. ESTADO PERSISTENTE BLINDADO + GITHUB GIST SYNC
         // ==========================================
         const STORAGE_KEY = "tmfc_bare_minimum_v2";
         const LEGACY_KEYS = ["temfc_bare_minimum_v2", "temfc_bare_minimum_v1"];
@@ -2002,17 +1919,15 @@
             deleted: {},
             bankResetAt: 0,
             allResetAt: 0,
-            // Novos campos para Estudo Focado (Cronogramas Adaptáveis)
-            studyPlans: [], // [{ id, title, examDate, daysOfWeek: [1,2,3,4,5], hoursPerDay: 2, selectedExams: [...], onlyMed: false, currentIndex: 0, answers: { [qId]: { selected, isCorrect, date, explanation } }, syllabus: { materialBase, topics: [...] } }]
+            studyPlans: [],
             activePlanId: ""
         };
 
-        let activeTab = "hoje";
+        let activeTab = "inicio";
         let practiceSession = null;
         let toastTimer = null;
         let ankiGeneratingIds = new Set();
 
-        // Variáveis temporárias do editor de cronograma
         let editingPlanId = null;
         let editorSelectedDows = [1, 2, 3, 4, 5];
         let activeSyllabusFilterTopicId = null;
@@ -2041,7 +1956,7 @@
         }
 
         // ==========================================
-        // 3. ATUALIZAÇÃO RÁPIDA NO IPHONE (BOTÃO + PULL-TO-REFRESH)
+        // 4. ATUALIZAÇÃO RÁPIDA & PULL-TO-REFRESH
         // ==========================================
         async function forceAppUpdate() {
             const btn = document.getElementById("forceRefreshBtn");
@@ -2146,6 +2061,12 @@
                 if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
                 if (!Array.isArray(state.uploadedExamQuestions)) state.uploadedExamQuestions = [];
                 if (!Array.isArray(state.studyPlans)) state.studyPlans = [];
+                // Limpa gibberish existente em questões já salvas no localStorage
+                state.uploadedExamQuestions = state.uploadedExamQuestions.map(q => ({
+                    ...q,
+                    enunciado: cleanExtractedGibberish(q.enunciado),
+                    textoApoio: cleanExtractedGibberish(q.textoApoio || "")
+                }));
                 persistLocalOnly();
             }
         }
@@ -2160,7 +2081,6 @@
         }
 
         function mergeStates(a, b) {
-            // "Apagar tudo" ou restaurar backup: vence o lado mais recente, inteiro
             if ((a.allResetAt || 0) !== (b.allResetAt || 0)) {
                 const w = (a.allResetAt || 0) > (b.allResetAt || 0) ? a : b;
                 return { ...w, apiKey: a.apiKey, ghToken: a.ghToken, gistId: a.gistId };
@@ -2215,10 +2135,8 @@
                     }
                     state = mergeStates(state, JSON.parse(text));
                     persistLocalOnly();
-                    // não redesenha enquanto há um campo em edição
                     if (!["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) reRenderCurrentView();
                     updateAnkiBadge();
-                    updateReforcoBadge();
                 }
                 const w = await fetch(url, { method: "PATCH", headers, body: JSON.stringify({ files: { [GIST_FILENAME]: { content: JSON.stringify(getSyncablePayload()) } } }) });
                 if (!w.ok) throw new Error("Falha ao salvar no Gist.");
@@ -2276,7 +2194,7 @@
         }
 
         // ==========================================
-        // 4. LEITOR DE PDF EM 2 COLUNAS & GABARITOS (FAFIPA / CONCURSOS)
+        // 5. LEITOR DE PDF EM 2 COLUNAS & LIMPEZA DE GIBBERISH
         // ==========================================
         async function extractTwoColumnPdfText(file, startPage = 3) {
             if (!window.pdfjsLib) throw new Error("Biblioteca PDF.js não carregada.");
@@ -2299,7 +2217,12 @@
                     const str = item.str.trim();
                     if (!str) continue;
 
-                    if (/^(www\.pciconcursos\.com\.br|PCI\s*Concursos|Cargo:\s*MÉDICO.*|MÉDICO\s+CLÍNICO\s+GERAL(?:\s+40H)?|Página\s*-?\s*\d+\s*-?)$/i.test(str) || (/^\d+$/.test(str) && (item.transform[5] < 50 || item.transform[5] > viewport.height - 50))) {
+                    // Ignora cabeçalhos, rodapés e assinaturas codificadas (gibberish/Base64)
+                    if (
+                        /^(www\.pciconcursos\.com\.br|PCI\s*Concursos|pcimarkpci|Cargo:\s*MÉDICO.*|MÉDICO\s+CLÍNICO\s+GERAL(?:\s+40H)?|Página\s*-?\s*\d+\s*-?)$/i.test(str) ||
+                        /^[A-Za-z0-9+/]{24,}={0,2}$/.test(str) ||
+                        (/^\d+$/.test(str) && (item.transform[5] < 50 || item.transform[5] > viewport.height - 50))
+                    ) {
                         continue;
                     }
 
@@ -2337,7 +2260,7 @@
                 pagesText.push(sortAndJoinColumn(rightCol));
             }
 
-            return pagesText.join("\n");
+            return cleanExtractedGibberish(pagesText.join("\n"));
         }
 
         async function extractFlatPdfText(file) {
@@ -2350,7 +2273,7 @@
                 const content = await page.getTextContent();
                 parts.push(content.items.map(i => i.str).join(" "));
             }
-            return parts.join("\n");
+            return cleanExtractedGibberish(parts.join("\n"));
         }
 
         function parseFafipaAnswerKey(rawGabText, targetCargo = "") {
@@ -2412,9 +2335,9 @@
             const markerRx = /(?:Leia\s+o\s+texto[\s\S]{0,140}?(?:quest[õo]es|seguir)|TEXTO\s*(?:0?\d+|[I|II|III|IV])\b|Texto\s+de\s+apoio\b)/i;
             const m = segment.match(markerRx);
             if (m && m.index !== undefined) {
-                return segment.slice(m.index).replace(/\s+/g, " ").trim();
+                return cleanExtractedGibberish(segment.slice(m.index).replace(/\s+/g, " ").trim());
             }
-            const clean = segment.replace(/\s+/g, " ").trim();
+            const clean = cleanExtractedGibberish(segment.replace(/\s+/g, " ").trim());
             if (clean.length >= 260 && !/^\([A-E]\)/.test(clean)) {
                 return clean;
             }
@@ -2422,8 +2345,9 @@
         }
 
         function parseQuestionsFromTwoColumnText(rawText, examName, gabaritoMap = {}, startQuestionNum = 1) {
-            let cleaned = rawText.replace(/\(([A-E])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])/g, "($1) ");
-            cleaned = cleaned.replace(/\n(?!(?:Quest[ãa]o\s*\d{1,2}\b|\([A-E]\)|[A-E]\s*[-.)]))/gi, " ");
+            let cleaned = cleanExtractedGibberish(rawText).replace(/\(([A-E])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])/g, "($1) ");
+            // Preserva quebras de linha antes de itens romanos (I -, II -) e listas
+            cleaned = cleaned.replace(/\n(?!(?:Quest[ãa]o\s*\d{1,2}\b|\([A-E]\)|[A-E]\s*[-.)]|(?:I|II|III|IV|V)\s*[-–.)]))/gi, " ");
 
             const blocks = cleaned.split(/(?=Quest[ãa]o\s*\d{1,2}\b)/i);
             const results = [];
@@ -2453,13 +2377,13 @@
 
                 const body = mNum[2].trim();
                 const parts = body.split(/\(([A-E])\)\s*/);
-                const enunciado = parts[0].replace(/\s+/g, " ").trim();
+                const enunciado = cleanExtractedGibberish(parts[0].replace(/[ \t]+/g, " ").trim());
 
                 const opcoes = {};
                 let nextSupportFromTail = "";
                 for (let i = 1; i < parts.length - 1; i += 2) {
                     const letter = parts[i].toUpperCase();
-                    let textOpt = parts[i + 1].replace(/\s+/g, " ").trim();
+                    let textOpt = cleanExtractedGibberish(parts[i + 1].replace(/\s+/g, " ").trim());
                     if (i + 2 >= parts.length - 1) {
                         const splitTail = textOpt.split(/(?=(?:Leia\s+o\s+texto\b|TEXTO\s*(?:0?\d+|[I|II|III|IV])\b|RACIOC[ÍI]NIO\s+L[ÓO]GICO|NO[ÇC][ÕO]ES\s+DE\s+INFORM[ÁA]TICA|CONHECIMENTOS\s+(?:GERAIS|ESPEC[ÍI]FICOS)|LEGISLA[ÇC][ÃA]O))/i);
                         if (splitTail.length > 1) {
@@ -2499,7 +2423,7 @@
         }
 
         // ==========================================
-        // 5. ABA ESTUDO FOCADO: CRONOGRAMAS ADAPTÁVEIS & CÁLCULO DE METAS
+        // 6. CRONOGRAMAS ADAPTÁVEIS & CÁLCULO DE METAS
         // ==========================================
         function getActivePlan() {
             if (!Array.isArray(state.studyPlans) || state.studyPlans.length === 0) return null;
@@ -2552,34 +2476,39 @@
             };
         }
 
-        function toggleImportPdfPanel(forceState = null) {
-            const panel = document.getElementById("importPdfPanel");
-            const show = forceState !== null ? forceState : panel.classList.contains("hidden");
-            panel.classList.toggle("hidden", !show);
-            if (show) {
-                document.getElementById("syllabusPanel").classList.add("hidden");
-            }
+        function openModalCreatePlan() {
+            switchTab("dados");
+            openScheduleEditor(true);
+            document.getElementById("scheduleEditorPanel").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function openModalEditPlan() {
+            const plan = getActivePlan();
+            if (!plan) return;
+            switchTab("dados");
+            openScheduleEditor(false);
+            document.getElementById("scheduleEditorPanel").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function openModalImportPdf() {
+            switchTab("dados");
+            document.getElementById("importPdfPanel").scrollIntoView({ behavior: "smooth" });
         }
 
         function toggleSyllabusPanel(forceState = null) {
             const plan = getActivePlan();
-            if (!plan) return showToast("Crie ou selecione um cronograma primeiro.");
+            if (!plan) return showToast("Selecione um cronograma primeiro.");
             const panel = document.getElementById("syllabusPanel");
             const show = forceState !== null ? forceState : panel.classList.contains("hidden");
             panel.classList.toggle("hidden", !show);
-            if (show) {
-                document.getElementById("importPdfPanel").classList.add("hidden");
-                document.getElementById("scheduleEditorPanel").classList.add("hidden");
-                if (plan.syllabus?.materialBase) {
-                    document.getElementById("syllabusMaterialInput").value = plan.syllabus.materialBase;
-                }
+            if (show && plan.syllabus?.materialBase) {
+                document.getElementById("syllabusMaterialInput").value = plan.syllabus.materialBase;
             }
         }
 
         function openScheduleEditor(isNew = true) {
             const panel = document.getElementById("scheduleEditorPanel");
             panel.classList.remove("hidden");
-            document.getElementById("syllabusPanel").classList.add("hidden");
 
             const existingPlan = !isNew ? getActivePlan() : null;
             editingPlanId = existingPlan ? existingPlan.id : null;
@@ -2628,7 +2557,7 @@
             const preSet = new Set(preselectedList);
 
             if (examNames.length === 0) {
-                container.innerHTML = `<p class="h" style="margin:0">Nenhuma prova no banco ainda. Clique em <b>+ Subir novo PDF agora</b> acima.</p>`;
+                container.innerHTML = `<p class="h" style="margin:0">Nenhuma prova no banco ainda. Adicione um PDF abaixo.</p>`;
                 return;
             }
 
@@ -2686,6 +2615,7 @@
             if (editorSelectedDows.length === 0) return showToast("Selecione pelo menos 1 dia da semana para estudar.");
             if (selectedExams.length === 0) return showToast("Selecione pelo menos uma prova para o banco.");
 
+            let targetPlanId = editingPlanId;
             if (editingPlanId) {
                 const idx = state.studyPlans.findIndex(p => p.id === editingPlanId);
                 if (idx !== -1) {
@@ -2699,12 +2629,11 @@
                         onlyMed,
                         currentIndex: 0
                     };
-                    state.activePlanId = editingPlanId;
                 }
             } else {
-                const newId = `plan_${Date.now()}`;
+                targetPlanId = `plan_${Date.now()}`;
                 state.studyPlans.push({
-                    id: newId,
+                    id: targetPlanId,
                     title,
                     examDate,
                     daysOfWeek: [...editorSelectedDows],
@@ -2715,24 +2644,16 @@
                     answers: {},
                     syllabus: null
                 });
-                state.activePlanId = newId;
             }
 
+            state.activePlanId = targetPlanId;
             activeSyllabusFilterTopicId = null;
             planShowExp = false;
             await saveState(true);
             closeScheduleEditor();
-            renderProvaTab();
+            renderSidebarWidgets();
+            openPlanTab(targetPlanId);
             showToast("Cronograma salvo ✓");
-        }
-
-        async function onSelectStudyPlan() {
-            state.activePlanId = document.getElementById("studyPlanSelect").value;
-            activeSyllabusFilterTopicId = null;
-            planReforcoQueueIds = null;
-            planShowExp = false;
-            await saveState(false);
-            renderProvaTab();
         }
 
         async function deleteSelectedStudyPlan() {
@@ -2744,7 +2665,8 @@
             state.activePlanId = state.studyPlans[0]?.id || "";
             activeSyllabusFilterTopicId = null;
             await saveState(true);
-            renderProvaTab();
+            renderSidebarWidgets();
+            switchTab("inicio");
             showToast("Cronograma excluído.");
         }
 
@@ -2789,20 +2711,10 @@
                 state.uploadedExamQuestions = (state.uploadedExamQuestions || []).filter(q => q.prova !== examName);
                 state.uploadedExamQuestions.push(...extracted);
 
-                // Se o editor estiver aberto, mantém as marcadas e já inclui a nova prova
                 const currentChecked = getEditorCheckedBanks();
                 if (!currentChecked.includes(examName)) currentChecked.push(examName);
 
-                // Se houver um cronograma ativo e o editor estiver fechado, pergunta ou anexa
-                const activePlan = getActivePlan();
-                if (activePlan && document.getElementById("scheduleEditorPanel").classList.contains("hidden")) {
-                    if (!activePlan.selectedExams.includes(examName)) {
-                        activePlan.selectedExams.push(examName);
-                    }
-                }
-
                 await saveState(true);
-                toggleImportPdfPanel(false);
                 document.getElementById("importExamNameInput").value = "";
                 document.getElementById("importProvaPdfInput").value = "";
                 document.getElementById("importGabPdfInput").value = "";
@@ -2810,12 +2722,10 @@
                 if (!document.getElementById("scheduleEditorPanel").classList.contains("hidden")) {
                     renderPlanBanksChecklist(currentChecked);
                     updateLivePlanPreview();
-                } else if (!activePlan) {
+                } else {
                     openScheduleEditor(true);
                     renderPlanBanksChecklist([examName]);
                     updateLivePlanPreview();
-                } else {
-                    renderProvaTab();
                 }
 
                 showToast(`${extracted.length} questões adicionadas de "${examName}" ✓`);
@@ -2839,16 +2749,17 @@
             await saveState(true);
             renderPlanBanksChecklist(currentChecked);
             updateLivePlanPreview();
+            renderSidebarWidgets();
             showToast("PDF removido do banco.");
         }
 
         // ==========================================
-        // 5B. CONTEÚDO PROGRAMÁTICO & GERADOR DE QUESTÕES (REGRAS STRICT)
+        // 6B. CONTEÚDO PROGRAMÁTICO & GERADOR DE QUESTÕES
         // ==========================================
         async function analyzeSyllabusWithAI() {
             const plan = getActivePlan();
             if (!plan) return showToast("Selecione um cronograma primeiro.");
-            if (!state.apiKey) return showToast("Configure sua chave Gemini na aba 'Dados' primeiro.");
+            if (!state.apiKey) return showToast("Configure sua chave Gemini na aba 'Dados & PDFs' primeiro.");
 
             const rawSyllabus = document.getElementById("syllabusRawInput").value.trim();
             const materialBase = document.getElementById("syllabusMaterialInput").value.trim();
@@ -2906,14 +2817,14 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 await saveState(true);
                 toggleSyllabusPanel(false);
                 document.getElementById("syllabusRawInput").value = "";
-                renderProvaTab();
+                renderPlanoTab();
                 showToast(`${topicsList.length} tópicos do edital mapeados ✓`);
             } catch (err) {
                 console.error(err);
                 showToast(err.message || "Erro ao analisar conteúdo programático.");
             } finally {
                 btn.disabled = false;
-                btn.textContent = "Mapear tópicos & cruzar com o banco";
+                btn.textContent = "Mapear tópicos & cruzar";
             }
         }
 
@@ -2948,11 +2859,11 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             const topicObj = syl?.topics?.find(t => t.id === topicId);
             if (!topicObj) return;
 
-            if (!state.apiKey) return showToast("Configure sua chave Gemini na aba 'Dados' primeiro.");
+            if (!state.apiKey) return showToast("Configure sua chave Gemini na aba 'Dados & PDFs' primeiro.");
             if (generatingSyllabusTopicId) return;
 
             generatingSyllabusTopicId = topicId;
-            renderProvaTab();
+            renderPlanoTab();
 
             const numToGenerate = 3;
             const preDrawnAnswers = drawBalancedAnswerLetters(numToGenerate);
@@ -2967,38 +2878,22 @@ Você é um elaborador experiente de questões para provas na área da saúde. C
 # DADOS
 - Tema: ${topicObj.title}
 - Número de questões: ${numToGenerate}
-- Nível/prova: ${plan.title} (Residência / Concurso Médico / Título de Especialista)
+- Nível/prova: ${plan.title}
 - ${materialContext}
 
 # ENUNCIADO
 - Priorize casos clínicos ou situações práticas realistas, com apenas os dados relevantes e distratores plausíveis do contexto.
-- Termine com uma pergunta clara e específica, que possa ser respondida antes de ler as alternativas.
-- Avalie um objetivo de aprendizagem por questão.
+- Termine com uma pergunta clara e específica.
 - Evite perguntas negativas ("exceto", "incorreta", "não").
-- Evite pegadinhas e ambiguidades.
 
 # ALTERNATIVAS
-- Exatamente 4 alternativas (A, B, C, D), com apenas uma claramente melhor.
-- Comprimento, nível de detalhe e estrutura gramatical semelhantes entre si. A correta NÃO pode ser a mais longa, a mais específica ou a mais cautelosa.
-- Todas da mesma categoria (só condutas, só diagnósticos, só critérios legais etc.).
-- Distratores plausíveis, baseados em erros comuns de raciocínio.
-- NUNCA use termos absolutos ou que entreguem a resposta: "sempre", "nunca", "todos", "nenhum", "apenas", "somente", "obrigatoriamente", "jamais".
-- Evite também que só a correta tenha termos como "geralmente" ou "pode".
-- NUNCA use "todas as anteriores", "nenhuma das anteriores" ou combinações como "I e II".
-- Não repita na alternativa correta palavras marcantes do enunciado.
-- Alternativas independentes, sem sobreposição.
+- Exatamente 4 alternativas (A, B, C, D), com comprimento e estrutura semelhantes.
+- NUNCA use "todas as anteriores", "nenhuma das anteriores" ou termos absolutos ("sempre", "nunca", "todos", "nenhum", "apenas", "somente").
 
 # GABARITO SORTEADO (OBRIGATÓRIO SEGUIR ESTA SEQUÊNCIA)
 - Questão 1: letra ${preDrawnAnswers[0]}
 - Questão 2: letra ${preDrawnAnswers[1]}
 - Questão 3: letra ${preDrawnAnswers[2]}
-
-# PRECISÃO
-- Baseie-se no material fornecido e em diretrizes atuais, priorizando as brasileiras quando houver.
-- Não invente dados, estudos ou referências.
-
-# REVISÃO FINAL ANTES DE RESPONDER
-Verifique cada questão: alguém sem conhecimento do tema acertaria pelo formato ou tamanho? As 4 alternativas têm tamanhos parecidos? Há apenas uma resposta defensável? Corrija qualquer falha antes de gerar o JSON.
 
 Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
 {
@@ -3007,7 +2902,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
       "enunciado": "Caso clínico realista + pergunta direta",
       "opcoes": {"A": "...", "B": "...", "C": "...", "D": "..."},
       "correta": "${preDrawnAnswers[0]}",
-      "explicacao_completa": "Gabarito: X.\\nPor que está certa: ...\\nPor que os distratores estão errados: A) ... B) ... C) ... D) ...\\nFonte e ano: ...\\nNível de dificuldade: fácil/médio/difícil"
+      "explicacao_completa": "**Gabarito:** X.\\n**Por que está certa:** ...\\n**Distratores:** A) ... B) ... C) ... D) ..."
     }
   ]
 }`;
@@ -3069,7 +2964,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 showToast(`Erro ao gerar questões: ${err.message}`);
             } finally {
                 generatingSyllabusTopicId = null;
-                renderProvaTab();
+                renderPlanoTab();
             }
         }
 
@@ -3079,7 +2974,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             if (!topicObj) return;
             topicObj.checked = !topicObj.checked;
             await saveState(true);
-            renderProvaTab();
+            renderPlanoTab();
         }
 
         function filterBySyllabusTopic(topicId) {
@@ -3088,7 +2983,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             activeSyllabusFilterTopicId = topicId;
             plan.currentIndex = 0;
             planShowExp = false;
-            renderProvaTab();
+            renderPlanoTab();
         }
 
         function clearSyllabusTopicFilter() {
@@ -3096,7 +2991,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             activeSyllabusFilterTopicId = null;
             if (plan) plan.currentIndex = 0;
             planShowExp = false;
-            renderProvaTab();
+            renderPlanoTab();
         }
 
         async function clearSyllabusForActivePlan() {
@@ -3106,7 +3001,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             plan.syllabus = null;
             activeSyllabusFilterTopicId = null;
             await saveState(true);
-            renderProvaTab();
+            renderPlanoTab();
             showToast("Conteúdo programático removido.");
         }
 
@@ -3164,7 +3059,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             planReforcoQueueIds = candidates.map(q => q.id);
             plan.currentIndex = 0;
             planShowExp = false;
-            renderProvaTab();
+            renderPlanoTab();
         }
 
         function exitPlanGoalReforco() {
@@ -3172,43 +3067,41 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             planReforcoQueueIds = null;
             if (plan) plan.currentIndex = 0;
             planShowExp = false;
-            renderProvaTab();
+            renderPlanoTab();
         }
 
-        function renderProvaTab() {
-            const plans = state.studyPlans || [];
-            const selectorRow = document.getElementById("activePlanSelectorRow");
-            const emptyHeader = document.getElementById("emptyPlanHeaderTitle");
-            const emptyCard = document.getElementById("noPlansEmptyCard");
-            const dashboard = document.getElementById("activePlanDashboard");
-            const qWrapper = document.getElementById("activePlanQuestionWrapper");
-            const planBtns = document.querySelectorAll(".plan-only-btn");
+        function dismissPlanGoalReforco() {
+            const plan = getActivePlan();
+            if (!plan) return;
+            dismissedPlanReforcoDate = `${plan.id}|${getTodayStr()}`;
+            renderPlanoTab();
+        }
 
-            if (plans.length === 0) {
-                selectorRow.classList.add("hidden");
-                emptyHeader.classList.remove("hidden");
-                planBtns.forEach(b => b.classList.add("hidden"));
-                dashboard.classList.add("hidden");
-                qWrapper.classList.add("hidden");
-                document.getElementById("planDailyGoalReforcoCard").classList.add("hidden");
-                emptyCard.classList.remove("hidden");
+        function togglePlanMoreMenu(ev) {
+            if (ev) ev.stopPropagation();
+            const pop = document.getElementById("planMoreMenuPop");
+            if (pop) pop.classList.toggle("hidden");
+        }
+
+        function closePlanMoreMenu() {
+            const pop = document.getElementById("planMoreMenuPop");
+            if (pop) pop.classList.add("hidden");
+        }
+
+        document.addEventListener("click", (e) => {
+            const wrap = document.getElementById("planMoreMenuWrap");
+            if (wrap && !wrap.contains(e.target)) {
+                closePlanMoreMenu();
+            }
+        });
+
+        function renderPlanoTab() {
+            const activePlan = getActivePlan();
+            if (!activePlan) {
+                switchTab("inicio");
                 return;
             }
-
-            emptyCard.classList.add("hidden");
-            emptyHeader.classList.add("hidden");
-            selectorRow.classList.remove("hidden");
-            planBtns.forEach(b => b.classList.remove("hidden"));
-            dashboard.classList.remove("hidden");
-
-            const activePlan = getActivePlan();
             state.activePlanId = activePlan.id;
-
-            const select = document.getElementById("studyPlanSelect");
-            select.innerHTML = plans.map(p => {
-                const bankCount = (p.selectedExams || []).length;
-                return `<option value="${escapeHTML(p.id)}" ${p.id === activePlan.id ? "selected" : ""}>${escapeHTML(p.title)} (${bankCount} prova${bankCount === 1 ? "" : "s"})</option>`;
-            }).join("");
 
             const allPlanQuestions = getQuestionsForBanks(activePlan.selectedExams, activePlan.onlyMed);
             const planAnswers = activePlan.answers || {};
@@ -3239,6 +3132,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 ? metrics.dailyTarget
                 : Math.max(1, Math.ceil(allPlanQuestions.length / Math.max(1, metrics.effectiveStudyDays)));
 
+            document.getElementById("planHeaderTitle").textContent = activePlan.title;
             document.getElementById("dashDaysLeftBadge").textContent = metrics.calendarDays > 0
                 ? `${metrics.calendarDays}d até a prova`
                 : "Data atingida";
@@ -3267,10 +3161,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 const themesList = Array.from(new Set(wrongToday.map(q => q.tema))).join(", ");
                 const candidates = buildPlanReforcoCandidates(activePlan, allPlanQuestions);
                 document.getElementById("planReforcoHeading").textContent = isInPlanReforco
-                    ? `Modo Reforço do Concurso (${planReforcoQueueIds.length} questões)`
+                    ? `Modo Reforço (${planReforcoQueueIds.length} questões)`
                     : `Meta diária atingida (${solvedToday}/${effectiveDailyGoal})! Reforço disponível`;
                 document.getElementById("planReforcoDesc").textContent = isInPlanReforco
-                    ? `Praticando temas errados hoje: ${themesList || "Concurso"}.`
+                    ? `Praticando temas errados hoje: ${themesList || activePlan.title}.`
                     : `Você errou ${wrongToday.length} questão(ões) hoje (${themesList}). Reforce com ${candidates.length} questão(ões) desses temas.`;
                 document.getElementById("btnStartPlanReforco").classList.toggle("hidden", isInPlanReforco || candidates.length === 0);
                 document.getElementById("btnExitPlanReforco").classList.toggle("hidden", !isInPlanReforco);
@@ -3291,7 +3185,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 document.getElementById("syllabusTopicsList").innerHTML = syl.topics.map(t => {
                     const matchedCount = (t.matchedQuestionIds || []).length;
                     const badgeCls = matchedCount > 0 ? "tag ok" : "tag warn";
-                    const badgeLabel = matchedCount > 0 ? `${matchedCount} questão(ões) no banco` : "0 questões (ponto cego)";
+                    const badgeLabel = matchedCount > 0 ? `${matchedCount} no banco` : "0 questões";
                     const isGen = generatingSyllabusTopicId === t.id;
 
                     return `
@@ -3330,6 +3224,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
 
             // Questões exibidas atualmente
             const displayQuestions = getActivePlanQuestionsList();
+            const qWrapper = document.getElementById("activePlanQuestionWrapper");
             if (displayQuestions.length === 0) {
                 qWrapper.classList.add("hidden");
                 document.getElementById("planJumpGrid").innerHTML = `<span class="sm">Nenhuma questão encontrada nos bancos selecionados.</span>`;
@@ -3352,20 +3247,30 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
 
             const currQ = displayQuestions[idx];
             const currAns = planAnswers[currQ.id];
-            document.getElementById("planCounterBadge").textContent = isInPlanReforco
-                ? `Reforço · Questão ${idx + 1} de ${displayQuestions.length}`
-                : `Questão ${idx + 1} de ${displayQuestions.length}`;
+            const counterText = isInPlanReforco
+                ? `Reforço ${idx + 1}/${displayQuestions.length}`
+                : `${idx + 1} de ${displayQuestions.length}`;
 
             const isLast = idx >= displayQuestions.length - 1;
             const nextBtnHTML = isLast
                 ? (isInPlanReforco
                     ? `<button class="pri" onclick="exitPlanGoalReforco()">Concluir reforço ✓</button>`
                     : `<button class="pri" onclick="jumpToPlanQuestion(0)">Voltar ao início ↺</button>`)
-                : `<button class="pri" onclick="navigatePlanQuestion(1)">Próxima questão →</button>`;
+                : `<button class="pri" onclick="navigatePlanQuestion(1)">Próxima →</button>`;
 
             const warningBanner = currQ.aviso
-                ? `<div class="fb info" style="margin-bottom:10px">⚠️ ${escapeHTML(currQ.aviso)}</div>`
+                ? `<div class="fb info" style="margin-bottom:8px;padding:6px 10px;font-size:13px">⚠️ ${escapeHTML(currQ.aviso)}</div>`
                 : "";
+
+            // Navegação compacta integrada no cabeçalho da questão
+            const navControlsHTML = `
+                <div class="row" style="gap:5px">
+                    <span class="kbd-hint" style="margin-right:4px">A–E · ←/→ · X</span>
+                    <button class="mini-btn" ${idx === 0 ? "disabled" : ""} onclick="navigatePlanQuestion(-1)">← Anterior</button>
+                    <span style="font-size:12.5px;font-weight:700;padding:0 4px">${counterText}</span>
+                    <button class="mini-btn acc" ${isLast && !isInPlanReforco ? "disabled" : ""} onclick="navigatePlanQuestion(1)">Próxima →</button>
+                </div>
+            `;
 
             renderSidebarWidgets();
             document.getElementById("activePlanQuestionCard").innerHTML = warningBanner + renderQuestionHTML(currQ, {
@@ -3376,7 +3281,8 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 isLoadingAI: planLoadingAI,
                 onSelectFnName: "answerPlanQuestion",
                 onToggleExpFnName: "togglePlanExplanation",
-                nextActionHTML: nextBtnHTML
+                nextActionHTML: nextBtnHTML,
+                headerRightHTML: navControlsHTML
             });
         }
 
@@ -3395,7 +3301,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             plan.currentIndex = index;
             planShowExp = false;
             await saveState(false);
-            renderProvaTab();
+            renderPlanoTab();
             keepQuestionInView("activePlanQuestionWrapper");
         }
 
@@ -3406,7 +3312,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             plan.currentIndex = Math.max(0, Math.min(questions.length - 1, (plan.currentIndex || 0) + delta));
             planShowExp = false;
             await saveState(false);
-            renderProvaTab();
+            renderPlanoTab();
             keepQuestionInView("activePlanQuestionWrapper");
         }
 
@@ -3424,17 +3330,17 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
                 const isCorrect = letter === q.correta;
                 plan.answers[q.id] = { selected: letter, isCorrect, date: todayStr };
                 await recordAnswer(q, letter, isCorrect, false);
-                renderProvaTab();
+                renderPlanoTab();
             } else {
                 planLoadingAI = true;
-                renderProvaTab();
+                renderPlanoTab();
                 const aiRes = await evaluateWithAI(q, letter);
                 planLoadingAI = false;
                 state.explanationsCache[q.id] = aiRes.explanation;
                 const isCorrect = q.correta ? (letter === q.correta) : null;
                 plan.answers[q.id] = { selected: letter, isCorrect, date: todayStr, explanation: aiRes.explanation };
                 await recordAnswer(q, letter, isCorrect, false);
-                renderProvaTab();
+                renderPlanoTab();
             }
         }
 
@@ -3445,12 +3351,12 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             const q = questions[plan?.currentIndex || 0];
             const ans = q ? plan?.answers?.[q.id] : null;
             if (planShowExp && q && isBadExp(state.explanationsCache[q.id])) {
-                renderProvaTab();
+                renderPlanoTab();
                 const aiRes = await evaluateWithAI(q, ans?.selected);
                 state.explanationsCache[q.id] = aiRes.explanation;
                 await saveState(true);
             }
-            renderProvaTab();
+            renderPlanoTab();
         }
 
         async function resetActivePlanAnswers() {
@@ -3462,12 +3368,12 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             plan.currentIndex = 0;
             planReforcoQueueIds = null;
             await saveState(true);
-            renderProvaTab();
+            renderPlanoTab();
             showToast("Progresso do cronograma zerado.");
         }
 
         // ==========================================
-        // 6. SELEÇÃO INTELIGENTE DA QUESTÃO DO DIA (ABA HOJE - TMFC)
+        // 7. SELEÇÃO INTELIGENTE DA QUESTÃO DO DIA (TMFC)
         // ==========================================
         function pickSmartQuestion(filterFn = null, onlyTmfc = false) {
             const sourcePool = onlyTmfc ? getTmfcQuestions() : getAllQuestions();
@@ -3521,7 +3427,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
         }
 
         // ==========================================
-        // 7. REGISTRO DE RESPOSTA & REVISÃO ESPAÇADA
+        // 8. REGISTRO DE RESPOSTA & REVISÃO ESPAÇADA
         // ==========================================
         async function recordAnswer(question, selectedLetter, isCorrect, countsForStreak = false) {
             const today = getTodayStr();
@@ -3565,7 +3471,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             }
 
             if (countsForStreak && isCorrect === false) {
-                const poolAll = getAllQuestions();
+                const poolAll = getTmfcQuestions();
                 const sameTopic = poolAll.filter(q => q.tema === question.tema && q.id !== question.id);
                 const pool = sameTopic.length >= 5 ? sameTopic : poolAll.filter(q => q.id !== question.id);
                 const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
@@ -3576,17 +3482,16 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             }
 
             await saveState(true);
-            updateReforcoBadge();
         }
 
         // ==========================================
-        // 8. INTEGRAÇÃO COM IA (gemini-3.5-flash) & ANKI
+        // 9. INTEGRAÇÃO COM IA (gemini-3.5-flash) & ANKI
         // ==========================================
         async function evaluateWithAI(question, selectedLetter) {
             if (!state.apiKey) {
                 return {
                     correctLetter: null,
-                    explanation: "Esta questão não possui gabarito oficial cadastrado. Adicione sua chave da API do Gemini na aba 'Dados' para corrigir e comentar automaticamente."
+                    explanation: "Esta questão não possui gabarito oficial cadastrado. Adicione sua chave da API do Gemini na aba 'Dados & PDFs' para corrigir e comentar automaticamente."
                 };
             }
 
@@ -3604,8 +3509,8 @@ ${optsText}
 ${question.correta ? `Gabarito oficial: ${question.correta}.` : "Esta questão não possui gabarito oficial vinculado."}
 O candidato marcou a letra: ${selectedLetter}.
 
-Responda EXATAMENTE neste formato JSON puro (sem markdown):
-{"gabarito": "A", "explicacao": "Explicação objetiva e didática em 1 parágrafo curto sobre por que a alternativa correta está certa e o erro das demais."}`;
+Responda EXATAMENTE neste formato JSON puro (sem blocos de código):
+{"gabarito": "A", "explicacao": "Explicação objetiva e didática usando Markdown (**negrito** para pontos-chave) em 1 parágrafo curto sobre por que a alternativa correta está certa e o erro das demais."}`;
 
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${state.apiKey}`;
@@ -3623,7 +3528,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
                     const letter = (parsed.gabarito || "").trim().toUpperCase().charAt(0);
                     return {
                         correctLetter: ["A", "B", "C", "D", "E"].includes(letter) ? letter : question.correta,
-                        explanation: (question.correta ? "" : `Sugestão da IA, não é gabarito oficial: ${letter}. `) + (parsed.explicacao || rawText)
+                        explanation: (question.correta ? "" : `**Sugestão da IA:** ${letter}. `) + (parsed.explicacao || rawText)
                     };
                 }
                 return { correctLetter: question.correta, explanation: rawText };
@@ -3637,10 +3542,10 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
 
         function reRenderCurrentView() {
             renderSidebarWidgets();
-            if (activeTab === "hoje") renderTodayTab();
-            else if (activeTab === "prova") renderProvaTab();
+            if (activeTab === "inicio") renderInicioTab();
+            else if (activeTab === "tmfc") renderTmfcTab();
+            else if (activeTab === "plano") renderPlanoTab();
             else if (activeTab === "praticar") renderPracticeQuestion();
-            else if (activeTab === "reforco") renderReforcoTab();
             else if (activeTab === "anki") renderAnkiTab();
         }
 
@@ -3649,7 +3554,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
             if (!q) return;
 
             if (!state.apiKey) {
-                showToast("Configure sua chave Gemini na aba 'Dados' primeiro.");
+                showToast("Configure sua chave Gemini na aba 'Dados & PDFs' primeiro.");
                 return;
             }
             if (ankiGeneratingIds.has(questionId)) return;
@@ -3735,41 +3640,33 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             badge.classList.toggle("hidden", count === 0);
         }
 
+        // ==========================================
+        // 10. BARRA LATERAL (STREAK GRANDE + ABAS INDIVIDUAIS)
+        // ==========================================
         function renderSidebarWidgets() {
-            // 1. Streak no topo da sidebar
+            // 1. Streak maior e exclusivo na barra lateral
             const streak = state.streak || 0;
             const doneToday = Boolean(state.todayAnsweredOption);
             const numEl = document.getElementById("sbStreakNum");
             const titleEl = document.getElementById("sbStreakTitle");
             const subEl = document.getElementById("sbStreakSub");
-            const dotEl = document.getElementById("navHojeDot");
+            const dotEl = document.getElementById("navTmfcDot");
 
             if (numEl) numEl.textContent = String(streak);
             if (titleEl) titleEl.textContent = streak === 1 ? "1 dia seguido" : `${streak} dias seguidos`;
-            if (subEl) subEl.textContent = doneToday ? "Hoje concluído ✓" : "Questão do dia pendente";
+            if (subEl) subEl.textContent = doneToday ? "TMFC de hoje concluído ✓" : "Questão TMFC pendente";
             if (dotEl) {
                 dotEl.classList.toggle("done", doneToday);
-                dotEl.title = doneToday ? "Questão de hoje concluída" : "Questão de hoje pendente";
+                dotEl.title = doneToday ? "Questão TMFC de hoje concluída" : "Questão TMFC pendente";
             }
 
-            // 2. Evolução de cada meta de estudo (concursos)
+            // 2. Abas separadas na barra lateral para cada cronograma
             const plans = state.studyPlans || [];
-            const container = document.getElementById("sidebarPlansContainer");
-            const provaBadge = document.getElementById("navProvaBadge");
+            const container = document.getElementById("sidebarStudyTabsContainer");
             const todayStr = getTodayStr();
-
             if (!container) return;
-            if (plans.length === 0) {
-                container.classList.add("hidden");
-                if (provaBadge) provaBadge.classList.add("hidden");
-                return;
-            }
 
-            container.classList.remove("hidden");
-            const activePlan = getActivePlan();
-
-            let activeTodayText = "";
-            const cardsHtml = plans.map(p => {
+            container.innerHTML = plans.map(p => {
                 const allQ = getQuestionsForBanks(p.selectedExams, p.onlyMed);
                 const answers = p.answers || {};
                 let answered = 0;
@@ -3793,43 +3690,27 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                     ? metrics.dailyTarget
                     : Math.max(1, Math.ceil(allQ.length / Math.max(1, metrics.effectiveStudyDays)));
 
-                const pct = allQ.length > 0 ? Math.round((answered / allQ.length) * 100) : 0;
-                const isActive = activePlan && p.id === activePlan.id;
+                const isSelected = activeTab === "plano" && state.activePlanId === p.id;
                 const metToday = solvedToday >= dailyGoal;
 
-                if (isActive && provaBadge) {
-                    activeTodayText = `${solvedToday}/${dailyGoal}`;
-                    provaBadge.textContent = activeTodayText;
-                    provaBadge.classList.remove("hidden");
-                }
-
                 return `
-                    <button type="button" class="sb-plan-card ${isActive ? "active" : ""}" onclick="selectPlanFromSidebar('${escapeHTML(p.id)}')" title="Abrir cronograma: ${escapeHTML(p.title)}">
-                        <div class="sb-plan-head">
-                            <span class="sb-plan-name">${escapeHTML(p.title)}</span>
-                            <span class="sb-plan-pct">${pct}%</span>
-                        </div>
-                        <div class="sb-plan-bar">
-                            <div class="sb-plan-fill ${metToday ? "done" : ""}" style="width:${pct}%"></div>
-                        </div>
-                        <div class="sb-plan-meta">
-                            <span>Hoje: ${solvedToday}/${dailyGoal}${metToday ? " ✓" : ""}</span>
-                            <span>${metrics.calendarDays > 0 ? `${metrics.calendarDays}d` : "Hoje"}</span>
-                        </div>
+                    <button type="button" class="${isSelected ? "on" : ""}" onclick="openPlanTab('${escapeHTML(p.id)}')" title="${escapeHTML(p.title)}">
+                        <span class="nav-item-inner">
+                            <span class="nav-item-label">${escapeHTML(p.title)}</span>
+                            <span class="nav-badge ${metToday ? "done" : ""}">${solvedToday}/${dailyGoal}</span>
+                        </span>
                     </button>
                 `;
             }).join("");
-
-            container.innerHTML = `<div class="sb-plans-title">Metas de Estudo</div>${cardsHtml}`;
         }
 
-        async function selectPlanFromSidebar(planId) {
+        async function openPlanTab(planId) {
             state.activePlanId = planId;
             activeSyllabusFilterTopicId = null;
             planReforcoQueueIds = null;
             planShowExp = false;
             await saveState(false);
-            switchTab("prova");
+            switchTab("plano");
         }
 
         function sanitizeTsvField(val) {
@@ -3916,27 +3797,27 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 container.innerHTML = `
                     <div class="card empty">
                         <b>Nenhum flashcard criado ainda</b>
-                        Resolva uma questão na aba Hoje, Estudo Focado ou Praticar e clique em <b>+ Gerar Anki</b> para transformar os conceitos-chave em cards Cloze.<br>
-                        <button class="ghost" onclick="switchTab('hoje')">Ir para Hoje</button>
+                        Resolva uma questão nas abas TMFC, Cronogramas ou Praticar e clique em <b>+ Gerar Anki</b> para transformar os conceitos-chave em cards Cloze.<br>
+                        <button class="ghost" onclick="switchTab('tmfc')">Ir para TMFC</button>
                     </div>`;
                 return;
             }
 
             container.innerHTML = cards.map(c => `
-                <div class="card" style="margin-bottom:12px">
-                    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+                <div class="card" style="margin-bottom:10px">
+                    <div class="row" style="justify-content:space-between;margin-bottom:6px">
                         <div class="row" style="gap:6px">
                             <span class="tag">${escapeHTML(c.prova)} Q${c.numero}</span>
                             <span class="tag neutral">${escapeHTML(c.tema)}</span>
                         </div>
-                        <button class="danger" style="min-height:32px;padding:4px 10px;font-size:13px" onclick="deleteAnkiCard('${escapeHTML(c.uid)}')">Excluir</button>
+                        <button class="danger" style="min-height:30px;padding:3px 10px;font-size:12.5px" onclick="deleteAnkiCard('${escapeHTML(c.uid)}')">Excluir</button>
                     </div>
 
                     <label class="anki-field-lbl">Text (Cloze)</label>
                     <textarea onchange="updateAnkiCardField('${escapeHTML(c.uid)}', 'text', this.value)">${escapeHTML(c.text)}</textarea>
 
                     <label class="anki-field-lbl">Extra</label>
-                    <textarea style="min-height:64px" onchange="updateAnkiCardField('${escapeHTML(c.uid)}', 'extra', this.value)">${escapeHTML(c.extra)}</textarea>
+                    <textarea style="min-height:60px" onchange="updateAnkiCardField('${escapeHTML(c.uid)}', 'extra', this.value)">${escapeHTML(c.extra)}</textarea>
 
                     <label class="anki-field-lbl">Lecture Notes</label>
                     <input type="text" style="margin-bottom:0" value="${escapeHTML(c.lectureNotes)}" onchange="updateAnkiCardField('${escapeHTML(c.uid)}', 'lectureNotes', this.value)">
@@ -3945,16 +3826,8 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 9. RENDERIZAÇÃO DE COMPONENTES DE QUESTÃO
+        // 11. RENDERIZAÇÃO DE COMPONENTES DE QUESTÃO (COM MARKDOWN)
         // ==========================================
-        function escapeHTML(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
         function renderQuestionHTML(question, config) {
             if (!question) {
                 return `<p class="h">Nenhuma questão carregada. Verifique se o arquivo <code>questoes_mfc.js</code> está na mesma pasta do <code>index.html</code>.</p>`;
@@ -3962,14 +3835,14 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
 
             const {
                 answeredOption, isCorrect, explanation, showExplanation,
-                isLoadingAI, onSelectFnName, onToggleExpFnName, nextActionHTML, footerNoteHTML
+                isLoadingAI, onSelectFnName, onToggleExpFnName, nextActionHTML, footerNoteHTML, headerRightHTML
             } = config;
 
             const isAnswered = Boolean(answeredOption);
             const letters = Object.keys(question.opcoes || {}).filter(l => question.opcoes[l]);
 
             const optionsHTML = letters.map(letter => {
-                const text = question.opcoes?.[letter] || "";
+                const text = cleanExtractedGibberish(question.opcoes?.[letter] || "");
                 let cls = "opt";
                 if (isAnswered) {
                     if (question.correta === letter) cls += " ok";
@@ -3997,7 +3870,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             }
 
             const expBox = (isAnswered && showExplanation)
-                ? `<div class="exp">${explanation ? escapeHTML(explanation) : '<span class="spinner"></span> Gerando explicação...'}</div>`
+                ? `<div class="exp"><div class="exp-hd">Comentário clínico / gabarito</div>${explanation ? renderMarkdown(explanation) : '<span class="spinner"></span> Gerando explicação...'}</div>`
                 : "";
 
             const isGeneratingAnki = ankiGeneratingIds.has(question.id);
@@ -4034,13 +3907,18 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
     ${footerNoteHTML || ""}
   ` : "";
 
+            const cleanSupport = cleanExtractedGibberish(question.textoApoio || "");
+
             return `
     <div class="q-meta">
-      <span class="tag">${escapeHTML(normalizeExamLabel(question.prova))} · Questão ${question.numero}</span>
-      <span class="tag neutral">${escapeHTML(question.tema)}</span>
+      <div class="q-meta-tags">
+        <span class="tag">${escapeHTML(normalizeExamLabel(question.prova))} · Questão ${question.numero}</span>
+        <span class="tag neutral">${escapeHTML(question.tema)}</span>
+      </div>
+      ${headerRightHTML || ""}
     </div>
-    ${question.textoApoio ? `<details class="support-text-box"><summary>📄 Texto de apoio da questão</summary><div class="support-text-content">${escapeHTML(question.textoApoio)}</div></details>` : ""}
-    <p class="q">${escapeHTML(question.enunciado)}</p>
+    ${cleanSupport ? `<details class="support-text-box" open><summary>📄 Texto de apoio da questão</summary><div class="support-text-content">${renderMarkdown(cleanSupport)}</div></details>` : ""}
+    <div class="q">${renderMarkdown(question.enunciado)}</div>
     <div class="opts">${optionsHTML}</div>
     ${feedbackHTML}
     ${actionsHTML}
@@ -4048,15 +3926,24 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 10. CONTROLADORES DA ABA HOJE
+        // 12. DASHBOARD INICIAL + ABA TMFC
         // ==========================================
         let todayShowExplanation = false;
         let todayLoadingAI = false;
 
-        function renderTodayTab() {
-            const streak = state.streak || 0;
-            document.getElementById("streakNumber").textContent = streak;
+        function trainWeakestTopic() {
+            if (!weakestTopicNameCache) return;
+            switchTab("praticar");
+            const sel = document.getElementById("topicSelect");
+            const targetVal = `TEMA:${weakestTopicNameCache}`;
+            if (sel && Array.from(sel.options).some(o => o.value === targetVal)) {
+                sel.value = targetVal;
+                startPracticeSession();
+            }
+        }
 
+        function renderInicioTab() {
+            // Métricas gerais
             const entries = Object.entries(state.topicStats).filter(([, v]) => v.total > 0);
             if (entries.length > 0) {
                 const sortedByAcc = [...entries].sort((a, b) => (b[1].correct / b[1].total) - (a[1].correct / a[1].total));
@@ -4088,28 +3975,114 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             document.getElementById("totalSolvedCount").textContent = totalSolved;
             document.getElementById("overallAccuracySub").textContent = `${totalSolved === 1 ? "resolvido" : "resolvidos"} · ${globalAcc}% acerto`;
 
-            const block = document.getElementById("streakTextBlock");
-            const doneToday = Boolean(state.todayAnsweredOption);
-            if (streak === 0) {
-                block.innerHTML = "Nenhum dia seguido ainda.<br>Resolva o exercício de hoje para começar.";
-            } else {
-                const unit = streak === 1 ? "dia seguido" : "dias seguidos";
-                const sub = doneToday ? "Questão de hoje feita. Parabéns!" : "Resolva a questão de hoje para manter a sequência.";
-                block.innerHTML = `${unit}<br>${sub}`;
-            }
+            // Cartão TMFC + Cartões de cada cronograma
+            const todayStr = getTodayStr();
+            const tmfcQ = getAllQuestions().find(item => item.id === state.todayQuestionId);
+            const tmfcDone = Boolean(state.todayAnsweredOption);
+            const tmfcHistory = state.history.filter(h => !String(h.id).startsWith("imp_") && !String(h.id).startsWith("ia_"));
+            const tmfcHits = tmfcHistory.filter(h => h.isCorrect === true).length;
+            const tmfcAcc = tmfcHistory.length > 0 ? Math.round((tmfcHits / tmfcHistory.length) * 100) : 0;
 
+            let cardsHtml = `
+                <button type="button" class="dash-study-card" onclick="switchTab('tmfc')">
+                    <div>
+                        <div class="dash-study-top">
+                            <h3 class="dash-study-title">TMFC · Questão Diária</h3>
+                            <span class="tag ${tmfcDone ? "ok" : "warn"}">${tmfcDone ? "Concluído ✓" : "Pendente"}</span>
+                        </div>
+                        <p class="dash-study-sub">${tmfcQ ? escapeHTML(tmfcQ.tema) : "Revisão diária de Medicina de Família"}</p>
+                    </div>
+                    <div>
+                        <div class="prog-track"><div class="prog-fill ${tmfcDone ? "done" : ""}" style="width:${tmfcDone ? 100 : 0}%"></div></div>
+                        <div class="dash-study-footer">
+                            <span>Hoje: ${tmfcDone ? "1/1" : "0/1"}</span>
+                            <span>${tmfcHistory.length} resolvidas (${tmfcAcc}% acerto)</span>
+                        </div>
+                    </div>
+                </button>
+            `;
+
+            const plans = state.studyPlans || [];
+            plans.forEach(p => {
+                const allQ = getQuestionsForBanks(p.selectedExams, p.onlyMed);
+                const answers = p.answers || {};
+                let answered = 0;
+                let hits = 0;
+                let solvedToday = 0;
+
+                allQ.forEach(q => {
+                    const a = answers[q.id];
+                    if (a) {
+                        answered++;
+                        if (a.isCorrect === true) hits++;
+                        if (a.date === todayStr) solvedToday++;
+                    }
+                });
+
+                const metrics = calculateScheduleMetrics(
+                    p.examDate,
+                    p.daysOfWeek,
+                    p.hoursPerDay,
+                    allQ.length,
+                    answered
+                );
+                const dailyGoal = metrics.dailyTarget > 0
+                    ? metrics.dailyTarget
+                    : Math.max(1, Math.ceil(allQ.length / Math.max(1, metrics.effectiveStudyDays)));
+
+                const pctDone = allQ.length > 0 ? Math.round((answered / allQ.length) * 100) : 0;
+                const pctAcc = answered > 0 ? Math.round((hits / answered) * 100) : 0;
+                const metToday = solvedToday >= dailyGoal;
+                const banksLabel = (p.selectedExams || []).join(" + ");
+
+                cardsHtml += `
+                    <button type="button" class="dash-study-card" onclick="openPlanTab('${escapeHTML(p.id)}')">
+                        <div>
+                            <div class="dash-study-top">
+                                <h3 class="dash-study-title">${escapeHTML(p.title)}</h3>
+                                <span class="tag ${metToday ? "ok" : ""}">${metrics.calendarDays > 0 ? `${metrics.calendarDays}d` : "Hoje"}</span>
+                            </div>
+                            <p class="dash-study-sub">${escapeHTML(banksLabel)}</p>
+                        </div>
+                        <div>
+                            <div class="prog-track"><div class="prog-fill ${metToday ? "done" : ""}" style="width:${pctDone}%"></div></div>
+                            <div class="dash-study-footer">
+                                <span>Hoje: <b>${solvedToday}/${dailyGoal}</b>${metToday ? " ✓" : ""}</span>
+                                <span>Banco: ${answered}/${allQ.length} (${pctDone}% · ${pctAcc}% acerto)</span>
+                            </div>
+                        </div>
+                    </button>
+                `;
+            });
+
+            document.getElementById("homeDashboardCards").innerHTML = cardsHtml;
+            renderSidebarWidgets();
+        }
+
+        function renderTmfcTab() {
             const q = getAllQuestions().find(item => item.id === state.todayQuestionId);
+            const doneToday = Boolean(state.todayAnsweredOption);
+
             if (q) {
                 document.getElementById("todayTopicLabel").textContent = q.tema;
                 document.getElementById("todayExamBadge").textContent = normalizeExamLabel(q.prova);
                 document.getElementById("todayKindBadge").textContent = (state.topicStats[q.tema]?.total > 0) ? "Revisão" : "Tópico novo";
             }
 
-            const nextBtnHTML = `<button class="pri" onclick="switchTab('prova')">Ir para Estudo Focado →</button>`;
+            const statusPill = document.getElementById("tmfcTodayStatusPill");
+            if (statusPill) {
+                statusPill.textContent = doneToday ? "Concluído hoje ✓" : "Pendente hoje";
+                statusPill.className = doneToday ? "tag ok" : "tag warn";
+            }
+
+            const firstPlan = (state.studyPlans || [])[0];
+            const nextBtnHTML = firstPlan
+                ? `<button class="pri" onclick="openPlanTab('${escapeHTML(firstPlan.id)}')">Ir para ${escapeHTML(firstPlan.title)} →</button>`
+                : `<button class="pri" onclick="switchTab('inicio')">Voltar ao Início →</button>`;
 
             const extraNote = state.todayIsCorrect === false
-                ? `<p class="h" style="margin:12px 0 0">Vamos reforçar este tema com 5 exercícios logo abaixo.</p>`
-                : `<p class="h" style="margin:12px 0 0">O mínimo de hoje está feito. Continue no seu cronograma em <i>Estudo Focado</i> ou <i>Praticar</i>.</p>`;
+                ? `<p class="h" style="margin:8px 0 0">Reforce este tema com 5 exercícios logo abaixo.</p>`
+                : "";
 
             document.getElementById("todayQuestionCard").innerHTML = renderQuestionHTML(q, {
                 answeredOption: state.todayAnsweredOption,
@@ -4136,10 +4109,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 state.todayAnsweredOption = letter;
                 state.todayIsCorrect = isCorrect;
                 await recordAnswer(q, letter, isCorrect, true);
-                renderTodayTab();
+                renderTmfcTab();
             } else {
                 todayLoadingAI = true;
-                renderTodayTab();
+                renderTmfcTab();
                 const aiRes = await evaluateWithAI(q, letter);
                 todayLoadingAI = false;
                 state.todayExplanation = aiRes.explanation;
@@ -4148,7 +4121,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 state.todayAnsweredOption = letter;
                 state.todayIsCorrect = isCorrect;
                 await recordAnswer(q, letter, isCorrect, true);
-                renderTodayTab();
+                renderTmfcTab();
             }
         }
 
@@ -4156,17 +4129,17 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             todayShowExplanation = !todayShowExplanation;
             const q = getAllQuestions().find(item => item.id === state.todayQuestionId);
             if (todayShowExplanation && q && isBadExp(state.todayExplanation || state.explanationsCache[q.id])) {
-                renderTodayTab();
+                renderTmfcTab();
                 const aiRes = await evaluateWithAI(q, state.todayAnsweredOption);
                 state.todayExplanation = aiRes.explanation;
                 state.explanationsCache[q.id] = aiRes.explanation;
                 await saveState(true);
             }
-            renderTodayTab();
+            renderTmfcTab();
         }
 
         // ==========================================
-        // 11. CONTROLADORES DA ABA PRATICAR
+        // 13. CONTROLADORES DA ABA PRATICAR
         // ==========================================
         function populateTopicDropdown() {
             const select = document.getElementById("topicSelect");
@@ -4327,14 +4300,10 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 12. CONTROLADORES DA ABA REFORÇO
+        // 14. REFORÇO EMBUTIDO NA ABA TMFC
         // ==========================================
         let reforcoShowExp = false;
         let reforcoLoadingAI = false;
-
-        function updateReforcoBadge() {
-            // Mantida por compatibilidade; o reforço diário agora é exibido diretamente na aba Hoje
-        }
 
         function renderReforcoTab() {
             const wrapper = document.getElementById("todayReforcoWrapper");
@@ -4432,7 +4401,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 13. HISTÓRICO & DADOS
+        // 15. HISTÓRICO & DADOS
         // ==========================================
         function renderHistoryTab() {
             const container = document.getElementById("historyListContainer");
@@ -4490,8 +4459,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             persistLocalOnly();
             await queueSync();
             renderDadosTab();
-            renderTodayTab();
-            
+            renderInicioTab();
         }
 
         function disconnectGitHubSync() {
@@ -4534,7 +4502,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                     if (!Array.isArray(state.studyPlans)) state.studyPlans = [];
                     await saveState(true);
                     updateAnkiBadge();
-                    switchTab("hoje");
+                    switchTab("inicio");
                     showToast("Backup importado!");
                 } catch (err) {
                     showToast("Arquivo JSON inválido.");
@@ -4555,28 +4523,83 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 14. NAVEGAÇÃO ENTRE ABAS & INICIALIZAÇÃO
+        // 16. ATALHOS DE TECLADO & NAVEGAÇÃO ENTRE ABAS
         // ==========================================
+        document.addEventListener("keydown", (e) => {
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            const tag = document.activeElement?.tagName;
+            if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+
+            const key = e.key.toUpperCase();
+            const numMap = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+            const letter = numMap[key] || (["A", "B", "C", "D", "E"].includes(key) ? key : null);
+
+            if (activeTab === "plano") {
+                const plan = getActivePlan();
+                const questions = getActivePlanQuestionsList();
+                const currQ = questions[plan?.currentIndex || 0];
+                if (!plan || !currQ) return;
+
+                if (letter && currQ.opcoes && currQ.opcoes[letter] && !plan.answers?.[currQ.id]) {
+                    e.preventDefault();
+                    answerPlanQuestion(letter);
+                } else if (e.key === "ArrowRight") {
+                    e.preventDefault();
+                    navigatePlanQuestion(1);
+                } else if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    navigatePlanQuestion(-1);
+                } else if (key === "X" && plan.answers?.[currQ.id]) {
+                    e.preventDefault();
+                    togglePlanExplanation();
+                }
+            } else if (activeTab === "tmfc") {
+                const q = getAllQuestions().find(item => item.id === state.todayQuestionId);
+                if (!q) return;
+                if (letter && q.opcoes && q.opcoes[letter] && !state.todayAnsweredOption) {
+                    e.preventDefault();
+                    answerTodayQuestion(letter);
+                } else if (key === "X" && state.todayAnsweredOption) {
+                    e.preventDefault();
+                    toggleTodayExplanation();
+                }
+            } else if (activeTab === "praticar" && practiceSession) {
+                const q = practiceSession.queue[practiceSession.index];
+                if (!q) return;
+                if (letter && q.opcoes && q.opcoes[letter] && !practiceSession.answers[q.id]) {
+                    e.preventDefault();
+                    answerPracticeQuestion(letter);
+                } else if (e.key === "ArrowRight" && practiceSession.answers[q.id]) {
+                    e.preventDefault();
+                    nextPracticeQuestion();
+                } else if (key === "X" && practiceSession.answers[q.id]) {
+                    e.preventDefault();
+                    togglePracticeExplanation();
+                }
+            }
+        });
+
         function switchTab(tabName) {
             activeTab = tabName;
             document.getElementById("main").className = tabName;
-            document.body.classList.toggle("compact-header", tabName === "prova" || tabName === "praticar");
-            document.querySelectorAll("nav button").forEach(btn => {
+            document.body.classList.toggle("compact-header", tabName === "tmfc" || tabName === "plano" || tabName === "praticar");
+            document.querySelectorAll("nav > button").forEach(btn => {
                 btn.classList.toggle("on", btn.dataset.tab === tabName);
             });
 
-            document.getElementById("tab-hoje").style.display = tabName === "hoje" ? "contents" : "none";
-            ["prova", "praticar", "anki", "historico", "dados"].forEach(id => {
+            ["inicio", "tmfc", "plano", "praticar", "anki", "historico", "dados"].forEach(id => {
                 document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabName);
             });
 
-            if (tabName === "hoje") renderTodayTab();
-            if (tabName === "prova") renderProvaTab();
+            renderSidebarWidgets();
+
+            if (tabName === "inicio") renderInicioTab();
+            if (tabName === "tmfc") renderTmfcTab();
+            if (tabName === "plano") renderPlanoTab();
             if (tabName === "praticar") {
                 populateTopicDropdown();
                 renderReviewFocusList();
             }
-            if (tabName === "reforco") renderReforcoTab();
             if (tabName === "anki") renderAnkiTab();
             if (tabName === "historico") renderHistoryTab();
             if (tabName === "dados") renderDadosTab();
@@ -4589,10 +4612,9 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 await queueSync();
             }
             await ensureDailyQuestion();
-            updateReforcoBadge();
             updateAnkiBadge();
             renderSidebarWidgets();
-            switchTab("hoje");
+            switchTab("inicio");
         });
 
         let lastVisibilitySync = 0;
@@ -4608,7 +4630,8 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             if (state.todayDate !== getTodayStr()) {
                 todayShowExplanation = false;
                 await ensureDailyQuestion();
-                if (activeTab === "hoje") renderTodayTab();
+                if (activeTab === "tmfc") renderTmfcTab();
+                if (activeTab === "inicio") renderInicioTab();
             }
         });
     </script>
