@@ -376,7 +376,12 @@
         input[type=file] {
             width: 100%;
             max-width: 100%;
-            font-size: 14px
+            font-size: 14px;
+            padding: 8px;
+            border: 1px dashed var(--line);
+            border-radius: 10px;
+            background: var(--bg);
+            margin-bottom: 12px
         }
 
         textarea {
@@ -402,42 +407,6 @@
             .grid-2 {
                 grid-template-columns: 1fr
             }
-        }
-
-        .weekday-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 12px
-        }
-
-        .wday-btn {
-            min-width: 44px;
-            min-height: 38px;
-            padding: 6px 10px;
-            border-radius: 9px;
-            border: 1px solid var(--line);
-            background: var(--bg);
-            font-size: 13.5px;
-            font-weight: 600;
-            color: var(--mut);
-            transition: all .15s
-        }
-
-        .wday-btn.active {
-            background: var(--acc);
-            border-color: var(--acc);
-            color: #fff
-        }
-
-        .calc-preview {
-            background: var(--bg);
-            border: 1px solid var(--bd);
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-bottom: 12px;
-            font-size: 13.5px;
-            color: var(--fg)
         }
 
         .pri {
@@ -526,18 +495,6 @@
             content: "Coment\00e1rio cl\00edn\0069co / gabarito \00b7 ";
             font-weight: 700;
             color: var(--hint-t)
-        }
-
-        .exam-plan-card {
-            background: var(--bg);
-            border: 1px solid var(--bd);
-            border-radius: 12px;
-            padding: 12px 14px;
-            margin-bottom: 10px
-        }
-
-        .exam-plan-card:last-child {
-            margin-bottom: 0
         }
 
         .prog-track {
@@ -717,13 +674,13 @@
         nav button {
             flex: 1 1 0;
             min-width: 0;
-            max-width: 130px;
+            max-width: 120px;
             background: none;
             border: 0;
             border-radius: 10px;
             padding: 8px 2px;
             min-height: 44px;
-            font-size: 12px;
+            font-size: 11.5px;
             line-height: 1.2;
             color: var(--mut)
         }
@@ -753,6 +710,43 @@
 
         #toast.show {
             opacity: 1
+        }
+
+        .q-jump-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 12px
+        }
+
+        .q-pill {
+            min-width: 34px;
+            height: 32px;
+            padding: 0 6px;
+            border-radius: 8px;
+            border: 1px solid var(--bd);
+            background: var(--bg);
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--fg)
+        }
+
+        .q-pill.curr {
+            border-color: var(--acc);
+            box-shadow: 0 0 0 1px var(--acc);
+            font-weight: 700
+        }
+
+        .q-pill.done-ok {
+            background: var(--ok-bg);
+            border-color: var(--ok);
+            color: var(--ok-t)
+        }
+
+        .q-pill.done-no {
+            background: var(--err-bg);
+            border-color: var(--err);
+            color: var(--err-t)
         }
 
         @media (max-width:420px) {
@@ -813,8 +807,8 @@
             }
 
             nav button {
-                font-size: 14.5px;
-                max-width: 160px
+                font-size: 14px;
+                max-width: 145px
             }
 
             #toast {
@@ -898,7 +892,7 @@
     </header>
 
     <main id="main" class="hoje">
-        <!-- ABA 1: HOJE -->
+        <!-- ABA 1: HOJE (FOCO DIÁRIO TMFC) -->
         <div id="tab-hoje" style="display:contents">
             <div class="card streak">
                 <div class="top">
@@ -934,98 +928,109 @@
                 </div>
             </div>
 
-            <!-- MODO PADRÃO (SEM PROVA ATIVA): 1 QUESTÃO DIÁRIA DO TMFC -->
-            <div id="standardDailyWrapper" style="display:contents">
-                <div class="topic">
-                    <span>Tema de hoje</span>
-                    <b id="todayTopicLabel">—</b>
-                    <span class="tag neutral" id="todayExamBadge">TMFC</span>
-                    <span class="tag" id="todayKindBadge">Tópico novo</span>
-                </div>
-
-                <div class="card ex" id="todayQuestionCard"></div>
+            <div class="topic">
+                <span>Tema de hoje</span>
+                <b id="todayTopicLabel">—</b>
+                <span class="tag neutral" id="todayExamBadge">TMFC</span>
+                <span class="tag" id="todayKindBadge">Tópico novo</span>
             </div>
 
-            <!-- MODO PROVA ATIVA: FILA CALCULADA POR QUESTÕES / DIAS DISPONÍVEIS / HORAS POR DIA -->
-            <div id="examDailyQueueWrapper" class="hidden" style="display:grid;gap:14px">
-                <div class="topic">
-                    <span>Meta de hoje</span>
-                    <b id="examQueueHeaderTitle">Questão 1 de 5</b>
-                    <span class="tag warn" id="examQueueBadge">Prova ativa</span>
-                    <span class="tag neutral" id="examPaceBadge">0 min/questão</span>
-                </div>
-                <div class="card ex" id="examDailyQuestionCard"></div>
-            </div>
+            <div class="card ex" id="todayQuestionCard"></div>
+        </div>
 
-            <!-- GERENCIADOR DE PROVAS EM MENTE -->
-            <div class="card" id="examPlannerCard">
-                <div class="row" style="justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        <!-- ABA 2: PROVA ESPECÍFICA (IMPORTAÇÃO PDF + TREINO FOCADO) -->
+        <div id="tab-prova" class="hidden" style="display:grid;gap:14px">
+            <div class="card">
+                <div class="row" style="justify-content:space-between;align-items:flex-start;margin-bottom:6px">
                     <div>
-                        <h2 id="examPlannerHeading">Tem alguma prova em mente?</h2>
-                        <p class="h" style="margin:0" id="examPlannerSub">Configure a data da prova, os dias da semana em que você pode estudar e quantas horas por dia tem disponíveis. O app divide todas as questões pelo seu calendário real.</p>
+                        <h2>Estudo Focado por Prova</h2>
+                        <p class="h" style="margin:0">Importe provas e gabaritos em PDF direto pelo navegador (leitura em 2 colunas adaptada para FAFIPA e outras bancas) e treine uma prova específica do início ao fim.</p>
                     </div>
-                    <button class="ghost" onclick="toggleAddExamForm()">+ Adicionar prova</button>
+                    <button class="pri" onclick="toggleImportPdfPanel()">+ Importar PDF</button>
                 </div>
 
-                <!-- Formulário de nova prova / upload de PDFs -->
-                <div id="addExamFormPanel" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)">
-                    <label class="lbl" for="newExamNameInput">Nome da prova / concurso</label>
-                    <input type="text" id="newExamNameInput" placeholder="Ex.: Pinhais - Médico ESF (FAFIPA)" oninput="updatePlanCalculationPreview()">
+                <!-- Painel de Upload de PDFs -->
+                <div id="importPdfPanel" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)">
+                    <div class="grid-2">
+                        <div>
+                            <label class="lbl" for="importExamNameInput">Nome da prova</label>
+                            <input type="text" id="importExamNameInput" placeholder="Ex.: FAFIPA - Campo Magro 2016">
+                        </div>
+                        <div>
+                            <label class="lbl" for="importCargoInput">Cargo no gabarito (opcional / recomendado)</label>
+                            <input type="text" id="importCargoInput" placeholder="Ex.: MÉDICO DA FAMÍLIA ou 4415 - MÉDICO">
+                        </div>
+                    </div>
 
                     <div class="grid-2">
                         <div>
-                            <label class="lbl" for="newExamDateInput">Data da prova</label>
-                            <input type="date" id="newExamDateInput" onchange="updatePlanCalculationPreview()">
+                            <label class="lbl" for="importProvaPdfInput">1. Arquivo PDF da Prova</label>
+                            <input type="file" id="importProvaPdfInput" accept=".pdf,application/pdf">
                         </div>
                         <div>
-                            <label class="lbl" for="newExamHoursInput">Horas disponíveis por dia de estudo</label>
-                            <input type="number" id="newExamHoursInput" min="0.5" max="12" step="0.5" value="1" oninput="updatePlanCalculationPreview()">
+                            <label class="lbl" for="importGabPdfInput">2. Arquivo PDF do Gabarito (se separado)</label>
+                            <input type="file" id="importGabPdfInput" accept=".pdf,application/pdf">
                         </div>
                     </div>
 
-                    <label class="lbl">Dias da semana disponíveis para estudar</label>
-                    <div class="weekday-grid" id="weekdaySelector">
-                        <button type="button" class="wday-btn active" data-day="1" onclick="toggleWeekdayBtn(this)">Seg</button>
-                        <button type="button" class="wday-btn active" data-day="2" onclick="toggleWeekdayBtn(this)">Ter</button>
-                        <button type="button" class="wday-btn active" data-day="3" onclick="toggleWeekdayBtn(this)">Qua</button>
-                        <button type="button" class="wday-btn active" data-day="4" onclick="toggleWeekdayBtn(this)">Qui</button>
-                        <button type="button" class="wday-btn active" data-day="5" onclick="toggleWeekdayBtn(this)">Sex</button>
-                        <button type="button" class="wday-btn" data-day="6" onclick="toggleWeekdayBtn(this)">Sáb</button>
-                        <button type="button" class="wday-btn" data-day="0" onclick="toggleWeekdayBtn(this)">Dom</button>
+                    <div class="grid-2">
+                        <div>
+                            <label class="lbl" for="importStartQInput">Extrair a partir da questão nº</label>
+                            <input type="number" id="importStartQInput" min="1" max="100" value="1">
+                        </div>
+                        <div>
+                            <label class="lbl" for="importStartPageInput">Página inicial das questões no PDF</label>
+                            <input type="number" id="importStartPageInput" min="1" max="50" value="3">
+                        </div>
                     </div>
 
-                    <label class="lbl" for="newExamSourceSelect">Fonte das questões</label>
-                    <select id="newExamSourceSelect" onchange="toggleExamSourceInputs(); updatePlanCalculationPreview();">
-                        <option value="UPLOAD">Fazer upload de PDF(s) agora (prova + gabarito)</option>
-                        <option value="PRELOADED">Usar prova já extraída no banco (pdfs_concursos ou TMFC)</option>
-                    </select>
-
-                    <div id="examUploadInputs">
-                        <label class="lbl" for="examPdfFilesInput">PDF da Prova (selecione prova e gabarito juntos, se houver)</label>
-                        <input type="file" id="examPdfFilesInput" accept=".pdf,application/pdf" multiple style="margin-bottom:12px" onchange="updatePlanCalculationPreview()">
-                    </div>
-
-                    <div id="examPreloadedInputs" class="hidden">
-                        <label class="lbl" for="preloadedExamSelect">Prova / Banco extraído</label>
-                        <select id="preloadedExamSelect" onchange="updatePlanCalculationPreview()"></select>
-                    </div>
-
-                    <div class="calc-preview" id="planCalcPreview">
-                        Selecione a data, os dias da semana e a fonte das questões para ver o cálculo da meta diária.
-                    </div>
+                    <p class="h" style="font-size:13px">Dica FAFIPA: use questão inicial <b>1</b> para a prova inteira, ou <b>16</b> (Cianorte), <b>11</b> (Palmas) e <b>26</b> (Campo Magro) para importar apenas Medicina.</p>
 
                     <div class="row">
-                        <button class="pri" id="createExamPlanBtn" onclick="createExamPlan()">Criar cronograma</button>
-                        <button class="ghost" onclick="toggleAddExamForm(false)">Cancelar</button>
+                        <button class="pri" id="btnRunPdfImport" onclick="handleImportSpecificExam()">Ler PDFs e Salvar</button>
+                        <button class="ghost" onclick="toggleImportPdfPanel(false)">Cancelar</button>
                     </div>
                 </div>
+            </div>
 
-                <!-- Lista de provas ativas e progresso -->
-                <div id="activeExamsSummaryList" style="margin-top:12px"></div>
+            <!-- Seletor e Painel da Prova Selecionada -->
+            <div class="card">
+                <label class="lbl" for="specificExamSelect">Selecione a prova para estudar</label>
+                <div class="row" style="align-items:stretch">
+                    <div style="flex:1 1 260px">
+                        <select id="specificExamSelect" style="margin-bottom:0" onchange="onSelectSpecificExam()"></select>
+                    </div>
+                    <button class="ghost" id="btnFilterOnlySpecific" onclick="toggleSpecificOnlyFilter()">Só Medicina / Específicas: OFF</button>
+                    <button class="danger hidden" id="btnDeleteUploadedExam" onclick="deleteSelectedUploadedExam()">Excluir prova</button>
+                </div>
+
+                <div id="specificExamStatsBox" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)">
+                    <div class="row" style="justify-content:space-between">
+                        <div>
+                            <b id="specExamTitle">Prova</b>
+                            <span class="sm" id="specExamSummary" style="display:block">0 de 0 respondidas · 0% de acerto</span>
+                        </div>
+                        <button class="ghost" style="min-height:34px;padding:4px 12px;font-size:13px" onclick="resetSpecificExamProgress()">Zerar respostas desta prova</button>
+                    </div>
+                    <div class="prog-track"><div class="prog-fill" id="specExamProgressBar" style="width:0%"></div></div>
+                    <div class="q-jump-grid" id="specExamJumpGrid"></div>
+                </div>
+            </div>
+
+            <!-- Card da Questão da Prova Específica -->
+            <div id="specificExamQuestionWrapper" class="hidden" style="display:grid;gap:14px">
+                <div class="card">
+                    <div class="row" style="justify-content:space-between">
+                        <button class="ghost" onclick="navigateSpecificExam(-1)">← Anterior</button>
+                        <span id="specExamCounterBadge" style="font-weight:600;font-size:14px">Questão 1 de 50</span>
+                        <button class="pri" onclick="navigateSpecificExam(1)">Próxima →</button>
+                    </div>
+                </div>
+                <div class="card" id="specificExamQuestionCard"></div>
             </div>
         </div>
 
-        <!-- ABA 2: PRATICAR -->
+        <!-- ABA 3: PRATICAR -->
         <div id="tab-praticar" class="hidden">
             <div id="practiceSetupPanel" class="card">
                 <h2>Praticar mais</h2>
@@ -1062,7 +1067,7 @@
             </div>
         </div>
 
-        <!-- ABA 3: REFORÇO -->
+        <!-- ABA 4: REFORÇO -->
         <div id="tab-reforco" class="hidden">
             <div id="reforcoEmptyPanel" class="card empty">
                 <b>Nenhuma lista de reforço</b>
@@ -1084,7 +1089,7 @@
             </div>
         </div>
 
-        <!-- ABA 4: ANKI -->
+        <!-- ABA 5: ANKI -->
         <div id="tab-anki" class="hidden" style="display:grid;gap:14px">
             <div class="card">
                 <div class="row" style="justify-content:space-between;align-items:flex-start">
@@ -1105,7 +1110,7 @@
             <div id="ankiListContainer"></div>
         </div>
 
-        <!-- ABA 5: HISTÓRICO -->
+        <!-- ABA 6: HISTÓRICO -->
         <div id="tab-historico" class="hidden">
             <div class="card">
                 <h2>Histórico</h2>
@@ -1114,7 +1119,7 @@
             </div>
         </div>
 
-        <!-- ABA 6: DADOS -->
+        <!-- ABA 7: DADOS -->
         <div id="tab-dados" class="hidden" style="display:grid;gap:14px">
             <div class="card">
                 <h2>Sincronização na Nuvem (GitHub Gist)</h2>
@@ -1158,6 +1163,7 @@
 
     <nav role="tablist">
         <button class="on" data-tab="hoje" onclick="switchTab('hoje')">Hoje</button>
+        <button data-tab="prova" id="navProvaBtn" onclick="switchTab('prova')">Prova</button>
         <button data-tab="praticar" onclick="switchTab('praticar')">Praticar</button>
         <button data-tab="reforco" id="navReforcoBtn" onclick="switchTab('reforco')">Reforço</button>
         <button data-tab="anki" id="navAnkiBtn" onclick="switchTab('anki')">Anki</button>
@@ -1215,7 +1221,6 @@
         const LEGACY_KEYS = ["temfc_bare_minimum_v2", "temfc_bare_minimum_v1"];
         const GIST_FILENAME = "temfc_progress_sync.json";
         const GEMINI_MODEL = "gemini-3.5-flash";
-        const WEEKDAY_NAMES = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
         let state = {
             updatedAt: 0,
@@ -1238,11 +1243,10 @@
             explanationsCache: {},
             ankiCards: [],
             uploadedExamQuestions: [],
-            examPlans: [],
-            examDailyDate: null,
-            examDailyQueue: [],
-            examDailyIndex: 0,
-            examDailyAnswers: {}
+            selectedSpecificExam: "",
+            specificExamIndex: 0,
+            specificExamOnlyMed: false,
+            specificExamAnswers: {}
         };
 
         let activeTab = "hoje";
@@ -1346,47 +1350,6 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
         }
 
-        function daysUntil(dateStr) {
-            const today = new Date(getTodayStr() + "T00:00:00");
-            const target = new Date(dateStr + "T00:00:00");
-            return Math.round((target - today) / (1000 * 60 * 60 * 24));
-        }
-
-        // Conta quantos dias de estudo reais existem entre hoje (inclusive) e a véspera/dia da prova
-        function countAvailableStudyDays(examDateStr, studyWeekdays) {
-            const daysSet = new Set(Array.isArray(studyWeekdays) && studyWeekdays.length > 0 ? studyWeekdays : [1, 2, 3, 4, 5]);
-            const start = new Date(getTodayStr() + "T00:00:00");
-            const end = new Date(examDateStr + "T00:00:00");
-            if (end < start) return 0;
-
-            let count = 0;
-            const cursor = new Date(start);
-            while (cursor <= end) {
-                if (daysSet.has(cursor.getDay())) {
-                    count++;
-                }
-                cursor.setDate(cursor.getDate() + 1);
-            }
-            return count;
-        }
-
-        function getNextStudyDateLabel(examDateStr, studyWeekdays) {
-            const daysSet = new Set(Array.isArray(studyWeekdays) ? studyWeekdays : []);
-            if (daysSet.size === 0) return "";
-            const cursor = new Date(getTodayStr() + "T00:00:00");
-            const end = new Date(examDateStr + "T00:00:00");
-            cursor.setDate(cursor.getDate() + 1);
-            while (cursor <= end) {
-                if (daysSet.has(cursor.getDay())) {
-                    const dd = String(cursor.getDate()).padStart(2, "0");
-                    const mm = String(cursor.getMonth() + 1).padStart(2, "0");
-                    return `${WEEKDAY_NAMES[cursor.getDay()]} (${dd}/${mm})`;
-                }
-                cursor.setDate(cursor.getDate() + 1);
-            }
-            return "";
-        }
-
         function persistLocalOnly() {
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
             try { window.name = JSON.stringify({ __tmfc_state: state }); } catch (e) { }
@@ -1419,10 +1382,8 @@
             if (loaded) {
                 state = { ...state, ...loaded };
                 if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
-                if (!Array.isArray(state.examPlans)) state.examPlans = [];
                 if (!Array.isArray(state.uploadedExamQuestions)) state.uploadedExamQuestions = [];
-                if (!Array.isArray(state.examDailyQueue)) state.examDailyQueue = [];
-                if (!state.examDailyAnswers) state.examDailyAnswers = {};
+                if (!state.specificExamAnswers) state.specificExamAnswers = {};
                 persistLocalOnly();
             }
         }
@@ -1503,8 +1464,8 @@
                             apiKey: savedApiKey
                         };
                         if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
-                        if (!Array.isArray(state.examPlans)) state.examPlans = [];
                         if (!Array.isArray(state.uploadedExamQuestions)) state.uploadedExamQuestions = [];
+                        if (!state.specificExamAnswers) state.specificExamAnswers = {};
                         persistLocalOnly();
                     } else if ((state.updatedAt || 0) > (remoteState.updatedAt || 0)) {
                         await pushToGitHubGist();
@@ -1543,51 +1504,126 @@
         }
 
         // ==========================================
-        // 4. LEITURA DE PDF DE CONCURSO NO NAVEGADOR
+        // 4. LEITOR DE PDF EM 2 COLUNAS & GABARITOS (FAFIPA / CONCURSOS)
         // ==========================================
-        async function extractTextFromPdfFile(file) {
+        async function extractTwoColumnPdfText(file, startPage = 3) {
             if (!window.pdfjsLib) throw new Error("Biblioteca PDF.js não carregada.");
             const buffer = await file.arrayBuffer();
             const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
-            const pages = [];
+            const pagesText = [];
+
+            const firstPage = Math.max(1, Math.min(startPage, pdf.numPages));
+
+            for (let p = firstPage; p <= pdf.numPages; p++) {
+                const page = await pdf.getPage(p);
+                const viewport = page.getViewport({ scale: 1.0 });
+                const midX = viewport.width / 2;
+                const content = await page.getTextContent();
+
+                const leftCol = [];
+                const rightCol = [];
+
+                for (const item of content.items) {
+                    const str = item.str.trim();
+                    if (!str) continue;
+
+                    // Filtra cabeçalhos, rodapés e marcas d'água repetitivas do PCI Concursos / FAFIPA
+                    if (/^(www\.pciconcursos\.com\.br|PCI\s*Concursos|Cargo:\s*MÉDICO.*|MÉDICO\s+CLÍNICO\s+GERAL(?:\s+40H)?|Página\s*-?\s*\d+\s*-?|\d+)$/i.test(str)) {
+                        continue;
+                    }
+
+                    const x = item.transform[4];
+                    const y = item.transform[5];
+
+                    if (x < midX - 18) {
+                        leftCol.push({ x, y, str });
+                    } else {
+                        rightCol.push({ x, y, str });
+                    }
+                }
+
+                const sortAndJoinColumn = (items) => {
+                    items.sort((a, b) => {
+                        if (Math.abs(b.y - a.y) > 4) return b.y - a.y;
+                        return a.x - b.x;
+                    });
+
+                    let out = "";
+                    let lastY = null;
+                    for (const it of items) {
+                        if (lastY !== null && Math.abs(it.y - lastY) > 4) {
+                            out += "\n";
+                        } else if (out && !out.endsWith("\n")) {
+                            out += " ";
+                        }
+                        out += it.str;
+                        lastY = it.y;
+                    }
+                    return out;
+                };
+
+                pagesText.push(sortAndJoinColumn(leftCol));
+                pagesText.push(sortAndJoinColumn(rightCol));
+            }
+
+            return pagesText.join("\n");
+        }
+
+        async function extractFlatPdfText(file) {
+            if (!window.pdfjsLib) throw new Error("Biblioteca PDF.js não carregada.");
+            const buffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+            const parts = [];
             for (let p = 1; p <= pdf.numPages; p++) {
                 const page = await pdf.getPage(p);
                 const content = await page.getTextContent();
-                let lastY = null;
-                let line = "";
-                const lines = [];
-                for (const item of content.items) {
-                    const y = Math.round(item.transform[5]);
-                    if (lastY !== null && Math.abs(y - lastY) > 4) {
-                        lines.push(line.trim());
-                        line = "";
-                    }
-                    line += item.str + " ";
-                    lastY = y;
-                }
-                if (line.trim()) lines.push(line.trim());
-                pages.push(lines.join("\n"));
+                parts.push(content.items.map(i => i.str).join(" "));
             }
-            return pages.join("\n");
+            return parts.join("\n");
         }
 
-        function parseAnswerKeyFromText(text) {
-            const clean = text.replace(/\b20\d{2}\b/g, "");
-            const map = {};
-            const rx = /(?:Quest[ãa]o\s*)?\b(\d{1,3})\s*(?:[-–—.:)|\s]+)\s*([A-Ea-e]|anulada|ANULADA|x|X|\*)\b/g;
-            let m;
-            while ((m = rx.exec(clean)) !== null) {
-                const num = parseInt(m[1], 10);
-                const ans = m[2].toUpperCase();
-                if (num >= 1 && num <= 120 && !map[num]) {
-                    map[num] = ["ANULADA", "X", "*"].includes(ans) ? "ANULADA" : ans;
+        function parseFafipaAnswerKey(rawGabText, targetCargo = "") {
+            let norm = rawGabText.replace(/\s+/g, " ");
+
+            if (targetCargo && targetCargo.trim()) {
+                const idx = norm.toUpperCase().indexOf(targetCargo.trim().toUpperCase());
+                if (idx === -1) {
+                    throw new Error(`Cargo "${targetCargo}" não encontrado no gabarito. Confira o nome exato no PDF.`);
                 }
+                norm = norm.slice(idx, idx + 2200);
             }
+
+            const map = {};
+
+            // Formato 1 (FAFIPA 2019/2022 e bancas padrão): "01: B  02: D ... 09: X"
+            const colonPairs = [...norm.matchAll(/\b(\d{1,3})\s*[:\-–.]\s*([A-Ea-eXx\*]|ANULADA)\b/g)];
+            if (colonPairs.length >= 15) {
+                for (const m of colonPairs) {
+                    const num = parseInt(m[1], 10);
+                    const ans = m[2].toUpperCase();
+                    if (num >= 1 && num <= 120 && !map[num]) {
+                        map[num] = ["X", "*", "ANULADA"].includes(ans) ? "ANULADA" : ans;
+                    }
+                }
+                return map;
+            }
+
+            // Formato 2 (FAFIPA antigo 2016 - Campo Magro): sequência contínua de 30 a 60 letras (ex: DABCAABCD...)
+            const compact = norm.replace(/\s+/g, "");
+            const seqMatch = compact.match(/([A-E]{25,60})/);
+            if (seqMatch) {
+                const seq = seqMatch[1];
+                for (let i = 0; i < seq.length; i++) {
+                    map[i + 1] = seq[i];
+                }
+                return map;
+            }
+
             return map;
         }
 
         function detectDiscipline(prevText, currentDisc) {
-            const tail = prevText.slice(-400);
+            const tail = prevText.slice(-500);
             const rules = [
                 [/L[ÍI]NGUA\s+PORTUGUESA/i, "Língua Portuguesa"],
                 [/RACIOC[ÍI]NIO\s+L[ÓO]GICO|MATEM[ÁA]TICA/i, "Raciocínio Lógico"],
@@ -1602,374 +1638,339 @@
             return currentDisc;
         }
 
-        function parseQuestionsFromExamText(rawText, examName, planId, externalGabarito = {}) {
-            const parts = rawText.split(/\nGABARITO(?:\s+PRELIMINAR|\s+DEFINITIVO|\s+OFICIAL)?\b/i);
-            const examBody = parts[0];
-            const inlineGab = parts.length > 1 ? parseAnswerKeyFromText(parts[1]) : {};
-            const gabarito = { ...inlineGab, ...externalGabarito };
+        function parseQuestionsFromTwoColumnText(rawText, examName, gabaritoMap = {}, startQuestionNum = 1) {
+            // Normaliza parênteses quebrados como "(D " sem fechar
+            let cleaned = rawText.replace(/\(([A-E])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])/g, "($1) ");
 
-            const blocks = examBody.split(/\n(?:QUEST[ÃA]O\s+)?(\d{1,2})\s*(?:[-–—.)]|\n)\s*/i);
+            // Une linhas quebradas dentro de parágrafos, preservando "Questão XX" e "(A)"
+            cleaned = cleaned.replace(/\n(?!(?:Quest[ãa]o\s*\d{1,2}\b|\([A-E]\)|[A-E]\s*[-.)]))/gi, " ");
+
+            const blocks = cleaned.split(/(?=Quest[ãa]o\s*\d{1,2}\b)/i);
             const results = [];
-            let currentDisc = "Conhecimentos Específicos";
+            let currentDisc = "Língua Portuguesa";
 
-            for (let i = 1; i < blocks.length - 1; i += 2) {
-                currentDisc = detectDiscipline(blocks[i - 1], currentDisc);
-                const num = parseInt(blocks[i], 10);
-                if (num < 1 || num > 100) continue;
-                const resp = gabarito[num];
-                if (resp === "ANULADA") continue;
+            for (const block of blocks) {
+                currentDisc = detectDiscipline(block, currentDisc);
+                const mNum = block.match(/^Quest[ãa]o\s*(\d{1,2})\b\s*([\s\S]*)/i);
+                if (!mNum) continue;
 
-                const content = blocks[i + 1].trim();
-                const m5 = content.match(/(.*?)\n\(?A\s*[-.)]\s*(.*?)\n\(?B\s*[-.)]\s*(.*?)\n\(?C\s*[-.)]\s*(.*?)\n\(?D\s*[-.)]\s*(.*?)\n\(?E\s*[-.)]\s*(.*)/s);
-                const m4 = !m5 ? content.match(/(.*?)\n\(?A\s*[-.)]\s*(.*?)\n\(?B\s*[-.)]\s*(.*?)\n\(?C\s*[-.)]\s*(.*?)\n\(?D\s*[-.)]\s*(.*)/s) : null;
+                const num = parseInt(mNum[1], 10);
+                if (num < startQuestionNum) continue;
 
-                if (!m5 && !m4) continue;
-                const m = m5 || m4;
-                const opcoes = {
-                    A: m[2].replace(/\s+/g, " ").trim(),
-                    B: m[3].replace(/\s+/g, " ").trim(),
-                    C: m[4].replace(/\s+/g, " ").trim(),
-                    D: m[5].replace(/\s+/g, " ").trim()
-                };
-                if (m5) {
-                    opcoes.E = m[6].replace(/\s+/g, " ").trim();
+                // Se passou da questão 15 e ainda estava como Português sem cabeçalho explícito, assume Específicas
+                if (num >= 16 && currentDisc === "Língua Portuguesa" && !/TEXTO\s*01/i.test(block)) {
+                    currentDisc = "Conhecimentos Específicos";
                 }
 
+                const resp = gabaritoMap[num] || null;
+                if (resp === "ANULADA") continue;
+
+                const body = mNum[2].trim();
+                const parts = body.split(/\(([A-E])\)\s*/);
+                const enunciado = parts[0].replace(/\s+/g, " ").trim();
+
+                const opcoes = {};
+                for (let i = 1; i < parts.length - 1; i += 2) {
+                    const letter = parts[i].toUpperCase();
+                    const textOpt = parts[i + 1].replace(/\s+/g, " ").trim();
+                    if (textOpt) opcoes[letter] = textOpt;
+                }
+
+                if (Object.keys(opcoes).length < 2) continue;
+
+                const warnings = [];
+                if (Object.keys(opcoes).length < 4) warnings.push("Menos de 4 alternativas extraídas (verificar PDF)");
+                if (/figura acima|imagem a seguir|figura a seguir/i.test(enunciado)) warnings.push("Questão depende de imagem no PDF");
+
                 results.push({
-                    id: `plan_${planId}_q${num}_${results.length}`,
-                    planId,
+                    id: `imp_${examName.replace(/[^a-zA-Z0-9]/g, "_")}_q${num}_${results.length}`,
                     categoria: "CONCURSO",
                     prova: examName,
                     tema: currentDisc,
                     numero: num,
-                    enunciado: m[1].replace(/\s+/g, " ").trim(),
+                    enunciado,
                     opcoes,
-                    correta: resp || null
+                    correta: resp,
+                    aviso: warnings.join(" • ")
                 });
             }
+
             return results;
         }
 
         // ==========================================
-        // 5. CRONOGRAMA DE PROVAS & CÁLCULO POR HORAS E DIAS DA SEMANA
+        // 5. ABA DEDICADA: PROVA ESPECÍFICA
         // ==========================================
-        function getActiveExamPlans() {
-            const today = getTodayStr();
-            return (state.examPlans || []).filter(p => p.examDate >= today);
-        }
-
-        function computePlanScheduleMetrics(plan) {
-            const answeredSet = new Set(state.history.map(h => h.id));
-            const totalQ = plan.questionIds.length;
-            const remainingQ = plan.questionIds.filter(id => !answeredSet.has(id)).length;
-            const studyDaysLeft = countAvailableStudyDays(plan.examDate, plan.studyWeekdays);
-            const dailyHours = Number(plan.dailyHours) || 1;
-            const totalHoursAvailable = studyDaysLeft * dailyHours;
-
-            if (remainingQ === 0 || studyDaysLeft === 0) {
-                return {
-                    totalQ,
-                    remainingQ,
-                    studyDaysLeft,
-                    dailyHours,
-                    totalHoursAvailable,
-                    questionsPerStudyDay: 0,
-                    minutesPerQuestion: 0,
-                    questionsPerHour: 0
-                };
-            }
-
-            // Divide o total de questões restantes pelos dias de estudo disponíveis até a prova
-            const questionsPerStudyDay = Math.ceil(remainingQ / studyDaysLeft);
-            const minutesAvailablePerDay = dailyHours * 60;
-            const minutesPerQuestion = Math.max(1, Math.round((minutesAvailablePerDay / questionsPerStudyDay) * 10) / 10);
-            const questionsPerHour = Math.round((questionsPerStudyDay / dailyHours) * 10) / 10;
-
-            return {
-                totalQ,
-                remainingQ,
-                studyDaysLeft,
-                dailyHours,
-                totalHoursAvailable,
-                questionsPerStudyDay,
-                minutesPerQuestion,
-                questionsPerHour
-            };
-        }
-
-        async function rebuildMergedExamDailyQueue(forceRebuild = false, ignoreWeekdayFilter = false) {
-            const today = getTodayStr();
-            const todayDow = new Date(today + "T00:00:00").getDay();
-            const activePlans = getActiveExamPlans();
-
-            if (activePlans.length === 0) {
-                if (state.examDailyQueue.length > 0 || state.examDailyDate !== null) {
-                    state.examDailyQueue = [];
-                    state.examDailyDate = null;
-                    state.examDailyIndex = 0;
-                    state.examDailyAnswers = {};
-                    await saveState(true);
-                }
-                return;
-            }
-
-            if (!forceRebuild && state.examDailyDate === today && state.examDailyQueue.length > 0) {
-                return;
-            }
-
-            const answeredSet = new Set(state.history.map(h => h.id));
-            const allQ = getAllQuestions();
-            const sortedPlans = [...activePlans].sort((a, b) => a.examDate.localeCompare(b.examDate));
-            const buckets = [];
-
-            for (const plan of sortedPlans) {
-                const weekdays = Array.isArray(plan.studyWeekdays) ? plan.studyWeekdays : [1, 2, 3, 4, 5];
-                if (!ignoreWeekdayFilter && !weekdays.includes(todayDow)) {
-                    continue;
-                }
-
-                const metrics = computePlanScheduleMetrics(plan);
-                const quota = metrics.questionsPerStudyDay;
-                if (quota <= 0) continue;
-
-                const planQuestions = allQ.filter(q => plan.questionIds.includes(q.id));
-                const unseen = planQuestions.filter(q => !answeredSet.has(q.id));
-                if (unseen.length === 0) continue;
-
-                // Prioriza disciplinas/temas com maior taxa de erro
-                const weighted = [...unseen].sort((a, b) => {
-                    const stA = state.topicStats[a.tema];
-                    const stB = state.topicStats[b.tema];
-                    const errA = stA && stA.total > 0 ? stA.errors / stA.total : 0.25;
-                    const errB = stB && stB.total > 0 ? stB.errors / stB.total : 0.25;
-                    return (errB - errA) + (Math.random() * 0.2 - 0.1);
-                });
-
-                buckets.push({
-                    plan,
-                    items: weighted.slice(0, quota).map(q => ({
-                        questionId: q.id,
-                        planId: plan.id,
-                        planName: plan.name,
-                        minutesPerQuestion: metrics.minutesPerQuestion
-                    }))
-                });
-            }
-
-            // Mescla proporcionalmente intercalando as provas ativas no dia
-            const merged = [];
-            let added = true;
-            let idx = 0;
-            while (added) {
-                added = false;
-                for (const b of buckets) {
-                    if (idx < b.items.length) {
-                        merged.push(b.items[idx]);
-                        added = true;
-                    }
-                }
-                idx++;
-            }
-
-            state.examDailyDate = today;
-            state.examDailyQueue = merged;
-            state.examDailyIndex = 0;
-            state.examDailyAnswers = {};
-            await saveState(true);
-        }
-
-        function getSelectedWeekdaysFromForm() {
-            return Array.from(document.querySelectorAll("#weekdaySelector .wday-btn.active"))
-                .map(btn => parseInt(btn.dataset.day, 10));
-        }
-
-        function toggleWeekdayBtn(btn) {
-            btn.classList.toggle("active");
-            updatePlanCalculationPreview();
-        }
-
-        function updatePlanCalculationPreview() {
-            const previewEl = document.getElementById("planCalcPreview");
-            if (!previewEl) return;
-
-            const examDate = document.getElementById("newExamDateInput").value;
-            const dailyHours = parseFloat(document.getElementById("newExamHoursInput").value) || 0;
-            const weekdays = getSelectedWeekdaysFromForm();
-            const sourceMode = document.getElementById("newExamSourceSelect").value;
-
-            if (!examDate || dailyHours <= 0 || weekdays.length === 0) {
-                previewEl.textContent = "Informe a data da prova, pelo menos 1 dia da semana e as horas por dia para calcular o ritmo.";
-                return;
-            }
-
-            const studyDays = countAvailableStudyDays(examDate, weekdays);
-            const totalHours = Math.round(studyDays * dailyHours * 10) / 10;
-
-            let qCount = 0;
-            if (sourceMode === "PRELOADED") {
-                const chosenExam = document.getElementById("preloadedExamSelect").value;
-                if (chosenExam) {
-                    qCount = getAllQuestions().filter(q => normalizeExamLabel(q.prova) === chosenExam).length;
-                }
-            }
-
-            if (studyDays === 0) {
-                previewEl.textContent = "Nenhum dia de estudo disponível até a data escolhida com esses dias da semana.";
-                return;
-            }
-
-            if (qCount > 0) {
-                const qPerDay = Math.ceil(qCount / studyDays);
-                const minPerQ = Math.round(((dailyHours * 60) / qPerDay) * 10) / 10;
-                previewEl.innerHTML = `<b>${studyDays} dia(s) de estudo</b> até a prova (${weekdays.length}x/sem · <b>${totalHours}h totais</b>).<br>Dividindo <b>${qCount} questões</b>: meta de <b>${qPerDay} questão(ões) por dia de estudo</b> (~${minPerQ} min/questão).`;
-            } else {
-                previewEl.innerHTML = `<b>${studyDays} dia(s) de estudo</b> até a prova (${weekdays.length}x/sem · <b>${totalHours}h totais</b>).<br>Assim que os PDFs forem lidos, dividiremos o total de questões pelos <b>${studyDays} dias</b> e <b>${dailyHours}h/dia</b>.`;
-            }
-        }
-
-        function toggleAddExamForm(forceState = null) {
-            const panel = document.getElementById("addExamFormPanel");
+        function toggleImportPdfPanel(forceState = null) {
+            const panel = document.getElementById("importPdfPanel");
             const show = forceState !== null ? forceState : panel.classList.contains("hidden");
             panel.classList.toggle("hidden", !show);
-            if (show) {
-                populatePreloadedExamsDropdown();
-                const dateInput = document.getElementById("newExamDateInput");
-                if (!dateInput.value) dateInput.value = "2027-01-24";
-                updatePlanCalculationPreview();
-            }
         }
 
-        function toggleExamSourceInputs() {
-            const mode = document.getElementById("newExamSourceSelect").value;
-            document.getElementById("examUploadInputs").classList.toggle("hidden", mode !== "UPLOAD");
-            document.getElementById("examPreloadedInputs").classList.toggle("hidden", mode !== "PRELOADED");
-        }
+        async function handleImportSpecificExam() {
+            const examName = document.getElementById("importExamNameInput").value.trim();
+            const cargo = document.getElementById("importCargoInput").value.trim();
+            const provaFile = document.getElementById("importProvaPdfInput").files[0];
+            const gabFile = document.getElementById("importGabPdfInput").files[0];
+            const startQ = parseInt(document.getElementById("importStartQInput").value, 10) || 1;
+            const startPage = parseInt(document.getElementById("importStartPageInput").value, 10) || 3;
 
-        function populatePreloadedExamsDropdown() {
-            const sel = document.getElementById("preloadedExamSelect");
-            const allQ = getAllQuestions();
-            const exams = Array.from(new Set(allQ.map(q => normalizeExamLabel(q.prova))));
-            if (exams.length === 0) {
-                sel.innerHTML = `<option value="">Nenhuma prova carregada no banco</option>`;
-            } else {
-                sel.innerHTML = exams.map(ex => {
-                    const count = allQ.filter(q => normalizeExamLabel(q.prova) === ex).length;
-                    return `<option value="${escapeHTML(ex)}">${escapeHTML(ex)} (${count} questões)</option>`;
-                }).join("");
-            }
-        }
+            if (!examName) return showToast("Informe o nome da prova.");
+            if (!provaFile) return showToast("Selecione o arquivo PDF da prova.");
 
-        async function createExamPlan() {
-            const name = document.getElementById("newExamNameInput").value.trim();
-            const examDate = document.getElementById("newExamDateInput").value;
-            const dailyHours = parseFloat(document.getElementById("newExamHoursInput").value) || 0;
-            const studyWeekdays = getSelectedWeekdaysFromForm();
-            const sourceMode = document.getElementById("newExamSourceSelect").value;
-
-            if (!name) return showToast("Informe o nome da prova.");
-            if (!examDate) return showToast("Informe a data da prova.");
-            if (daysUntil(examDate) < 0) return showToast("A data da prova precisa ser hoje ou futura.");
-            if (dailyHours <= 0) return showToast("Informe quantas horas por dia você tem disponíveis.");
-            if (studyWeekdays.length === 0) return showToast("Marque pelo menos 1 dia da semana para estudar.");
-
-            const btn = document.getElementById("createExamPlanBtn");
+            const btn = document.getElementById("btnRunPdfImport");
             btn.disabled = true;
-            btn.textContent = "Processando...";
+            btn.textContent = "Lendo PDFs...";
 
             try {
-                const planId = "exam_" + Date.now();
-                let questionIds = [];
-
-                if (sourceMode === "UPLOAD") {
-                    const files = Array.from(document.getElementById("examPdfFilesInput").files || []);
-                    if (files.length === 0) {
-                        btn.disabled = false;
-                        btn.textContent = "Criar cronograma";
-                        return showToast("Selecione pelo menos o PDF da prova.");
-                    }
-
-                    let combinedGabarito = {};
-                    const examTexts = [];
-
-                    for (const f of files) {
-                        const txt = await extractTextFromPdfFile(f);
-                        if (/gabarito/i.test(f.name) && txt.length < 15000) {
-                            combinedGabarito = { ...combinedGabarito, ...parseAnswerKeyFromText(txt) };
-                        } else {
-                            examTexts.push(txt);
-                        }
-                    }
-
-                    let extractedAll = [];
-                    for (const txt of examTexts) {
-                        const qs = parseQuestionsFromExamText(txt, name, planId, combinedGabarito);
-                        extractedAll = extractedAll.concat(qs);
-                    }
-
-                    if (extractedAll.length === 0) {
-                        throw new Error("Não foi possível identificar questões neste PDF. Rode o extrair_questoes.py no Mac ou confira o arquivo.");
-                    }
-
-                    state.uploadedExamQuestions.push(...extractedAll);
-                    questionIds = extractedAll.map(q => q.id);
-                } else {
-                    const chosenExam = document.getElementById("preloadedExamSelect").value;
-                    if (!chosenExam) {
-                        btn.disabled = false;
-                        btn.textContent = "Criar cronograma";
-                        return showToast("Nenhuma prova selecionada.");
-                    }
-                    questionIds = getAllQuestions()
-                        .filter(q => normalizeExamLabel(q.prova) === chosenExam)
-                        .map(q => q.id);
+                let gabaritoMap = {};
+                if (gabFile) {
+                    const gabText = await extractFlatPdfText(gabFile);
+                    gabaritoMap = parseFafipaAnswerKey(gabText, cargo);
                 }
 
-                const newPlan = {
-                    id: planId,
-                    name,
-                    examDate,
-                    dailyHours,
-                    studyWeekdays,
-                    questionIds,
-                    createdAt: getTodayStr()
-                };
+                const provaText = await extractTwoColumnPdfText(provaFile, startPage);
+                const extracted = parseQuestionsFromTwoColumnText(provaText, examName, gabaritoMap, startQ);
 
-                state.examPlans.push(newPlan);
-                await rebuildMergedExamDailyQueue(true, false);
+                if (extracted.length === 0) {
+                    throw new Error("Nenhuma questão identificada. Tente ajustar a página inicial ou confira se o PDF tem texto selecionável.");
+                }
 
-                const metrics = computePlanScheduleMetrics(newPlan);
-                toggleAddExamForm(false);
-                document.getElementById("newExamNameInput").value = "";
-                document.getElementById("examPdfFilesInput").value = "";
-                renderTodayTab();
-                showToast(`Cronograma criado: ${metrics.questionsPerStudyDay} questões/dia de estudo!`);
+                // Remove versão anterior com o mesmo nome se existir
+                state.uploadedExamQuestions = (state.uploadedExamQuestions || []).filter(q => q.prova !== examName);
+                state.uploadedExamQuestions.push(...extracted);
+                state.selectedSpecificExam = examName;
+                state.specificExamIndex = 0;
+
+                await saveState(true);
+                toggleImportPdfPanel(false);
+                document.getElementById("importExamNameInput").value = "";
+                document.getElementById("importProvaPdfInput").value = "";
+                document.getElementById("importGabPdfInput").value = "";
+
+                renderProvaTab();
+                showToast(`${extracted.length} questões importadas de "${examName}" ✓`);
             } catch (err) {
                 console.error(err);
-                showToast(err.message || "Erro ao criar cronograma.");
+                showToast(err.message || "Erro ao importar PDF.");
             } finally {
                 btn.disabled = false;
-                btn.textContent = "Criar cronograma";
+                btn.textContent = "Ler PDFs e Salvar";
             }
         }
 
-        async function removeExamPlan(planId) {
-            if (!confirm("Remover esta prova do cronograma?")) return;
-            state.examPlans = (state.examPlans || []).filter(p => p.id !== planId);
-            state.uploadedExamQuestions = (state.uploadedExamQuestions || []).filter(q => q.planId !== planId);
-            await rebuildMergedExamDailyQueue(true, false);
-            await ensureDailyQuestion();
-            renderTodayTab();
-            showToast("Prova removida.");
+        function getSpecificExamQuestionsList() {
+            const examName = state.selectedSpecificExam;
+            if (!examName) return [];
+            let list = getAllQuestions().filter(q => normalizeExamLabel(q.prova) === examName);
+            if (state.specificExamOnlyMed) {
+                const filtered = list.filter(q => !["Língua Portuguesa", "Raciocínio Lógico", "Informática", "Conhecimentos Gerais"].includes(q.tema));
+                if (filtered.length > 0) list = filtered;
+            }
+            return list.sort((a, b) => (a.numero || 0) - (b.numero || 0));
         }
 
-        async function advanceNextStudyDayQueue() {
-            await rebuildMergedExamDailyQueue(true, true);
-            renderTodayTab();
-            showToast("Meta de estudo adiantada para hoje!");
+        function renderProvaTab() {
+            const select = document.getElementById("specificExamSelect");
+            const allQ = getAllQuestions();
+            const examNames = Array.from(new Set(allQ.map(q => normalizeExamLabel(q.prova))));
+
+            if (examNames.length === 0) {
+                select.innerHTML = `<option value="">Nenhuma prova disponível ainda</option>`;
+                document.getElementById("specificExamStatsBox").classList.add("hidden");
+                document.getElementById("specificExamQuestionWrapper").classList.add("hidden");
+                return;
+            }
+
+            if (!state.selectedSpecificExam || !examNames.includes(state.selectedSpecificExam)) {
+                // Prioriza provas importadas primeiro, se existirem
+                const uploadedNames = Array.from(new Set((state.uploadedExamQuestions || []).map(q => q.prova)));
+                state.selectedSpecificExam = uploadedNames.length > 0 ? uploadedNames[uploadedNames.length - 1] : examNames[0];
+            }
+
+            select.innerHTML = examNames.map(name => {
+                const count = allQ.filter(q => normalizeExamLabel(q.prova) === name).length;
+                const isImp = (state.uploadedExamQuestions || []).some(q => q.prova === name);
+                return `<option value="${escapeHTML(name)}" ${name === state.selectedSpecificExam ? "selected" : ""}>${escapeHTML(name)} (${count} questões)${isImp ? " • PDF Importado" : ""}</option>`;
+            }).join("");
+
+            const isUploaded = (state.uploadedExamQuestions || []).some(q => q.prova === state.selectedSpecificExam);
+            document.getElementById("btnDeleteUploadedExam").classList.toggle("hidden", !isUploaded);
+
+            const filterBtn = document.getElementById("btnFilterOnlySpecific");
+            filterBtn.textContent = `Só Medicina / Específicas: ${state.specificExamOnlyMed ? "ON" : "OFF"}`;
+            filterBtn.style.borderColor = state.specificExamOnlyMed ? "var(--acc)" : "var(--line)";
+            filterBtn.style.color = state.specificExamOnlyMed ? "var(--acc)" : "inherit";
+
+            const questions = getSpecificExamQuestionsList();
+            const statsBox = document.getElementById("specificExamStatsBox");
+            const qWrapper = document.getElementById("specificExamQuestionWrapper");
+
+            if (questions.length === 0) {
+                statsBox.classList.add("hidden");
+                qWrapper.classList.add("hidden");
+                return;
+            }
+
+            statsBox.classList.remove("hidden");
+            qWrapper.classList.remove("hidden");
+
+            const idx = Math.max(0, Math.min(state.specificExamIndex || 0, questions.length - 1));
+            state.specificExamIndex = idx;
+
+            let answeredCount = 0;
+            let hitsCount = 0;
+            questions.forEach(q => {
+                const ans = state.specificExamAnswers[q.id];
+                if (ans) {
+                    answeredCount++;
+                    if (ans.isCorrect === true) hitsCount++;
+                }
+            });
+
+            const pctDone = Math.round((answeredCount / questions.length) * 100);
+            const pctAcc = answeredCount > 0 ? Math.round((hitsCount / answeredCount) * 100) : 0;
+
+            document.getElementById("specExamTitle").textContent = state.selectedSpecificExam;
+            document.getElementById("specExamSummary").textContent = `${answeredCount} de ${questions.length} respondidas · ${hitsCount} acertos (${pctAcc}% de aproveitamento)`;
+            document.getElementById("specExamProgressBar").style.width = `${pctDone}%`;
+
+            // Grade de navegação rápida por número da questão
+            document.getElementById("specExamJumpGrid").innerHTML = questions.map((q, i) => {
+                const ans = state.specificExamAnswers[q.id];
+                let cls = "q-pill";
+                if (i === idx) cls += " curr";
+                if (ans) {
+                    cls += ans.isCorrect === true ? " done-ok" : (ans.isCorrect === false ? " done-no" : "");
+                }
+                return `<button class="${cls}" onclick="jumpToSpecificExamQuestion(${i})">${q.numero}</button>`;
+            }).join("");
+
+            const currQ = questions[idx];
+            const currAns = state.specificExamAnswers[currQ.id];
+            document.getElementById("specExamCounterBadge").textContent = `Questão ${idx + 1} de ${questions.length} (Nº ${currQ.numero})`;
+
+            const isLast = idx >= questions.length - 1;
+            const nextBtnHTML = isLast
+                ? `<button class="pri" onclick="jumpToSpecificExamQuestion(0)">Voltar ao início ↺</button>`
+                : `<button class="pri" onclick="navigateSpecificExam(1)">Próxima questão →</button>`;
+
+            const warningBanner = currQ.aviso
+                ? `<div class="fb info" style="margin-bottom:10px">⚠️ ${escapeHTML(currQ.aviso)}</div>`
+                : "";
+
+            document.getElementById("specificExamQuestionCard").innerHTML = warningBanner + renderQuestionHTML(currQ, {
+                answeredOption: currAns?.selected || null,
+                isCorrect: currAns ? currAns.isCorrect : null,
+                explanation: currAns?.explanation || state.explanationsCache[currQ.id],
+                showExplanation: specificExamShowExp,
+                isLoadingAI: specificExamLoadingAI,
+                onSelectFnName: "answerSpecificExamQuestion",
+                onToggleExpFnName: "toggleSpecificExamExplanation",
+                nextActionHTML: nextBtnHTML
+            });
+        }
+
+        let specificExamShowExp = false;
+        let specificExamLoadingAI = false;
+
+        async function onSelectSpecificExam() {
+            state.selectedSpecificExam = document.getElementById("specificExamSelect").value;
+            state.specificExamIndex = 0;
+            specificExamShowExp = false;
+            await saveState(false);
+            renderProvaTab();
+        }
+
+        async function toggleSpecificOnlyFilter() {
+            state.specificExamOnlyMed = !state.specificExamOnlyMed;
+            state.specificExamIndex = 0;
+            specificExamShowExp = false;
+            await saveState(false);
+            renderProvaTab();
+        }
+
+        async function jumpToSpecificExamQuestion(index) {
+            state.specificExamIndex = index;
+            specificExamShowExp = false;
+            await saveState(false);
+            renderProvaTab();
+        }
+
+        async function navigateSpecificExam(delta) {
+            const questions = getSpecificExamQuestionsList();
+            if (questions.length === 0) return;
+            state.specificExamIndex = Math.max(0, Math.min(questions.length - 1, (state.specificExamIndex || 0) + delta));
+            specificExamShowExp = false;
+            await saveState(false);
+            renderProvaTab();
+            scrollTo(0, 0);
+        }
+
+        async function answerSpecificExamQuestion(letter) {
+            const questions = getSpecificExamQuestionsList();
+            const q = questions[state.specificExamIndex || 0];
+            if (!q || state.specificExamAnswers[q.id]) return;
+
+            if (q.correta) {
+                const isCorrect = letter === q.correta;
+                state.specificExamAnswers[q.id] = { selected: letter, isCorrect };
+                await recordAnswer(q, letter, isCorrect, false);
+                renderProvaTab();
+            } else {
+                specificExamLoadingAI = true;
+                renderProvaTab();
+                const aiRes = await evaluateWithAI(q, letter);
+                specificExamLoadingAI = false;
+                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
+                state.explanationsCache[q.id] = aiRes.explanation;
+                const isCorrect = q.correta ? (letter === q.correta) : null;
+                state.specificExamAnswers[q.id] = { selected: letter, isCorrect, explanation: aiRes.explanation };
+                await recordAnswer(q, letter, isCorrect, false);
+                renderProvaTab();
+            }
+        }
+
+        async function toggleSpecificExamExplanation() {
+            specificExamShowExp = !specificExamShowExp;
+            const questions = getSpecificExamQuestionsList();
+            const q = questions[state.specificExamIndex || 0];
+            const ans = q ? state.specificExamAnswers[q.id] : null;
+            if (specificExamShowExp && q && !state.explanationsCache[q.id]) {
+                renderProvaTab();
+                const aiRes = await evaluateWithAI(q, ans?.selected);
+                state.explanationsCache[q.id] = aiRes.explanation;
+                await saveState(true);
+            }
+            renderProvaTab();
+        }
+
+        async function resetSpecificExamProgress() {
+            const questions = getSpecificExamQuestionsList();
+            if (questions.length === 0) return;
+            if (!confirm(`Limpar todas as respostas marcadas em "${state.selectedSpecificExam}"?`)) return;
+            questions.forEach(q => {
+                delete state.specificExamAnswers[q.id];
+            });
+            state.specificExamIndex = 0;
+            await saveState(true);
+            renderProvaTab();
+            showToast("Respostas desta prova zeradas.");
+        }
+
+        async function deleteSelectedUploadedExam() {
+            const target = state.selectedSpecificExam;
+            if (!confirm(`Excluir a prova importada "${target}"?`)) return;
+            state.uploadedExamQuestions = (state.uploadedExamQuestions || []).filter(q => q.prova !== target);
+            state.selectedSpecificExam = "";
+            state.specificExamIndex = 0;
+            await saveState(true);
+            renderProvaTab();
+            showToast("Prova excluída.");
         }
 
         // ==========================================
-        // 6. SELEÇÃO INTELIGENTE DA QUESTÃO DO DIA (MODO PADRÃO TMFC)
+        // 6. SELEÇÃO INTELIGENTE DA QUESTÃO DO DIA (ABA HOJE - TMFC)
         // ==========================================
         function pickSmartQuestion(filterFn = null, onlyTmfc = false) {
             const sourcePool = onlyTmfc ? getTmfcQuestions() : getAllQuestions();
@@ -2061,7 +2062,6 @@
                 }
             }
 
-            // Se errou na meta diária (seja TMFC padrão ou meta de concurso), alimenta Reforço
             if (countsForStreak && isCorrect === false) {
                 const poolAll = getAllQuestions();
                 const sameTopic = poolAll.filter(q => q.tema === question.tema && q.id !== question.id);
@@ -2135,6 +2135,7 @@ Responda EXATAMENTE neste formato JSON puro (sem markdown):
 
         function reRenderCurrentView() {
             if (activeTab === "hoje") renderTodayTab();
+            else if (activeTab === "prova") renderProvaTab();
             else if (activeTab === "praticar") renderPracticeQuestion();
             else if (activeTab === "reforco") renderReforcoTab();
             else if (activeTab === "anki") renderAnkiTab();
@@ -2311,7 +2312,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 container.innerHTML = `
                     <div class="card empty">
                         <b>Nenhum flashcard criado ainda</b>
-                        Resolva uma questão na aba Hoje ou Praticar e clique em <b>+ Gerar Anki</b> para transformar os conceitos-chave em cards Cloze.<br>
+                        Resolva uma questão na aba Hoje, Prova ou Praticar e clique em <b>+ Gerar Anki</b> para transformar os conceitos-chave em cards Cloze.<br>
                         <button class="ghost" onclick="switchTab('hoje')">Ir para Hoje</button>
                     </div>`;
                 return;
@@ -2442,73 +2443,15 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
         }
 
         // ==========================================
-        // 10. CONTROLADORES DA ABA HOJE (MODO PADRÃO vs. MODO PROVA ATIVA)
+        // 10. CONTROLADORES DA ABA HOJE (TMFC DIÁRIO)
         // ==========================================
         let todayShowExplanation = false;
         let todayLoadingAI = false;
-        let examShowExplanation = false;
-        let examLoadingAI = false;
-
-        function renderExamPlannerSection() {
-            const activePlans = getActiveExamPlans();
-            const answeredSet = new Set(state.history.map(h => h.id));
-
-            const heading = document.getElementById("examPlannerHeading");
-            const sub = document.getElementById("examPlannerSub");
-            const summaryList = document.getElementById("activeExamsSummaryList");
-
-            if (activePlans.length === 0) {
-                heading.textContent = "Tem alguma prova em mente?";
-                sub.textContent = "Configure a data da prova, os dias da semana em que você pode estudar e quantas horas por dia tem disponíveis. O app divide todas as questões pelo seu calendário real.";
-                summaryList.innerHTML = "";
-                return;
-            }
-
-            heading.textContent = activePlans.length === 1
-                ? "Modo Prova Ativo"
-                : `Modo Prova Ativo (${activePlans.length} provas mescladas)`;
-            sub.textContent = "O modo 1 questão/dia do TMFC fica pausado enquanto você segue a meta calculada pelos seus dias da semana e horas disponíveis.";
-
-            summaryList.innerHTML = activePlans.map(plan => {
-                const metrics = computePlanScheduleMetrics(plan);
-                const solvedQ = plan.questionIds.filter(id => answeredSet.has(id)).length;
-                const pct = metrics.totalQ > 0 ? Math.round((solvedQ / metrics.totalQ) * 100) : 0;
-                const dateFormatted = `${plan.examDate.slice(8)}/${plan.examDate.slice(5, 7)}/${plan.examDate.slice(0, 4)}`;
-                const daysLabels = (plan.studyWeekdays || []).map(d => WEEKDAY_NAMES[d]).join(", ");
-
-                return `
-                    <div class="exam-plan-card">
-                        <div class="row" style="justify-content:space-between;align-items:flex-start">
-                            <div>
-                                <b>${escapeHTML(plan.name)}</b>
-                                <div class="sm" style="margin-top:2px">
-                                    Prova em <b>${dateFormatted}</b> · ${daysLabels} (${plan.dailyHours}h/dia · ${metrics.studyDaysLeft} dia(s) úteis = <b>${metrics.totalHoursAvailable}h</b>)
-                                </div>
-                                <div class="sm" style="margin-top:2px">
-                                    Meta: <b>${metrics.questionsPerStudyDay} questão(ões) por dia de estudo</b> (~${metrics.minutesPerQuestion} min/questão · ${metrics.questionsPerHour} q/h)
-                                </div>
-                            </div>
-                            <button class="danger" style="min-height:32px;padding:4px 10px;font-size:12.5px" onclick="removeExamPlan('${escapeHTML(plan.id)}')">Encerrar</button>
-                        </div>
-                        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-                        <div class="sm">${solvedQ} de ${metrics.totalQ} questões concluídas (${pct}%)</div>
-                    </div>
-                `;
-            }).join("");
-        }
 
         function renderTodayTab() {
-            const activePlans = getActiveExamPlans();
-            const isExamMode = activePlans.length > 0;
             const streak = state.streak || 0;
-
             document.getElementById("streakNumber").textContent = streak;
 
-            // Alterna exclusivamente entre Modo Padrão (1/dia TMFC) e Modo Prova Ativa
-            document.getElementById("standardDailyWrapper").style.display = isExamMode ? "none" : "contents";
-            document.getElementById("examDailyQueueWrapper").classList.toggle("hidden", !isExamMode);
-
-            // Estatísticas globais
             const entries = Object.entries(state.topicStats).filter(([, v]) => v.total > 0);
             if (entries.length > 0) {
                 const sortedByAcc = [...entries].sort((a, b) => (b[1].correct / b[1].total) - (a[1].correct / a[1].total));
@@ -2534,118 +2477,41 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             document.getElementById("overallAccuracySub").textContent = `${totalSolved === 1 ? "resolvido" : "resolvidos"} · ${globalAcc}% acerto`;
 
             const block = document.getElementById("streakTextBlock");
-
-            if (!isExamMode) {
-                // ======================================
-                // MODO PADRÃO: 1 QUESTÃO/DIA DO TMFC
-                // ======================================
-                const doneToday = Boolean(state.todayAnsweredOption);
-                if (streak === 0) {
-                    block.innerHTML = "Nenhum dia seguido ainda.<br>Resolva o exercício de hoje para começar.";
-                } else {
-                    const unit = streak === 1 ? "dia seguido" : "dias seguidos";
-                    const sub = doneToday ? "Questão de hoje feita. Parabéns!" : "Resolva a questão de hoje para manter a sequência.";
-                    block.innerHTML = `${unit}<br>${sub}`;
-                }
-
-                const q = getAllQuestions().find(item => item.id === state.todayQuestionId);
-                if (q) {
-                    document.getElementById("todayTopicLabel").textContent = q.tema;
-                    document.getElementById("todayExamBadge").textContent = normalizeExamLabel(q.prova);
-                    document.getElementById("todayKindBadge").textContent = (state.topicStats[q.tema]?.total > 0) ? "Revisão" : "Tópico novo";
-                }
-
-                const nextBtnHTML = state.todayIsCorrect === false
-                    ? `<button class="pri" onclick="switchTab('reforco')">Fazer reforço agora →</button>`
-                    : `<button class="pri" onclick="switchTab('praticar')">Praticar mais →</button>`;
-
-                const extraNote = state.todayIsCorrect === false
-                    ? `<p class="h" style="margin:12px 0 0">Vamos reforçar este tema com 5 exercícios.</p>`
-                    : `<p class="h" style="margin:12px 0 0">O mínimo de hoje está feito. Se quiser continuar, toque em <i>Praticar mais</i>.</p>`;
-
-                document.getElementById("todayQuestionCard").innerHTML = renderQuestionHTML(q, {
-                    answeredOption: state.todayAnsweredOption,
-                    isCorrect: state.todayIsCorrect,
-                    explanation: state.todayExplanation || state.explanationsCache[q?.id],
-                    showExplanation: todayShowExplanation,
-                    isLoadingAI: todayLoadingAI,
-                    onSelectFnName: "answerTodayQuestion",
-                    onToggleExpFnName: "toggleTodayExplanation",
-                    nextActionHTML: nextBtnHTML,
-                    footerNoteHTML: extraNote
-                });
+            const doneToday = Boolean(state.todayAnsweredOption);
+            if (streak === 0) {
+                block.innerHTML = "Nenhum dia seguido ainda.<br>Resolva o exercício de hoje para começar.";
             } else {
-                // ======================================
-                // MODO PROVA ATIVA: META CALCULADA POR HORAS & DIAS DA SEMANA
-                // ======================================
-                const queue = state.examDailyQueue || [];
-                const doneTodayCount = Object.keys(state.examDailyAnswers).length;
-                const allDoneToday = queue.length > 0 && doneTodayCount >= queue.length;
-
-                if (queue.length === 0) {
-                    // Hoje não é um dia da semana marcado para estudar
-                    const nextDates = activePlans
-                        .map(p => getNextStudyDateLabel(p.examDate, p.studyWeekdays))
-                        .filter(Boolean);
-                    const nextLabel = nextDates.length > 0 ? nextDates[0] : "o próximo dia marcado";
-
-                    block.innerHTML = streak > 0
-                        ? `${streak} ${streak === 1 ? "dia seguido" : "dias seguidos"}<br>Hoje é dia de descanso no seu cronograma.`
-                        : `Dia livre no cronograma.<br>Próximo dia de estudo: ${nextLabel}.`;
-
-                    document.getElementById("examQueueHeaderTitle").textContent = "Descanso programado hoje";
-                    document.getElementById("examQueueBadge").textContent = "Fora dos dias marcados";
-                    document.getElementById("examPaceBadge").textContent = `Próximo: ${nextLabel}`;
-
-                    document.getElementById("examDailyQuestionCard").innerHTML = `
-                        <div class="empty" style="padding:18px 8px">
-                            <b>Hoje não está marcado na sua semana de estudo</b>
-                            Seu próximo dia previsto no cronograma é <b>${escapeHTML(nextLabel)}</b>.<br>
-                            <button class="ghost" onclick="advanceNextStudyDayQueue()">Adiantar meta de estudo hoje</button>
-                        </div>
-                    `;
-                } else {
-                    if (streak === 0) {
-                        block.innerHTML = `Meta de hoje: ${doneTodayCount}/${queue.length} questões.<br>Conclua a meta para iniciar seu streak.`;
-                    } else {
-                        const unit = streak === 1 ? "dia seguido" : "dias seguidos";
-                        const sub = allDoneToday ? "Meta diária concluída. Parabéns!" : `Meta de hoje: ${doneTodayCount} de ${queue.length} feitas.`;
-                        block.innerHTML = `${unit}<br>${sub}`;
-                    }
-
-                    const idx = Math.min(state.examDailyIndex || 0, queue.length - 1);
-                    const item = queue[idx];
-                    const q = getAllQuestions().find(x => x.id === item.questionId);
-                    const ans = state.examDailyAnswers[item.questionId];
-
-                    document.getElementById("examQueueHeaderTitle").textContent = `Questão ${idx + 1} de ${queue.length} (${doneTodayCount}/${queue.length} feitas hoje)`;
-                    document.getElementById("examQueueBadge").textContent = item.planName;
-                    document.getElementById("examPaceBadge").textContent = `~${item.minutesPerQuestion} min/questão`;
-
-                    const isLast = idx >= queue.length - 1;
-                    let nextBtnHTML = "";
-                    if (!isLast) {
-                        nextBtnHTML = `<button class="pri" onclick="nextExamDailyQuestion()">Próxima da meta (${idx + 2}/${queue.length}) →</button>`;
-                    } else if (ans?.isCorrect === false) {
-                        nextBtnHTML = `<button class="pri" onclick="switchTab('reforco')">Fazer reforço agora →</button>`;
-                    } else {
-                        nextBtnHTML = `<button class="pri" onclick="switchTab('praticar')">Praticar extra →</button>`;
-                    }
-
-                    document.getElementById("examDailyQuestionCard").innerHTML = renderQuestionHTML(q, {
-                        answeredOption: ans?.selected || null,
-                        isCorrect: ans ? ans.isCorrect : null,
-                        explanation: ans?.explanation || state.explanationsCache[q?.id],
-                        showExplanation: examShowExplanation,
-                        isLoadingAI: examLoadingAI,
-                        onSelectFnName: "answerExamDailyQuestion",
-                        onToggleExpFnName: "toggleExamDailyExplanation",
-                        nextActionHTML: nextBtnHTML
-                    });
-                }
+                const unit = streak === 1 ? "dia seguido" : "dias seguidos";
+                const sub = doneToday ? "Questão de hoje feita. Parabéns!" : "Resolva a questão de hoje para manter a sequência.";
+                block.innerHTML = `${unit}<br>${sub}`;
             }
 
-            renderExamPlannerSection();
+            const q = getAllQuestions().find(item => item.id === state.todayQuestionId);
+            if (q) {
+                document.getElementById("todayTopicLabel").textContent = q.tema;
+                document.getElementById("todayExamBadge").textContent = normalizeExamLabel(q.prova);
+                document.getElementById("todayKindBadge").textContent = (state.topicStats[q.tema]?.total > 0) ? "Revisão" : "Tópico novo";
+            }
+
+            const nextBtnHTML = state.todayIsCorrect === false
+                ? `<button class="pri" onclick="switchTab('reforco')">Fazer reforço agora →</button>`
+                : `<button class="pri" onclick="switchTab('praticar')">Praticar mais →</button>`;
+
+            const extraNote = state.todayIsCorrect === false
+                ? `<p class="h" style="margin:12px 0 0">Vamos reforçar este tema com 5 exercícios.</p>`
+                : `<p class="h" style="margin:12px 0 0">O mínimo de hoje está feito. Se quiser continuar, toque em <i>Praticar mais</i> ou vá para <i>Prova</i>.</p>`;
+
+            document.getElementById("todayQuestionCard").innerHTML = renderQuestionHTML(q, {
+                answeredOption: state.todayAnsweredOption,
+                isCorrect: state.todayIsCorrect,
+                explanation: state.todayExplanation || state.explanationsCache[q?.id],
+                showExplanation: todayShowExplanation,
+                isLoadingAI: todayLoadingAI,
+                onSelectFnName: "answerTodayQuestion",
+                onToggleExpFnName: "toggleTodayExplanation",
+                nextActionHTML: nextBtnHTML,
+                footerNoteHTML: extraNote
+            });
         }
 
         async function answerTodayQuestion(letter) {
@@ -2685,62 +2551,6 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 await saveState(true);
             }
             renderTodayTab();
-        }
-
-        async function answerExamDailyQuestion(letter) {
-            const queue = state.examDailyQueue || [];
-            const item = queue[state.examDailyIndex || 0];
-            if (!item) return;
-            const q = getAllQuestions().find(x => x.id === item.questionId);
-            if (!q || state.examDailyAnswers[q.id]) return;
-
-            const processResult = async (isCorrect, explanation = null) => {
-                state.examDailyAnswers[q.id] = explanation
-                    ? { selected: letter, isCorrect, explanation }
-                    : { selected: letter, isCorrect };
-
-                const allDoneNow = Object.keys(state.examDailyAnswers).length >= queue.length;
-                await recordAnswer(q, letter, isCorrect, allDoneNow);
-                renderTodayTab();
-            };
-
-            if (q.correta) {
-                await processResult(letter === q.correta);
-            } else {
-                examLoadingAI = true;
-                renderTodayTab();
-                const aiRes = await evaluateWithAI(q, letter);
-                examLoadingAI = false;
-                if (aiRes.correctLetter) q.correta = aiRes.correctLetter;
-                state.explanationsCache[q.id] = aiRes.explanation;
-                const isCorrect = q.correta ? (letter === q.correta) : null;
-                await processResult(isCorrect, aiRes.explanation);
-            }
-        }
-
-        async function toggleExamDailyExplanation() {
-            examShowExplanation = !examShowExplanation;
-            const queue = state.examDailyQueue || [];
-            const item = queue[state.examDailyIndex || 0];
-            const q = item ? getAllQuestions().find(x => x.id === item.questionId) : null;
-            const ans = q ? state.examDailyAnswers[q.id] : null;
-            if (examShowExplanation && q && !state.explanationsCache[q.id]) {
-                renderTodayTab();
-                const aiRes = await evaluateWithAI(q, ans?.selected);
-                state.explanationsCache[q.id] = aiRes.explanation;
-                await saveState(true);
-            }
-            renderTodayTab();
-        }
-
-        async function nextExamDailyQuestion() {
-            if (state.examDailyIndex < (state.examDailyQueue || []).length - 1) {
-                state.examDailyIndex += 1;
-                examShowExplanation = false;
-                await saveState(true);
-                renderTodayTab();
-                scrollTo(0, 0);
-            }
         }
 
         // ==========================================
@@ -3056,7 +2866,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             const discBtn = document.getElementById("ghDisconnectBtn");
             if (state.ghToken) {
                 ghInput.value = state.ghToken;
-                ghStatus.textContent = `✓ Conectado ao GitHub Gist (${state.gistId || "sincronizando"}). Seu streak, histórico e cronogramas sincronizam automaticamente entre Mac e iPhone.`;
+                ghStatus.textContent = `✓ Conectado ao GitHub Gist (${state.gistId || "sincronizando"}). Seu streak, histórico, provas importadas e flashcards sincronizam automaticamente entre Mac e iPhone.`;
                 discBtn.classList.remove("hidden");
             } else {
                 ghInput.value = "";
@@ -3114,8 +2924,8 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                     const imported = JSON.parse(e.target.result);
                     state = { ...state, ...imported };
                     if (!Array.isArray(state.ankiCards)) state.ankiCards = [];
-                    if (!Array.isArray(state.examPlans)) state.examPlans = [];
                     if (!Array.isArray(state.uploadedExamQuestions)) state.uploadedExamQuestions = [];
+                    if (!state.specificExamAnswers) state.specificExamAnswers = {};
                     await saveState(true);
                     updateAnkiBadge();
                     switchTab("hoje");
@@ -3147,11 +2957,12 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             });
 
             document.getElementById("tab-hoje").style.display = tabName === "hoje" ? "contents" : "none";
-            ["praticar", "reforco", "anki", "historico", "dados"].forEach(id => {
+            ["prova", "praticar", "reforco", "anki", "historico", "dados"].forEach(id => {
                 document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabName);
             });
 
             if (tabName === "hoje") renderTodayTab();
+            if (tabName === "prova") renderProvaTab();
             if (tabName === "praticar") {
                 populateTopicDropdown();
                 renderReviewFocusList();
@@ -3169,7 +2980,6 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 await pullFromGitHubGist();
             }
             await ensureDailyQuestion();
-            await rebuildMergedExamDailyQueue(false, false);
             updateReforcoBadge();
             updateAnkiBadge();
             switchTab("hoje");
