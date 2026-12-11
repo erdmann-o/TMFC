@@ -13,7 +13,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-    <script src="questoes_mfc.js"></script>
+    <script>
+        (function () {
+            var u = new URLSearchParams(location.search).get("u");
+            document.write('<script src="questoes_mfc.js' + (u ? "?u=" + encodeURIComponent(u) : "") + '"><\/script>');
+        })();
+    </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
         :root {
@@ -1571,6 +1576,7 @@
                 }
                 if (location.protocol.startsWith("http")) {
                     await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" });
+                    await fetch("questoes_mfc.js", { cache: "reload" });
                     const url = new URL(location.href);
                     url.searchParams.set("u", Date.now());
                     location.replace(url.toString());
@@ -1728,6 +1734,10 @@
                     }
                     state = mergeStates(state, JSON.parse(text));
                     persistLocalOnly();
+                    // não redesenha enquanto há um campo em edição
+                    if (!["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) reRenderCurrentView();
+                    updateAnkiBadge();
+                    updateReforcoBadge();
                 }
                 const w = await fetch(url, { method: "PATCH", headers, body: JSON.stringify({ files: { [GIST_FILENAME]: { content: JSON.stringify(getSyncablePayload()) } } }) });
                 if (!w.ok) throw new Error("Falha ao salvar no Gist.");
@@ -2903,21 +2913,23 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
         // ==========================================
         async function recordAnswer(question, selectedLetter, isCorrect, countsForStreak = false) {
             const today = getTodayStr();
-            if (!state.topicStats[question.tema]) {
-                state.topicStats[question.tema] = {
-                    total: 0, correct: 0, errors: 0, intervalDays: 1, nextReviewDate: today
-                };
-            }
-            const ts = isCorrect === null ? {} : state.topicStats[question.tema];
-            ts.total += 1;
-            if (isCorrect) {
-                ts.correct += 1;
-                ts.intervalDays = Math.min(14, (ts.intervalDays || 1) * 2);
-                ts.nextReviewDate = addDaysStr(ts.intervalDays);
-            } else {
-                ts.errors += 1;
-                ts.intervalDays = 1;
-                ts.nextReviewDate = addDaysStr(1);
+            if (isCorrect !== null) {
+                if (!state.topicStats[question.tema]) {
+                    state.topicStats[question.tema] = {
+                        total: 0, correct: 0, errors: 0, intervalDays: 1, nextReviewDate: today
+                    };
+                }
+                const ts = state.topicStats[question.tema];
+                ts.total += 1;
+                if (isCorrect) {
+                    ts.correct += 1;
+                    ts.intervalDays = Math.min(14, (ts.intervalDays || 1) * 2);
+                    ts.nextReviewDate = addDaysStr(ts.intervalDays);
+                } else {
+                    ts.errors += 1;
+                    ts.intervalDays = 1;
+                    ts.nextReviewDate = addDaysStr(1);
+                }
             }
 
             state.history.unshift({
@@ -3342,8 +3354,9 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 document.getElementById("bestTopicName").textContent = best[0];
                 document.getElementById("bestTopicAcc").textContent = `${Math.round((best[1].correct / best[1].total) * 100)}% de acerto`;
 
-                document.getElementById("worstTopicName").textContent = worst[0];
-                document.getElementById("worstTopicAcc").textContent = `${Math.round((worst[1].correct / worst[1].total) * 100)}% de acerto`;
+                const hasWeak = entries.length >= 2 && worst[1].correct < worst[1].total;
+                document.getElementById("worstTopicName").textContent = hasWeak ? worst[0] : "—";
+                document.getElementById("worstTopicAcc").textContent = hasWeak ? `${Math.round((worst[1].correct / worst[1].total) * 100)}% de acerto` : "Sem pontos fracos ainda";
             } else {
                 document.getElementById("bestTopicName").textContent = "—";
                 document.getElementById("bestTopicAcc").textContent = "Sem acertos ainda";
@@ -3864,11 +3877,21 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
             switchTab("hoje");
         });
 
+        let lastVisibilitySync = 0;
+
         document.addEventListener("visibilitychange", async () => {
-            if (document.hidden || state.todayDate === getTodayStr()) return;
-            todayShowExplanation = false;
-            await ensureDailyQuestion();
-            if (activeTab === "hoje") renderTodayTab();
+            if (document.hidden) return;
+
+            if (state.ghToken && Date.now() - lastVisibilitySync > 30000) {
+                lastVisibilitySync = Date.now();
+                await queueSync();
+            }
+
+            if (state.todayDate !== getTodayStr()) {
+                todayShowExplanation = false;
+                await ensureDailyQuestion();
+                if (activeTab === "hoje") renderTodayTab();
+            }
         });
     </script>
 </body>
