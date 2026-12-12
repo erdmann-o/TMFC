@@ -1422,6 +1422,14 @@
         #mathFrame { width: 100%; border: 0; border-radius: 14px; background: var(--bg); height: calc(100dvh - 84px); }
         body.math-mode .hd { display: none; }
         @media (min-width:820px) { #mathFrame { height: calc(100dvh - 32px); } }
+    
+        .roman-items { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 8px; }
+        .roman-items li { display: flex; gap: 12px; padding: 8px 12px; border-left: 3px solid var(--bd); background: var(--bg); border-radius: 8px; }
+        .roman-items b { flex: none; min-width: 2.4em; color: var(--acc); }
+    
+        .support-fix { margin: 8px 0; color: var(--hint-t); }
+        .support-fix summary { cursor: pointer; font-weight: 600; }
+        .support-fix textarea { width: 100%; margin-top: 8px; }
     </style>
 </head>
 
@@ -1789,8 +1797,8 @@
                         <input type="number" id="importStartQInput" min="1" max="100" value="1">
                     </div>
                     <div>
-                        <label class="lbl" for="importStartPageInput">Página inicial das questões no PDF</label>
-                        <input type="number" id="importStartPageInput" min="1" max="50" value="3">
+                        <label class="lbl" for="importStartPageInput">Página inicial no PDF (1 = lê tudo; os textos-base podem estar antes da Questão 1)</label>
+                        <input type="number" id="importStartPageInput" min="1" max="50" value="1">
                     </div>
                 </div>
 
@@ -1924,7 +1932,70 @@
                 .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\uFFFD]/g, "")
                 .replace(/https?:\/\/(?:www\.)?pciconcursos\.com\.br\S*/gi, " ")
                 .replace(/[ \t]{2,}/g, " ")
+                .replace(/\s+[A-ZÀ-Ý]{3,}(?:\s+[A-ZÀ-Ý]{2,}){1,6}\s*-\s*\d{1,3}\s*$/, "")
                 .trim();
+        }
+
+        // "I. ... II. ... III. ..." em texto corrido vira lista (feito na exibição, vale para PDFs já importados)
+        function splitRomanItems(text) {
+            const romans = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+            const marks = [];
+            let from = 0;
+            for (const rn of romans) {
+                const m = new RegExp(`(?<![\\p{L}\\d])${rn}\\s?[.)](?=\\s*[\\p{L}"“(\\d])`, "u").exec(text.slice(from));
+                if (!m) break;
+                marks.push({ n: rn, start: from + m.index, end: from + m.index + m[0].length });
+                from = from + m.index + m[0].length;
+            }
+            let label = (m) => m.n + ".";
+            if (marks.length < 2) {
+                // "( ) afirmativa ( ) afirmativa" (V ou F)
+                marks.length = 0;
+                for (const m of text.matchAll(/\(\s*_*\s*\)/g)) marks.push({ n: "( )", start: m.index, end: m.index + m[0].length });
+                if (marks.length < 2) return null;
+                label = () => "( )";
+            }
+            const items = marks.map((m, i) => ({ n: label(m), t: text.slice(m.end, i + 1 < marks.length ? marks[i + 1].start : undefined).trim() }));
+            let closing = "";
+            const tail = items[items.length - 1].t.match(/^([\s\S]*[.!?])\s+([^.!?]*[:?])\s*$/);
+            if (tail) { items[items.length - 1].t = tail[1]; closing = tail[2]; }
+            return { intro: text.slice(0, marks[0].start).trim(), items, closing };
+        }
+
+        function supportMissingHTML(question) {
+            if (question.categoria !== "CONCURSO" || !/\btextos?\s+(?:\d|[IVX]+)|\b(?:o|os|no|nos|do|dos)\s+textos?\b/i.test(question.enunciado)) return "";
+            const editable = (state.uploadedExamQuestions || []).some(q => q.id === question.id);
+            const n = Number(question.numero) || 1;
+            return `<details class="support-fix"><summary>⚠ Esta questão cita um texto que não foi capturado do PDF${editable ? " · colar o texto" : ""}</summary>${editable ? `
+                <textarea id="supportPasteInput" rows="6" placeholder="Cole aqui o texto de apoio"></textarea>
+                <div class="row" style="gap:6px;margin-top:6px">Aplicar às questões
+                    <input id="supportFrom" type="number" value="${n}" style="width:70px"> a
+                    <input id="supportTo" type="number" value="${n}" style="width:70px">
+                    <button class="pri" style="min-height:34px;padding:4px 12px" data-id="${escapeHTML(question.id)}" onclick="saveSupportText(this.dataset.id)">Salvar</button>
+                </div>` : ""}</details>`;
+        }
+
+        async function saveSupportText(id) {
+            const text = document.getElementById("supportPasteInput").value.trim().slice(0, 6000);
+            const base = (state.uploadedExamQuestions || []).find(q => q.id === id);
+            if (!text || !base) return showToast("Cole o texto primeiro.");
+            const a = Number(document.getElementById("supportFrom").value) || base.numero;
+            const b = Number(document.getElementById("supportTo").value) || a;
+            state.uploadedExamQuestions.forEach(q => {
+                if (q.prova === base.prova && q.numero >= Math.min(a, b) && q.numero <= Math.max(a, b)) q.textoApoio = text;
+            });
+            await saveState(true);
+            reRenderCurrentView();
+            showToast("Texto de apoio salvo ✓");
+        }
+
+        function renderEnunciado(text) {
+            const cleaned = cleanExtractedGibberish(text);
+            const parts = splitRomanItems(cleaned);
+            if (!parts) return renderMarkdown(cleaned);
+            return renderMarkdown(parts.intro)
+                + `<ol class="roman-items">${parts.items.map(i => `<li><b>${i.n}</b><span>${escapeHTML(i.t)}</span></li>`).join("")}</ol>`
+                + renderMarkdown(parts.closing);
         }
 
         function renderMarkdown(rawText) {
@@ -2408,7 +2479,7 @@
         // ==========================================
         // 5. LEITOR DE PDF EM 2 COLUNAS & LIMPEZA DE GIBBERISH
         // ==========================================
-        async function extractTwoColumnPdfText(file, startPage = 3) {
+        async function extractTwoColumnPdfText(file, startPage = 1) {
             if (!window.pdfjsLib) throw new Error("Biblioteca PDF.js não carregada.");
             const buffer = await file.arrayBuffer();
             const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
@@ -2427,12 +2498,12 @@
 
                 for (const item of content.items) {
                     const str = item.str.trim();
+                const rawStr = item.str;
                     if (!str) continue;
 
                     if (
                         /^(www\.pciconcursos\.com\.br|PCI\s*Concursos|pcimarkpci|Cargo:\s*MÉDICO.*|MÉDICO\s+CLÍNICO\s+GERAL(?:\s+40H)?|Página\s*-?\s*\d+\s*-?)$/i.test(str) ||
-                        /^[A-Za-z0-9+/]{24,}={0,2}$/.test(str) ||
-                        (/^\d+$/.test(str) && (item.transform[5] < 50 || item.transform[5] > viewport.height - 50))
+                        /^[A-Za-z0-9+/]{24,}={0,2}$/.test(str) 
                     ) {
                         continue;
                     }
@@ -2440,12 +2511,12 @@
                     const x = item.transform[4];
                     const y = item.transform[5];
 
-                    if (y < 45 || y > viewport.height - 45) continue; // cabeçalho/rodapé
+                    if (y < 45 || y > viewport.height - 20) continue; // cabeçalho/rodapé
                 const cx = x + (item.width || 0) / 2;
                 if (cx < midX) {
-                        leftCol.push({ x, y, str });
+                        leftCol.push({ x, y, str, w: item.width || 0, size: Math.hypot(item.transform[0], item.transform[1]) || 10, ls: /^\s/.test(rawStr), ts: /\s$/.test(rawStr) });
                     } else {
-                        rightCol.push({ x, y, str });
+                        rightCol.push({ x, y, str, w: item.width || 0, size: Math.hypot(item.transform[0], item.transform[1]) || 10, ls: /^\s/.test(rawStr), ts: /\s$/.test(rawStr) });
                     }
                 }
 
@@ -2456,17 +2527,20 @@
                     });
 
                     let out = "";
-                    let lastY = null;
-                    for (const it of items) {
-                        if (lastY !== null && Math.abs(it.y - lastY) > 4) {
-                            out += "\n";
-                        } else if (out && !out.endsWith("\n")) {
-                            out += " ";
-                        }
-                        out += it.str;
-                        lastY = it.y;
+                let lastY = null, prevEnd = 0, prevTs = false;
+                for (const it of items) {
+                    if (lastY !== null && Math.abs(it.y - lastY) > 4) {
+                        out += "\n";
+                    } else if (out && !out.endsWith("\n")) {
+                        // só põe espaço se houver vão de verdade (evita "3 1" e "ora ção")
+                        if (it.x - prevEnd > it.size * 0.15 || prevTs || it.ls) out += " ";
                     }
-                    return out;
+                    out += it.str;
+                    lastY = it.y;
+                    prevEnd = it.x + it.w;
+                    prevTs = it.ts;
+                }
+                return out;
                 };
 
                 pagesText.push(sortAndJoinColumn(leftCol));
@@ -2535,7 +2609,7 @@
                 [/NO[ÇC][ÕO]ES\s+DE\s+INFORM[ÁA]TICA|INFORM[ÁA]TICA/i, "Informática"],
                 [/CONHECIMENTOS\s+GERAIS|ATUALIDADES/i, "Conhecimentos Gerais"],
                 [/CONHECIMENTOS\s+ESPEC[ÍI]FICOS/i, "Conhecimentos Específicos"],
-                [/LEGISLA[ÇC][ÃA]O|SA[ÚU]DE\s+P[ÚU]BLICA|SUS/i, "Legislação & SUS"]
+                [/LEGISLA[ÇC][ÃA]O|SA[ÚU]DE\s+P[ÚU]BLICA|\bSUS\b/i, "Legislação & SUS"]
             ];
             for (const [rx, label] of rules) {
                 if (rx.test(tail)) return label;
@@ -2543,66 +2617,75 @@
             return currentDisc;
         }
 
+        const HEADER_RX = /L[ÍI]NGUA PORTUGUESA|Língua Portuguesa|RACIOC[ÍI]NIO L[ÓO]GICO|Matemática\/Raciocínio Lógico|INFORM[ÁA]TICA|CONHECIMENTOS (?:GERAIS|ESPEC[ÍI]FICOS)|Conhecimentos (?:Gerais|Específicos)|LEGISLA[ÇC][ÃA]O/;
+
         function findSupportStart(str, withHeaders) {
             const rxs = [
                 /(?:Leia|Considere)\s+(?:o|os|a|as)\s+(?:seguintes?\s+)?(?:texto|textos|trecho|trechos|poema|tirinha|charge|fragmento)/i,
+                /O\s+texto\s+seguinte\s+servir[áa]\s+de\s+base/i,
                 /Texto\s+de\s+apoio\b/i,
-                /TEXTOS?\s*(?:0?\d+|[IVX]+)\b/
+                /TEXTOS?\s*(?:0?\d+|[IVX]+)\b/,
+                /Texto\s+\d+\s*:/
             ];
-            if (withHeaders) rxs.push(/RACIOC[ÍI]NIO\s+L[ÓO]GICO|NO[ÇC][ÕO]ES\s+DE\s+INFORM[ÁA]TICA|CONHECIMENTOS\s+(?:GERAIS|ESPEC[ÍI]FICOS)|LEGISLA[ÇC][ÃA]O/i);
+            if (withHeaders) rxs.push(HEADER_RX);
             const hits = rxs.map(rx => str.search(rx)).filter(k => k >= 0);
             return hits.length ? Math.min(...hits) : -1;
         }
 
+        function supportRangeOf(text) {
+            const m = /quest[õo]es\s+(?:de\s+)?0?(\d{1,2})\s+a\s+0?(\d{1,2})/i.exec(text || "");
+            return m ? [Number(m[1]), Number(m[2])] : null;
+        }
+
         function extractTrailingSupportText(segment) {
             if (!segment) return "";
-            const flat = segment.replace(/\s+/g, " ").trim();
+            let flat = segment.replace(/\s+/g, " ").trim();
             const k = findSupportStart(flat, false);
-            const text = cleanExtractedGibberish(k >= 0 ? flat.slice(k) : flat)
-                .replace(/^(?:CONHECIMENTOS\s+(?:GERAIS|ESPEC[ÍI]FICOS)|L[ÍI]NGUA\s+PORTUGUESA|RACIOC[ÍI]NIO\s+L[ÓO]GICO)\s+/i, "");
+            if (k >= 0) flat = flat.slice(k);
+            else {
+                // sem marcador: o texto costuma começar logo após o último título de seção
+                const hs = [...flat.matchAll(new RegExp(HEADER_RX.source, "g"))];
+                if (hs.length) flat = flat.slice(hs[hs.length - 1].index);
+            }
+            const text = cleanExtractedGibberish(flat)
+                .replace(/^(?:CONHECIMENTOS\s+(?:GERAIS|ESPEC[ÍI]FICOS)|L[ÍI]NGUA\s+PORTUGUESA|RACIOC[ÍI]NIO\s+L[ÓO]GICO(?:\s+E\s+MATEM[ÁA]TICO)?)\s+/i, "");
             return k >= 0 || (text.length >= 260 && !/^\([A-E]\)/.test(text)) ? text : "";
         }
 
         function parseQuestionsFromTwoColumnText(rawText, examName, gabaritoMap = {}, startQuestionNum = 1) {
             let cleaned = cleanExtractedGibberish(rawText).replace(/\(([A-E])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])/g, "($1) ");
             cleaned = cleaned.replace(/\n(?!(?:Quest[ãa]o\s*\d{1,2}\b|\([A-E]\)|[A-E]\s*[-.)]|(?:I|II|III|IV|V)\s*[-–.)]))/gi, " ");
-
             const blocks = cleaned.split(/(?=Quest[ãa]o\s*\d{1,2}\b)/i);
             const results = [];
             let currentDisc = "Língua Portuguesa";
             let currentTextoApoio = "";
+            let supportRange = null; // "questões de X a Y": o texto vale só para esse intervalo
 
             for (const block of blocks) {
-                const prevDisc = currentDisc;
-                currentDisc = detectDiscipline(block, currentDisc);
-                if (currentDisc !== prevDisc) {
-                    currentTextoApoio = "";
-                }
-
                 const mNum = block.match(/^Quest[ãa]o\s*(\d{1,2})\b\s*([\s\S]*)/i);
                 if (!mNum) {
+                    // trecho antes da 1ª questão: título da seção + texto-base
+                    const hs = [...block.matchAll(new RegExp(HEADER_RX.source, "g"))];
+                    if (hs.length) currentDisc = detectDiscipline(hs[hs.length - 1][0], currentDisc);
                     const introSupport = extractTrailingSupportText(block);
-                    if (introSupport) currentTextoApoio = introSupport;
+                    if (introSupport) { currentTextoApoio = introSupport; supportRange = supportRangeOf(introSupport); }
                     continue;
                 }
-
                 const num = parseInt(mNum[1], 10);
-
+                if (supportRange && num > supportRange[1]) { currentTextoApoio = ""; supportRange = null; }
                 if (num >= 16 && currentDisc === "Língua Portuguesa" && !/TEXTO\s*01/i.test(block)) {
                     currentDisc = "Conhecimentos Específicos";
-                    currentTextoApoio = "";
+                    if (!supportRange) currentTextoApoio = "";
                 }
-
                 const body = mNum[2].trim();
                 const parts = body.split(/\(([A-E])\)\s*/);
                 const enunciado = cleanExtractedGibberish(parts[0].replace(/[ \t]+/g, " ").trim());
-
                 const opcoes = {};
-                let nextSupportFromTail = "";
-                for (let i = 1; i < parts.length - 1; i += 2) {
-                    const letter = parts[i].toUpperCase();
-                    let textOpt = cleanExtractedGibberish(parts[i + 1].replace(/\s+/g, " ").trim());
-                    if (i + 2 >= parts.length - 1) {
+                let tailPiece = "";
+                for (let k = 1; k < parts.length - 1; k += 2) {
+                    const letter = parts[k].toUpperCase();
+                    let textOpt = cleanExtractedGibberish(parts[k + 1].replace(/\s+/g, " ").trim());
+                    if (k + 2 >= parts.length - 1) {
                         let splitTail = [textOpt];
                         const cutAt = findSupportStart(textOpt, true);
                         if (cutAt > 0) splitTail = [textOpt.slice(0, cutAt), textOpt.slice(cutAt)];
@@ -2613,10 +2696,7 @@
                             while ((hit = sent.exec(textOpt)) && hit.index < 60);
                             if (hit && textOpt.length - hit.index > 300) splitTail = [textOpt.slice(0, hit.index + 1), textOpt.slice(hit.index + 1)];
                         }
-                        if (splitTail.length > 1) {
-                            textOpt = splitTail[0].trim();
-                            nextSupportFromTail = extractTrailingSupportText(splitTail.slice(1).join(" "));
-                        }
+                        if (splitTail.length > 1) { textOpt = splitTail[0].trim(); tailPiece = splitTail.slice(1).join(" "); }
                     }
                     if (textOpt) opcoes[letter] = textOpt;
                 }
@@ -2627,7 +2707,6 @@
                     if (Object.keys(opcoes).length < 4) warnings.push("Menos de 4 alternativas extraídas (verificar PDF)");
                     if (/figura acima|imagem a seguir|figura a seguir/i.test(enunciado)) warnings.push("Questão depende de imagem no PDF");
                     if (/\b(?:a|de|cerca de|aproximadamente|superior a|inferior a)\s+(?:km²|km2|km|m²|%|habitantes|hab\.?|mil|milhões?)(?!\p{L})/iu.test(enunciado)) warnings.push("Possível número ausente: confira no PDF");
-
                     results.push({
                         id: `imp_${examName.replace(/[^a-zA-Z0-9]/g, "_")}_q${num}`,
                         categoria: "CONCURSO",
@@ -2642,8 +2721,15 @@
                     });
                 }
 
-                if (nextSupportFromTail) {
-                    currentTextoApoio = nextSupportFromTail;
+                // o que sobra depois da última alternativa: título da próxima seção e/ou novo texto-base
+                if (tailPiece) {
+                    const hm = HEADER_RX.exec(tailPiece);
+                    if (hm) {
+                        currentDisc = detectDiscipline(hm[0], currentDisc);
+                        if (!(supportRange && num < supportRange[1])) { currentTextoApoio = ""; supportRange = null; }
+                    }
+                    const nextSupport = extractTrailingSupportText(tailPiece);
+                    if (nextSupport) { currentTextoApoio = nextSupport; supportRange = supportRangeOf(nextSupport); }
                 }
             }
 
@@ -3964,6 +4050,29 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             return weighted[Math.floor(Math.random() * weighted.length)];
         }
 
+        // um dia conta como cumprido quando a questão do TMFC OU o exercício de matemática foi feito
+        function markDayDone() {
+            const today = getTodayStr();
+            if (state.lastCompletedDate === today) return false;
+            if (state.lastCompletedDate) {
+                const diff = Math.round((new Date(today + "T00:00:00") - new Date(state.lastCompletedDate + "T00:00:00")) / 86400000);
+                if (diff > 1) state.streak = 0;
+            }
+            state.streak = (state.streak || 0) + 1;
+            state.lastCompletedDate = today;
+            return true;
+        }
+
+        function mathDoneToday() {
+            try { return (JSON.parse(localStorage.getItem("mat-diaria-v3"))?.history || []).some(h => h.date === getTodayStr()); } catch (e) { return false; }
+        }
+
+        async function syncMathStreak() {
+            if (!mathDoneToday() || !markDayDone()) return;
+            await saveState(true);
+            renderSidebarWidgets();
+        }
+
         async function ensureDailyQuestion() {
             const today = getTodayStr();
             const tmfcPool = getTmfcQuestions();
@@ -4026,12 +4135,7 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos markdown):
             });
             if (state.history.length > 500) state.history.pop();
 
-            if (countsForStreak) {
-                if (state.lastCompletedDate !== today) {
-                    state.streak = (state.streak || 0) + 1;
-                    state.lastCompletedDate = today;
-                }
-            }
+            if (countsForStreak) markDayDone();
 
             if (countsForStreak && isCorrect === false) {
                 const poolAll = getTmfcQuestions();
@@ -4484,8 +4588,8 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
       ${headerRightHTML || ""}
     </div>
     ${cleanSupport ? `<details class="support-text-box" open><summary>📄 Texto de apoio da questão</summary><div class="support-text-content">${renderMarkdown(cleanSupport)}</div></details>` : ""}
-    ${!cleanSupport && /\btextos?\s+(?:\d|[IVX]+)|\b(?:o|os|no|nos|do|dos)\s+textos?\b/i.test(question.enunciado) && question.categoria === "CONCURSO" ? `<p class="sm" style="color:var(--hint-t)">⚠ Esta questão cita um texto que não foi capturado do PDF.</p>` : ""}
-    <div class="q">${renderMarkdown(question.enunciado)}</div>
+    ${cleanSupport ? "" : supportMissingHTML(question)}
+    <div class="q">${renderEnunciado(question.enunciado)}</div>
     <div class="opts">${optionsHTML}</div>
     ${feedbackHTML}
     ${actionsHTML}
@@ -5156,13 +5260,14 @@ Responda EXATAMENTE neste formato JSON puro (sem blocos de código markdown):
                 await queueSync();
             }
             await ensureDailyQuestion();
+            await syncMathStreak();
             updateAnkiBadge();
             renderSidebarWidgets();
             switchTab("inicio");
         });
 
         // a matemática roda num iframe e grava no mesmo localStorage: o evento "storage" avisa esta página
-        window.addEventListener("storage", e => { if (e.key === "mat-diaria-v3") renderSidebarWidgets(); });
+        window.addEventListener("storage", e => { if (e.key === "mat-diaria-v3") { renderSidebarWidgets(); syncMathStreak(); } });
 
         let lastVisibilitySync = 0;
 
